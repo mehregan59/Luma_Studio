@@ -1,0 +1,23 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
+%TF.CreationDate,2026-12-19T00:24:38+01:00*%
+%TF.ProjectId,lithophane_lamp,6c697468-6f70-4686-916e-655f6c616d70,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Profile,NP*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-19 00:24:38*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%TA.AperFunction,Profile*%
+%ADD10C,0.050000*%
+%TD*%
+G04 APERTURE END LIST*
+D10*
+X175000000Y-67000000D02*
+X245000000Y-67000000D01*
+X245000000Y-117000000D01*
+X175000000Y-117000000D01*
+X175000000Y-67000000D01*
+M02*

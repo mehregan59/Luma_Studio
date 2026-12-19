@@ -1,0 +1,74 @@
+** Drc report for lithophane_lamp.kicad_pcb **
+** Created on 2026-12-19T00:24:38 **
+** Report includes: Errors, Warnings **
+
+** Found 5 DRC violations **
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(228.8700 mm, 89.2100 mm): Via [/Touch] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(233.0300 mm, 109.5600 mm): Via [Net-(Attiny1-Pin_1)] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(242.1200 mm, 80.2800 mm): Via [Net-(Attiny1-Pin_1)] on F.Cu - B.Cu
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 67.0000 mm): Rectangle on Edge.Cuts
+    @(184.7100 mm, 66.3800 mm): Reference field of p2
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 67.0000 mm): Rectangle on Edge.Cuts
+    @(197.2700 mm, 66.3800 mm): Reference field of p1
+
+** Found 0 unconnected pads **
+
+** Found 12 Footprint errors **
+[duplicate_footprints]: Duplicate footprints
+    Local override; warning
+    @(241.5700 mm, 71.6300 mm): Footprint REF**
+    @(178.1800 mm, 71.2000 mm): Footprint REF**
+[duplicate_footprints]: Duplicate footprints
+    Local override; warning
+    @(241.5600 mm, 112.3600 mm): Footprint REF**
+    @(178.1800 mm, 71.2000 mm): Footprint REF**
+[duplicate_footprints]: Duplicate footprints
+    Local override; warning
+    @(178.5100 mm, 112.6900 mm): Footprint REF**
+    @(178.1800 mm, 71.2000 mm): Footprint REF**
+[footprint_symbol_mismatch]: Value (Boost1) doesn't match symbol value (boost)
+    Local override; warning
+    @(208.8700 mm, 114.4600 mm): Footprint Boost1
+[footprint_symbol_mismatch]: Value (BT1) doesn't match symbol value (+bt)
+    Local override; warning
+    @(191.6300 mm, 110.4000 mm): Footprint BT1
+[footprint_symbol_mismatch]: Value (Ch1) doesn't match symbol value (ch1)
+    Local override; warning
+    @(197.1800 mm, 92.2600 mm): Footprint Ch1
+[footprint_symbol_mismatch]: Value (LED1) doesn't match symbol value (Led)
+    Local override; warning
+    @(182.0000 mm, 102.3200 mm): Footprint LED1
+[footprint_symbol_mismatch]: Value (p2) doesn't match symbol value (p2)
+    Local override; warning
+    @(184.7100 mm, 68.7600 mm): Footprint p2
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(178.1800 mm, 71.2000 mm): Footprint REF**
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(241.5700 mm, 71.6300 mm): Footprint REF**
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(241.5600 mm, 112.3600 mm): Footprint REF**
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(178.5100 mm, 112.6900 mm): Footprint REF**
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

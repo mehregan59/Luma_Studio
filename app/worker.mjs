@@ -1,0 +1,55 @@
+import {proof} from './proof.mjs';
+import {fullPreview} from './inspect.mjs';
+import M from 'manifold-3d';
+import {construct} from './geometry.mjs';
+import {makeRelief} from './relief.mjs';
+import {scaffold,attach} from './scaffold.mjs';
+import {stl,kit,project,projects} from './print.mjs';
+import {families,bedInfo,layout,feet,plinths} from './spec.mjs';
+onmessage=async({data:{p,img,kind,photo,checks}})=>{
+ try{
+  let last=0,previous='';
+  function stage(status,value=last){
+   const progress=Math.max(last,Math.round(value));
+   if(progress===last&&previous===status)return;
+   last=progress;previous=status;postMessage({status,progress});
+  }
+  if(kind==='save'){
+   stage('Serializing settings and photo',28);
+   const payload=JSON.stringify({luma:1,version:8,settings:p,photo,checks});
+   stage('Preparing design file',83);
+   postMessage({file:new Blob([payload],{type:'application/json'}),name:families[p.shape]+'_Design.json'});return
+  }
+  if(p.colour&&(p.shape===2||p.vertical))throw Error('Use a flat plate for CMY + white.');
+  if(kind==='inspect'){
+   const detail=fullPreview(p,img);postMessage(detail,[detail.rgba.buffer,detail.doses.buffer]);return
+  }
+  const tell=(status,k)=>stage(status,k==null?last:48+49*k),standmf=kind==='standmf',stand=kind==='stand'||standmf,frame=kind==='frame',big=(frame||kind==='3mf')&&bedInfo(p).large,single=kind==='picture',fit=kind==='test',pic=kind==='photo3mf',one=single||pic;
+  if(kind==='proof'){
+   stage('Comparing three colour separations',24);
+   const {q,c}=proof(p,img);
+   stage('Packing the comparison strip',48);
+   const file=project([q],c,tell);
+   postMessage({file,name:'Luma_Colour_Proof.3mf'});return
+  }
+  if(kind!=='show')stage('Starting geometry engine',13);
+  const mod=await M({locateFile:()=> 'inline.wasm',wasmBinary:Uint8Array.from(atob('WASMSTRING'),c=>c.charCodeAt(0))});mod.setup();
+  if(['3mf','frame','stl'].includes(kind)&&layout(p).cutError)throw Error(layout(p).cutError);
+  let data;
+  if(!one){
+   if(kind!=='show')stage('Building parts and checking fit',18);
+   data=construct(mod,{...p,calibration:fit,lite:kind==='show'});
+   if(kind==='show'){data.ribs=scaffold(mod,p);postMessage({data});return}
+   if(data.issues.length)throw Error(data.issues.join(' · '));
+  }
+  const parts=stand?data.parts.filter(q=>q.zone==='foot'):data?.parts||[];
+  if(!frame&&!stand&&!fit&&!(kind==='3mf'&&p.colour)){
+   stage(p.colour?'Separating colour and building relief':'Building full resolution relief',31);
+   const q=makeRelief({...p,lazy:pic&&!!p.colour},img,false,pic&&p.colour);parts.push(attach(q,p,mod))
+  }
+  stage('Preparing print files',48);
+  const file=big?await projects(parts,p,tell):single?new Blob([stl(parts[0],k=>tell('Writing picture STL',k))]):standmf||frame||kind==='3mf'||pic?project(parts,{...p,separations:pic&&p.colour},tell):kit(parts,{...p,standOnly:stand,calibration:fit,lite:kind==='show'},tell);
+  const name=families[p.shape]+(stand?'_'+(p.shape===2?plinths:feet)[p.stand]:fit?'':frame?'_Frame':p.compact?(p.cluster&&p.colour?'_Fast':'_Compact'):'')+(big?'_Full_Size_3MFs.zip':frame||standmf?'.3mf':stand?'_Stand_STLs.zip':single?'_Lithophane.stl':fit?'_Fit_Test.zip':pic?(p.colour?'_CMYW.3mf':'_Mono.3mf'):kind==='3mf'?(p.colour?'_Frame.3mf':'_Lamp.3mf'):'_STLs.zip');
+  stage('Finalizing download',99);postMessage({file,name})
+ }catch(e){postMessage({error:e.message||String(e)})}
+}

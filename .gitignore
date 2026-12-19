@@ -1,0 +1,31 @@
+# Local dependencies, compiler output and tests
+node_modules/
+__pycache__/
+*.pyc
+app/main.js
+app/worker.js
+app/embedded.json
+app/Luma_Studio.html
+app/qa/
+app/qa6/
+app/skins/
+app/surfaces6/
+app/mount-test/
+app/*.3mf
+app/*.stl
+app/*.zip
+/Stands/
+/test-output/
+*.log
+# Photo-bearing designs and private local exports
+*_Design*.json
+/private/
+/downloads/
+# KiCad local settings, backups and locks
+*.kicad_prl
+*.lck
+*.wbk
+*-backups/
+~*
+.DS_Store
+Thumbs.db
