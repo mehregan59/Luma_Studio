@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Luma Studio 8 · Lithophane lamp designer</title>
+<title>Luma Studio 9 · Lithophane lamp designer</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#172e32;--muted:#54696b;--green:#00675e;--edge:#dce4df;--card:#fff;--fill:#eef3f0;--accent:#f6cb84}
 body{margin:0;color:var(--ink);background:#f4f6f3;font:14px/1.48 'Segoe UI',Inter,Arial,sans-serif}
@@ -95,11 +95,65 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
 .step{border-bottom:1px solid #dfeae4}.step .row{gap:5px}.step input{width:17px;height:17px}.step button{flex:1;text-align:left;padding:10px 6px;white-space:normal}.step span{font-size:11px;color:#297464;margin-right:6px}.chosen{background:#edf6f1;border-radius:10px}.step p{padding:0 12px 12px 31px;margin:0;font-size:12px}.meter{height:5px;background:#e5efea;border-radius:4px;margin:16px 0 6px}.meter div{background:#09766a;height:100%;border-radius:4px}
 #advice summary{font-size:12px}#advice details{margin-top:5px}#advice .link{white-space:normal}#panel .note{line-height:1.55}.field select{min-width:0}
 @media(max-width:540px){#boardStage{padding:10px 8px;gap:4px}.legend{gap:7px;font-size:10px}.tabbar{padding:0 4px;gap:0}.panel .tabbar button{font-size:12px}.mapbar h2{font-size:16px}.traces button{font-size:11px}.stage{height:592px}.caption{min-height:115px}#boardStage small{font-size:10px}}
+/* The estimate is an optional path alongside the free designer. */
+#maker,.makerMessage,.makerActions,.makerBadge,.quoteBuild,.orderStyle,.costRow,.quoteEnd,#inkChips,.summaryTools{display:flex;align-items:center}
+#maker,.costRow,.quoteEnd{justify-content:space-between}
+#maker{background:linear-gradient(112deg,#123b3b,#205753);color:#fffdf6;border-radius:14px;gap:14px;padding:10px 12px 10px 21px;margin:0 0 15px}
+.makerMessage,.makerActions{gap:14px}.makerMessage strong{font:normal 21px/1.26 Georgia,serif;letter-spacing:-.3px}.makerActions{gap:6px}
+.makerBadge{font:650 11px/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:.28px;white-space:nowrap;gap:6px;color:#ffdea4;border:1px solid #ffdb984d;border-radius:30px;padding:6px 10px;background:#ffeac309}
+.makerBadge:before{content:'';display:block;width:13px;height:13px;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 64%,50% 100%,37% 64%,0 50%,37% 36%);background:currentColor}
+#maker button:hover,#exitQuote:hover{background:#ffffff18}
+#maker .estimateBtn{background:#ffdfaa;color:#193936;padding:10px 16px}
+#maker .estimateBtn:hover{background:#ffebc9}
+[data-price]{font-variant-numeric:tabular-nums}
+[data-price]:not(:empty):before{content:' · '}
+#foldMaker,#exitQuote{font-size:21px;font-weight:400;line-height:1;height:35px;width:35px;padding:0;color:#e0ede8}
+#miniMaker{color:var(--green);font-size:12px;padding:8px 11px;border:1px solid #c9dcd4;background:#e8f1ec;border-radius:24px}
+#miniMaker:hover{background:#d7e9df}.brand:has(#miniMaker:not([hidden])) small{display:none}
+#printChoice{width:100%;margin-bottom:18px;white-space:normal;text-align:left;background:#edf5f1;color:var(--green);padding:13px 15px;border:1px solid #d5e4dd}
+#printChoice:hover{background:#e2eee8}#printChoice small{display:block;color:#365c55;margin-bottom:3px;font-weight:400}
+@media(min-width:871px){main:has(#maker:not([hidden])) :is(.stage,.panel){height:clamp(596px,calc(100dvh - 211px),1050px)}}
+@media(max-width:980px){.makerMessage strong{font-size:18px}.makerMessage{gap:8px}#maker{padding:10px 9px 10px 14px}}
+@media(max-width:810px){#maker{display:block;position:relative;padding:14px 15px}.makerMessage{padding-right:22px;flex-wrap:wrap;gap:8px 12px}.makerActions{justify-content:space-between;margin-top:8px}#foldMaker{position:absolute;top:8px;right:6px}#freeFiles{padding:9px 0}.makerMessage strong{font-size:19px}}
+@media(max-width:540px){#maker .estimateBtn{padding:9px 11px}.makerActions button{font-size:12px}.makerMessage{padding-right:0}.makerMessage strong{font-size:18px}.brand{gap:8px}#miniMaker{font-size:11px;padding:6px 9px}}
+@media(max-width:370px){.makerMessage strong{font-size:16px}.makerActions{flex-wrap:wrap}.makerActions button{font-size:11px}#maker{padding:12px 10px}.brand:has(#miniMaker:not([hidden])) b{font-size:17px}}
+#quote{width:min(475px,94%);max-width:96vw;padding:0;border-radius:20px;max-height:92dvh;overscroll-behavior:contain}
+#quote::backdrop{background:#102e30a6;backdrop-filter:blur(4px)}
+.quoteTop{padding:17px 25px 22px;background:linear-gradient(108deg,#123b3b 15%,#266059);color:#fff}
+.quoteTop h2{margin:11px 0 0;font:normal 25px/1.2 Georgia,serif;letter-spacing:-.5px}
+#exitQuote{margin-right:-8px}.quoteBody{padding:20px 25px 14px}
+.quoteBuild{gap:14px;background:#f2f5ef;color:#405854;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.55}
+.quoteBuild h3{margin-bottom:3px;font-size:17px;color:var(--ink)}#lampIcon{flex:none}.orderStyle{gap:8px;flex-wrap:wrap}#inkChips{gap:3px}
+#inkChips i{border-radius:50%;width:13px;height:13px;border:1px solid #132d3230}
+#breakdown,#byRequest{margin-top:16px}.costRow{margin-top:11px;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}.costRow small{display:block;font-size:12px;margin-top:1px}.costTotal{padding-top:12px;border-top:1px solid var(--edge);font-size:17px;color:var(--green)}#grandTotal{font-size:21px}
+#quote p{font-size:12px}#quote .terms{margin:6px 0 14px}
+#makeContact{display:block;text-align:center;border-radius:10px;padding:12px 14px;background:var(--green);color:white;text-decoration:none;font-weight:600}
+#makeContact:hover{background:#07564f}#howTo{overflow-wrap:anywhere}#makeContact[hidden]+#howTo{background:#fff5e3;color:#7e511b;border-radius:9px;padding:11px 14px}
+.summaryTools{gap:10px;margin-top:11px}.summaryTools button{flex:1}
+#requestDetails{margin:12px 0}#requestDetails summary{color:var(--muted);font-size:12px}
+#quoteText{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f3;padding:10px;border-radius:10px;font-size:12px;user-select:all}
+#quoteStatus{font-size:12px;color:var(--green);margin-top:6px}
+.quoteEnd{padding-top:9px;border-top:1px solid var(--edge)}
+@media(max-width:510px){.quoteTop{padding:12px 16px 16px}.quoteTop h2{font-size:21px}.quoteBody{padding:15px 16px 12px}.quoteBuild{padding:10px;gap:10px}.quoteBuild h3{font-size:15px}.summaryTools button{padding:9px 5px;font-size:12px}.quoteEnd .link{font-size:11px}.costRow small{font-size:11px}.costRow{font-size:13px}.costTotal{font-size:16px}}
+.attachments{padding:12px 14px;border:1px solid var(--edge);background:#fafbf8;border-radius:12px;margin:12px 0;font-size:13px}
+.fileRow{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;line-height:1.35}.fileRow>span{display:grid;place-items:center;flex:none;width:22px;height:22px;background:#dfece7;color:var(--green);border-radius:50%;font-weight:600}
+.fileRow small{display:block;font-size:11.5px;margin-top:1px}
+#exportSettings{margin-left:auto;font-size:12px;padding:8px 11px;color:var(--green)}#fileStatus:not(:empty){margin-top:8px;font-size:12px;overflow-wrap:anywhere;color:var(--green)}
+@media(max-width:500px){.fileRow{gap:7px}.attachments{padding:11px 10px}.fileRow small{font-size:11px}#exportSettings{padding:8px;font-size:11px}.attachments strong{font-size:12.5px}}
 </style></head>
 <body><main>
 <header>
-<div class="brand"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio 8</span></b><small>Lithophane lamps</small></div>
+<div class="brand"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio 9</span></b><small>Lithophane lamps</small><button id="miniMaker" data-estimate hidden>Made to order <span aria-hidden="true">↗</span></button></div>
 <div class="buttons"><button id="load">Open</button><button id="save">Save</button><button id="guide">Guide</button><button class="primary" id="printFiles">Print files →</button></div></header>
+<section id="maker" hidden aria-label="Ways to make your lamp">
+  <div class="makerMessage"><span class="makerBadge">Made to order</span><strong>Designed by you, handmade by us.</strong></div>
+  <div class="makerActions">
+    <button id="freeFiles">Free DIY files <span aria-hidden="true">↓</span></button>
+    <button class="estimateBtn" data-estimate><span data-action-text>View estimate</span><span data-price></span> <span aria-hidden="true">→</span></button>
+    <button id="foldMaker" title="Minimise" aria-label="Minimise made-to-order banner">×</button>
+  </div>
+</section>
+
 <div class="layout">
 <section class="stage">
 <div class="scene" id="scene">
@@ -115,10 +169,48 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
 </div>
 <footer><span>Runs offline &nbsp;·&nbsp; Your photos stay on this device.</span><span>Prototype geometry &nbsp;·&nbsp; Test the fit before a full print.</span><button class="link" id="reset">Reset design</button></footer>
 </main>
-<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"><input type="file" id="project" accept=".json,application/json">
+<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"><input type="file" id="project" multiple accept=".json,application/json,image/jpeg,image/png,image/webp">
 <div id="toast" role="status" hidden><span></span></div>
 <div id="task" hidden role="status"><div class="row"><span id="job"></span><span id="percentage"></span><button id="cancel">Cancel</button></div><progress id="bar" aria-label="Export progress" max="100" value="0"></progress></div>
 <dialog id="inspect" aria-labelledby="inspectTitle"><div class="between"><h2 id="inspectTitle">Backlit detail</h2><div class="buttons"><button id="fitImage">Fit</button><button id="actualSize" class="active">100%</button><button id="twiceSize">200%</button><button class="secondary" id="closeImage">Close</button></div></div><div id="layerControl"><button id="whole" class="active" aria-pressed="true">Backlit</button><button id="layerMode" aria-pressed="false">Filament layers</button><input id="layer" aria-label="Layer number" type="range" min="1" max="10" step="1" value="3" hidden><output id="layerNumber" for="layer" hidden></output></div><div id="layerLegend" hidden><b><i style="background:#fff"></i>1 White</b><b><i style="background:#0086D6"></i>2 Cyan</b><b><i style="background:#EC008C"></i>3 Magenta</b><b><i style="background:#F4EE2A"></i>4 Yellow</b></div><div id="detailArea"><span id="detailStatus">Building full-resolution preview…</span><canvas id="detailCanvas" width="1" height="1"></canvas></div><p id="inspectNote" class="note">Drag to pan. At 100%, each image sample occupies one screen pixel at standard browser scale. Colours and light transmission are estimates.</p></dialog>
 <dialog id="manual"><div class="between"><h2>Assembly guide</h2><button id="close" class="secondary">Close</button></div><button id="notes" class="link">Download instructions ↓</button><pre></pre></dialog>
+<dialog id="quote" aria-labelledby="quoteTitle">
+  <div class="quoteTop">
+    <div class="between"><span class="makerBadge">Made to order</span><button id="exitQuote" aria-label="Close estimate">×</button></div>
+    <h2 id="quoteTitle">Designed by you, handmade by us.</h2>
+  </div>
+  <div class="quoteBody">
+    <div class="quoteBuild">
+      <div id="lampIcon" aria-hidden="true"></div>
+      <div><h3 id="orderTitle"></h3><div id="orderPicture"></div><div class="orderStyle"><span id="orderFinish"></span><span id="inkChips"></span></div></div>
+    </div>
+    <div id="breakdown">
+      <div class="costRow"><div>3D printing &amp; assembly<small>Frame, lithophane, diffuser and stand</small></div><b id="printingFee"></b></div>
+      <div class="costRow"><div>Electronics at cost<small>Board, LED strip, touch sensor and one battery</small></div><b id="partsFee"></b></div>
+      <div class="costRow costTotal"><strong>Estimated total</strong><strong id="grandTotal"></strong></div>
+    </div>
+    <div id="byRequest" hidden><h3>Individual quote</h3><p id="quoteWhy"></p></div>
+    <p class="terms">Non-binding estimate. Shipping is extra. We’ll confirm the final price and availability before you decide.</p>
+    <p id="quoteTime" hidden></p>
+    <div class="attachments">
+      <strong id="attachmentTitle">Please attach two files to your email</strong>
+      <div class="fileRow"><span>1</span><div><b>Design JSON</b><small>Settings and crop only</small></div><button id="exportSettings" class="secondary">Export JSON ↓</button></div>
+      <div class="fileRow"><span>2</span><div><b>Original photo</b><small>Use the full-size JPG, PNG or WebP from your device.</small></div></div>
+      <div id="fileStatus" role="status"></div>
+    </div>
+    <div id="contactBox">
+      <a id="makeContact" hidden rel="noopener noreferrer"></a>
+      <p id="howTo"></p>
+    </div>
+    <details id="requestDetails"><summary>Review or copy the request</summary><pre id="quoteText" tabindex="0"></pre>
+    <div class="summaryTools">
+      <button id="copyQuote" class="secondary">Copy request</button>
+      <button id="saveQuote" class="secondary">Save as .txt ↓</button>
+    </div>
+    <div id="quoteStatus" role="status"></div>
+    </details>
+    <div class="quoteEnd"><button class="link" id="backEdit">← Keep designing</button><button class="link" id="backPrint">Free DIY files →</button></div>
+  </div>
+</dialog>
 <noscript>Open this HTML file in a browser with JavaScript enabled.</noscript>
 <script>/*CODE*/</script></body></html>

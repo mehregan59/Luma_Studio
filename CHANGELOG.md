@@ -1,3 +1,10 @@
+# Release 9
+
+- Added an optional Made to order estimate on the opening screen and the Print tab. DIY downloads remain free.
+- Added public pricing and contact settings, a pause option and a disabled external shop link.
+- Added a settings-only JSON download and a draft requesting two manually attached files. Open the settings and original photo together or in sequence to restore the saved crop.
+- Added tests for price boundaries, safe links, offline and hosted settings, mobile layout and photo-free export.
+
 # Release 8
 
 - Added an interactive component and copper map from the supplied two-layer KiCad layout. The board and firmware are preserved.

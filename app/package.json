@@ -5,7 +5,7 @@
   "scripts": {
     "build": "bash build.sh",
     "test": "npm run test:quick && node qa.mjs && node validate.mjs && node testskin.mjs",
-    "test:quick": "node sampling_test.mjs && node patch_test.mjs && node ../tests/electrical.mjs && node ../tests/colour.mjs"
+    "test:quick": "node sampling_test.mjs && node patch_test.mjs && node ../tests/electrical.mjs && node ../tests/colour.mjs && node ../tests/quotes.mjs"
   },
   "dependencies": {
     "fflate": "0.8.4",
@@ -15,5 +15,5 @@
   "devDependencies": {
     "esbuild": "0.28.2"
   },
-  "version": "8.0.0"
+  "version": "9.0.0"
 }

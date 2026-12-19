@@ -1,4 +1,4 @@
-LUMA STUDIO 8   /   Source
+LUMA STUDIO 9   /   Source
 
 The ready-to-open Luma_Studio.html is in the parent folder. Run these commands
 from app/ in Bash with Node 24, npm and Python 3.
@@ -27,6 +27,8 @@ Source map
     electrical.mjs            Controller, power, parts list and quality guidance
     manual.mjs                PCB diagram and printable assembly guide
     bundle.py                 Packages the hardware and firmware for offline use
+    quotes.mjs, order-ui.mjs  Estimate, email draft and settings-only export
+    ../docs/settings.json     Public prices, availability and contact options
     main.mjs, ui.html         Controls and editor
     display.mjs, art.js       3D views and built-in example artwork
 
@@ -58,6 +60,7 @@ Set CHROMIUM to a local Chrome executable if desired. From the repository root
 create an empty test-output/ and run these inside it.
 
     python3 ../tests/browser.py
+    python3 ../tests/quote_ui.py
     python3 ../tests/photo.py
     python3 ../tests/examples.py
     python3 ../app/verify.py ../examples/*/*.3mf *.3mf

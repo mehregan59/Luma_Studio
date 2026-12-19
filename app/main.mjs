@@ -1,3 +1,4 @@
+import {orderUI} from './order-ui.mjs';
 import {looks} from './colour.mjs';
 import {mounts,gestures,controls,power,estimateRows,quality,stripNames,concerns,safety,caveat,csv,bill} from './electrical.mjs';
 import {pcbSvg,info,steps,manual} from './manual.mjs';
@@ -105,6 +106,7 @@ import {guide} from './print.mjs';
 import {artwork} from './art.js';
 const $=s=>document.getElementById(s),panel=$('panel'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),selected=v=>v?' selected':'',active=v=>v?' class="active" aria-pressed="true"':' aria-pressed="false"';
 const copy=o=>JSON.parse(JSON.stringify(o)),settings=()=>copy(defaults);
+let waitingForPhoto=false;
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
 try{display=viewer()}catch(e){$('alert').textContent='3D preview needs WebGL 2. Open in Chrome or Edge with graphics acceleration enabled. File exports still work.';$('alert').hidden=false;console.warn(e)}
 const bounds={cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],port:[11,21,.001],voltage:[1,48,.1],watts:[0,100,.01],converter:[0,50,.01],eff:[1,100,1],cellLimit:[0,100,.01],capacity:[1,100000,1],loss:[0,100,.01],ceiling:[0,500,.1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[1,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02],ledH:[1,2.5,.1]};
@@ -118,6 +120,7 @@ function msg(text,busy=false){
 function download(name,blob){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),90000)
 }
+const refreshEstimate=orderUI(()=>({p,d,housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)}),download);
 function update(){
  if(p.manualCut)p.cut=rnd(p.customCut);
  if(!p.compact)p.cluster=false;
@@ -186,11 +189,12 @@ function draw(refit=false){
  try{display?.show(p,data,mode,lit,img,refit)}catch(e){console.error(e);msg('Preview failed. '+e.message)}
 }
 function status(){
+ refreshEstimate();
  $('save').disabled=!!dlTask;$('panel').inert=!!dlTask;$('tabs').inert=!!dlTask;for(const k of ['reset','load','printFiles','guide','check'])$(k).disabled=!!dlTask;
  let problems=err||data?.issues?.join(' · '),cut=d.cutError;
  $('status').className='status '+(loading?'wait':problems||cut?'error':'');
  $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'LED interval too long · adjust strip settings':data.checks+' fit checks · No overlaps found';
- for(let b of document.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
+ for(let b of document.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(waitingForPhoto&&['stl','3mf','picture','photo3mf','proof'].includes(b.dataset.dl))||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
  if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. Includes board outline, battery bays, touch, plug, LED runs and picture envelope. Actual component positions, cable bends and snap forces need a physical test.'
 }
 function build(){
@@ -218,7 +222,7 @@ async function run(kind){
  w.onerror=e=>{if(dlTask===w){stop();msg(e.message||'Export failed. Try a coarser image spacing.')}};
  try{
   await tick();if(dlTask!==w)return;
-  if(kind==='save'){w.postMessage({kind,p,photo:custom,checks});return}
+  if(kind==='save'){w.postMessage({kind,p,photo:custom,checks,waitingForPhoto});return}
   let img=null;
   if(!['test','frame','standmf','stand'].includes(kind)&&!(kind==='3mf'&&p.colour)){
    const tiles=sampleTiles(false);
@@ -347,8 +351,8 @@ function screen(reset=false){
  heading('Your lithophane','Edit photo ↗','edit')+'<button class="upload full" id="pick">'+(custom?'Replace photo':'Add your own photo')+'</button>'+
  '<details><summary>LED strip and wire guides</summary>'+ledControls()+'</details>'
  }else if(tab===1){
- text=heading('Lithophane maker',custom?'Use sample':'Reset edits','sample')+
- '<button class="upload full" id="pick">'+(custom?'Change photo':'Upload a photo')+'</button>'+
+ text=heading('Lithophane maker',custom||waitingForPhoto?'Use sample':'Reset edits','sample')+
+ '<button class="upload full" id="pick">'+(waitingForPhoto?'Choose original photo':custom?'Change photo':'Upload a photo')+'</button>'+
  '<canvas id="thumb" aria-label="Cropped image"></canvas>'+method()+illumination()+
  note((d.tube?'Use a panorama. Both sides meet at the back. The sleeve limits outward slopes to reduce overhangs. ':'')+(p.colour?'The crop shows the image inside the border.':'The fine line marks the border. Dark pixels print thicker.'))+precision(res)+'<hr>'+
  heading('Crop','Reset crop','resetCrop')+range('zoom','Zoom')+range('dx','Horizontal')+range('dy','Vertical')+seg('rotation',choices.rotation,i=>i+'°')+
@@ -370,7 +374,7 @@ function screen(reset=false){
  note('Use translucent white for the picture and diffuser. Single-colour frames have a recessed power mark. Multicolour versions use a flush accent.')+
  '<div class="box">'+row('Distinct filaments',new Set(c).size+' of 4')+row('Frame finish',styles[p.style])+'</div>'
  }else if(tab===4){text=boardPanel()}else if(tab===5){text=buildPanel()}else{
- text=heading('Print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
+ text='<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
  qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF')+(p.colour?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide')+
  pair('<button class="secondary" data-dl="picture">Picture STL ↓</button>','<button class="secondary" data-dl="test">Fit test ↓</button>')+
  heading('Stand only')+pair('<button class="secondary" data-dl="standmf">Stand 3MF ↓</button>','<button class="secondary" data-dl="stand">Stand STL ↓</button>')+
@@ -379,6 +383,10 @@ function screen(reset=false){
  '<div class="box warn">Fit test includes a PCB tray, USB port and a holder for '+d.fitLen+' mm of tape, wire guides, snap and insert sample. '+(d.fitLen+20>256?'The test holder is '+rnd(d.fitLen+20)+' mm long. Check your bed.':'Print these first.')+' Check the actual PCB, sensor, cable, stand stability and strip temperature before use.</div>'+
  precision(res)+'<hr>'+ledControls()+'<hr>'+heading('Assembly notes')+note('Five M3 × 12 rear screws, five inserts and one strap per battery. The front snaps closed. Fit the tape under the hooks and secure it with adhesive. Extra bays describe space only. Verify that your power system supports your chosen packs and strip.')+
  '<button id="notes2" class="link">Save the build notes ↓</button>'
+ }
+ if(waitingForPhoto&&[0,1,3].includes(tab)){
+   const reminder='<div class="box warn"><b>Design settings loaded</b><p>The preview uses a sample. Choose the original photo to restore the saved crop and tones.</p>'+(tab===1?'':'<button id="original" class="link">Choose original photo ↗</button>')+'</div>';
+   text=reminder+text;
  }
  panel.innerHTML=text;
  for(const t of panel.querySelectorAll('details'))if(expand.includes(t.querySelector('summary')?.textContent))t.open=true;panel.scrollTop=scroll;showSource();if(tab===1)sample(true);if(data||loading||err)status()
@@ -438,7 +446,7 @@ function change(k,v){
  if(k==='strip'&&!v)p.voltage=5;
  if(['watts','loss','ceiling','cellLimit','capacity','eff','voltage','converter'].includes(k)){
   if($('powerResults'))$('powerResults').outerHTML=energy();
-  if($(k))$(k).value=p[k];return
+  if($(k))$(k).value=p[k];refreshEstimate();return
  }
  if(k==='strip'){p.watts=0;screen();return}
  if(![...photoKeys,'pitch','nozzle','lock','x1'].includes(k)){checks.fill(false);step=-1}
@@ -542,7 +550,7 @@ function go(m,power){
  if(m===0&&mode!==0)lit=before;
  mode=m;toolbar();draw(true)
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('manual').open&&!$('inspect').open&&mode!==0)go(0)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&mode!==0)go(0)})
 
 function resetImg(){for(let k of photoKeys)p[k]=defaults[k]}
 function read(file){return new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)})}
@@ -552,11 +560,11 @@ function image(url){
   let img=new Image();img.onload=()=>ok(img);img.onerror=()=>no(Error('Could not decode the picture.'));img.src=url
  })
 }
-async function load(file,photo){
+async function load(file,photo,original){
  if(!file)return;
  try{
   if(photo){
-   let src=await read(file),el=await image(src);source=el;custom=src;checks.fill(false);step=-1;resetImg();tab=1;mode=0;lit=true;screen(true);draw(true)
+   let src=await read(file),el=await image(src);source=el;custom=src;checks.fill(false);step=-1;if(!waitingForPhoto)resetImg();waitingForPhoto=false;tab=1;mode=0;lit=true;screen(true);draw(true)
   }else{
    const a=JSON.parse(await file.text());if(a.luma!==1||!a.settings)throw Error('Choose a Luma design JSON file.');
    let v=settings();if(!Object.hasOwn(a.settings,'mount'))v.mount=2;
@@ -569,13 +577,22 @@ async function load(file,photo){
     if(k==='cols'&&Array.isArray(u)&&u.length===4&&u.every(x=>typeof x==='string'&&/^#[a-f0-9]{6}$/i.test(x)))v.cols=u
    }
    if(a.maker)throw Error('This older design has an embedded print file. Upload the original photo to make a new picture.');
-   if(a.photo)source=await image(a.photo);
-   checks=Array.from({length:10},(_,i)=>a.checks?.[i]===true);step=-1;custom=a.photo||'';p=v;tab=0;mode=0;lit=true;update();screen(true);build()
+   const quote=a.purpose==='quote';
+   if(original&&!quote)throw Error('Choose a Luma settings JSON and the original photo, or open a saved project on its own.');
+   const picture=quote?(original?await read(original):''):(a.photo||'');
+   if(picture)source=await image(picture);
+   waitingForPhoto=quote&&!picture;
+   checks=Array.from({length:10},(_,i)=>!quote&&a.checks?.[i]===true);step=-1;custom=picture;p=v;tab=quote?1:0;mode=0;lit=true;update();screen(true);build()
   }
  }catch(e){msg(e.message)}
 }
 $('photo').onchange=e=>{load(e.target.files[0],true);e.target.value=''};
-$('project').onchange=e=>{load(e.target.files[0],false);e.target.value=''};
+$('project').onchange=e=>{
+ const files=Array.from(e.target.files);e.target.value='';
+ const designs=files.filter(f=>/\.json$/i.test(f.name)||f.type==='application/json');
+ if(designs.length!==1||files.length>2){msg('Select one design JSON and optionally its original photo.');return}
+ load(designs[0],false,files.find(f=>f!==designs[0]))
+};
 let raf=0;
 panel.addEventListener('input',e=>{
  let t=e.target,k=t.id;
@@ -633,7 +650,7 @@ document.addEventListener('click',e=>{
   case 'readBench':$('manual').querySelector('h2').textContent='Controller guide';$('manual').querySelector('pre').textContent=assets.bench;$('notes').hidden=true;$('manual').showModal();break;
   case 'isolate':go(mode===9?0:9);screen();break;
   case 'cutEdit':panel.querySelector('details').open=true;$('cut').scrollIntoView({block:'center'});$('cut').focus();break;
-  case 'reset':checks.fill(false);step=-1;hw=0;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
+  case 'reset':waitingForPhoto=false;checks.fill(false);step=-1;hw=0;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
   case 'inspectBtn':inspect();break;
   case 'closeImage':inspector.close();break;
   case 'fitImage':scaleDetail(0);break;
@@ -641,11 +658,11 @@ document.addEventListener('click',e=>{
   case 'twiceSize':scaleDetail(2);break;
   case 'load':$('project').click();break;
   case 'save':run('save');break;
-  case 'sample':if(custom)custom='';resetImg();screen();draw();break;
+  case 'sample':waitingForPhoto=false;if(custom)custom='';resetImg();screen();draw();break;
   case 'resetCrop':for(let k of ['zoom','rotation','dx','dy','mirror'])p[k]=defaults[k];screen();draw();break;
   case 'edit':tab=1;screen(true);go(0);break;
-  case 'review':case 'printFiles':case 'check':tab=3;if(mode===10)go(0);screen(true);break;
-  case 'pick':$('photo').click();break;
+  case 'review':case 'printFiles':case 'check':tab=3;if(mode===10)go(0);screen(true);$('tabs').scrollIntoView({block:'nearest'});break;
+  case 'original':case 'pick':$('photo').click();break;
   case 'lock':change('lock',!p.lock);break;
   case 'inside':go(3);break;
   case 'strips':go(4);break;

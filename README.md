@@ -1,8 +1,14 @@
-# Luma Studio 8
+# Luma Studio 9
 
 Design a rechargeable lithophane lamp, make a relief from a photo and export the parts for printing. The designer runs locally from one HTML file. The editor includes its 3D engine, controller reference, firmware and build instructions.
 
 ![Halo lamp with illuminated mountain relief, pinstripe bezel and removable stand](assets/app.png)
+
+## Make it yourself or request a quote
+
+Use **Free DIY files** to print your own lamp. The optional **Made to order** estimate updates as you design. It combines printing and assembly in one line and shows electronics at purchase cost. Shipping is extra.
+
+For a custom lamp, use **Export JSON** in the estimate and manually attach that file plus the **original photo** to your email draft. The quote JSON holds settings only. Regular **Save** files can contain the full photo. See [quote instructions and pricing](docs/QUOTES.md) and [public settings](docs/settings.json).
 
 ## Start with the fit tests
 

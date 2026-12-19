@@ -9,6 +9,10 @@ The project runs offline. Publishing is optional. No hosting credentials, user a
 5. After pushing the reviewed files, check the **Build and checks** workflow. To publish the editor, select **Settings → Pages → Deploy from a branch**, choose **main** and **/docs**, then save. Use the site URL GitHub supplies. A GitHub source preview of an HTML file shows its code.
 6. Test the published editor in a fresh browser session. Check photo import, local saving, cancellation, PCB data and fit downloads. Keep release archives as release attachments. The full starter kit contains large STL and 3MF examples that can stay outside the Git history.
 
+## Made-to-order settings
+
+The optional estimation and email features use [docs/settings.json](docs/settings.json). Review the address and prices before sharing a copy. Set the mode to `off` for a DIY-only site. Keep customer files private. Any future online store and checkout belong on an external service. See the [two-file request and configuration guide](docs/QUOTES.md).
+
 ## Updating the board
 
 The parser verifies a specific two-layer KiCad layout. The controller highlights use that layout's reference names. A revised board can require changes in `app/read_board.py`, `app/manual.mjs`, `app/electrical.mjs`, `app/geometry.mjs` and the checks. Regenerate and review KiCad plots and reports for the revision. Recheck the USB location, mounting holes and enclosure with the physical project. Rebuild the editor before sharing.

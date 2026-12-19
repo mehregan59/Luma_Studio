@@ -6,7 +6,7 @@ import {makeRelief} from './relief.mjs';
 import {scaffold,attach} from './scaffold.mjs';
 import {stl,kit,project,projects} from './print.mjs';
 import {families,bedInfo,layout,feet,plinths} from './spec.mjs';
-onmessage=async({data:{p,img,kind,photo,checks}})=>{
+onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto}})=>{
  try{
   let last=0,previous='';
   function stage(status,value=last){
@@ -16,7 +16,7 @@ onmessage=async({data:{p,img,kind,photo,checks}})=>{
   }
   if(kind==='save'){
    stage('Serializing settings and photo',28);
-   const payload=JSON.stringify({luma:1,version:8,settings:p,photo,checks});
+   const payload=JSON.stringify({luma:1,version:9,settings:p,photo,checks,...(waitingForPhoto?{purpose:'quote'}:{})});
    stage('Preparing design file',83);
    postMessage({file:new Blob([payload],{type:'application/json'}),name:families[p.shape]+'_Design.json'});return
   }
