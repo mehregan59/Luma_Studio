@@ -73,9 +73,14 @@ export function finish(solid,zone,p,mod,lite=false){
    if(l.posts.some(([a,b])=>hypot(a-x,b-y)<5.35))continue;
    depth=.265;u=x;w=y;ox=oy=0;oz=-1;
   }else if(rim&&c>.99&&abs(z-top)<.02){
+   if(tube&&p.smoothCap)continue;
    const f=round?A-r:min(A-ax,B-ay);
    if(f<.58||!tube&&f>13.2)continue;
    u=round?angle*(A-6):A-ax<B-ay?y:x;w=f;depth=.61;ox=oy=0;oz=1;
+   // Luna has a full disk rather than a narrow rim. Polar sampling squeezes
+   // thousands of tiny pits into the centre. Sample matte grain in physical
+   // XY with a minimum noise grid spacing of 1.25 mm on the bed-facing cap.
+   if(tube&&p.style===4&&p.grain===2){u=x*.4;w=y*.4}
   }else if(abs(c)<.075){
    if((back||foot)&&y< -B+16&&abs(x)<7)continue;
    if(tube&&light&&z>29.54+l.lift)continue;

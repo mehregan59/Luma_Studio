@@ -3,12 +3,19 @@
   "contactEmail": "kontakt@revo3dprint.com",
   "shopUrl": "",
   "leadTime": "",
-  "stripAtCost": null,
+  "stripAtCost": 12,
+  "puckAtCost": 8,
+  "cordAtCost": 10,
+  "teaAtCost": 2,
+  "framePercent": 30,
+  "standPercent": 15,
   "tiers": [
     { "upToMm": 120, "printAndAssembly": 19.90, "colourExtra": 5.00 },
     { "upToMm": 150, "printAndAssembly": 24.90, "colourExtra": 5.00 },
     { "upToMm": 180, "printAndAssembly": 29.90, "colourExtra": 5.00 },
     { "upToMm": 200, "printAndAssembly": 34.90, "colourExtra": 5.00 },
-    { "upToMm": 250, "printAndAssembly": 44.90, "colourExtra": 10.00 }
+    { "upToMm": 250, "printAndAssembly": 44.90, "colourExtra": 10.00 },
+    { "upToMm": 300, "printAndAssembly": 54.90, "colourExtra": 10.00 },
+    { "upToMm": 350, "printAndAssembly": 64.90, "colourExtra": 10.00 }
   ]
 }

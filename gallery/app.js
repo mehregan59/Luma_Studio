@@ -59,6 +59,7 @@ function texture(){
  if($('crop')){const a=$('crop');a.width=tex.width;a.height=tex.height;a.style.filter='contrast('+s.contrast+')';a.getContext('2d').drawImage(tex,0,0)}
 }
 function draw(fast=false){
+ if(document.documentElement.classList.contains("simple"))return;
  if(section){drawInside();return}
  if(!live||!image)return;
  cancelAnimationFrame(raf);clearTimeout(timer);
@@ -78,6 +79,7 @@ function reset(){
  cam.yaw=[.14,-.12,.08,-.52,.08,-.22,.04,.05][s.i]??-.21;cam.tilt=[-.1,-.04,0,.114,.19,.075,.12,-.12][s.i]??.105;cam.zoom=1;draw()
 }
 function dimensionsUI(){
+ globalThis.refreshPrice?.();
  updateHardware();
  const problem=fitIssue(s);updateArtUI();
  $('status').textContent=problem?'Fit needs attention':s.power===3?'Daylight'+(s.frame?' · framed':' · bare insert'):hardware(s).name;
@@ -222,6 +224,9 @@ function initProfile(){
   move(i,s.r[i]+(['ArrowRight','ArrowUp'].includes(e.key)?.02:-.02));e.preventDefault()
  };drawProfile()
 }
+function galleryJSON(){
+ return JSON.stringify({lumaGallery:7,shape:s,hardware:hardware(s),fitWarning:fitIssue(s)||undefined},null,2)
+}
 function saveFile(filename,data,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=filename;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
@@ -234,7 +239,7 @@ function setMode(mode){
  if(mode<2){document.body.classList.toggle('expanded',!!mode);$('full').innerHTML=icon(mode?'x':'expand');$('full').setAttribute('aria-label',mode?'Collapse design':'Expand design');fit()}
 }
 function saveShape(){
- saveFile('Luma_'+gallery[s.i][0]+'_Design.json',JSON.stringify({lumaGallery:7,shape:s,hardware:hardware(s),fitWarning:fitIssue(s)||undefined},null,2),'application/json');
+ saveFile('Luma_'+gallery[s.i][0]+'_Design.json',galleryJSON(),'application/json');
  notify('Saved design settings without the image.')
 }
 function choosePicture(n,restore=false){
@@ -342,8 +347,10 @@ document.addEventListener('click',e=>{
   }
  }
 });
-$('picture').onchange=async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;
+$('picture').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';if(f)loadPicture(f)
+};
+async function loadPicture(f){
  if(!['image/png','image/jpeg','image/webp'].includes(f.type)){notify('Use JPG, PNG or WebP.');return}
  let img=new Image(),url=URL.createObjectURL(f);img.src=url;
  try{
@@ -353,10 +360,14 @@ $('picture').onchange=async e=>{
  finally{URL.revokeObjectURL(url)}
 };
 $('project').onchange=async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;
+ const files=Array.from(e.target.files);e.target.value='';
+ const designs=files.filter(f=>/\.json$/i.test(f.name)||f.type==='application/json');
+ if(designs.length!==1||files.length>2){notify('Choose one Luma design JSON and optionally its original photo.');return}
+ const f=designs[0],photo=files.find(v=>v!==f);
  try{
-  if(f.size>100000)throw Error();
   const file=JSON.parse(await f.text()),a=file.shape;
+  if(file.luma===1&&file.settings){openDIY(f,photo);return}
+  if(f.size>100000)throw Error();
   if(![1,2,3,4,5,6,7].includes(file.lumaGallery)||!Number.isInteger(a.i)||a.i<0||a.i>=(file.lumaGallery===1?7:gallery.length))throw Error();
   const v=start(a.i),legacy=file.lumaGallery===1;
   if(file.lumaGallery<3&&a.power>2&&!(a.i>=8&&a.power===3))throw Error();
@@ -391,8 +402,9 @@ $('project').onchange=async e=>{
   let replacement=false;
   if(fitIssue(v)&&v.power===0&&[4].includes(v.origin)){v.power=1;replacement=true}
   selectedPictures.delete(v.i);
-  defaults[v.i]=v;select(v.i,true);
+  openGallery();defaults[v.i]=v;select(v.i,true);
   if(needsPhoto)handleTab(1);
+  if(photo){await loadPicture(photo);return}
   notify(replacement?'Bloom excludes strips. Restored with the USB puck.':needsPhoto?'Choose the original photo to restore the saved crop.':legacy?'Older design restored. Review the updated light and photos.':'Design restored.')
  }catch{notify('Choose a design JSON saved in this gallery.')}
 };
@@ -427,10 +439,7 @@ async function downloadRear(b){
  try{
   const p=pairedInput(structuredClone(s));
   b.disabled=true;b.textContent='Preparing parts…';
-  const src=simpleSource()||await (await fetch('../app/Luma_Studio.html')).text();
-  const line=src.split('const workerSource=')[1]?.split(';\n')[0];
-  if(!line)throw Error('Refresh Luma Studio to load the print engine.');
-  url=URL.createObjectURL(new Blob([JSON.parse(line)],{type:'text/javascript'}));
+  url=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
   worker=new Worker(url);
   worker.onmessage=({data})=>{
    if(data.status){b.textContent=data.status+' · '+data.progress+'%';return}

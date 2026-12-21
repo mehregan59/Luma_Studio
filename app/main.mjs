@@ -2,6 +2,15 @@ import {orderUI} from './order-ui.mjs';
 import {looks} from './colour.mjs';
 import {quality,safety,bill,csv,product} from './electrical.mjs';
 import {steps,manual} from './manual.mjs';
+import {patchSize,grid as pigmentGrid} from './pigments.mjs';
+import {grid} from './pigments.mjs';
+import {defaults,families,feet,styles,plinths,grains,materials,palette,layout,bedInfo,pi,rnd} from './spec.mjs';
+import {viewer} from './display.mjs';
+import {resolution} from './relief.mjs';
+import {guide,standSupports,towerSupports} from './print.mjs';
+import {artwork} from './art.js';
+
+function mount(root,sync){
 let checks=Array(10).fill(false),step=-1;
 const smallBtn=(id,label)=>'<button class="secondary" id="'+id+'">'+label+'</button>';
 const action=(id,label)=>'<button class="primary full" id="'+id+'">'+label+'</button>';
@@ -50,18 +59,11 @@ async function extra(k){
   stop();notifyDone(file[0],new Blob([file[1]],{type:file[2]}))
  }catch(e){stop();msg(e.message)}
 }
-import {patchSize,grid as pigmentGrid} from './pigments.mjs';
-import {grid} from './pigments.mjs';
-import {defaults,families,feet,styles,plinths,grains,materials,palette,layout,bedInfo,pi,rnd} from './spec.mjs';
-import {viewer} from './display.mjs';
-import {resolution} from './relief.mjs';
-import {guide} from './print.mjs';
-import {artwork} from './art.js';
-const $=s=>document.getElementById(s),panel=$('panel'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),selected=v=>v?' selected':'',active=v=>v?' class="active" aria-pressed="true"':' aria-pressed="false"';
+const $=s=>root.getElementById(s),panel=$('panel'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),selected=v=>v?' selected':'',active=v=>v?' class="active" aria-pressed="true"':' aria-pressed="false"';
 const copy=o=>JSON.parse(JSON.stringify(o)),settings=()=>copy(defaults);
 let waitingForPhoto=false;
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
-try{display=viewer()}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
+try{display=viewer($)}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
 const bounds={clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],flatW:[4,10,.1],flatH:[1,14,.1],bend:[12,100,.5],length:[50,2000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[1,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02],ledH:[1,2.5,.1]};
 const choices={fastener:[0,1],mounts:[0,1],kit:[0,1],look:[0,1,2],shape:[0,1,2],stand:[0,1,2,3,4,5,6,7,8,9,10],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],tape:[8,10],cut:[10,25,50]};
 const photoKeys=['brightness','contrast','gamma','invert','mirror','rotation','dx','dy','zoom'];
@@ -73,7 +75,8 @@ function msg(text,busy=false){
 function download(name,blob){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),90000)
 }
-const refreshEstimate=orderUI(()=>({p,d,housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)}),download);
+const state=()=>({p,d,housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)});
+const refreshEstimate=sync?()=>sync(state()):orderUI(state,download);
 function update(){
  if(p.manualCut)p.cut=rnd(p.customCut);
  if(!p.compact)p.cluster=false;
@@ -157,7 +160,7 @@ function status(){
  let problems=err||data?.issues?.join(' · '),cut=d.cutError;
  $('status').className='status '+(loading?'wait':problems||cut?'error':'');
  $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'Review the light fit':data.checks+' fit checks · No overlaps found';
- for(let b of document.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(waitingForPhoto&&['stl','3mf','picture','photo3mf','proof'].includes(b.dataset.dl))||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
+ for(let b of root.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(waitingForPhoto&&['stl','3mf','picture','photo3mf','proof'].includes(b.dataset.dl))||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
  if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. Includes housing, light and cable and picture envelope. Test cable bends, adhesive and snap forces on a print.'
 }
 function build(){
@@ -304,7 +307,7 @@ function screen(reset=false){
  let text='';
  if(tab===0){
  let svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>'];
- text=heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder'][i]+'</small>')).join('')+'</div><hr>'+
+ text=(sync?'':heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder'][i]+'</small>')).join('')+'</div><hr>')+
  heading('Lithophane size',!d.round?(p.lock?'Unlock ratio':'Lock ratio'):'', 'lock')+
  (d.tube?pair(num('diam','Edge diameter'),num('tall','Height')):d.circle?'<div class="two">'+num('d','Diameter')+'<div>'+note('The image crops to a circle.')+'</div></div>':pair(num('w','Width'),num('h','Height')))+
  (d.cutError?'<div class="box warn">'+d.cutError+' <button id="cutEdit" class="link">Edit light ↘</button></div>':'')+note('80–350 mm per picture dimension. The bottom cable exit stays the same size.')+
@@ -331,7 +334,8 @@ function screen(reset=false){
  text=heading('Colour patterns')+chips([0,1,2])+heading('Material finishes')+chips([3,4,5])+'<hr>';
  if(n>1)text+=heading('Frame colours')+seg(p.style===1?'pin':'tide',[2,3,4],i=>i+' colours')+note(n===4?'The fourth accent uses the same filament as the picture and diffuser.':'The picture and diffuser share the light parts swatch below.');
  if(k)text+=heading(styles[p.style]+' texture')+seg('grain',[0,1,2],i=>grains[p.style-3][i])+select('texture',[.65,1,1.35],'Cut depth',i=>['Fine · up to 0.40 mm','Standard · up to 0.61 mm','Bold · up to 0.82 mm'][[.65,1,1.35].indexOf(i)])+checkbox('smoothBack','Smooth rear face · faster slicing')+
- note(p.smoothBack?'Only the bed-facing side of the cover is smoothed. The rim, sides, stand and picture keep their detail.':'The 3MF uses a 45° bridge angle on the textured cover and rim or cap. If slicing pauses at 25%, try a smooth rear face.')+
+ (d.tube?checkbox('smoothCap','Smooth cap face · faster slicing'):'')+
+ note(d.tube?'Smooth the cap or rear face independently to speed up slicing. Side texture, fit and photo detail stay the same.':p.smoothBack?'Only the bed-facing side of the cover is smoothed. The rim, sides, stand and picture keep their detail.':'The 3MF uses a 45° bridge angle on the textured cover and rim or cap. If slicing pauses at 25%, try a smooth rear face.')+
  '<hr>'+heading(styles[p.style]+' finish')+seg(k,[0,1,2],i=>materials[p.style-3][i][0])+checkbox('monoView','Use a single custom filament colour')+note('Custom colour turns off the simulated material and keeps the printed relief.');
  if(!k)text+='<label class="field">Palette<select id="palette"><option value="-1">Choose palette</option>'+presets.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select></label>';
  text+='<div class="colors">'+[0,1,2,3].filter(i=>i===3||(!k||p.monoView)&&i<n).map(i=>'<label><input id="col'+i+'" type="color" value="'+p.cols[i]+'">'+['Body','Accent','Outer band',n===4?'Light + stripe':'Light parts'][i]+'</label>').join('')+'</div>'+
@@ -341,8 +345,9 @@ function screen(reset=false){
  text='<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
  qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF')+(p.colour?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide')+
  pair('<button class="secondary" data-dl="picture">Picture STL ↓</button>','<button class="secondary" data-dl="test">Fit test ↓</button>')+
- (p.style>=3?note(p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
- (p.shape===1&&p.stand===0?note('The Simple stand uses automatic tree supports in 3MF. Enable supports on the stand when using STL.'):'')+
+ (p.style>=3?note(d.tube?'If slicing is slow, use Finish to smooth the cap or rear face.':p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
+ (towerSupports(p)?note('The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.'):'')+
+ (standSupports(p)?note('The Simple stand uses automatic '+(d.tube?'normal':'tree')+' supports in 3MF. Enable supports on the stand when using STL.'):'')+
  heading('Stand only')+pair('<button class="secondary" data-dl="standmf">Stand 3MF ↓</button>','<button class="secondary" data-dl="stand">Stand STL ↓</button>')+
  note('Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.'+(bedInfo(p).large?' Switch to a suitable printer before slicing. Keep the scale at 100%.':'')+' Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in Bambu Studio. No G-code.')+
  (p.colour?note('Selected colour profile · '+looks[p.look]+'. The STL contains only the relief. For colour, open the picture 3MF as a project and keep all parts together. Check that the purge tower and its brim fit on the bed and clear the picture before printing. Slice plate → Preview → Filament. Check white at 0.10–0.20 mm, then colour where needed at 0.30–0.90 mm, then white relief. The frame downloads separately.'):'')+
@@ -529,7 +534,7 @@ function go(m,power){
  if(m===0&&mode!==0)lit=before;
  mode=m;toolbar();draw(true)
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&mode!==0)go(0)})
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.querySelector('dialog[open]')&&mode!==0)go(0)})
 
 function resetImg(){for(let k of photoKeys)p[k]=defaults[k]}
 function read(file){return new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)})}
@@ -608,7 +613,7 @@ panel.addEventListener('change',e=>{
   else change(k,+t.value)
  }else if(t.type==='color')screen()
 });
-document.addEventListener('click',e=>{
+root.addEventListener('click',e=>{
  let t=e.target.closest('button');if(!t||t.disabled)return;
  let b=t.dataset;
  if(b.key==='colour'&&+b.val===p.colour)return;
@@ -656,6 +661,11 @@ document.addEventListener('click',e=>{
   case 'cancel':stop();msg('Cancelled');break
  }
 });
-for(let b of document.querySelectorAll('header .action'))b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>');
+for(let b of root.querySelectorAll('header .action'))b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>');
 update();screen();build();
 
+
+ return {load,action:id=>$(id).click(),family:i=>change('shape',i),state};
+}
+if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI};
+else mount(document);

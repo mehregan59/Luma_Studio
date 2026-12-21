@@ -21,6 +21,13 @@ export function readSettings(value){
     !tiers.every((t,i)=>t&&Number.isInteger(t.upToMm)&&t.upToMm>(i?tiers[i-1].upToMm:79)&&
       t.upToMm<=350&&amount(t.printAndAssembly)&&amount(t.colourExtra)))return null;
   const config={mode,tiers,stripAtCost,contactEmail:'',shopUrl:'',leadTime:''};
+  for(const key of ['puckAtCost','cordAtCost','teaAtCost']){
+    config[key]=value[key]??null;
+    if(config[key]!==null&&!amount(config[key]))return null;
+  }
+  const {framePercent=30,standPercent=15}=value;
+  if(!amount(framePercent)||!amount(standPercent)||framePercent+standPercent>100)return null;
+  Object.assign(config,{framePercent,standPercent});
   if(typeof leadTime==='string')config.leadTime=leadTime.trim().slice(0,100);
   if(mode==='quote'){
     if(contactEmail!==''&&!emailOK(contactEmail))return null;
@@ -35,18 +42,42 @@ export function readSettings(value){
   return config;
 }
 
+// Prices are stored as cents for the whole calculation. Preserve the full
+// tier price when all components are included, even on odd-cent tiers.
+export function priceParts(config,spec){
+  const {w,h,stand,frame,shade,colour,power,holder,teaCount,total,problem}=spec;
+  const tier=config.tiers.find(t=>Math.max(w,h)<=t.upToMm);
+  if(problem||!tier)return {reason:problem||'This size needs an individual quote.',total:null,items:[]};
+  const items=[];
+  function item(label,value,note=''){items.push({label,value,note})}
+  const base=cents(tier.printAndAssembly);
+  const standFee=Math.round(base*config.standPercent/100);
+  const frameFee=shade?0:Math.round(base*config.framePercent/100);
+  item(shade?'Shade & assembly':'Lithophane & assembly',base-standFee-frameFee,'Up to '+tier.upToMm+' mm');
+  if(frame&&!shade)item('Printed frame',frameFee,frame);
+  if(stand)item(stand+' stand',standFee);
+  if(colour)item('Full-colour lithophane',cents(tier.colourExtra));
+  const printing=items.reduce((sum,i)=>sum+i.value,0);
+  const hardware=(label,unit,count=1,note='')=>item(label,unit===null?null:count*cents(unit),note);
+  if(power===0){
+    const qty=Math.max(1,Math.ceil(total/2000));
+    hardware(qty+' × USB strip kit',config.stripAtCost,qty,'2 m per kit with dimmer · '+Math.round(total)+' mm used');
+  }else if(power===1)hardware('USB LED puck',config.puckAtCost,1,'Ø60 × 8 mm');
+  else if(power===2)hardware('E'+holder+' cord set',config.cordAtCost,1,'Bulb and installation excluded');
+  else if(power===4)hardware(teaCount+' × LED tea light'+(teaCount===1?'':'s'),config.teaAtCost,teaCount,
+    config.teaAtCost===null?'':euros(cents(config.teaAtCost))+' each · flameless');
+  else if(power===3)item('Daylight',0,'No light kit needed');
+  else throw Error('Unknown light option');
+  const incomplete=items.some(i=>i.value===null);
+  return {printing,items,incomplete,total:items.reduce((sum,i)=>sum+(i.value??0),0),reason:''};
+}
+
 export function estimate(config,p,d,fitIssue=false){
-  const longest=Math.max(d.w,d.h),tier=config.tiers.find(t=>longest<=t.upToMm);
-  let reason='';
-  if(fitIssue||d.cutError)reason='The fit or LED layout needs a check before pricing.';
-  else if(p.shape!==0)reason=families[p.shape]+' uses a custom housing and lighting layout.';
-  else if(!tier)reason='This picture exceeds the standard size range.';
-  else if((p.shape===2?p.tape!==defaults.tape||p.ledH!==defaults.ledH:p.flatW!==defaults.flatW||p.flatH!==defaults.flatH)||p.cut!==defaults.cut)
-    reason='The selected hardware differs from the standard kit.';
-  if(reason)return {reason,total:null};
-  const printing=cents(tier.printAndAssembly)+(p.colour?cents(tier.colourExtra):0);
-  const strip=p.kit||config.stripAtCost===null?null:cents(config.stripAtCost);
-  return {printing,strip,total:printing+(strip??0),reason:''};
+  return priceParts(config,{
+    w:d.w,h:d.h,power:p.kit?1:0,total:d.total,colour:p.colour,
+    stand:(d.tube?plinths:feet)[p.stand],frame:'Diffuser and '+(p.fastener?'M3 hardware':'snap-in back'),
+    problem:d.cutError||(fitIssue?'The fit or LED layout needs a check before pricing.':'')
+  });
 }
 
 export function describe(p,d,bodySize){
@@ -59,6 +90,7 @@ export function describe(p,d,bodySize){
   if(p.style>=3){
     finish.push(grains[p.style-3][p.grain]);
     if(p.smoothBack)finish.push('Smooth rear face');
+    if(p.shape===2&&p.smoothCap)finish.push('Smooth cap face');
     if(!p.monoView)finish.push(materials[p.style-3][[p.wood,p.metal,p.marble][p.style-3]][0]);
   }
   const lines=[
@@ -75,12 +107,11 @@ export function describe(p,d,bodySize){
 }
 export function summary(design,price){
   const cost=price.reason?['Individual quote requested. '+price.reason]:[
-    'Printing and assembly (including stand) – '+euros(price.printing),
-    price.strip===null?'USB lighting quoted separately':'USB lighting – '+euros(price.strip),
-    (price.strip===null?'Print subtotal – ':'Estimated total – ')+euros(price.total)+' excluding shipping'
+    ...price.items.map(i=>i.label+' – '+(i.value===null?'Price on request':euros(i.value))+(i.note?' ('+i.note+')':'')),
+    (price.incomplete?'Known subtotal – ':'Estimated total – ')+euros(price.total)+' excluding shipping'
   ];
-  return ['Hello,','Could you confirm the price, delivery cost and lead time for this Luma lamp?','',
-    ...design.lines,'',...cost,'','For my custom lamp, please confirm you received both files (design JSON and original photo).'].join('\n');
+  return ['Hello,','Could you confirm the price, delivery cost and lead time for this Luma design?','',
+    ...design.lines,'',...cost,'','For my custom design, please confirm you received both files (design JSON and original photo).'].join('\n');
 }
 export function draftLink(config,design,body){
   if(!config?.contactEmail||config.mode!=='quote'||!emailOK(config.contactEmail))return '';

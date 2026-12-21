@@ -7,10 +7,10 @@ import {palette,layout} from './spec.mjs';
 import {wood,steel,stone} from './surface.mjs';
 import {upright} from './scaffold.mjs';
 import {makeRelief} from './relief.mjs';
-const $=s=>document.getElementById(s);
+
 const vec=(...a)=>new T.Vector3(...a);
 const vectors=[[.49,.18,1],[0,0,1],[-.44,.2,-1],[-.49,.37,1],[.22,.21,1],[.26,-.97,-.32],[-1,.32,.54],[.44,.19,1]];
-export function viewer(){
+export function viewer($){
  const stage=$('scene'),canvas=$('canvas');
  const options={alpha:true,antialias:true,preserveDrawingBuffer:true};
  const context=canvas.getContext('webgl2',options);

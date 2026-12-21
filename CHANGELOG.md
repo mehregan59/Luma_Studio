@@ -1,3 +1,12 @@
+# Release 13.1 · Integrated design tabs and estimates
+
+- Keep the same header and collection controls in Lamps, Photo art and Simple DIY. Open saved projects from any tab.
+- Show a live estimate for the selected design with configurable lighting rates, frame and stand allocations, size tiers and colour surcharge. Quote exports keep photos separate.
+- Keep the seven tea-light stand handles independent of the number of LED symbols on the diagram.
+- Request automatic tree supports on the Halo Simple stand with the Slate finish and normal supports on Luna strip towers with clips and Luna Simple bases with Rough stone or Slate.
+- Space matte grain more evenly on the Luna cap. Offer a separate smooth cap face for faster slicing.
+- Add an optional 36-project Bambu Studio regression test.
+
 # Release 13.0.1 · Textured frame slicing
 
 - Set a 45° bridge angle on textured rear covers and front rims or caps in Simple DIY 3MF exports. This reduces automatic direction searches while Bambu Studio prepares infill.

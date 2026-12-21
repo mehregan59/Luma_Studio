@@ -1,5 +1,5 @@
 import bundled from '../docs/settings.json' with {type:'json'};
-import {readSettings,estimate,euros,describe,summary,draftLink,designFile} from './quotes.mjs';
+import {readSettings,estimate,priceParts,euros,describe,summary,draftLink,designFile} from './quotes.mjs';
 
 const $=id=>document.getElementById(id);
 const local=new URL(document.baseURI).protocol==='file:';
@@ -34,15 +34,16 @@ function icon(shape){
 export function orderUI(state,download){
   const dialog=$('quote');
   let config=local?readSettings(bundled):null,folded=false;
-  const priceOf=({p,d,problem})=>estimate(config,p,d,problem);
-  function paint({p,d,housing},price){
-    const design=describe(p,d,housing);
+  const priceOf=({p,d,problem,spec})=>spec?priceParts(config,spec):estimate(config,p,d,problem);
+  function paint({p,d,housing,design=describe(p,d,housing),print},price){
+    $('backPrint').hidden=!print&&!$('printFiles');
     const body=summary(design,price);
     $('quoteText').textContent=body;
-    $('lampIcon').innerHTML=icon(p.shape);
+    $('lampIcon').hidden=!p;
+    if(p)$('lampIcon').innerHTML=icon(p.shape);
     $('lampIcon').style.color=design.colours[0];
     $('orderTitle').textContent=design.title;
-    $('orderPicture').textContent=design.picture+' · '+design.stand+' stand';
+    $('orderPicture').textContent=design.picture+(design.stand?' · '+design.stand+' stand':'');
     $('orderFinish').textContent=design.finish;
     $('inkChips').replaceChildren(...design.colours.map(c=>{
       const chip=document.createElement('i');chip.style.backgroundColor=c;chip.title=c;return chip
@@ -51,9 +52,15 @@ export function orderUI(state,download){
     $('byRequest').hidden=!price.reason;
     $('quoteWhy').textContent=price.reason;
     if(!price.reason){
-      $('printingFee').textContent=euros(price.printing);
-      $('partsFee').textContent=price.strip===null?'Separate quote':euros(price.strip);
-      $('estimateTitle').textContent=price.strip===null?'Print subtotal':'Estimated total';
+      const rows=price.items.map(({label,value,note})=>{
+        const row=document.createElement('div'),text=document.createElement('div'),amount=document.createElement('b');
+        row.className='costRow';text.textContent=label;
+        if(note){const sub=document.createElement('small');sub.textContent=note;text.append(sub)}
+        amount.textContent=value===null?'On request':euros(value);
+        row.append(text,amount);return row
+      });
+      $('breakdown').replaceChildren(...rows,$('grandTotal').parentElement);
+      $('estimateTitle').textContent=price.incomplete?'Known subtotal':'Estimated total';
       $('grandTotal').textContent=euros(price.total);
     }
     $('quoteTime').hidden=!config.leadTime;
@@ -71,11 +78,15 @@ export function orderUI(state,download){
       'Email requests are paused. Keep a copy of the details for later. Your photo stays on this device.';
   }
   function refresh(){
-    $('maker').hidden=!config||folded;$('miniMaker').hidden=!config||!folded;
+    if($('maker'))$('maker').hidden=!config||folded;
+    if($('miniMaker'))$('miniMaker').hidden=!config||!folded;
+    if($('priceButton'))$('priceButton').hidden=!config;
     if($('printChoice'))$('printChoice').hidden=!config;
     if(!config)return;
     const s=state(),price=priceOf(s);
-    for(const node of document.querySelectorAll('[data-price]'))node.textContent=price.reason?'':(price.strip===null?'Print ':'')+euros(price.total);
+    const value=price.reason?'Quote':(price.incomplete?'From ':'')+euros(price.total);
+    for(const node of document.querySelectorAll('[data-price]'))if(node.textContent!==value)node.textContent=value;
+    $('priceButton')?.setAttribute('aria-label',price.reason?'Request an individual quote':'Estimate price · '+value);
     for(const node of document.querySelectorAll('[data-action-text]'))node.textContent=price.reason?'Individual quote':'View estimate';
     for(const b of document.querySelectorAll('[data-estimate],#freeFiles'))b.disabled=s.busy;
     if(dialog.open)paint(s,price);
@@ -88,16 +99,17 @@ export function orderUI(state,download){
   }
   function files(){
     if(dialog.open)dialog.close();
-    $('printFiles').click();
+    if(state().print)state().print();else $('printFiles').click();
   }
-  $('foldMaker').onclick=()=>{folded=true;refresh();$('miniMaker').focus()};
-  $('freeFiles').onclick=$('backPrint').onclick=files;
+  if($('foldMaker'))$('foldMaker').onclick=()=>{folded=true;refresh();$('miniMaker').focus()};
+  if($('freeFiles'))$('freeFiles').onclick=files;
+  $('backPrint').onclick=files;
   $('backEdit').onclick=$('exitQuote').onclick=()=>dialog.close();
   document.addEventListener('click',e=>{if(e.target.closest('[data-estimate]'))open()});
   $('exportSettings').onclick=()=>{
-    const {p,d,housing}=state();
-    const name='Luma_'+describe(p,d,housing).title.split(' ')[0]+'_'+d.w+'x'+d.h+'_Settings.json';
-    download(name,new Blob([designFile(p)],{type:'application/json'}));
+    const {p,d,housing,spec,json}=state();
+    const name=spec?'Luma_Design.json':'Luma_'+describe(p,d,housing).title.split(' ')[0]+'_'+d.w+'x'+d.h+'_Settings.json';
+    download(name,new Blob([spec?json():designFile(p)],{type:'application/json'}));
     $('fileStatus').textContent='Downloaded '+name+'. The photo is separate.';
   };
   $('copyQuote').onclick=async()=>{

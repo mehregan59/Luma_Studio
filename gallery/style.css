@@ -190,8 +190,6 @@ details{font-size:.87rem;background:var(--sea);border-radius:10px;padding:12px;m
 
 .classic .art:before{display:none}.classic .art svg{width:100%;height:100%;display:block}
 header nav .diy{background:#e2eee7;color:#154f45}header nav .diy:hover{background:#c9e6d9}
-#simpleWorkspace{display:block;position:fixed;inset:0;border:0;width:100%;height:100%;height:100dvh;background:#f4f6f3;z-index:500}
-html.simple,html.simple body{overflow:hidden}
 .footShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 16px}
 .footShelf button{border:1px solid #d6dfdb;color:#3c6259;border-radius:12px;padding:8px 4px;background:#fff;font-size:12px;line-height:1.45}
 .footShelf button[aria-pressed=true]{background:#20554d;color:#fff;border-color:#20554d}
@@ -199,7 +197,6 @@ html.simple,html.simple body{overflow:hidden}
 
 .library .segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;min-width:0}
 .library .segments button{font-size:clamp(.72rem,.85vw,.86rem);line-height:1.15;letter-spacing:-.02em;min-height:37px;padding:4px 2px;white-space:normal}
-.library .segments #diyTab{color:#865720;font-weight:650}
 .tile.lamp .art{background:radial-gradient(ellipse at 50% 49%, #6d5943, #242b29)}
 .tile.lamp .art:before{background-image:var(--thumb);background-size:cover;background-position:50% 46%}
 .tile.lamp .art:after{display:none}
@@ -216,3 +213,46 @@ html.simple,html.simple body{overflow:hidden}
 @media(max-width:366px){.library>.row{flex-wrap:wrap}.library .segments{flex-basis:100%}.library .custom{width:100%}}
 .baseList .segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .baseList .segments button{font-size:.77rem;padding:5px 2px}
+
+/* The studio header and collections stay in place across all three tabs. */
+html.simple :is(.display,.settings,#create,#createArt){display:none}
+#simpleWorkspace{display:contents}
+#diyFamilies{display:grid;gap:14px;min-width:0}
+#diyFamilies .tile{display:grid;grid-template-columns:46% 1fr;align-items:end;text-align:left;column-gap:13px;padding:0}
+#diyFamilies .art{grid-row:1/3;aspect-ratio:1/1.08;background:radial-gradient(ellipse at 50% 54%,#76634d,#283331);margin:0;border-radius:0}
+#diyFamilies small{align-self:start;padding-bottom:5px}
+#diyFamilies .art:before{inset:13% 22% 19%;border:4px solid #163f3d;background:var(--art-sheet) 100% 100% / 300% 300%;border-radius:5px;box-shadow:0 6px 12px #1119,0 0 20px #ffdb902b;filter:sepia(.4)}
+#diyFamilies [data-family="1"] .art:before{border-radius:100%;inset:14% 12% 16%;background-position:0 50%}
+#diyFamilies [data-family="2"] .art:before{border-radius:50% / 11%;border-width:3px 0 5px;background-position:50% 0;box-shadow:inset 10px 0 13px #27140068,inset -10px 0 13px #27140068,0 6px 12px #1115}
+#diyFamilies .art:after{content:'';position:absolute;inset:auto 26% 14%;height:5%;border-radius:2px;background:#1a3b36;border-bottom:1px solid #bd9858}
+#priceButton{background:#ffedc9;color:#644218;border:1px solid #f1d8a6;gap:6px;min-height:38px;white-space:nowrap}
+#priceButton:hover{background:#ffe3a8}
+#priceButton [data-price]:before{content:none}
+#priceButton strong{font-weight:650}
+#quote{--edge:var(--line);--green:var(--teal);font-size:14px;line-height:1.45;color:var(--ink)}
+#quote .between{display:flex;align-items:center;justify-content:space-between}
+#quote .quoteTop h2{color:white}
+#quote .quoteBuild h3{margin-top:0}
+#quote .secondary{background:var(--sea);color:var(--green)}
+#quote .costRow b{white-space:nowrap}
+#quote .quoteEnd button{padding-inline:0;font-size:13px}
+#quote #quoteText{max-height:200px;overflow:auto}
+@media(max-width:1050px){
+ #diyFamilies{display:flex;gap:9px;justify-content:center}
+ #diyFamilies .tile{display:block;flex:1;text-align:center;padding:0 0 4px;max-width:140px}
+ #diyFamilies .art{aspect-ratio:1.4;margin-bottom:3px}
+ #diyFamilies [data-family="1"] .art:before{inset:12% 25% 18%}
+ #diyFamilies .art:before{inset:10% 29% 18%}
+ #diyFamilies small{display:none}
+ #diyReset{font-size:12px;max-width:62px;padding:4px;white-space:normal}
+}
+@media(max-width:890px){#priceButton span{display:none}header nav button{padding-inline:8px}}
+@media(max-width:750px){
+ #priceButton{gap:4px;padding:5px 7px;font-size:12px;min-height:34px}
+ header nav button{padding:4px}
+ #diyFamilies{margin-top:9px;gap:6px}
+ #diyFamilies .tile{min-width:0}
+}
+@media(max-width:450px){header .brand b{font-size:15px}header{gap:4px}header nav button,header nav .primary{min-width:28px;padding:4px}}
+@media(max-width:385px){header .brand svg{display:none}#priceButton{padding-inline:5px}}
+@media(max-width:340px){nav #priceButton .icon{display:none}}

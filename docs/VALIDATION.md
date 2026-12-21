@@ -1,4 +1,24 @@
-# Luma Studio 13.0.1 · validation
+# Luma Studio 13.1 · validation
+
+## Collections and estimates
+
+Switch between Lamps, Photo art and Simple DIY. The header and tabs remain visible. Check the price tag with a strip, puck, E14 and E27 cord sets, daylight and a different number of LED tea lights. Remove the frame and stand to check the deductions. Reopen a settings JSON from a different tab and confirm that the original design and total return. Use the same checks at a phone width.
+
+## Pattern checks in Bambu Studio
+
+After installing the app dependencies, run the following from the repository root with a local Bambu Studio executable. Without the environment variable, the same test generates and inspects the 3MF projects without slicing.
+
+```sh
+BAMBU_STUDIO=/path/to/bambu-studio node tests/patterns.mjs
+```
+
+The test builds 36 frame projects with five plates each. Every family uses Plain, four-colour Pinstripe and Tide, and all three textures for Wood, Metal and Marble. The matrix uses standard relief depth, a 0.4 mm nozzle and the Simple stand. Halo and Luna use a USB strip and snap-in closure. Orbit uses a puck and M3 screws. The Simple stand requests automatic tree supports for Orbit and for Halo with the Slate finish. The Luna Simple base uses normal supports for Rough stone and Slate. The Luna tower requests normal supports only when a USB strip and its retaining clips are selected.
+
+For a single case, add `PATTERN_FILTER=052` before the command to test Halo, Marble, Slate. A one-digit prefix restricts the family to Halo (0), Orbit (1) or Luna (2). Inspect any warnings in the output and review sliced layers before printing.
+
+## Luna
+
+The matte metal cap uses evenly spaced noise samples across its face to reduce very small regions near the axis. Repeat the export with **Finish → Smooth cap face** enabled to remove relief from the bed-facing cap surface. The rim wall and strip tower stay unchanged. Choose **Smooth rear face** separately if needed.
 
 ## Textured frame slicing
 

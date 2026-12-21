@@ -1,41 +1,66 @@
-// Load the larger print engine only on first use. Both workspaces retain their edits.
-function simpleSource(){
- const payload=document.getElementById('diy-source');
- if(!payload)return '';
- return new TextDecoder().decode(Uint8Array.from(atob(payload.textContent.trim()),c=>c.charCodeAt(0)))
-}
+// One collection switcher, file toolbar and estimate for all design tools.
 (()=>{
- const pane=document.createElement('iframe');
- pane.id='simpleWorkspace';
- pane.title='Simple DIY · Printable frames and lithophanes';
- pane.hidden=true;
- document.body.append(pane);
- const shell=document.querySelectorAll('body > header,body > main,body > footer');
- let first=true,origin;
- function setSimple(show){
-   shell.forEach(el=>{el.inert=show});
-   document.documentElement.classList.toggle('simple',show);
-   pane.hidden=!show;
-   if(show){
-    if(first){
-     const payload=document.getElementById('diy-source');
-     if(payload){
-      pane.srcdoc=simpleSource()
-     }else pane.src='../app/Luma_Studio.html';
-     first=false
-    }
-    pane.focus();
-   }else{
-    origin?.focus({preventScroll:true});
-    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
-   }
+ const pane=$('simpleWorkspace');
+ let active=false,diy,lastDIY;
+ function galleryState(){
+   const art=isArt(s),light=hardware(s),problem=fitIssue(s);
+   const name=gallery[s.i][0],title=name+' · '+s.w+' × '+s.h+' mm';
+   const picture=(art?'Photo art':'Lamps')+' · '+(s.colour?'Full colour':'Monochrome');
+   const standType=standPresets.find(([,kind,h,w,r,foot])=>kind===s.stand&&h===s.lift&&w===s.spread&&r===s.reach&&foot.every((v,i)=>v===s.foot[i]));
+   const stand=art?(!artSize(s).stand?'':s.stand===3?teaDesigns[s.teaStyle][0]:
+     standType?.[0]||['','Pedestal','Arch','','Grove','Trunk','Line'][s.stand]):
+     deskLamp(s)?lampBases[s.pedestal][0]:'';
+   const frame=art&&s.frame===1?materials[s.finish][0]+(s.power<2?(s.fastener?' · M3 hardware':' · snap-in back'):''):'';
+   const finish=art?(frame|| (measured(s)?'Use existing frame':'Bare insert')):gallery[s.i][2];
+   const colours=art?[...(frame?[s.finish]:[]),...(stand?[s.baseFinish]:[])].map(i=>'rgb('+materials[i].slice(1).join(',')+')'):[];
+   const lines=[picture+' – '+title,finish,stand?'Stand – '+stand:'No stand','Lighting – '+light.name];
+   return {spec:{w:s.w,h:s.h,stand,frame,shade:!art,colour:s.colour,power:s.power,holder:s.holder,
+      teaCount:light.count,total:light.total,problem},design:{title,picture,stand,finish,colours,lines},json:galleryJSON}
  }
- document.addEventListener('click',event=>{
-  const target=event.target.closest('[data-diy]');
-  if(target){origin=target;setSimple(true)}
- });
- window.addEventListener('message',e=>{
-   if(e.source===pane.contentWindow&&e.data==='luma-gallery')setSimple(false)
- })
- if(location.hash==='#simple-diy')setSimple(true);
+ const refresh=lumaTools.orderUI(()=>active?{...lastDIY,print:()=>diy.action('printFiles')}:galleryState(),
+   (name,blob)=>saveFile(name,blob,blob.type));
+ globalThis.refreshPrice=refresh;
+ function lockTools(busy){
+   for(const id of ['info','open','save','diyPrint','diyReset'])$(id).disabled=busy;
+   for(const b of $('diyFamilies').querySelectorAll('[data-family]'))b.disabled=busy
+ }
+ function sync(snapshot){
+   lastDIY=snapshot;
+   for(const b of $('diyFamilies').querySelectorAll('[data-family]'))press(b,+b.dataset.family===snapshot.p.shape);
+   if(active){lockTools(snapshot.busy);refresh()}
+ }
+ function switchMode(on){
+   active=on;
+   document.documentElement.classList.toggle('simple',on);
+   pane.hidden=$('diyFamilies').hidden=$('diyPrint').hidden=!on;
+   $('options').hidden=on;press($('diyTab'),on);
+   if(on){
+     press($('lamps'),false);press($('art'),false);
+     if(!diy){
+       const root=pane.attachShadow({mode:'open'});
+       root.append($('diy-source').content.cloneNode(true));
+       diy=lumaTools.mount(root,sync)
+     }
+     sync(diy.state())
+   }else{lockTools(false);refresh()}
+   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
+ }
+ const actions={save:'save',info:'guide',diyPrint:'printFiles',diyReset:'reset'};
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b||b.disabled)return;
+   if(b.id==='lamps'||b.id==='art'){
+     if(active)switchMode(false);
+     return
+   }
+   if(b.id==='diyTab')switchMode(true);
+   else if(active&&b.hasAttribute('data-family'))diy.family(+b.dataset.family);
+   else if(active&&Object.hasOwn(actions,b.id))diy.action(actions[b.id]);
+   else return;
+   e.stopPropagation()
+ },true);
+ globalThis.openDIY=(file,photo)=>{switchMode(true);diy.load(file,false,photo)};
+ globalThis.openGallery=()=>{if(active)switchMode(false)};
+ switchMode(location.hash==='#simple-diy');
+ window.addEventListener('hashchange',()=>{if(location.hash==='#simple-diy')switchMode(true)});
 })();

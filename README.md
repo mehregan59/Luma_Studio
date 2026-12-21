@@ -1,6 +1,6 @@
-# Luma Studio 13 · Snap-in backs and sculpted stands
+# Luma Studio 13.1 · One workspace and live estimates
 
-[Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. The main page opens the lamp gallery. Switch to **Photo art**, **Create shade**, or **Simple DIY** from there. Switching between builders preserves both sessions until you close or reload the page.
+[Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. Select the price tag in the header to see an itemised estimate for the active design.
 
 ## Choosing the hardware
 
@@ -41,11 +41,13 @@ The gallery offers a separate printable circular plate with optional clips for f
 
 The gallery also offers the fixed USB puck where it fits, E14 and E27 suspension concepts, daylight and flameless LED tea lights. Keep concept prints unpowered for fit tests. Suspended installations require independent support and professional verification of the mount, clearances and temperature.
 
+On Luna, **Finish → Smooth cap face** and **Smooth rear face** work independently. They can speed up slicing without changing the picture. When using strip clips, inspect the normal supports on the tower and remove them carefully before fitting the strip.
+
 ## Projects and estimates
 
-Simple DIY opens its own older project JSON and uses the current cable cover. Recheck all fit settings and regenerate any matching parts. Regular Simple DIY saves may include the photo. The quote export contains only settings. Gallery saves also exclude the photo. Reopen files in the same workspace that created them.
+Simple DIY opens its own older project JSON and uses the current cable cover. Recheck all fit settings and regenerate any matching parts. Regular Simple DIY saves may include the photo. The quote export contains only settings. Gallery saves also exclude the photo. Use **Open** on any tab to restore a design in the matching collection. You can select a settings JSON and original photo together.
 
-The optional quote workflow provides a draft for the customer to send with a settings JSON and the original photo. Nothing is sent automatically. [Settings](docs/settings.json) and [quote details](docs/QUOTES.md) control availability and prices. See [colour notes](docs/COLOUR.md) for slicer checks.
+The estimate includes selected lighting and the printed parts in the design. You can change the provisional euro amounts in GitHub. The optional quote workflow provides a draft for the customer to send with a settings JSON and the original photo. Nothing is sent automatically. [Settings](docs/settings.json) and [quote details](docs/QUOTES.md) control availability and prices. See [colour notes](docs/COLOUR.md) for slicer checks.
 
 ## Rebuild
 

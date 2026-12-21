@@ -9,18 +9,45 @@ import {construct} from './geometry.mjs';
 import {kit,project,guide,stl} from './print.mjs';
 import {steps,manual} from './manual.mjs';
 import {csv} from './electrical.mjs';
-import {describe,estimate,readSettings,summary,designFile} from './quotes.mjs';
+import {describe,estimate,priceParts,readSettings,summary,designFile} from './quotes.mjs';
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
 const cost=readSettings(JSON.parse(read('../docs/settings.json')));
 const clean=t=>assert.doesNotMatch(t,/PAUTIX|B08S3TM81M|spiral wall|spiral backing|\bPCB\b|batter(y|ies)|wireless|usb[- ]c\b|touch (key|pad|module|sensor)|power mark|digispark|rechargeable|charger|TTP223|B08V11Z88Q|TP4056|electronics at cost|USB port/i);
 const page=read('../docs/index.html');
-const diy=Buffer.from(page.match(/id="diy-source"[^>]+>([^<]+)/)[1],'base64').toString('utf8');
+const diy=read('Luma_Studio.html');
+assert.match(page,/<template id="diy-source">/);
+assert.doesNotMatch(page,/<iframe\b/);
+assert.match(page,/id="priceButton" data-estimate/);
+assert.ok(page.includes(diy.split('<script>').at(-1).split('</script>')[0]));
 clean(page.replace(/[0-9A-Za-z+/=]{200,}/g,''));
 clean(diy.replace(/[0-9A-Za-z+/=]{200,}/g,''));
-assert.equal(diy,read('Luma_Studio.html'));assert.match(diy,/KISUFU/);
+assert.match(diy,/KISUFU/);
 assert.match(page,/KISUFU/);
-assert.equal(estimate(cost,defaults,layout(defaults)).total,2490);
-assert.equal(estimate({...cost,stripAtCost:7},defaults,layout(defaults)).total,3190);
+// Use a fixed test price list so changing the public rates does not break CI.
+const rates=readSettings({mode:'quote',stripAtCost:12,puckAtCost:8,cordAtCost:10,teaAtCost:2,
+  tiers:[{upToMm:150,printAndAssembly:24.90,colourExtra:5},{upToMm:350,printAndAssembly:64.90,colourExtra:10}]});
+assert.equal(estimate(rates,defaults,layout(defaults)).total,3690);
+for(const shape of [0,1,2])for(const kit of [0,1]){
+ const p={...defaults,shape,kit};
+ const price=estimate(rates,p,layout(p));
+ assert.equal(price.total,(shape?6490:2490)+(kit?800:1200));
+ assert.equal(price.total,price.items.reduce((v,i)=>v+i.value,0));
+}
+const spec={w:130,h:110,frame:'Juniper',stand:'Grove',power:3};
+const price=opts=>priceParts(rates,{...spec,...opts});
+assert.equal(price({}).total,2490);
+assert.equal(price({power:4,teaCount:3}).total,3090);
+assert.equal(price({power:2,shade:true,holder:27,stand:''}).total,3116);
+assert.equal(price({power:0,total:2000,colour:true}).total,4190);
+assert.equal(price({power:0,total:2001}).total,4890);
+assert.equal(price({stand:'',frame:''}).total,1369);
+assert.equal(price({w:350}).total,6490);
+assert.equal(price({problem:'Too narrow'}).total,null);
+assert.equal(readSettings({...rates,teaAtCost:-1}),null);
+assert.equal(readSettings({...rates,standPercent:75}),null);
+assert.equal(priceParts({...rates,teaAtCost:null},{...spec,power:4,teaCount:2}).incomplete,true);
+
+assert.equal(estimate({...rates,stripAtCost:7},defaults,layout(defaults)).total,3190);
 function triangles(bytes){
  const f=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),n=f.getUint32(80,true);
  assert.equal(84+n*50,bytes.length);const edges=new Map(),vertices=[];
@@ -86,10 +113,13 @@ async function checkProject(parts,p){
  assert.equal(objects.length,parts.length);
  for(const [i,q] of parts.entries()){
   const attributes=objects[i][1].split('<part ')[0];
-  const expected=p.style>=3&&(q.zone==='rim'||(q.zone==='rear'&&!p.smoothBack));
+  const expected=p.style>=3&&((q.zone==='rim'&&!(p.shape===2&&p.smoothCap))||(q.zone==='rear'&&!p.smoothBack));
   assert.equal(attributes.includes('key="bridge_angle" value="45"'),expected);
-  const tree=q.zone==='foot'&&p.stand===0&&p.shape===1;
-  assert.equal(attributes.includes('key="enable_support" value="1"'),tree);
+  const tree=q.zone==='foot'&&p.stand===0&&(p.shape===1||(p.shape===0&&p.style===5&&p.grain===2));
+  const normal=(q.zone==='light'&&p.shape===2&&!p.kit&&!!p.mounts&&!p.calibration)||
+    (q.zone==='foot'&&p.stand===0&&p.shape===2&&p.style===5&&p.grain>0);
+  assert.equal(attributes.includes('key="enable_support" value="1"'),tree||normal);
+  assert.equal(attributes.includes('key="support_type" value="normal(auto)"'),normal);
   assert.equal(attributes.includes('key="support_type" value="tree(auto)"'),tree);
  }
  return archive
@@ -101,17 +131,38 @@ async function checkProject(parts,p){
   const p={...defaults,shape:1,d:90,kit:1,style:3,stand:0,smoothBack,nozzle:.4};
   const {parts,issues}=construct(mod,p);assert.deepEqual(issues,[]);
   const cover=parts.find(q=>q.zone==='rear'),stand=parts.find(q=>q.zone==='foot');
+  const rim=parts.find(q=>q.zone==='rim');
+  for(const smoothCap of [false,true])await checkProject([rim],{...p,shape:2,smoothCap});
+  const light=parts.find(q=>q.zone==='light');
+  for(const kit of [0,1])for(const mounts of [0,1])await checkProject([light],{...p,shape:2,kit,mounts});
   const verts=triangles(stl(cover));
   const inside=verts.filter(([x,y])=>Math.hypot(x,y)<40);
   assert.equal(inside.some(([,,z])=>z>.025&&z<.3),!smoothBack);
   await checkProject(parts,p);
+  // Check all style and grain settings on the same small fixture.
+  // tests/patterns.mjs exercises actual geometry and the native slicer.
+  if(!smoothBack)for(let style=0;style<6;style++){
+    for(let grain=0;grain<(style>=3?3:1);grain++)await checkProject([cover],{...p,style,grain});
+  }
   await checkProject([stand],p);
+  for(const shape of [0,2])for(const grain of [0,1,2])await checkProject([stand],{...p,shape,style:5,grain});
   await checkProject([cover],p);
   meshes.push(parts.filter(q=>q!==cover).map(q=>stl(q)));
  }
  assert.deepEqual(meshes[0],meshes[1]);
  console.log('PASS textured and smooth covers, per-object bridge and support settings, and unchanged mating parts.');
 }
+// Check the face that contacts the bed after the cap is flipped for print.
+for(const smoothCap of [false,true]){
+ const mod=await M();mod.setup();
+ const p={...defaults,shape:2,diam:100,tall:105,style:4,grain:2,smoothCap,nozzle:.4};
+ const {parts,issues}=construct(mod,p);assert.deepEqual(issues,[]);
+ const cap=parts.find(q=>q.zone==='rim'),tower=parts.find(q=>q.zone==='light');
+ const verts=triangles(stl(cap));
+ assert.equal(verts.some(([x,y,z])=>Math.hypot(x,y)<40&&z>.025&&z<.35),!smoothCap);
+ await checkProject([cap,tower],p);
+}
+console.log('PASS Luna matte and smooth cap surfaces and strip tower support settings.');
 let cases=0,pairs=0;
 const all=process.argv.includes('--all');
 for(const fastener of [0,1])for(const shape of [0,1,2])for(const size of [0,80,350])for(const kitType of [0,1]){
@@ -153,7 +204,7 @@ for(const fastener of [0,1])for(const shape of [0,1,2])for(const size of [0,80,3
   if(!shape)assert.equal(+d.F.toFixed(2),kitType?25.48:29.48);
   for(const q of data.parts.filter(q=>['light','foot'].includes(q.zone)))triangles(stl(q));
   assert.equal(steps(p).length,10);
-  for(const t of [manual(p,guide(p),[]),guide(p),csv(p),summary(describe(p,d,100),estimate(cost,p,d)),designFile(p)]){
+  for(const t of [manual(p,guide(p),[]),guide(p),csv(p),summary(describe(p,d,100),estimate(cost||rates,p,d)),designFile(p)]){
    clean(t);assert.match(t,/KISUFU|dimmer|puck|USB disc/i);
   }
   if(!size){

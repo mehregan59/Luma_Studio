@@ -362,7 +362,8 @@ function initTea(){
  root.redraw=()=>{
   const p=artSize(s).tea;
   svg.firstChild.innerHTML=teaDrawing(s,true);
-  svg.querySelectorAll('circle').forEach((el,i)=>{
+  // Cup symbols are also circles. Only the seven handles index the profile.
+  svg.querySelectorAll('circle[data-n]').forEach((el,i)=>{
    const w=i<6?p.half(i,0):p.half(5,1);
    el.setAttribute('cx',140+w*111/p.max);el.setAttribute('cy',19+194*(p.z[i]-p.back)/p.depth);el.setAttribute('aria-valuenow',Math.round(s.plan[i]*100))
   })
