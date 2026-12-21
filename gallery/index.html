@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153d39"><title>Luma Studio · Lamps &amp; lithophanes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="37" height="37" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio</span></b><small>Preview</small></div>
+ <nav aria-label="Design files"><button class="diy" data-diy title="Open the frame, lithophane and print builder">Simple DIY</button><button data-parts aria-label="Parts and links" title="Parts and links" data-icon="puck"><span>Parts</span></button><button id="info" aria-label="Guide" title="Guide" data-icon="guide"><span>Guide</span></button><button id="open" aria-label="Open design" title="Open design" data-icon="open"><span>Open</span></button><button class="primary" id="save" aria-label="Save design" title="Save design settings" data-icon="save"><span>Save design</span></button></nav>
+</header>
+<main>
+ <aside class="library">
+   <div class="row"><div class="segments" aria-label="Collections"><button id="lamps">Lamps</button><button id="art">Photo art</button></div><button id="createArt" class="custom" data-icon="photo" hidden>Add picture</button><button class="custom" data-icon="pen" id="create">Create shape</button></div>
+   <div id="options" aria-label="Designs"></div>
+ </aside>
+ <section class="display" aria-label="Selected design">
+  <div id="stage">
+    <div id="concept" role="img"></div>
+    <div id="glow" hidden></div>
+    <div id="sectionView" hidden></div>
+    <canvas id="model" hidden aria-label="Three dimensional design preview, drag to rotate" tabindex="0"></canvas>
+    <div id="viewerBar">
+      <div class="switch" id="modes">
+       <button id="reference">Concept</button><button id="live" data-icon="cube">Live 3D</button><button id="sectionBtn" hidden>Section</button>
+      </div>
+      <button class="circle" id="full" aria-label="Expand preview" title="Expand preview" data-icon="expand"></button>
+    </div>
+    <div id="viewerFoot"><div><div class="kicker" id="purpose"></div><h1 id="name">Kite</h1></div>
+      <div class="tools">
+       <button id="resetCam" title="Reset view" aria-label="Reset view" class="circle" data-icon="reset" hidden></button>
+       <button id="bulb" aria-pressed="true" data-icon="sun">Light on</button>
+      </div>
+    </div>
+  </div>
+  <div class="under"><div><span id="status"></span><span id="hint"></span></div><span id="dims"></span></div>
+ </section>
+ <aside class="settings">
+   <div class="tabrow" role="group" aria-label="Controls"><button data-tab="0" data-icon="shape">Shape</button><button data-tab="1" data-icon="photo">Picture</button><button id="frameTab" data-tab="3" data-icon="frame" hidden>Frame</button><button id="standTab" data-tab="4" data-icon="stand" hidden>Stand</button><button id="lighting" data-tab="2" data-icon="bulb">Lighting</button></div>
+   <div id="controls"></div>
+ </aside>
+</main>
+<footer><span>Design preview · Fit tests only</span><span>Your pictures stay on your device.</span></footer>
+<input type="file" id="picture" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="project" accept=".json,application/json" hidden>
+<dialog id="guide"><div class="row"><h2>Explore Luma Studio</h2><button id="close" aria-label="Close guide" data-icon="x"></button></div>
+<h3>Concept &amp; Live 3D</h3><p>Concept shows a fixed design illustration. Live 3D wraps your picture around an approximate model. Drag to turn it, pinch to zoom, or use the arrow and plus or minus keys. The glow is illustrative.</p>
+<h3>Simple DIY</h3><p>Open Simple DIY for Halo, Orbit and Luna, with monochrome and colour lithophanes, printable stands, assembly instructions and STL or 3MF downloads. Use the back button in the builder to return. Your two workspaces keep separate settings.</p><h3>Wired USB strip</h3><p>Use a 5 V USB strip with a dimmer. For flat spirals, choose a side-bending light with an adhesive base and forward emission. For towers, choose wrap tape. Check the real strip dimensions, lead and cut intervals. Trim one continuous run at the marked interval. Keep the end with the USB lead. The USB puck is a separate option.</p><h3>Photo art</h3><p>Use a bare insert, design a frame or fit a rectangular frame you already own. Match photo ratio uses the whole image’s proportions. In Fit my frame, the measured back recess minus twice the per-side gap sets the Tile dimensions. Check the visible window and the space behind the relief. The Stand tab offers six editable bases. Choose a stand in Lighting for a desk lamp. Select Lighting to choose daylight, the USB strip or USB puck. Inside shows the proposed light position and the cable route. Open Picture to try a sample or choose your own image. For a circle, set Oval to equal width and height.</p>
+<h3>LED tea-light stands</h3><p>In Photo art, select Stand and LED tea-light stand. Choose a base, move the dots, then match the diameter and total height to your LED tea light. Auto places up to four lights behind the picture according to its width and the LED diameter. The height alert is a planning estimate. More lights across the base will not necessarily brighten the top. Keep the rear open. Only use a flameless LED tea light. Never use a real candle or open flame.</p><h3>Create shade</h3><p>Create shade carries over your selected light. Edit as a custom shade also copies the profile and picture. Drag the profile handles to change diameters. Change the section and twist, then choose a picture. Select Lighting to place the opening at the top for hanging, or below for the USB light or the dimmable USB strip. The strip is the only adjustable light source. In Create shade, switch to Section to inspect the opening and profile as you edit.</p>
+<h3>Inside the lamp</h3><p>Choose Inside for a view of the lighting path. The preview uses the cut interval you select. Check the physical markings and bend limit on your strip before trimming. Keep the USB end and cut only the unused tail. The adhesive holds the strip flat. Spaced clips catch the edges. Wrap towers from the bottom up. Light distribution, heat and clearances still need testing.</p><h3>Light fit</h3><p>Bloom and shades derived from its narrow neck exclude strip towers. For custom shades, planning clearance includes the loaded round tower, cable space and assembly allowance. These are design allowances. They do not establish thermal or electrical safety.</p><h3>Save and reopen</h3><p>Save design downloads a gallery JSON with your settings. Your photo is excluded. Open the JSON here and select the original again to restore the crop. Open gallery files here and Simple DIY files inside Simple DIY.</p>
+<h3>Printing</h3><p>The seven preset lamps are visual concepts. Desk lights offer separate stand fit tests in Lighting. Use Create shade or Photo art for monochrome test STLs. Separate frame and stand test STLs are available in their respective tabs. Lighting offers a separate clip plate test for flat spirals. Gallery parts still need a mounting system and hardware tests. The USB lead exits at the bottom and follows the stand groove to the rear. Keep any inline dimmer outside. Lighting layouts are illustrative. No powered assemblies are supplied. Check its dimensions, thickness, slopes, bed fit and supports in the slicer. Keep prototypes unpowered until mounting, electrical and thermal checks are complete.</p></dialog>
+<dialog id="partsDialog"><div class="row"><h2>Parts &amp; links</h2><form method="dialog"><button data-icon="x" aria-label="Close parts"></button></form></div>
+<p>Choose a light under Lighting to see how it fits your design. Check the dimensions of the exact variant before buying.</p>
+<h3>Lighting references &amp; Amazon.de</h3><div id="partLinks"></div>
+<p class="sub">The reducer link opens a search. A specific reducer and the Behogan ring fit still need verification.</p>
+<p class="sub">Use printed parts for unpowered tests only. Have a qualified professional verify the suspension, electrical safety and heat clearances.</p></dialog>
+<dialog id="exportDialog"><div class="row"><h2 id="fileTitle">Custom shade test</h2><button data-icon="x" aria-label="Close" id="cancel"></button></div><p id="fileInfo"></p><p id="fileNotes"></p><div id="report"></div><button id="build" class="primary wide" data-icon="download">Download test STL</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="earcut.js"></script><script src="route.js"></script><script src="shape.js"></script><script src="frames.js"></script><script src="studio.js"></script><script src="render.js"></script><script src="hardware.js"></script><script src="picture-sheet.js"></script><script src="app.js"></script>
+<script src="switch.js"></script>
+</body></html>

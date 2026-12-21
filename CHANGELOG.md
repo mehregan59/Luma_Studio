@@ -1,3 +1,11 @@
+# Release 12 · USB lighting and clip plates
+
+- Combined the lamp and photo art gallery with Simple DIY, including mobile layouts, custom shades, frame profiles and stand tests.
+- Replaced the upright spiral seat with a flat adhesive surface and printed clip pairs on Halo and Orbit. The inside view, printable guide and fit samples use the selected dimensions.
+- Added a separate printable clip plate test for flat gallery lighting, with adjustable strip dimensions, cut marks and minimum bend radius.
+- Kept a wrap for towers, the fixed USB puck option, bottom cable routing and flameless LED tea-light accessories.
+- The current designer uses wired lighting. Older electronics files in the repository belong to an earlier design and do not apply to these parts.
+
 # Release 9
 
 - Added an optional Made to order estimate on the opening screen and the Print tab. DIY downloads remain free.

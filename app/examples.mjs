@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import {defaults} from './spec.mjs';
+import {manual} from './manual.mjs';
+import {guide} from './print.mjs';
+import {construct} from './geometry.mjs';
+import {stl} from './print.mjs';
+import M from 'manifold-3d';
+const mod=await M();mod.setup();
+const [test,groove,,,clip]=construct(mod,{...defaults,calibration:true}).parts;
+const a=test.mono,b=groove.mono;
+const v=new Float32Array([...a.v,...b.v]),t=new Uint32Array([...a.t,...b.t.map(i=>i+a.v.length/3)]);
+fs.writeFileSync('Luma_Cable_and_Groove_Test.stl',stl({name:'Bottom entry and stand samples',mono:{v,t},orient:'z'}));
+fs.writeFileSync('Luma_Strip_Clip_Test.stl',stl(clip));
+fs.writeFileSync('USB_Cable_Fit_Test.stl',stl(test));
+fs.writeFileSync('Luma_Build_Guide.html',manual(defaults,guide(defaults),Array(10).fill(false)));
+for(const file of ['Luma_Cable_and_Groove_Test.stl','Luma_Strip_Clip_Test.stl','USB_Cable_Fit_Test.stl'])fs.copyFileSync(file,'docs/'+file);

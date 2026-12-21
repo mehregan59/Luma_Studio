@@ -1,40 +1,15 @@
-# Release checks
+# Luma Studio 12 · validation
 
-## Software and geometry
+## Simple DIY
 
-| Check | Result |
-| --- | --- |
-| Shape, stand and size sweep | 72 assemblies across 3 shapes, 8 stands and 80, 144 and 350 mm |
-| Mixed dimensions and fractional LED intervals | 23 assemblies, including 80 × 350 and 350 × 80 mm |
-| Independent assembly regression | 45 cases, 23,719 pair tests, zero reported conflicts |
-| Mounts | 27 assemblies plus 27 fit sets across three mounts, three sizes and three shapes. M2 centre positions checked against the component-side drawing |
-| Binary STL | 115 mixed-case parts, 27 PCB coupons, 26 stand parts and 10 default kit or fit parts passed the signed volume and paired-edge checks |
-| 3MF | All provided project examples and stand projects read with lib3mf. The checks include body validity, orientation, plate counts and filament indices |
-| Sampling | 40 combinations of nozzle, picture shape and sample spacing. Fine sampling and colour orientation guards passed |
-| Colour | All 1,401 white grid rows retained in the default Halo. No gap or intersection between the stacked CMY spans. Compact and Original give identical per-cell pigment start and end heights for the example |
-| Colour proof | Exact agreement with the corresponding crop in the original full-size separation for all three profiles and 12 further fixture cases. Digital colour doses increase on the chart's 16 chromatic patches |
-| Browser | Local Chromium, WebGL preview, 390 px-wide layout, PCB highlighting, power alerts, configuration save and restore with photo and checklist, cancel during export, offline controller and guide downloads, image and filament inspector, test strip and print files |
-| Controller | Original project, PCB, schematic and Arduino sketch compared byte for byte with the supplied files. KiCad 10.0.8 reported zero ERC errors or warnings and zero unrouted pads |
+The full layout test covers Halo, Orbit and Luna with a 6 × 12 mm side-bending light on flat covers, 8 × 1.5 mm wrap tape on towers or the nominal Ø60 × 8 mm puck, all eight stands per family and three sizes (80 mm, default and 350 mm). The 144 configurations passed 4,128 pair checks on the simplified solids. These checks include the light and a representative 3 mm lead. They test geometric overlap only. They do not model cable stiffness, adhesion, tipping, stresses or the temperature of the finished lamp.
 
-The assembly checks use static envelopes, simplified components and sampled cable guides. They allow intended contacts and the USB envelope inside the component allowance. Electronics, optics and cable samples in the design view are reference geometry. The coloured picture uses material bodies inside a white host. The body volumes should not be added together. The mesh checks do not model slicer path selection, insertion motion, plastic flex, fatigue, tip stability, actual solder and wire clearances, temperatures or light output.
+The automated checks also cover cut intervals, sampled path length, guide and parts lists, cost estimates, six sets of fit-test parts, STL archives and 3MF packaging. Mesh checks include paired, oppositely oriented edges on the default stand, rear cover and lighting part across the tested sizes and lights. The browser check exercised Inside, switching to the fixed puck and back, editing the strip, downloading a gallery clip plate and downloading a Simple DIY ZIP with a clip sample. Mobile layout was checked at 393 px. Additional rear-cover tests use 4 × 1, 7 × 2 and 10 × 14 mm strip sections.
 
-## Example file sizes
+## Gallery
 
-Measured in decimal MB for the built-in mountain scene on a 108 × 144 mm Halo, 0.2 mm nozzle. The default colour mode is Classic with fine patches. Size varies greatly with image content.
+The checks cover the lower cable openings of 14 frame exports, 84 Photo Art stand exports, 16 desk lamp stand exports, 315 flameless tea-light sizing cases and 28 tea-light stand exports. The software renderer also exercises 41 combinations of lamp or picture shape and lighting, including the interior diagrams. These are geometry and interface tests. Valid flat strip layouts are also checked for closed edges on the standalone clip plate at 80, 160, 250 and 350 mm. Gallery retention and shade attachment require further prototyping.
 
-| Picture-only 3MF | Original | Compact | Compact with grouping |
-| --- | ---: | ---: | ---: |
-| Monochrome, 0.12 mm spacing | 15.51 | 4.73 | — |
-| CMY + white, 0.10 mm spacing | 17.56 | 14.32 | 9.56 |
+## Before assembly
 
-File sizes are compressed downloads. Grouping changes how nearby patches are dithered. Compact simplifies the white relief to a 0.010 mm tolerance along sampled lines. An export progress bar reports browser preparation up to download handoff. No Bambu Studio slicing time, printer time or operating-system disk progress was measured.
-
-## Hardware review
-
-The physical controller is reported working by its builder. KiCad reports three dangling vias, two silkscreen clearance warnings and twelve schematic comparison warnings. The reports are included with the project. Verify the cell connector pitch and polarity, capacitor location, module pin order and power track sizing before manufacture. The original sketch has not been compiled or run for this release. The PAUTIX strip load, heat and battery runtime remain unverified. Read [the bench guide](../hardware/BUILD.md) and [builder responsibilities](../hardware/SAFETY.md).
-
-No physical prints, electrical bench work, safety certification or Bambu Studio slicing were performed for this release. Review the [colour check](COLOUR.md) and evaluate the fit coupons and final toolpaths on the target machine.
-
-## Repeat the checks
-
-See [app/README.txt](../app/README.txt) for commands. Node and Python checks can run locally. The GitHub workflow runs a smaller set on each push and pull request. The workflow has been prepared for the repository and has not run on GitHub.
+No physical print, heat test or Bambu Studio slicing was performed for this revision. Print the fit samples first. Confirm the real light dimensions, cut marks, minimum permitted bend radius, cord diameter and connector clearances. Validate stability, light coverage and heat with the actual materials. Use only flameless LED tea lights.

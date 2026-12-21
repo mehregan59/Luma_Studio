@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Luma Studio 9 · Lithophane lamp designer</title>
+<title>Luma Studio · DIY · Lithophane lamp designer</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#172e32;--muted:#54696b;--green:#00675e;--edge:#dce4df;--card:#fff;--fill:#eef3f0;--accent:#f6cb84}
 body{margin:0;color:var(--ink);background:#f4f6f3;font:14px/1.48 'Segoe UI',Inter,Arial,sans-serif}
@@ -83,18 +83,16 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
 #bar{display:block;width:100%;height:7px;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#385356;margin-top:12px}
 #bar::-webkit-progress-bar{background:#385356}#bar::-webkit-progress-value{background:#f5c47b}#bar::-moz-progress-bar{background:#f5c47b}
 #cancel{color:#ffdc94;padding:3px 6px}#cancel:hover{background:#235455}
-#boardStage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 24px;background:linear-gradient(145deg,#f7f9f4,#ddebe6);z-index:4}
-#boardStage #map{width:100%;min-height:0;flex:1;filter:drop-shadow(0 10px 11px #07292425)}
 #map svg{width:100%;height:100%}#map [data-part]{cursor:pointer;outline:none}
 #map [data-part]:hover rect,#map [data-part]:focus rect{fill:#fff;fill-opacity:.3;stroke:white;stroke-width:.35}
 .mapbar{width:100%}.traces{display:flex;gap:4px;padding:3px;background:#ffffffa8;border-radius:24px}.traces button{font-size:12px;border-radius:22px;padding:6px 12px}
 .legend{display:flex;font-size:12px;gap:14px;flex-wrap:wrap;justify-content:center}.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#41b697}.legend span:nth-child(2):before{background:#608ecb}.legend span:nth-child(3):before{background:#efbb58}.legend span:last-child:before{background:#ff9354}
-#boardItem,#mount,#strip{max-width:65%;font-size:13px}.scroll .two button{white-space:normal;padding:9px 5px}
+.scroll .two button{white-space:normal;padding:9px 5px}
 #component{background:#e8f3ee;padding:16px}#component h2{margin-bottom:5px}#component strong{color:#23635d;font-weight:550}
 #component p{margin-bottom:10px;font-size:13px}.danger{color:#8f2d14;background:#ffede5}
 .step{border-bottom:1px solid #dfeae4}.step .row{gap:5px}.step input{width:17px;height:17px}.step button{flex:1;text-align:left;padding:10px 6px;white-space:normal}.step span{font-size:11px;color:#297464;margin-right:6px}.chosen{background:#edf6f1;border-radius:10px}.step p{padding:0 12px 12px 31px;margin:0;font-size:12px}.meter{height:5px;background:#e5efea;border-radius:4px;margin:16px 0 6px}.meter div{background:#09766a;height:100%;border-radius:4px}
 #advice summary{font-size:12px}#advice details{margin-top:5px}#advice .link{white-space:normal}#panel .note{line-height:1.55}.field select{min-width:0}
-@media(max-width:540px){#boardStage{padding:10px 8px;gap:4px}.legend{gap:7px;font-size:10px}.tabbar{padding:0 4px;gap:0}.panel .tabbar button{font-size:12px}.mapbar h2{font-size:16px}.traces button{font-size:11px}.stage{height:592px}.caption{min-height:115px}#boardStage small{font-size:10px}}
+@media(max-width:540px){.legend{gap:7px;font-size:10px}.tabbar{padding:0 4px;gap:0}.panel .tabbar button{font-size:12px}.mapbar h2{font-size:16px}.traces button{font-size:11px}.stage{height:592px}.caption{min-height:115px}#boardStage small{font-size:10px}}
 /* The estimate is an optional path alongside the free designer. */
 #maker,.makerMessage,.makerActions,.makerBadge,.quoteBuild,.orderStyle,.costRow,.quoteEnd,#inkChips,.summaryTools{display:flex;align-items:center}
 #maker,.costRow,.quoteEnd{justify-content:space-between}
@@ -140,10 +138,19 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
 .fileRow small{display:block;font-size:11.5px;margin-top:1px}
 #exportSettings{margin-left:auto;font-size:12px;padding:8px 11px;color:var(--green)}#fileStatus:not(:empty){margin-top:8px;font-size:12px;overflow-wrap:anywhere;color:var(--green)}
 @media(max-width:500px){.fileRow{gap:7px}.attachments{padding:11px 10px}.fileRow small{font-size:11px}#exportSettings{padding:8px;font-size:11px}.attachments strong{font-size:12.5px}}
+
+/* Each builder keeps its own design in the current tab. */
+#collectionLink{color:#14574f;padding:8px 13px;border:1px solid #bcd4cd;border-radius:12px;background:#edf6f1;text-decoration:none;line-height:1.35;font-weight:600;white-space:nowrap;font-size:13px}
+#collectionLink span{padding-left:6px;color:#516c62;font-size:11px;font-weight:500}
+#collectionLink:hover,#collectionLink:focus-visible{background:#dceee6;border-color:#1c746a}
+.brand:has(#collectionLink:not([hidden])){flex-wrap:wrap}
+.brand:has(#collectionLink:not([hidden])) small{display:none}
+@media(max-width:1110px){#collectionLink span{display:none}header:has(#collectionLink:not([hidden])){flex-wrap:wrap;min-height:74px;height:auto;padding:8px 0}}
+@media(max-width:540px){#collectionLink{font-size:12px;padding:8px}.brand:has(#collectionLink:not([hidden])){width:100%;justify-content:space-between}.brand:has(#collectionLink:not([hidden])) b{margin-right:auto;font-size:19px}header:has(#collectionLink:not([hidden])){padding:0}}
 </style></head>
 <body><main>
 <header>
-<div class="brand"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio 9</span></b><small>Lithophane lamps</small><button id="miniMaker" data-estimate hidden>Made to order <span aria-hidden="true">↗</span></button></div>
+<div class="brand"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio · DIY</span></b><small>Lithophane lamps</small><button id="collectionLink" hidden>← Lamps &amp; photo art</button><button id="miniMaker" data-estimate hidden>Made to order <span aria-hidden="true">↗</span></button></div>
 <div class="buttons"><button id="load">Open</button><button id="save">Save</button><button id="guide">Guide</button><button class="primary" id="printFiles">Print files →</button></div></header>
 <section id="maker" hidden aria-label="Ways to make your lamp">
   <div class="makerMessage"><span class="makerBadge">Made to order</span><strong>Designed by you, handmade by us.</strong></div>
@@ -162,7 +169,7 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
 <button id="light" class="switch" aria-pressed="true"><i></i><span>Lamp on</span></button></div>
 <div class="hint">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</div>
 <div class="puck"><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Reset camera" title="Reset camera">⟲</button><button id="plus" aria-label="Zoom in">+</button></div>
-<div id="boardStage" hidden></div><div id="alert" hidden></div></div>
+<div id="alert" hidden></div></div>
 <nav id="views" aria-label="Model views"></nav><div class="caption"><div class="between"><h3 id="viewTitle"></h3><small id="metric"></small></div><p id="caption"></p></div></section>
 <aside class="panel"><div class="tabbar" id="tabs"></div><div class="scroll" id="panel"></div>
 <div class="status wait" id="status"><i></i><span>Building the lamp…</span><button class="link" id="check">Details ↗</button></div></aside>
@@ -186,8 +193,8 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
     </div>
     <div id="breakdown">
       <div class="costRow"><div>3D printing &amp; assembly<small>Frame, lithophane, diffuser and stand</small></div><b id="printingFee"></b></div>
-      <div class="costRow"><div>Electronics at cost<small>Board, LED strip, touch sensor and one battery</small></div><b id="partsFee"></b></div>
-      <div class="costRow costTotal"><strong>Estimated total</strong><strong id="grandTotal"></strong></div>
+      <div class="costRow"><div>USB lighting<small>Selected light kit</small></div><b id="partsFee"></b></div>
+      <div class="costRow costTotal"><strong id="estimateTitle">Estimated total</strong><strong id="grandTotal"></strong></div>
     </div>
     <div id="byRequest" hidden><h3>Individual quote</h3><p id="quoteWhy"></p></div>
     <p class="terms">Non-binding estimate. Shipping is extra. We’ll confirm the final price and availability before you decide.</p>
@@ -213,4 +220,10 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
   </div>
 </dialog>
 <noscript>Open this HTML file in a browser with JavaScript enabled.</noscript>
+<script>
+if (parent !== window) {
+  document.getElementById('collectionLink').hidden = false;
+  document.getElementById('collectionLink').onclick = () => parent.postMessage('luma-gallery','*');
+}
+</script>
 <script>/*CODE*/</script></body></html>

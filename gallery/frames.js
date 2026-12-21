@@ -1,0 +1,239 @@
+'use strict';
+// Furniture geometry uses the same coordinate system as the 3D view.
+// X across the print, Y up, Z toward the viewer. Units in mm.
+const materials=[
+ ['Juniper',39,85,77],['Bronze',193,140,79],['Ink',53,60,65],['Linen',221,209,182],['Walnut',121,76,53],['Slate',93,122,142]
+];
+function piece(){
+ const tris=[];
+ function face(a,b,c,accent=0){tris.push([a,b,c,accent])}
+ function quad(a,b,c,d,accent=0){face(a,b,c,accent);face(a,c,d,accent)}
+ return {tris,face,quad}
+}
+function furnitureProfile(control,t){
+ return profile({r:control,i:14},t)
+}
+// Parameterise every rim from the same boundary as the printable insert.
+// The rear edge of a powered Bend meets the flat light carrier.
+function contour(s,u,t,d){
+ const [x,v]=tilePoint(s,u,t),w=s.w,h=s.h;
+ if(s.i===14)return [x+(2*u-1)*d,(v-.5)*h+(t===1?d:t===0?-d:0)];
+ return [x*(1+2*d/w),(v-.5)*(h+2*d)]
+}
+function boundaryOf(s,d,N=160){
+ const points=[];
+ for(let e=0;e<4;e++)for(let j=0;j<N;j++){
+  const k=j/N;
+  points.push(contour(s,e===0?k:e===1?1:e===2?1-k:0,e===0?0:e===1?k:e===2?1:1-k,d))
+ }
+ return points
+}
+// A small plane seats the rigid light in the centre of Bend.
+// On each side the rear returns to the arc of the picture.
+function bendBack(s){
+ if(s.i!==9)return ()=>0;
+ const r=s.power===0?routeFor(s).outer+s.tape/2+2:s.power===1?32:0;
+ return x=>tilePoint(s,clamp(Math.max(r,Math.abs(x))/s.w+.5,0,1),0)[2]
+}
+function frameMesh(s,quality=1){
+ const back=bendBack(s);
+ const obj=piece(),g=artSize(s),stock=measured(s);
+ const rear=stock?s.high:s.high+.35,lit=!stock&&s.power<2;
+ const n=s.i===8?4:4*Math.max(10,Math.round(48*quality));
+ const at=Array.from({length:n},(_,i)=>i/n),bottom=at.slice();
+ const width=contour(s,1,0,s.gap)[0];
+ if(lit){
+  // The cut leaves the centre vertex of the heart intact.
+  for(const x of [-4.45,-3.6,3.6,4.45]){const u=.5+.5*x/width;const id=bottom.findIndex(k=>Math.abs(k-u)<.0001);if(id!==-1)bottom[id]=u;else bottom.push(u)}
+ }
+ const rows=[];
+ for(let edge=0;edge<4;edge++)for(const k of edge===0?bottom.sort((a,b)=>a-b):at){
+  const u=edge===0?k:edge===1?1:edge===2?1-k:0,t=edge===0?0:edge===1?k:edge===2?1:1-k;
+  const X=u*2-1,Y=t*2-1;
+  const inner=stock?[X*s.sightW/2,Y*s.sightH/2]:contour(s,u,t,-s.lip);
+  const mid=stock?[X*s.recessW/2,Y*s.recessH/2]:contour(s,u,t,s.gap);
+  const outer=stock?[X*g.W/2,Y*g.H/2]:contour(s,u,t,s.gap+s.bezel);
+  const z=x=>s.i===9?tilePoint(s,clamp(x/s.w+.5,0,1),t)[2]:0;
+  const cut=lit&&edge===0&&Math.abs(mid[0])<3.601?6.5:0;
+  const line=[[...inner,z(inner[0])+rear]];
+  if(stock)line.push([...inner,g.front],[...outer,g.front]);
+  else{
+   line.push([...inner,z(inner[0])+rear+2],[...mid,z(mid[0])+rear+2]);
+   for(let j=1;j<=24;j++){
+    const a=j/24,x=mix(mid[0],outer[0],a);
+    line.push([x,mix(mid[1],outer[1],a),z(x)+rear+2+4*furnitureProfile(s.mould,a)])
+   }
+  }
+  line.push([...outer,back(outer[0])-g.depth+cut],[...mid,back(mid[0])-g.depth+cut],[...mid,z(mid[0])+rear]);
+  rows.push(line)
+ }
+ for(let i=0;i<rows.length;i++){
+  const a=rows[i],b=rows[(i+1)%rows.length];
+  for(let j=0;j<a.length;j++){
+   const k=(j+1)%a.length;obj.quad(a[j],a[k],b[k],b[j],!stock&&j===7?1:0)
+  }
+ }
+ return obj.tris
+}
+// One-piece cradle with a recessed channel running from the centre
+// through the rear lip. The alternate base has a bridged arch below it.
+const lampBases=[
+ ['Low',14,[1,1,1,1,1,1,1]],
+ ['Step',22,[1,1,.97,.88,.88,.88,.88]],
+ ['Flare',36,[1,.88,.78,.72,.69,.76,.87]],
+ ['Arc',44,[1,.96,.93,.91,.9,.89,.87]]
+];
+const deskLamp=s=>s.power<2&&[3,4,5,6].includes(s.i);
+function lampBase(s){
+ const [name,foot,curve]=lampBases[s.pedestal||0];
+ const w=s.i===3||s.i===5?s.w*1.04:Math.max(hardware(s).opening+12,s.w*Math.max(.7,s.r[0]));
+ const width=w/curve[6],reach=s.i===5?Math.max(58,s.w*.38):width;
+ return {name,foot,curve,width,reach,slot:reach-10,W:width,H:s.h,stand:true}
+}
+function standMesh(s){
+ if(s.stand===3)return teaMesh(s);
+ const lamp=deskLamp(s),g=lamp?lampBase(s):artSize(s),obj=piece(),v=lamp?g.curve:s.foot,slot=g.slot/2,anchor=slot+5;
+ const lift=lamp?g.foot:s.lift;
+ const powered=s.power<2,n=24,m=8;
+ let prev;
+ for(let j=0;j<=n;j++){
+  const t=j/n,u=Math.min(1,t/.8),w=Math.max(9,g.width*furnitureProfile(v,u)/2),d=anchor+(g.reach/2-anchor)*(1-u)**1.5;
+  const xs=lamp?[-w,-w*.77,-4.5,-3.6,0,3.6,4.5,w*.77,w]:[-w,-w*.66,-4.5,-3.6,0,3.6,4.5,w*.66,w];
+  const zs=[-d,-slot-1.6,-slot,-slot+.2,0,slot-.95,slot,slot+1.6,d];
+  const a=xs.map((x,i)=>zs.map((z,k)=>{
+   const lip=!lamp&&(k<=1||k>=7),channel=powered&&Math.abs(x)<=3.601&&k<=5; 
+   if(lamp){
+    const rect=s.i===3||s.i===5;
+    const fac=rect?(Math.abs(x)>.98*w?.89:1):Math.sqrt(1-.93*(x/w)**2);
+    z=fac*furnitureProfile(v,u)*[ -d,-.86*d,-.58*d,-.21*d,0,.14*d,.25*d,.7*d,d ][k]
+   }
+   // Rise only where the actual lower contour rises, with clearance.
+   const rise=s.i===11||s.i===13||s.i===12?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,s.gap+s.bezel)[1]+g.H/2):0;
+   const top=channel?-6.5:rise+(lip?5:0);
+   const arch=(lamp?s.pedestal===3:s.stand===2)?Math.max(0,1-(x/(.76*w))**2)*.57*(lift-7):0;
+   const y=mix(-lift+arch,-8,Math.min(1,t/.8))+(top+8)*Math.max(0,(t-.8)/.2);
+   return [x,y,z]
+  }));
+  for(let i=0;i<m;i++)for(let k=0;k<m;k++){
+   const p=[a[i][k],a[i+1][k],a[i+1][k+1],a[i][k+1]];
+   if(!j)obj.quad(...p);
+   if(j===n)obj.quad(...p.reverse())
+  }
+  if(j)for(let i=0;i<m;i++){
+   obj.quad(prev[i][0],a[i][0],a[i+1][0],prev[i+1][0]);
+   obj.quad(prev[i+1][m],a[i+1][m],a[i][m],prev[i][m]);
+   obj.quad(prev[0][i+1],a[0][i+1],a[0][i],prev[0][i]);
+   obj.quad(prev[m][i],a[m][i],a[m][i+1],prev[m][i+1])
+  }
+  prev=a
+ }
+ return obj.tris
+}
+// Independent carrier for dry fits. Holes in its upper skin are shared
+// with each tab base so the printed plate is one continuous solid.
+function clipPlate(s){
+ const q=routeFor(s);
+ if(!panel(s)||s.power!==0||fitIssue(s)||!q.clips.length)throw Error('Check the light fit first.');
+ const obj=piece(),N=180,R=q.outer+s.tape/2+3.1;
+ const ring=Array.from({length:N},(_,i)=>[R*Math.cos(TAU*i/N),R*Math.sin(TAU*i/N),2]);
+ const at=ring.slice(),holes=[],centre=[0,0,0];
+ function sides(a,b){for(let i=0;i<a.length;i++){const j=(i+1)%a.length;obj.quad(a[i],a[j],b[j],b[i])}}
+ const lower=ring.map(([x,y])=>[x,y,0]);
+ sides(lower,ring);
+ for(let i=0;i<N;i++)obj.face(centre,lower[(i+1)%N],lower[i]);
+ for(const [x,y,a] of q.clips)for(const angle of [a,a+Math.PI]){
+   let prev;
+   const c=Math.cos(angle),sn=Math.sin(angle);
+   for(const [u,v,h] of globalThis.Wind.tab(s.tape,s.tapeH)){
+     // Slight taper prevents co-linear edges across the two facing tabs.
+     const loop=[[u,-1.6],[v,-1.5],[v,1.5],[u,1.6]].map(([r,t])=>[x+c*r-sn*t,y-q.cy+sn*r+c*t,2+h]);
+     if(prev)sides(prev,loop);
+     else{holes.push(at.length);at.push(...loop)}
+     prev=loop
+   }
+   obj.quad(...prev)
+ }
+ const idx=globalThis.Earcut.triangulate(at.flatMap(([x,y])=>[x,y]),holes);
+ if(idx.length!==3*(at.length+holes.length*2-2))throw Error('Adjust the strip dimensions and check the clip plate.');
+ for(let i=0;i<idx.length;i+=3)obj.face(at[idx[i]],at[idx[i+1]],at[idx[i+2]]);
+ return binaryPart(obj.tris,p=>p)
+}
+function framePartSTL(s,kind){
+ if(!(isArt(s)&&s.frame||kind==='stand'&&deskLamp(s))||fitIssue(s))throw Error('Check the frame and light first.');
+ if(kind==='frame'&&measured(s))throw Error('The measured frame is for reference only.');
+ if(kind==='stand'&&!s.stand&&!deskLamp(s))throw Error('Choose a stand.');
+ const foot=kind==='stand',f=foot?standMesh(s):frameMesh(s),g=deskLamp(s)?lampBase(s):artSize(s);
+ return binaryPart(f,([x,y,z])=>foot?[x,-z,y+g.foot]:[x,y,z+g.depth])
+}
+function binaryPart(f,place){
+ const buf=new ArrayBuffer(84+50*f.length),dv=new DataView(buf);dv.setUint32(80,f.length,true);
+ let pos=84;
+ const vec=p=>{for(const x of p){dv.setFloat32(pos,x,true);pos+=4}};
+
+ for(const tri of f){
+  const [a,b,c]=tri.slice(0,3).map(place);
+  const [x,y,z]=b.map((v,j)=>v-a[j]),[u,v,w]=c.map((v,j)=>v-a[j]);
+  const normal=[y*w-z*v,z*u-x*w,x*v-y*u],len=Math.hypot(...normal);
+  if(!(len>1e-10))throw Error('Please review the profile.');
+  vec(normal.map(q=>q/len));vec(a);vec(b);vec(c);pos+=2
+ }
+ return buf
+}
+
+
+// Build one continuous shell. The four edges of the square void are
+// stitched to a circular lip, a 4 mm wall and a solid floor below the LED.
+function teaMesh(s){
+ const obj=piece(),g=artSize(s),p=g.tea,{A,r,center,rows,slot,lip}=p,N=32,C=N*p.count,M=C+2;
+ const band=d=>Math.abs(d)>slot&&Math.abs(d)<lip?7:0;
+ const line=({x,d,stage},y)=>{
+  const a=stage>=3&&stage<=5?A+p.extra:x*.72;
+  return [[-x,y,d],...Array.from({length:C+1},(_,i)=>[-a+2*a*i/C,y,d]),[x,y,d]]
+ };
+ const inner=[],low=rows.map(row=>line(row,-s.teaBase));
+ const level=(a,b,flip=false,hole=false)=>{
+  for(let i=0;i<M;i++){
+   if(hole&&i>0&&i<M-1)continue;
+   if(flip)obj.quad(a[i],b[i],b[i+1],a[i+1]);else obj.quad(a[i],a[i+1],b[i+1],b[i])
+  }
+ };
+ const side=(a,b,c,d,flip)=>{
+  if(flip)obj.quad(a,d,c,b);else obj.quad(a,b,c,d)
+ };
+ let prev=null,prevY;
+ for(let j=0;j<rows.length-1;j++){
+  const row=rows[j],next=rows[j+1],y=band((row.d+next.d)/2);
+  const a=line(row,y),b=line(next,y);
+  if(!j)level(low[0],a);
+  if(prev&&prevY!==y)level(prev,a);
+  const hole=row.stage>=3&&next.stage<=5;
+  level(a,b,false,hole);level(low[j],low[j+1],true);
+  if(hole){if(row.stage===3)inner.push(a);inner.push(b)}
+  // Split side walls at seat level to preserve shared edges at lip steps.
+  const am=line(row,0),bm=line(next,0);
+  for(const i of [0,M]){
+   side(low[j][i],low[j+1][i],bm[i],am[i],i===0);
+   if(y>0)side(am[i],bm[i],b[i],a[i],i===0)
+  }
+  prev=b;prevY=y
+ }
+ level(prev,low[low.length-1]);
+ for(let cup=0;cup<p.count;cup++){
+  const boundary=[],off=cup*N,cx=p.centres[cup];
+  for(let i=0;i<N;i++)boundary.push(inner[0][off+i+1]);
+  for(let j=0;j<N;j++)boundary.push(inner[j][off+N+1]);
+  for(let i=N;i>0;i--)boundary.push(inner[N][off+i+1]);
+  for(let j=N;j>0;j--)boundary.push(inner[j][off+1]);
+  const rim=boundary.map(([x,_,z])=>{
+   const q=r/Math.hypot(x-cx,z-center);return [cx+(x-cx)*q,0,center+(z-center)*q]
+  });
+  const well=rim.map(([x,_,z])=>[x,-4,z]);
+  for(let j=0;j<rim.length;j++){
+   const k=(j+1)%rim.length;
+   obj.quad(boundary[j],boundary[k],rim[k],rim[j]);
+   obj.quad(rim[j],rim[k],well[k],well[j]);
+   obj.face(well[j],well[k],[cx,-4,center])
+  }
+ }
+ return obj.tris
+}

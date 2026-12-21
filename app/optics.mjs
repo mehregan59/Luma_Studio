@@ -1,17 +1,17 @@
 // Display approximation in linear light. The inputs are material thicknesses, not a photograph.
-// Integrate finite LED strip segments through an opal diffuser on a small irradiance grid.
+// Small diffuse-light grid sampled from the installed strip centreline.
 export function irradiance(p,d){
- const n=88,stride=n+1,map=new Float32Array(stride*stride);
- const gap=p.gap+1+p.tape*.31,den=gap*gap;
+ const n=48,stride=n+1,map=new Float32Array(stride*stride);
+ const gap=p.gap+1+(d.tube?p.tape*.44:p.kit?0:Math.max(0,8-d.thick)),den=gap*gap;
  let peak=0;
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
   const y=(j/n-.5)*d.h,x=(i/n-.5)*d.w;
-  let sum=0;
-  for(let strip of d.segments){
-   let dx=strip.x-x;
-   if(d.tube)dx=2*d.rt*Math.sin((Math.PI*2*i/n-strip.a*Math.PI/180)*.5);
-   const q=den+dx*dx,t=strip.len*.5-y,b=-strip.len*.5-y;
-   sum+=gap/q*(t/Math.sqrt(t*t+q)-b/Math.sqrt(b*b+q))
+  let sum=p.kit?1/(1+(d.tube?(y+d.h/2)**2:x*x+y*y)/1600):0;
+  for(let k=1;k<d.route.points.length;k++){
+   let [a,b,z,t]=d.route.points[k],prev=d.route.points[k-1];
+   const ds=Math.hypot(a-prev[0],b-prev[1],z-prev[2]);
+   const dx=d.tube?2*d.rt*Math.sin((Math.PI*2*i/n-1.5*Math.PI-t)*.5):a-x,dy=d.tube?9+p.tape*.5+z-j/n*d.h:b-y;
+   const q=den+dx*dx+dy*dy;sum+=ds/(q*Math.sqrt(q))
   }
   peak=Math.max(peak,sum);map[i+stride*j]=sum
  }

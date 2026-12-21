@@ -16,7 +16,7 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto}})=>{
   }
   if(kind==='save'){
    stage('Serializing settings and photo',28);
-   const payload=JSON.stringify({luma:1,version:9,settings:p,photo,checks,...(waitingForPhoto?{purpose:'quote'}:{})});
+   const payload=JSON.stringify({luma:1,version:12,settings:p,photo,checks,...(waitingForPhoto?{purpose:'quote'}:{})});
    stage('Preparing design file',83);
    postMessage({file:new Blob([payload],{type:'application/json'}),name:families[p.shape]+'_Design.json'});return
   }

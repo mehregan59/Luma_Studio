@@ -1,3 +1,4 @@
+import {software} from './software.mjs';
 import {transmission} from './optics.mjs';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -8,15 +9,18 @@ import {upright} from './scaffold.mjs';
 import {makeRelief} from './relief.mjs';
 const $=s=>document.getElementById(s);
 const vec=(...a)=>new T.Vector3(...a);
-const vectors=[[.49,.18,1],[0,0,1],[-.44,.2,-1],[-.49,.37,1],[.22,.21,1],[1,.12,.09],[-1,.32,.54],[.44,.19,1]];
+const vectors=[[.49,.18,1],[0,0,1],[-.44,.2,-1],[-.49,.37,1],[.22,.21,1],[.26,-.97,-.32],[-1,.32,.54],[.44,.19,1]];
 export function viewer(){
- const stage=$('scene'),canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
+ const stage=$('scene'),canvas=$('canvas');
+ const options={alpha:true,antialias:true,preserveDrawingBuffer:true};
+ const context=canvas.getContext('webgl2',options);
+ const renderer=context?new T.WebGLRenderer({canvas,context,...options}):software(canvas);
  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,9000),root=new T.Group();
  const control=new OrbitControls(cam,canvas);control.enablePan=false;control.minZoom=.42;control.maxZoom=9;control.zoomSpeed=.8;
  scene.add(root);
- const env=new T.PMREMGenerator(renderer),room=new RoomEnvironment();
- scene.environment=env.fromScene(room,.03).texture;scene.environmentIntensity=.46;room.dispose();env.dispose();
+ if(context){const env=new T.PMREMGenerator(renderer),room=new RoomEnvironment();
+ scene.environment=env.fromScene(room,.03).texture;scene.environmentIntensity=.46;room.dispose();env.dispose()}
  scene.add(new T.HemisphereLight(0xfffcf5,0xd1e0e0,.91));
  for(let [dir,val,col] of [[[-2,3.8,2],1.45,0xfff8ea],[[2.6,.6,1],.43,0xeaf0ff],[[.4,1,-3],1.29,0xfff6e8]]){
   let l=new T.DirectionalLight(col,val);l.position.set(...dir);scene.add(l)}
@@ -58,10 +62,12 @@ export function viewer(){
    const a=transmission(r,p,d,new T.Color(p.colour?'#fffdf9':c[3]),on);
    g.setAttribute('color',new T.BufferAttribute(a,3));
    mat=new T.MeshStandardMaterial({vertexColors:true,color:on?0x313131:0xffffff,roughness:.84,metalness:0,envMapIntensity:on?.1:.22});
+   mat.userData.flux=on?.15+.085*p.dimmer:0;
+   mat.customProgramCacheKey=()=>String(mat.userData.flux);
    if(on)mat.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
     float cosine = clamp(dot(normal,normalize(vViewPosition)),0.0,1.0);
-    totalEmissiveRadiance += vColor.rgb * (0.54 + 0.46 * cosine);`);
+    totalEmissiveRadiance += vColor.rgb * (0.54 + 0.46 * cosine) * ${(.15+.085*(p.dimmer||10)).toFixed(3)};`);
    };
   }else{
    const surf=p.style>=3&&r.idx===0&&!p.monoView;
@@ -85,7 +91,7 @@ export function viewer(){
   clear();
   root.rotation.x=(d.tube||view===8&&!upright(p))?-Math.PI/2:0;
   scene.environmentIntensity=(view===7&&!lit||view===8)?.19:.46;
-  let zones=[null,null,null,['rear'],['light'],null,null,['picture'],['picture'],['foot']][view];
+  let zones=[null,null,null,['rear','foot','light'],d.tube?['light']:['rear'],null,null,['picture'],['picture'],['foot']][view];
   for(let q of data.parts){
    if(zones&&!zones.includes(q.zone))continue;
    for(let r of q.pieces)append(r,q.zone,q.name)
@@ -95,18 +101,17 @@ export function viewer(){
   for(let r of data.refs){
    const led=r.name==='LED tape';
    if(r.name.startsWith('Cable ')){
-    if(view===(r.name==='Cable front'?4:3))append(r,'guide',r.name,{color:r.c,emissive:r.c,emissiveIntensity:.31});
+    if([0,2,3,4,5,9].includes(view))append(r,'guide',r.name,{color:r.c,emissive:r.c,emissiveIntensity:.31});
     continue
    }
-   if(view===6||view===3&&!led||view===4&&led){
-    if(r.name==='Board envelope'||r.name==='Plug clearance'&&view!==3)continue;
-    append(r,led?'strip':'kit',r.name,{color:r.c,...(r.name==='Plug clearance'?{transparent:true,opacity:.26,depthWrite:false}:{}),...(led&&lit?{emissive:0xffae46,emissiveIntensity:.54}:{})})
+   if(view===6||view===3||view===4&&led){
+    append(r,led?'strip':'kit',r.name,{color:r.c,...(led&&lit?{emissive:0xffae46,emissiveIntensity:.054*p.dimmer}:{})})
    }
   }
   if(view===6)for(let o of root.children){
    let z=o.userData.zone;
    if(!d.tube){
-    o.position.z={foot:0,rear:-72,kit:-72,light:-15,strip:-15,diffuser:34,picture:81,rim:129}[z];
+    o.position.z={foot:0,rear:-72,kit:-72,light:-15,strip:-72,diffuser:34,picture:81,rim:129}[z];
     if(z==='foot')o.position.y=-38
    }else{
     o.position.z={foot:-67,rear:-30,kit:-30,light:10,strip:10,picture:10,diffuser:10,rim:63}[z];
@@ -131,8 +136,7 @@ export function viewer(){
  }
  function home(){
   if(!curr)return;cam.zoom=1;
-  let dir=view===9?(d.tube?[.48,.29,1]:[.42,.39,1]):view===8?(upright(p)?[1,.58,.9]:[.6,1,.84]):d.tube?[[.44,.39,1],[0,.02,1],[.34,-.6,-1],[-.28,1,.37],[.29,.43,1],[1,.06,.19],[.26,.62,1],[.4,.22,1]][view]:vectors[view];
-  if(p.mount!==2&&[0,2,3,5].includes(view))dir=[-dir[0],dir[1],dir[2]];
+  let dir=view===9?(d.tube?[.48,.29,1]:[.42,.39,1]):view===8?(upright(p)?[1,.58,.9]:[.6,1,.84]):d.tube?[[.44,.39,1],[0,.02,1],[.34,-.6,-1],[-.28,1,.37],[.29,.43,1],[.45,-.75,-1],[.26,.62,1],[.4,.22,1]][view]:vectors[view];
   control.target.copy(curr.center);cam.position.copy(curr.center).addScaledVector(vec(...dir).normalize(),1200);
   control.update();fit()
  }

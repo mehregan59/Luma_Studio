@@ -3,7 +3,7 @@
   "contactEmail": "kontakt@revo3dprint.com",
   "shopUrl": "",
   "leadTime": "",
-  "electronicsAtCost": 20.00,
+  "stripAtCost": null,
   "tiers": [
     { "upToMm": 120, "printAndAssembly": 19.90, "colourExtra": 5.00 },
     { "upToMm": 150, "printAndAssembly": 24.90, "colourExtra": 5.00 },

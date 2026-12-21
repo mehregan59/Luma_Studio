@@ -1,86 +1,47 @@
-# Luma Studio 9
+# Luma Studio 12 · Clip-mounted lighting
 
-Design a rechargeable lithophane lamp, make a relief from a photo and export the parts for printing. The designer runs locally from one HTML file. The editor includes its 3D engine, controller reference, firmware and build instructions.
+[Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. The main page opens the lamp gallery. Switch to **Photo art**, **Create shade**, or **Simple DIY** from there. Switching between builders preserves both sessions until you close or reload the page.
 
-![Halo lamp with illuminated mountain relief, pinstripe bezel and removable stand](assets/app.png)
+## What can I print?
 
-## Make it yourself or request a quote
+| Workspace | Output and limitations |
+| --- | --- |
+| Simple DIY | Halo rectangle, Orbit circle and Luna cylinder. Download frame, stand, diffuser and image parts as STL or 3MF, plus fit tests and a build guide. Inspect sliced layers, support and bed size before printing. |
+| Lamps | Seven illustrated concepts. Use **Create shade** or edit a suitable preset to make a custom monochrome shell for a fit test. Desk lamps offer four grooved base test files under Lighting. The light mount and shade attachment remain concepts. |
+| Photo art | Seven insert shapes with matching rims and six editable stand presets. Design a frame or fit a rectangular frame you already own. Frame and stand test STLs are separate. Clip plates are separate fit tests. Final mounting and insert retention still need development. |
+| Flameless LED stands | Four editable designs. Check the diameter, height and count in the stand editor and watch for lighting warnings. Never use an open flame. |
 
-Use **Free DIY files** to print your own lamp. The optional **Made to order** estimate updates as you design. It combines printing and assembly in one line and shows electronics at purchase cost. Shipping is extra.
+## Wired light
 
-For a custom lamp, use **Export JSON** in the estimate and manually attach that file plus the **original photo** to your email draft. The quote JSON holds settings only. Regular **Save** files can contain the full photo. See [quote instructions and pricing](docs/QUOTES.md) and [public settings](docs/settings.json).
+For Halo, Orbit and flat gallery layouts, choose a **side-bending 5 V USB strip** that curves in the plane of the backplate while facing the photo. The [XSTRON N5V-02](https://www.xstron.com/5v-flexible-neon-strip-dimmber-neon-led-strip/) is a size and dimming reference for a 6 × 12 mm light with 25 mm cut marks. The [KISUFU strip search](https://www.amazon.de/s?k=KISUFU+USB+Neon+LED+Strip+5V+2835+120+6X12MM+weiss) and [USB dimmer search](https://www.amazon.de/s?k=sourcing+map+USB+LED+Dimmer+5V+3A+Drehschalter) are buying leads. Compatibility is unverified. Confirm the bending direction, minimum radius, dimensions, adhesive, dimming and cut permissions for the exact variant. Use one compatible controller, with a supply and dimmer rated for the entire selected length. Keep them outside. The preview slider only simulates the light.
 
-## Start with the fit tests
+1. Print [Luma_Cable_and_Groove_Test.stl](Luma_Cable_and_Groove_Test.stl) at 100% in your intended material. Place your unplugged cord in the open 7.2 × 6.5 mm notch. Check that the closed edge will clear it without crushing the insulation. Allow slack and provide suitable strain relief.
+2. Choose **Light** in Simple DIY. Print [Luma_Strip_Clip_Test.stl](Luma_Strip_Clip_Test.stl) for the default 6 × 12 mm section. For different dimensions, set the strip width and mounted height and download **Print → Fit test**. Test a short piece with its adhesive. Check that the clips seat gently along the edges and leave the light face clear. Do not force them.
+3. Choose **Inside** to see how the light sits. For a strip, enter the available length, width, thickness, bend limit and distance between approved cut marks. The example 20 mm bend limit is an assumption. Check the strip instructions before printing. The plan rounds down to a whole number of intervals within the available length and the space in the model. Leave the factory USB lead attached. Trim only the unused tail with power disconnected.
+4. On Halo and Orbit, dry-fit the loose centre tip and work outwards so the USB lead finishes at the lower edge. Use a clean, flat, light-coloured surface for the adhesive. The small clip pairs around the path help retain the edges. Check for dim spots. Luna uses conventional flexible wrap tape around its tower. Feed the free end up through the base slot and wind from the USB end at the foot upwards. Avoid overlapping turns or trapping excess tape.
+5. The alternative [fixed disc](https://www.amazon.de/dp/B0FKBWM7K1) uses a nominal Ø60 × 8 mm envelope with 0.35 mm radial clearance in Simple DIY. Verify the actual light including adhesive, connector position and lead bend before committing to a print.
+6. Close the 8.5 mm cable cover with five M3 × 10 mm round-head screws and matching inserts. Confirm head fit and actual engagement. Route the USB cable down through the centred notch and back through the open stand channel. The blue-green path represents a 3 mm lead. Check a physical sample for strain relief and slack before using the lamp.
+7. With the default 7.5 mm gap setting and 3.2 mm picture edge, Halo and Orbit are 29.48 mm deep for a 12 mm high strip and 25.48 mm for the puck or a strip up to 8 mm high. The shallowest tray preserves the latch and cable space. Regenerate mating parts together after changing dimensions.
 
-1. Download **Luma_Studio.html**, save it to disk and open it in a current desktop browser. Chrome or Chromium with hardware acceleration is a good starting point. The 3D view uses WebGL. Use **Open** to restore a Luma design.
-2. Choose **Lamp** for shape, picture size, LED tape and stand. Set the cut interval to the distance between marks on your strip. The editor calculates complete runs. Set the board mount before exporting the stand.
-3. Choose **Photo** to crop an image and select monochrome or colour. Compare **Relief** with the lamp on and off. **Lamp** returns to the assembled view. **Finish** selects plain, pinstripe, Tide or physical wood, metal and stone textures.
-4. Open **Board** to inspect the two copper layers, check the selected components, enter power data and choose PCB mounting. Read [Builder responsibility and safety](hardware/SAFETY.md) before starting.
-5. Under **Print**, export the four fit samples. Test the board with its actual USB-C module and cable, the insert, snap, wire clips and LED tape before committing to a whole print. Print at 100% scale. A [default test set](examples/Fit%20test/) is provided.
-6. Use **Build** for the step-by-step checklist, parts CSV and illustrated guide. Save the design to keep the photo, settings and checklist. Generate a fresh guide after changing the design.
+The gallery offers a separate printable circular plate with integral clips for flat strip layouts. It is an unpowered fit test. Its positioning matches the **Inside** diagram. Final frame attachment, retention and thermal performance need physical prototyping. Older board and firmware files in the repository apply only to earlier releases.
 
-The [example guide](Luma_Build_Guide.html) and [parts list](examples/Monochrome/Parts.csv) apply to the default 108 × 144 mm Halo, Simple stand, 70 × 50 mm screw-mounted board and one battery. The resulting housing measures 134 × 170 × 42.88 mm. The example uses eight 100 mm LED runs. Confirm the assumed 8 mm width, 1.5 mm installed height and 25 mm cut interval on your tape.
+The gallery also offers the fixed USB puck where it fits, E14 and E27 suspension concepts, daylight and flameless LED tea lights. Keep concept prints unpowered for fit tests. Suspended installations require independent support and professional verification of the mount, clearances and temperature.
 
-## Colour checks
+## Projects and estimates
 
-Keep **Classic** for the original profile. Under **Photo → Full colour**, the **Colour test strip** repeats one area of your photo at print scale using Classic, Balanced and Rich. The [colour guide](docs/COLOUR.md) explains how to check the sliced layers and lighting before making changes. There is also a [printable colour chart](Luma_Colour_Test.3mf).
+Simple DIY opens its own older project JSON and uses the current cable cover. Recheck all fit settings and regenerate any matching parts. Regular Simple DIY saves may include the photo. The quote export contains only settings. Gallery saves also exclude the photo. Reopen files in the same workspace that created them.
 
-## Choose a print
+The optional quote workflow provides a draft for the customer to send with a settings JSON and the original photo. Nothing is sent automatically. [Settings](docs/settings.json) and [quote details](docs/QUOTES.md) control availability and prices. See [colour notes](docs/COLOUR.md) for slicer checks.
 
-| Picture | Shape | Starting sample spacing with a 0.2 mm nozzle | Print orientation |
-| --- | --- | --- | --- |
-| Monochrome | Halo rectangle, Orbit circle | 0.12 mm | Upright with removable supports, or flat |
-| Monochrome | Luna cylinder | 0.12 mm | Upright sleeve |
-| Cyan, magenta, yellow and white | Halo or Orbit | 0.10 mm | Flat with the colour bodies kept together |
+## Rebuild
 
-For a 0.4 mm nozzle, start at 0.20 mm spacing. Sample spacing, layer height and nozzle diameter describe different things. The finest setting is 0.06 mm. Halving sample spacing roughly quadruples the grid size. Compact simplifies the mesh, preserving the selected grid for image sampling. Original and optional colour grouping remain available. Grouping trades small colour details for smaller files. See the [measured sizes and checks](docs/VALIDATION.md).
-
-The 80–350 mm setting controls the picture dimensions. Small designs retain a minimum housing size for the electronics. Large designs can exceed your build plate. Check each part and the purge tower in your slicer. Rescaling a complete assembly also changes its connector, screw and clip fit.
-
-**3MF** includes layout and filament assignments for Bambu Studio. Review the selected printer, plate, layer ranges, nozzle and materials. The colour picture uses its own four-spool project. Slice and inspect the toolpaths by filament before printing. The local colour process approximates transmission through printed layers. Results depend on filament, extrusion and light. **STL** contains single-material geometry. A colour picture loses its pigment assignments in STL.
-
-## Controller and assembly
-
-![Interactive component-side PCB map with the USB-C charger nets highlighted](assets/pcb.png)
-
-- [Controller build and pin guide](hardware/BUILD.md) · [Safety](hardware/SAFETY.md) · [KiCad project](hardware/kicad/) · [Schematic PDF](hardware/review/Schematic.pdf) · [Original Digispark firmware](firmware/README.md)
-- [Design-rule report](hardware/review/drc.rpt) · [Electrical-rule report](hardware/review/erc.rpt) · [Plots for review](hardware/review/plots/)
-- **Board → Components** also offers the controller kit ZIP and the original sketch for offline use.
-
-The builder reports a working prototype. The KiCad files and firmware are preserved as supplied. Before ordering boards, review the open warnings, check C2 against the physical board and verify the battery plug. The list specifies C2 at the 5 V output while the layout connects it across BT1. The battery listing specifies a 1.25 mm connector and the footprint is PH 2.00 mm. The firmware's dimming increment can wrap near maximum. See the bench guide.
-
-The reference electronics use **one compatible protected 1S pack**. The design can reserve up to four physical bays. The calculator always uses one pack. The builder assumes responsibility for the PCB, battery, charging, insulation, power limits, testing and operation. Never connect loose packs together using this guide. Enter measurements for the actual strip and continuous ratings for your hardware. An estimated runtime and a successful geometry check cannot certify electrical safety.
-
-![Inside the tray with board, touch sensor and cell placement](assets/inside.png)
-
-### Mechanical compatibility
-
-The default tray has four M2 posts aligned to the asymmetric holes in the 70 × 50 mm KiCad board. It adds 3 mm to the tray and raises the USB opening. Viewed from the open tray, the 50 mm KiCad board has its USB and touch wall on the left. The legacy 51 mm tray keeps it on the right. Two clip variants support 50 and 51 mm board widths. Older projects without a mount field open with the 51 mm clip tray. Check the connector position with the coupon. Re-export a matching stand after changing the mount, size or housing depth. Use five M3 screws for the serviceable rear and the snap rim or cap to retain the diffuser and picture.
-
-### Reference parts supplied by the builder
-
-[PAUTIX USB COB strip](https://www.amazon.de/dp/B08S3TM81M) and [protected 1S battery listing](https://www.amazon.de/dp/B08V11Z88Q). These identify the original purchases. Check the specifications of the actual items before use.
-
-## Develop locally
-
-Use Node.js 22.16+ or 24, npm, Python 3 and Bash. On Windows use WSL or a Bash environment with `python3`. Opening the finished designer requires none of these build tools.
+The supplied HTML is ready to use. To change it, install Node.js 24 and Python 3, then run these commands from the repository root.
 
 ```sh
-cd app
-npm ci
-npm run build
-npm run test:quick
-cd ..
+npm ci --prefix app
+bash scripts/refresh.sh
+npm test --prefix app
+npm run test:all --prefix app
 ```
 
-The build reads the supplied KiCad layout, regenerates the PCB map, packages the controller files and embeds the worker, WebAssembly and dependency notices. The result is `app/Luma_Studio.html`. Use `bash scripts/refresh.sh` from the repository root to rebuild and update both the standalone copy and the Pages entry. See [source notes](app/README.txt) and [validation](docs/VALIDATION.md) for additional tests. Keep the matching controller revision with the mechanical mounting coordinates.
-
-### Share on GitHub
-
-Extract the repository archive so this README, `.github`, `docs` and `app` are at the repository root. Read [Publishing and privacy](PUBLISHING.md) before making it public. The included check workflow builds and tests the project. Publication is manual. The static site entry is `docs/index.html`.
-
-Photos are processed locally. Saved designs may contain the original image. Keep personal design files and exports out of a public repository. The controller and firmware are embedded in the HTML, so anyone with the page can download them.
-
-### Licensing
-
-No distribution licence has been selected for the original project. Confirm rights and choose terms for the software, hardware, artwork and firmware before public distribution. [Third-party notices](THIRD_PARTY_NOTICES.txt) accompany bundled dependencies.
+Edit the Simple DIY source in `app/` and the gallery source in `gallery/`. The build regenerates the embedded designer, both complete HTML copies, the sample guide and the cable test. See [checks](docs/VALIDATION.md), [hosting](PUBLISHING.md) and [third-party notices](THIRD_PARTY_NOTICES.txt).

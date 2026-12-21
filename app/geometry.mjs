@@ -1,10 +1,8 @@
-import board from "./board.json" with {type:"json"};
 import {finish} from './texture.mjs';
-import {layout,stations,rad,polar,pi,rnd,styles,feet,plinths} from './spec.mjs';
+import {layout,rad,polar,pi,rnd,styles,feet,plinths} from './spec.mjs';
 export function construct(mod,p){
  const M=mod.Manifold;
- const {lift,pcbWidth,A,B,w,h,R,round,tube,circle,by,xl,xr,X,ty,usb,posts,dz,D,C,F,zi,zt,ri,rd,rt,n,segments,batteries,capA,spine:aisle,leads,fitLen}=layout(p);
- if(p.quantity>batteries.length)throw Error('Select fewer battery bays or enlarge the housing.');
+ const {tape,thick,lift,A,B,w,h,R,round,tube,circle,posts,dz,D,C,F,zi,zt,ri,rd,rt,route,capA}=layout(p);
  const move=(m,x,y,z)=>m.translate([x,y,z]),turn=(m,a)=>m.rotate([0,0,a]);
  const U=(...a)=>M.union(a.flat()),cut=(a,...b)=>M.difference([a,...b.flat()]),I=(a,b)=>a.intersect(b);
  const box=(x,y,z,a,b,c)=>move(M.cube([a,b,c],true),x,y,z);
@@ -27,150 +25,26 @@ export function construct(mod,p){
  const addRef=(name,b,c,check=true)=>{refs.push({name,b,c,check})};
  const put=(name,m,zone,idx=0,paint=[],orient='z')=>{terms.push({name,m,zone,idx,paint,orient})};
  const count=p.style===1?p.pin:p.style===2?p.tide:1;
- // A 4 x 2.05 mm channel carries a pair of insulated leads. Side lips
- // taper inward so the retaining nose is printable from the floor.
- const wireShapes=new Map();
- function channel(len=3.6,outer=3){
-  let key=len+':'+outer;if(wireShapes.has(key))return wireShapes.get(key);
-  const wall=xz([[2,-.14],[outer,-.14],[outer,4.13],[1.3,4.13],[.58,3.55],[.58,3.44],[2,2.05]],len);
-  let u=U(wall,wall.mirror([1,0,0]));wireShapes.set(key,u);return u
- }
- // These short coloured samples show the threading direction, not a harness.
- const guides={front:[],rear:[]};
- function direction(part,transform,len){
-  if(!p.lite||p.calibration)return;
-  for(let sign of S){
-   const lead=move(disk(.8,-len/2,len/2,0,0,12).rotate([90,0,0]),sign*.96,0,1.02);
-   guides[part].push([sign,transform(lead)])
-  }
- }
- // Short overhanging edge keepers share a flat printed landing. The
- // low end stops leave the centre open for wires and solder joints.
- const stripParts=new Map();
- function keepers(run){
-  let key=run.len,old=stripParts.get(key);
-  if(old)return old;
-  const half=p.tape/2,inset=half+cf,outer=inset+1.06,lip=half-.65,base=p.ledH+.25;
-  const right=xz([[inset,-.16],[outer,-.16],[outer,base+1.04],[lip+.25,base+1.04],[lip,base+.79],[lip,base],[inset,base]],4.2);
-  const pair=U(right,right.mirror([1,0,0]));
-  const stops=[];
-  for(const end of S)for(const edge of S)stops.push(box(edge*(half-.89),end*(.5*run.len+.45+.64),.33,1.8,1.28,.94));
-  const ends=S.map(sign=>move(turn(channel(),90),0,sign*(run.len*.5+5),0));
-  const result=U(...run.clips.map(y=>move(pair,0,y,0)),stops,ends);
-  stripParts.set(key,result);return result
- }
- // Rear shell, with serviceable electronics and one continuous floor.
- const trim=(o,z0,z1)=>round?cut(outline(o,z0,z1),slab(X+o,A+10,-B-4,B+4,z0-1,z1+1)):outline(o,z0,z1);
- let rear=cut(trim(0,0,21+lift),trim(-2,2,23+lift)),join=[],tools=[];
- let tracker=[];
+ // Open entry accommodates an attached plug and inline dimmer outside.
+ const base=2;
+ let rear=cut(outline(0,0,21+lift),outline(-2,2,23+lift)),join=[],tools=[];
  for(let [x,y] of posts){
   join.push(disk(4.6,1.8,20.98+lift,x,y,48));
-  tools.push(disk(1.7,-.3,22+lift,x,y,40),disk(3.25,-.2,13+lift,x,y,48));
+  tools.push(disk(1.7,-.3,22+lift,x,y,40),disk(3.25,-.2,15+lift,x,y,48));
  }
- // The KiCad top edge faces the USB side. Rotate the component face in plane.
- const u=usb,uz=2+1.6+2.77+1.6+lift;
- const xy=([x,y])=>[xr-y,by-35+x],holes=board.holes.map(xy);
- let pcb=slab(xl,xr,by-35,by+35,2.01+lift,3.6+lift);
- if(p.mount!==2)pcb=cut(pcb,holes.map(([x,y])=>disk(1.05,1+lift,4+lift,x,y,28)));
- addRef('Controller',pcb,0x12665c);
- addRef('USB-C',box(xr-3.52,u,uz,7.36,7.81,3.2),0xadbab8);
- addRef('Plug clearance',xSlab(u,uz,12,6.5,2.22,xr+.18,X+15),0x87a5c3);
- addRef('Board envelope',slab(xl+1.25,xr-1.25,by-34.8,by+34.8,3.63+lift,20.01+lift),0x8bc4b1);
- if(p.lite&&!p.calibration){
-  // Illustrative component bodies. Collision checks use the conservative full board envelope above.
-  function body(x,y,w,h,t,z=0,c=0x202e36){addRef('Components',box(...xy([x,y]),3.6+lift+z+t/2,h,w,t),c,false)}
-  body(16,14,16.3,21,1.3,0,0x286698);body(16,15,7,6,2,1.3);
-  body(60,22.4,15.3,18.3,1.6,2.2,0x254556);body(60,22,8,7,3,3.8);
-  body(38.85,12,10,14,4);body(38.85,5.5,10,5.5,.9,0,0x96a6a7);
-  body(36.4,41,12,14,1.4,1.5,0x336894);body(36.4,40,7,7,3.8,3);
-  body(38.45,28.35,6.3,2.5,2.5,0,0xe5bd8c);
-  body(58.6,8.15,5,2.4,5,0,0xe3aa49);
-  for(const [x,y,w,h] of [[17.63,46,6,7],[55.88,46,8,7],[4.2,36.32,7.8,6]])body(x,y,w,h,4.5,0,0xf1eddd);
-  const [cx,cy]=xy([14.55,33.95]);
-  addRef('Components',disk(4,3.6+lift,14+lift,cx,cy,32),0x243546,false);
-  addRef('Components',disk(3.65,14+lift,14.18+lift,cx,cy,32),0xaebabb,false);
-  for(const q of board.pads)if(q.id)addRef('Pad',disk(.61,3.53+lift,4.27+lift,...xy(q.pos),12),0xedba59,false);
+ // Open at the seam so the factory plug and dimmer stay outside.
+ const cableY=tube?-A+9:-B-3.55;
+ tools.push(tube?slab(-3.6,3.6,-A-2,-A+12,-1,6.65):slab(-3.6,3.6,-B-2,-B+5,2,10));
+ const run=(y0,y1,z)=>move(disk(1.5,y0,y1,0,0,20).rotate([-90,0,0]),0,0,z);
+ const lightY=p.kit?-31.8:tube?-rt-4:-route.outer-tape/2-.4;
+ if(!route.error){
+   const wire=tube?U(run(-A-17,cableY+.2,-2.36),disk(1.5,-2.45,4.7,0,cableY),run(cableY-.1,lightY+.1,4.7),disk(1.5,4.6,zi+8,0,lightY)):
+    U(disk(1.5,-Math.max(33,.25*h),5.35,0,cableY),run(cableY-.1,lightY,5.25));
+   addRef('Cable rear',wire,0x33c6c2,true)
  }
- if(lift){
-  for(const [x,y] of holes){
-   join.push(disk(2.5,1.83,5,x,y,44));
-   tools.push(disk(.825,1.55,5.18,x,y,32));
-   if(p.lite)addRef('M2 reference',U(disk(1,2.63,6.78,x,y),disk(1.9,6.61,8.05,x,y)),0x8b9b9f,false)
-  }
- }else{
- for(let t of S){
-  const y=by+t*36.1;
-  for(let x of [xl+3.1,xr-3.95]) join.push(box(x,y,4.9,8.35,1.6,6.2));
-  join.push(box(xl-1.11,by+t*32.85,4.9,1.6,7.9,6.2));
-  // Horizontal lip over the outer edge, outside the connector.
-  join.push(box(xr-.28,by+t*29,4.49,1.68,6.6,1.05));
-  // Floor springs print on the bed. The U cuts leave a 1.38 mm beam and room for outward travel.
-  const end=by+t*4.45,mid=by+t*9.35;
-  tools.push(box(xl-2.49,mid,1.02,1.46,15.8,2.7),box(xl+.035,mid,1.02,.83,15.8,2.7),
-    box(xl-1.38,by+t*1.9,1,3.5,1.06,2.9));
-  join.push(box(xl-1.07,end,2.94,1.36,3.66,2.32));
-  join.push(move(xz([[xl-1.74,3.87],[xl+.76,3.87],[xl+.76,4.52],[xl-.61,5.91],[xl-1.74,5.91]],3.62),0,end,0));
- }
- join.push(box(xl-2.18,u,4.94,3.89,6.16,6.25));
- }
- tools.push(xSlab(u,uz,12.5,7,2.5,X-3,X+1));
- // The connector guide remains above the PCB and outside the opening for the cable.
- for(let t of S)join.push(box(X-2.56,u+t*6.96,uz,1.74,1.17,6.9));
- // Side sensor seat and relieved transition. Two end rails grow vertically from the floor.
- const tz=13.08;
- rear=cut(rear,slab(X-3.96,X-1,ty-7.52,ty+7.52,tz-5.67,22+lift));
- addRef('Touch pad',box(X-1.73,ty,tz,1.4,14.62,10.9),0x23ac86);
- for(let sign of S){
-  let y=ty+sign*6.8;
-  join.push(slab(X-4.05,X-2.67,y-1.42,y+1.42,1.8,19.5),
-    box(X-2.87,ty+sign*8.46,10.6,2.38,1.76,17.8));
- }
- join.push(slab(X-4.05,X-1.7,ty-7.75,ty+7.75,1.8,tz-5.67));
- // Power mark in the side plane, with an open arc around the upper stroke.
- const markPts=[];
- for(let i=0;i<=54;i++){const a=rad(125+290*i/54);markPts.push([3.97*Math.cos(a),3.97*Math.sin(a)])}
- for(let i=54;i>=0;i--){const a=rad(125+290*i/54);markPts.push([2.94*Math.cos(a),2.94*Math.sin(a)])}
- let icon=move(U(prism(markPts,X-.22,X+.3),slab(-.55,.55,.18,4.14,X-.22,X+.3)).rotate([0,90,0]),0,ty,tz);
- if(tube)icon=move(move(icon,0,-ty,-tz).rotate([90,0,0]),0,ty,tz);
- if(count===1)tools.push(icon);
- // Battery trays include two pass-throughs per strap and a lead exit facing the controller.
- batteries.slice(0,p.quantity).forEach(({x,y,rot},j)=>{
-  let tr=m=>loc(m,x,y,rot?(y>by?-90:90):0);
-  // Exit near the middle of the pack thickness, above the floor spring.
-  join.push(tr(box(19.3,0,3.825,1.59,7.36,4.05)));
-  const exit=m=>tr(move(turn(m,90),19.3,0,5.8));
-  join.push(exit(channel(1.59,3.75)));
-  direction('rear',exit,2.25);
-  addRef('Battery '+(j+1),tr(box(0,0,7.21,36,67,10.4)),0x9caeb7);
-  tools.push(tr(box(0,0,.33,11.7,74.9,1.1)));
-  const strap=U(box(0,0,12.85,9.8,75.44,.7),box(0,0,.455,9.8,75.44,.7),
-   S.map(t=>box(0,t*37.42,6.65,9.8,.7,12.9)));
-  addRef('Strap '+(j+1),tr(strap),0x384b56);
-  join.push(tr(box(-19.3,0,4.9,1.6,69.3,6.2)));
-  for(let t of S){
-   join.push(tr(box(0,t*34.8,4.9,40.2,1.6,6.2)),tr(box(19.3,t*19.2,4.9,1.6,31.7,6.2)));
-   tools.push(tr(box(0,t*37.42,1,12,2,3.1)))
-  }
- });
- // Optional high turns clear the PCB springs, stop and corner rails.
- for(const sign of S){
-  const u=xl-3.18,v=by+sign*26.65;
-  const at=m=>move(m,u,v,8.52);
-  join.push(box(u,v,5.16,5.72,3.3,6.72),at(channel(3.3,2.86)));
-  direction('rear',at,5)
- }
- for(const line of leads){
-  const [x,y]=line.target;
-  if(line.pack)join.push(box(x,y,5.16,6,1.96,6.72));
-  const end=m=>move(m,x,y,line.pack?8.52:2);
-  join.push(end(channel(1.96)));direction('rear',end,2.5);
-  for(const [u,v,a] of line.floor){
-   const at=m=>move(turn(m,a-90),u,v,2);
-   join.push(at(channel()));direction('rear',at,7)
-  }
- }
+ if(!tube)for(const x of [-4.6,4.6])join.push(box(x,-B+7,4.5,1.8,11,5.3));
  rear=cut(U(rear,join),tools);
- put('Rear housing',rear,'rear',0,count>1?[[1,icon]]:[]);
+ if(tube)put('USB cable cover',rear,'rear');
  const screwCuts=posts.map(([x,y])=>disk(2,20.83+lift,26.6+lift,x,y,40));
  // Snap arms and receiver windows. Local positive X points outward.
  function hook(x,y,a,T,width=7.6){
@@ -216,14 +90,20 @@ export function construct(mod,p){
   }
   return {frame,paint}
  }
+ let retainer=null;
+ if(!tube&&!p.kit){
+   const layers=globalThis.Wind.tab(tape,thick);
+   layers[0][2]=-.17;
+   const lip=xz([...layers.map(([x,,h])=>[x,base+h]),...layers.reverse().map(([,x,h])=>[x,base+h])].reverse(),3.2);
+   retainer=U(lip,turn(lip,180))
+ }
  if(!tube){
   const outer=outline(0,21+lift,C);
   // One-piece lighting well and recessed seat for the opal sheet.
-  let tray=cut(outer,plate(-.89,23+lift,C+1,2.4),plate(2.54+cf,dz,C+1,2.15),plate(cf,D,C+1,.63),screwCuts);
-  // Lower pass-through partly covered by centre space between the columns of tape.
-  tray=cut(tray,slab(-3.2,3.2,-h/2+2.01,-h/2+8.41,20.8+lift,23.5+lift));
-  const snaps=circle?[6,86,151,213,268,337].map(a=>[...polar(R+8,a),a]):
-  [[R+8,15,0],[-R-8,15,180],[0,h/2+8,90],[0,-h/2-8,270]];
+  let tray=cut(outer,plate(-.89,20.8+lift,C+1,2.4),plate(2.54+cf,dz,C+1,2.15),plate(cf,D,C+1,.63),screwCuts);
+  // The cover floor carries the light. The ring spaces the diffuser and accepts inserts.
+  const snaps=circle?[6,86,151,213,286,337].map(a=>[...polar(R+8,a),a]):
+  [[R+8,15,0],[-R-8,15,180],[0,h/2+8,90],[13,-h/2-8,270]];
   // Prevent fastener/snap overlap on variable sizes.
   const hooks=snaps.map(s=>hook(...s,C));
   tray=cut(tray,snaps.map(s=>socket(...s,C)));
@@ -235,9 +115,17 @@ export function construct(mod,p){
    tray=cut(tray,f(slab(-1.3,5.8,-3.65,3.65,dz-6.55,C+.35)));
    tabs.push(f(xz([[2.89,dz-6.8],[4.02,dz-6.8],[4.02,D+1.22],[2.98,D+1.22],[2.01,D+.59],[2.01,D+.17],[2.89,D+.17]],5.55)))
   }
-  tray=U(tray,tabs,segments.map(q=>move(keepers(q),q.x,0,23+lift)),aisle.map(y=>move(channel(),0,y,23+lift)));
-  for(const q of segments)for(const e of S)direction('front',m=>move(turn(m,90),q.x,e*(q.len*.5+5),23+lift),8);
-  for(const y of aisle)direction('front',m=>move(m,0,y,23+lift),9);
+  tray=U(tray,tabs);
+  if(p.kit){
+    const holder=cut(tubeR(30.35,32,base-.17,base+3.4),slab(-4.5,4.5,-34,-29,base-.4,base+4));
+    rear=U(rear,holder);
+    addRef('LED tape',disk(30,base+.1,base+8.1),0xffbd55)
+  }else if(route.points.length){
+    // The plate remains flat under the adhesive. Each pair only catches the edges.
+    rear=U(rear,route.clips.map(([x,y,a])=>loc(retainer,x,y,a*180/pi)));
+    addRef('LED tape',prism(globalThis.Wind.stripPoly(route.points,-tape/2,tape/2),base+.1,base+.1+thick),0xffbd55)
+  }
+  put('USB cable cover',rear,'rear');
   put('LED housing',tray,'light');
   let opal=plate(2.48,dz,dz+1,2.05);
   put('Opal diffuser',opal,'diffuser',3);
@@ -245,31 +133,48 @@ export function construct(mod,p){
   let lipRing=cut(plate(2.42,D+.06,C+.2,2.08),plate(cf,D-.15,C+.45,.62),win.map(([x,y,a])=>loc(slab(-1.3,5.9,-4.0,4.0,D-.25,C+.5),x,y,a)));
   let frame=U(cut(outline(0,C,F),plate(-lip,C-.2,F+.4,2.4)),hooks,lipRing);
   let styled=styling(frame,F);put('Snap bezel',styled.frame,'rim',0,styled.paint,'flip');
-  for(let {x,len} of segments)addRef('LED tape',box(x,0,23+lift+p.ledH/2,p.tape,len,p.ledH),0xffbd55);
  }else{
   // LUNA uses a one-piece spine and light well with open ring channels.
   // Lower shoulder: the two locking channels start above the screw inserts.
   const Df=rd-1, Q=zt+.3,loZ=zi+4;
   let lower=A>capA+.01?U(outline(0,21+lift,28.28+lift),disk(capA,28+lift,loZ,0,0,192)):outline(0,21+lift,loZ);
   lower=cut(lower,tubeR(ri-cf,R+cf,zi,loZ+.2),tubeR(Df-cf,rd+cf,zi,loZ+.2),
-   disk(rt-2.25,23.05+lift,loZ+.3,0,0,192),screwCuts);
+   ...(p.kit?[]:[disk(rt-2.25,23.05+lift,loZ+.3,0,0,192)]),screwCuts);
   // Screw zone check at radial edge. Leave an open pass from the inside into the LED annulus.
-  lower=cut(lower,slab(-3.2,3.2,-rt-7.4,-rt-1.0,20.6+lift,loZ+.2));
-  const tip=rt/Math.cos(pi/n);
-  let spine=cut(disk(tip,23.9+lift,Q-.28,0,0,n),disk(rt-2.22,23.6+lift,Q+.05,0,0,192));
+  lower=cut(lower,slab(-6.3,6.3,lightY-3.1,lightY+2.8,20.6+lift,loZ+.2));
+  const tip=rt;
+  let spine=cut(disk(tip,23.9+lift,Q-.28,0,0,192),disk(rt-2.22,23.6+lift,Q+.05,0,0,192));
   const snaps=[0,90,180,270].map(a=>[...polar(rt-3.94,a),a]);
   let top=U(disk(capA,Q,Q+3.45,0,0,192),tubeR(R+cf,capA,Q-4.1,Q+.15),tubeR(rd+cf,ri-cf,Q-3.2,Q+.2),tubeR(tip+.46,Df-cf,Q-3.55,Q+.15),snaps.map(s=>hook(...s,Q)));
   spine=cut(spine,snaps.map(s=>socket(...s,Q)));
   // Windows stop short of the end. The tower is joined at its foot to the lower shelf.
-  const zmid=(loZ+zt-10)/2;
-  const guards=segments.length?keepers(segments[0]).rotate([90,0,90]):null;
-  lower=U(lower,spine,segments.map(q=>turn(move(guards,rt,0,zmid),q.a)));
-  for(const q of segments)for(const e of S)direction('front',m=>turn(move(turn(m,90).rotate([90,0,90]),rt,0,zmid+e*(q.len*.5+5)),q.a),8);
+  if(p.kit){
+    top=U(disk(capA,Q,Q+3.45,0,0,192),tubeR(R+cf,capA,Q-4.1,Q+.15),tubeR(rd+cf,ri-cf,Q-3.2,Q+.2));
+    const ring=cut(tubeR(30.35,32,loZ-.15,loZ+3),slab(-7,7,-34,-28,loZ-1,loZ+4));
+    lower=U(lower,ring);
+    addRef('LED tape',disk(30,loZ+.1,loZ+8.1),0xffbd55)
+  }else{
+    const rows=route.points,clips=[];
+    if(rows.length){
+     // Closed swept reference for the exact continuous ribbon.
+     const v=[],t=[];
+     for(const [x,y,z,a] of rows){
+      const k=v.length/3,h=zi+9+z;
+      for(const [r,l] of [[rt+.23,h],[rt+.23+p.ledH,h],[rt+.23+p.ledH,h+p.tape],[rt+.23,h+p.tape]])v.push(r*Math.cos(a),r*Math.sin(a),l);
+      if(k)for(let i=0;i<4;i++){const u=k-4+i,w=k-4+(i+1)%4;t.push(u,u+4,w+4,u,w+4,w)}
+     }
+     const n=v.length/3;t.push(0,1,2,0,2,3,n-1,n-2,n-3,n-1,n-3,n-4);
+     addRef('LED tape',new M(new mod.Mesh({numProp:3,vertProperties:new Float32Array(v),triVerts:new Uint32Array(t)})),0xffbd55);
+     for(let i=0;i<rows.length;i+=Math.max(1,Math.floor(rows.length/(5*route.turns)))){
+      const [x,y,z,a]=rows[i];clips.push(turn(box(rt+.6,0,zi+9+z-2,2.1,2,1.25),a*180/pi))
+     }
+    }
+    lower=U(lower,spine,clips)
+  }
   const styled=styling(top,Q+3.45);
   put('Light tower',lower,'light');
   put('Opal sleeve',tubeR(Df,rd,zi,zt),'diffuser',3);
-  put('Snap cap',styled.frame,'rim',0,styled.paint,'flip');
-  for(let {a,len} of segments)addRef('LED tape',turn(box(rt+.015+p.ledH/2,0,(loZ+zt-10)/2,p.ledH,p.tape,len),a),0xffbd55);
+  put(p.kit?'Lift-off cap':'Snap cap',styled.frame,'rim',0,styled.paint,'flip');
  }
  // Eight different load paths. The actual outline cuts the seat on all flat lamps.
  const style=p.stand;
@@ -355,7 +260,7 @@ export function construct(mod,p){
     core.push(move(sole(Math.min(2.4,.33*span),dep,bottom+4,ap,1.8),x,0,0))
    }
   }else if(style===7){
-   // Asymmetric crescent. The tall end rises opposite the USB connection.
+   // Asymmetric crescent. The tall end rises beside the cable exit.
    const side=[[.88*A,bottom+5],[.86*A,bottom+12],[.78*A,-B-2],[.54*A,-B+4]];
    if(circle){
     for(let i=0;i<60;i++){
@@ -385,11 +290,14 @@ export function construct(mod,p){
    core.push(sole(A+3,deep+4,bottom,bottom+10,9),cut(crescent,moons))
   }
 
-  let support=cut(U(core,pads),clearance);
+  // A common grooved saddle links the seat to the rear edge.
+  const span=style===1||style===4?spacing+4:12;
+  core.push(slab(-span,span,-B-9.6,-B-.65,-5,13));
+  let support=cut(U(core,pads),clearance,slab(-3.6,3.6,-B-6.5,-B+130,-110,10.75));
   const stripes=[];
   for(let k=1;k<count;k++)stripes.push([k,slab(-A-38,A+38,bottom+.1+k*1.35,bottom+1.05+k*1.35,m-deep-15,m+deep+15)]);
   if(style===1){
-   S.forEach((v,j)=>put('Blade '+(j+1),I(support,slab(v<0?-A-20:0,v<0?0:A+20,bottom-5,0,-200,200)),'foot',0,stripes,'base'))
+   S.forEach((v,j)=>put('Blade '+(j+1),I(support,slab(v<0?-A-20:.1,v<0?-.1:A+20,bottom-5,0,-200,200)),'foot',0,stripes,'base'))
   }else put(feet[style]+' stand',support,'foot',0,stripes,'base')
  }else{
   const ro=A+4,seat=U(tubeR(A-14,ro,-7,0),tubeR(A+cf,ro,-.15,3.8));
@@ -447,35 +355,23 @@ export function construct(mod,p){
     move(ring.rotate([a,0,17]),0,0,-29),move(ring.rotate([-a,0,17]),0,0,-29))
   }
 
+  base=cut(base,slab(-3.6,3.6,-A-10,-A+15,-4.95,6));
   const inlays=[];
   for(let i=1;i<count;i++)inlays.push([i,tubeR(ro-1.08,ro+.35,-6.8+i*1.34,-5.9+i*1.34)]);
-  base=cut(base,slab(X-1.6,A+17,-45,49,-.87,6));
   put(plinths[style]+' base',base,'foot',0,inlays)
  }
  if(p.calibration){
   terms.length=0;refs.length=0;
-  const coupon=I(rear,slab(xl-6.43,X+1,by-38.4,by+38.4,-1,25));
-  put('PCB and USB test',move(coupon,90-(xl+xr)/2,-by,0),'rear');
-  put('LED keeper test',move(U(box(0,0,1,p.tape+6,fitLen+20,2),move(keepers({len:fitLen,clips:stations(fitLen)}),0,0,2)),24,0,0),'light');
+  put('USB lead test',cut(U(slab(42,72,-6,6,0,2),slab(42,72,-1,1,1.8,10)),slab(53.4,60.6,-7,7,3.5,11)),'rear');
+  put('Stand groove test',cut(slab(13,33,-12,12,0,9),slab(19.4,26.6,-13,13,2.5,10)),'light');
+  if(retainer)put('Strip clip test',U(slab(-tape/2-5,tape/2+5,-10,10,0,base),retainer).translate([-24,0,0]),'rear');
   put('Snap test',U(slab(-6,5,-10,10,12,15),hook(0,0,0,12)),'rim',0,[],'flip');
   put('Receiver and insert test',cut(slab(-6,5,-10,21,0,12),socket(0,0,0,12),disk(2,6.4,12.2,0,15,40),disk(1.7,-.1,7,0,15,40)),'light');
- }
- if(!p.calibration)for(const where of ['front','rear'])for(const sign of S){
-  const sections=guides[where].filter(([i])=>i===sign).map(([,m])=>m);
-  if(sections.length)addRef('Cable '+where,U(sections),sign<0?0xf88159:0x42c7e9,!!p.auditWire)
  }
  const blocks=[];
  function raw(m){
   if(m.status()!=='NoError'||m.isEmpty())throw Error('Empty or invalid surface. Adjust the dimensions.');
-  // KiCad uses Y down. With components facing the opening and the port at the
-  // lower end, put the USB wall on the left. Reflect every structural part
-  // and reference together, including the screw pattern, but never the photo.
   const mesh=m.getMesh();
-  if(p.mount!==2){
-   const v=mesh.vertProperties,t=mesh.triVerts;
-   for(let i=0;i<v.length;i+=3)v[i]=-v[i];
-   for(let i=0;i<t.length;i+=3){let c=t[i+1];t[i+1]=t[i+2];t[i+2]=c}
-  }
   return {v:mesh.vertProperties,t:mesh.triVerts}
  }
  const issues=[];
@@ -499,7 +395,6 @@ export function construct(mod,p){
  let checks=0;
  for(let i=0;i<tested.length;i++)for(let j=i+1;j<tested.length;j++){
   const a=tested[i],b=tested[j];
-  if(a.name==='USB-C'&&b.name==='Board envelope')continue;
   if(a.name==='LED tape'&&b.name==='LED tape')continue;
   const u=a.b.boundingBox(),v=b.b.boundingBox();checks++;
   if(u.max.some((d,k)=>d<v.min[k]+.00001||v.max[k]<u.min[k]+.00001))continue;

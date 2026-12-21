@@ -1,6 +1,4 @@
 set -eu
-python3 read_board.py
-python3 bundle.py
 build=node_modules/.bin/esbuild
 $build worker.mjs --bundle --platform=browser --external:node:module --format=iife --minify --outfile=worker.js --log-level=error
 $build main.mjs --bundle --platform=browser --format=iife --minify --outfile=main.js --log-level=error

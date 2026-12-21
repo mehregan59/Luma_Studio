@@ -27,7 +27,7 @@ function relief(p,u,v,x,y){
 // Texture the exterior only. Every unmodified feature retains its own topology.
 // Non-coplanar edges and the registering faces are fixed during inward displacement.
 export function finish(solid,zone,p,mod,lite=false){
- const l=layout(p),{A:bodyA,B,tube,round,ty,usb,by,xl,X,zt,F}=l;
+ const l=layout(p),{A:bodyA,B,tube,round,X,zt,F}=l;
  const A=tube&&zone==='rim'?l.capA:bodyA;
  const foot=zone==='foot',back=zone==='rear',rim=zone==='rim',light=zone==='light';
  const threshold=Math.max(lite?.83:rim?.465:foot?.665:.69,Math.max(A,B,tube?zt/2:0)/(lite?116:245));
@@ -54,6 +54,7 @@ export function finish(solid,zone,p,mod,lite=false){
   const x=v[i],y=v[i+1],z=v[i+2],a=normals[i],b=normals[i+1],c=normals[i+2];
   const ax=abs(x),ay=abs(y),r=hypot(x,y),angle=Math.atan2(y,x);
   let u=x,w=y,depth=0,ox=a,oy=b,oz=c;
+  if(foot&&y< -B+16&&abs(x)<7)continue;
   if(foot){
    if(tube){
     if(z<floor+.6||z>-.5&&r<A+1.25||abs(z)<.18&&r<A+1)continue;
@@ -65,22 +66,19 @@ export function finish(solid,zone,p,mod,lite=false){
    }
    depth=.34;
   }else if(back&&c<-.99&&z<.01){
-   // Keep heat-set screw access, strap openings, spring slots and flexures clear.
-   if(l.posts.some(([a,b])=>hypot(a-x,b-y)<5.35)||abs(y-by)<19&&abs(x-xl)<6)continue;
-   if(l.batteries.slice(0,p.quantity).some(q=>abs(q.rot?y-q.y:x-q.x)<7.4&&abs(q.rot?x-q.x:y-q.y)<40))continue;
+   // Keep screw access clear.
+   if(l.posts.some(([a,b])=>hypot(a-x,b-y)<5.35))continue;
    depth=.265;u=x;w=y;ox=oy=0;oz=-1;
   }else if(rim&&c>.99&&abs(z-top)<.02){
    const f=round?A-r:min(A-ax,B-ay);
    if(f<.58||!tube&&f>13.2)continue;
    u=round?angle*(A-6):A-ax<B-ay?y:x;w=f;depth=.61;ox=oy=0;oz=1;
   }else if(abs(c)<.075){
-   let flat=back&&abs(x-X)<.03&&a>.99;
-   if(flat&&(abs(y-ty)<11||abs(y-usb)<10))continue;
+   if((back||foot)&&y< -B+16&&abs(x)<7)continue;
    if(tube&&light&&z>29.54+l.lift)continue;
    const d=round?A-r:14-hypot(max(0,ax-A+14),max(0,ay-B+14));
-   if(!flat&&(abs(d)>.115||x*a+y*b<.52*A&&round))continue;
-   if(flat){u=y;ox=1;oy=oz=0}
-   else if(round){u=angle*A;ox=x/r;oy=y/r;oz=0}
+   if(abs(d)>.115||x*a+y*b<.52*A&&round)continue;
+   if(round){u=angle*A;ox=x/r;oy=y/r;oz=0}
    else{
     const x0=max(0,ax-A+14),y0=max(0,ay-B+14),r=hypot(x0,y0);
     if(r<.1)continue;

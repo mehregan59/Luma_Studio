@@ -1,9 +1,8 @@
 import {orderUI} from './order-ui.mjs';
 import {looks} from './colour.mjs';
-import {mounts,gestures,controls,power,estimateRows,quality,stripNames,concerns,safety,caveat,csv,bill} from './electrical.mjs';
-import {pcbSvg,info,steps,manual} from './manual.mjs';
-import assets from './embedded.json' with {type:'json'};
-let part=0,layer=0,checks=Array(10).fill(false),step=-1,hw=0;
+import {quality,safety,bill,csv,product} from './electrical.mjs';
+import {steps,manual} from './manual.mjs';
+let checks=Array(10).fill(false),step=-1;
 const smallBtn=(id,label)=>'<button class="secondary" id="'+id+'">'+label+'</button>';
 const action=(id,label)=>'<button class="primary full" id="'+id+'">'+label+'</button>';
 function qualityPanel(){
@@ -13,46 +12,7 @@ function qualityPanel(){
  '<p>'+n+' mm is suggested for this nozzle and picture type. '+(q.ratio>1.01?q.ratio.toFixed(1)+'× as many samples selected. ':'')+(q.heavy?'Large meshes can take minutes to export and slice. A finer grid does not guarantee more printable detail.':'Adjust spacing without changing layer height.')+'</p>'+
  '<details><summary>Size and memory estimate</summary>'+row('Dense surface STL',sizes)+row('Working memory scale',q.mem>=1000?(q.mem/1000).toFixed(2)+' GB':q.mem+' MB')+note('Planning estimates for the picture only. Assumes two triangles per grid cell and 80–115 bytes per sample plus 48 MB. Compact can reduce triangles. Compression, colour, supports and the browser affect actual size and peak memory.')+'</details></div>'
 }
-function boardStage(){
- const board=$('boardStage');
- board.hidden=mode!==10;
- if(mode!==10)return;
- board.innerHTML='<div class="mapbar between"><div><div class="overline">LUMA &nbsp; / &nbsp; PCB 01</div><h2>Controller map</h2></div><button id="leaveBoard" class="secondary">← Inside</button></div>'+
- '<div class="traces">'+['Both layers','Front','Back'].map((t,i)=>'<button data-layer="'+i+'"'+active(layer===i)+'>'+t+'</button>').join('')+'</div>'+
- '<div id="map">'+pcbSvg(part,layer)+'</div><div class="legend"><span>Front</span><span>Back</span><span>Selected nets</span><span>Pad 1</span></div>'+
- '<small>Component side · USB edge at top · Select a footprint</small>';
-}
-function mountsPanel(){
- return heading('Board mount','See tray ↗','inside')+select('mount',[0,1,2],'Holder',x=>mounts[x])+
- note(p.mount===0?'Four 3 mm posts follow the KiCad holes. The tray and port gain 3 mm of depth. Check solder clearance and screw engagement.':p.mount===2?'Previous 51 mm tray. The supplied 50 mm PCB may move inside this mount.':'Flush seat. Check under-board solder joints before choosing clips.')+
- '<div class="two">'+num('port','USB centre offset')+'<div style="align-self:end">'+smallBtn('portReset','Reset offset')+'</div></div>'+
- note((p.mount===2?'Legacy USB wall on the right. ':'The KiCad tray places USB and touch on the left when viewed from the opening. ')+ 'From the lower end along the 70 mm edge. Default 13.965 mm. Print the PCB and USB coupon to verify your module.')+down('test','Fit test · 4 samples')
-}
-const safetyPanel=()=>'<div class="box warn"><b>PCB &amp; battery responsibility</b><p>'+safety+'</p></div>';
-function energy(){
- const a=power(p);
- return '<div class="box '+(a.overload||a.v!==5?'danger':'warn')+'" id="powerResults"><b>'+a.headline+'</b>'+estimateRows(p).map(x=>row(...x)).join('')+a.alerts.map(note).join('')+'</div>'
-}
-function powerPanel(){
- return heading('Power calculator','See runs ↗','strips')+select('strip',[0,1],'LED preset',i=>stripNames[i])+
- (p.strip?num('voltage','Strip voltage','V'):note('PAUTIX B08S3TM81M · 2 m · 640 COB LEDs · 4000 K. Check the actual width, cut interval and height. The preset sets voltage only.'))+
- pair(num('watts','Full-power draw','W/m'),num('converter','Boost limit','A'))+pair(num('cellLimit','Battery limit','A'),num('capacity','One pack','mAh'))+
- pair(num('eff','Efficiency','%'),num('loss','Other loads','W'))+num('ceiling','Target runtime','h')+
- note('Zero means unknown for ratings, omitted for other loads, and off for target runtime. Use continuous limits and measured full-power draw. Efficiency starts at an assumed 85%.')+energy()+note(caveat)
-}
-function boardPanel(){
- return heading('Electronics','Open map ↗','seeBoard')+
- '<div class="segment">'+['Components','Power','Mount'].map((t,i)=>'<button data-hw="'+i+'"'+active(i===hw)+'>'+t+'</button>').join('')+'</div>'+
- (hw===1?powerPanel()+'<details><summary>Strip dimensions and cuts</summary>'+ledControls()+'</details>':hw===2?mountsPanel():
- '<p class="note">The designer reports a working prototype. Module placement and the strip load need verification for this build.</p>'+
- select('boardItem',controls.map((_,j)=>j),'Component',i=>controls[i][0]+' · '+controls[i][1])+
- '<div id="component" class="box">'+info(part)+'</div>'+
- '<details><summary>Two assembly checks</summary>'+note(concerns)+'</details>'+
- '<details><summary>Touch instructions</summary>'+gestures.map(note).join('')+'</details>')+
- '<hr>'+heading('Board files')+note('You are responsible for the PCB and battery. Review connector polarity, capacitor placement and load before ordering. The ZIP includes KiCad files, original firmware, instructions, checks and review plots.')+
- action('getKit','Controller kit · ZIP ↓')+pair(smallBtn('getIno','Firmware ↓'),smallBtn('getParts','Parts CSV ↓'))+
- '<button id="readBench" class="secondary full">Read board guide</button>'+safetyPanel()
-}
+const safetyPanel=()=>'<div class="box warn"><b>Before fitting the light</b><p>'+safety+'</p></div>';
 function buildPanel(){
  const list=steps(p),n=checks.filter(Boolean).length;
  return heading('Assembly checklist','Exploded ↗','explode')+note('Select a step to see the relevant view. Tick each step as you go. Save records your checklist in the design file.')+
@@ -61,12 +21,7 @@ function buildPanel(){
  action('getManual','Illustrated build guide ↓')+
  pair(smallBtn('getParts','Parts CSV ↓'),smallBtn('notes2','Text notes ↓'))+
  '<details><summary>Bill of materials</summary>'+bill(p).map(([,n,t,k])=>'<p><b>'+n+' × '+t+'</b><br>'+k+'</p>').join('')+'</details>'+
- '<details><summary>LED cut plan · '+d.total+' mm</summary>'+d.segments.map((r,j)=>row('Run '+(j+1)+' · '+rnd(d.tube?r.a:r.x)+(d.tube?'°':' mm'),r.len+' mm')).join('')+'</details>'+safetyPanel()
-}
-function hwSelect(i){
- part=i;hw=0;tab=4;
- if(mode!==10){go(10);screen(true)}
- else {toolbar();if($('component')){$('component').innerHTML=info(part);$('boardItem').value=part}else screen(true)}
+ row('Lighting',globalThis.Wind.label(d.route))+safetyPanel()
 }
 function task(message,k,cancel=true){
  clearTimeout(notice);
@@ -85,12 +40,10 @@ async function extra(k){
  try{
   await tick();if(dlTask!==id)return;
   const name=families[p.shape];
-  let file;const binary=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+  let file;
   switch(k){
-   case 'getKit':file=['Luma_Controller.zip',binary(assets.kit),'application/zip'];break;
-   case 'getIno':file=['led_simple.ino',binary(assets.ino),'application/octet-stream'];break;
    case 'getParts':file=[name+'_Parts.csv',csv(p),'text/csv;charset=utf-8'];break;
-   case 'getManual':file=[name+'_Build_Guide.html',manual(p,guide(p),assets.bench,checks),'text/html;charset=utf-8'];break;
+   case 'getManual':file=[name+'_Build_Guide.html',manual(p,guide(p),checks),'text/html;charset=utf-8'];break;
    case 'notes2':file=[name+'_Assembly.txt',guide(p),'text/plain;charset=utf-8'];break;
   }
   task('Preparing '+file[0],85);await tick();if(dlTask!==id)return;
@@ -108,9 +61,9 @@ const $=s=>document.getElementById(s),panel=$('panel'),clamp=(n,a,b)=>Math.max(a
 const copy=o=>JSON.parse(JSON.stringify(o)),settings=()=>copy(defaults);
 let waitingForPhoto=false;
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
-try{display=viewer()}catch(e){$('alert').textContent='3D preview needs WebGL 2. Open in Chrome or Edge with graphics acceleration enabled. File exports still work.';$('alert').hidden=false;console.warn(e)}
-const bounds={cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],port:[11,21,.001],voltage:[1,48,.1],watts:[0,100,.01],converter:[0,50,.01],eff:[1,100,1],cellLimit:[0,100,.01],capacity:[1,100000,1],loss:[0,100,.01],ceiling:[0,500,.1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[1,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02],ledH:[1,2.5,.1]};
-const choices={look:[0,1,2],mount:[0,1,2],strip:[0,1],shape:[0,1,2],stand:[0,1,2,3,4,5,6,7],grain:[0,1,2],colour:[0,1],quantity:[1,2,3,4],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],tape:[8,10],cut:[10,25,50]};
+try{display=viewer()}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
+const bounds={flatW:[4,10,.1],flatH:[1,14,.1],bend:[12,100,.5],length:[50,2000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[1,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02],ledH:[1,2.5,.1]};
+const choices={kit:[0,1],look:[0,1,2],shape:[0,1,2],stand:[0,1,2,3,4,5,6,7],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],tape:[8,10],cut:[10,25,50]};
 const photoKeys=['brightness','contrast','gamma','invert','mirror','rotation','dx','dy','zoom'];
 const presets=[['Jade','#14343a','#e8b974','#448c82','#fbf7eb'],['Clay','#583d40','#f5b889','#be6751','#fffaf1'],['Linen','#e1d6c1','#203b45','#b56b38','#ffffff'],['Night','#1c2036','#80dbc7','#465190','#fafaff'],['Plum','#392337','#edbc86','#985173','#fff7f2'],['Ink','#242728','#a9b5b8','#585d5e','#f8f6ec']];
 function msg(text,busy=false){
@@ -131,7 +84,6 @@ function update(){
  if(p.colour){p.lo=Math.max(p.lo,p.shape===2?1.5:1);p.edge=Math.max(p.edge,p.lo);p.hi=Math.max(p.lo+.4,p.hi)}
  p.hi=Math.max(p.hi,p.lo+.25);
  d=layout(p);
- p.quantity=Math.max(1,p.quantity);if(p.quantity>d.batteries.length){p.quantity=d.batteries.length;msg('Reduced to '+p.quantity+' battery bays to fit the new housing.')}
 }
 function sample(preview){const parts=sampleTiles(preview);let t;do{t=parts.next()}while(!t.done);return t.value}
 function* sampleTiles(preview){
@@ -183,7 +135,7 @@ function* sampleTiles(preview){
 }
 const workerURL=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
 function draw(refit=false){
- if(mode===10)return;
+
  if(!data||loading||err){if(tab===1)sample(true);return}
  let img=sample(true);
  try{display?.show(p,data,mode,lit,img,refit)}catch(e){console.error(e);msg('Preview failed. '+e.message)}
@@ -193,9 +145,9 @@ function status(){
  $('save').disabled=!!dlTask;$('panel').inert=!!dlTask;$('tabs').inert=!!dlTask;for(const k of ['reset','load','printFiles','guide','check'])$(k).disabled=!!dlTask;
  let problems=err||data?.issues?.join(' · '),cut=d.cutError;
  $('status').className='status '+(loading?'wait':problems||cut?'error':'');
- $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'LED interval too long · adjust strip settings':data.checks+' fit checks · No overlaps found';
+ $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'Review the light fit':data.checks+' fit checks · No overlaps found';
  for(let b of document.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(waitingForPhoto&&['stl','3mf','picture','photo3mf','proof'].includes(b.dataset.dl))||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
- if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. Includes board outline, battery bays, touch, plug, LED runs and picture envelope. Actual component positions, cable bends and snap forces need a physical test.'
+ if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. Includes housing, light and cable and picture envelope. Test cable bends, adhesive and snap forces on a print.'
 }
 function build(){
  clearTimeout(wait);previewTask?.terminate();loading=true;err='';status();
@@ -234,13 +186,12 @@ async function run(kind){
   w.postMessage({p,img,kind},img?[img.p.buffer,...(img.rgb?[img.rgb.buffer]:[])]:[])
  }catch(e){if(dlTask===w){stop();msg(e.message)}}
 }
-const views=['Lamp','Front','Back','Inside','LED strips','USB side','Exploded','Relief','Print view'],tabs=['Lamp','Photo','Finish','Print','Board','Build'];
+const views=['Lamp','Front','Back','Inside','Lighting','Cable exit','Exploded','Relief','Print view'],tabs=['Lamp','Photo','Finish','Print','Light','Build'];
 function toolbar(){
- boardStage();
  $('return').hidden=mode===0;
  $('light').hidden=![0,1,5,6,7].includes(mode);
- let modeNames=d.tube?['Lamp','Front','Base','Inside','LED strips','USB side','Exploded','Relief','Print view']:views;
- modeNames=[...modeNames,'Stand','PCB'];
+ let modeNames=d.tube?['Lamp','Front','Base','Inside','Lighting','Cable exit','Exploded','Relief','Print view']:views;
+ modeNames=[...modeNames,'Stand'];
  $('views').innerHTML=modeNames.map((s,i)=>'<button data-mode="'+i+'"'+active(mode===i)+'>'+s+'</button>').join('');
  $('tabs').innerHTML=[0,1,2,4,5,3].map(i=>'<button data-tab="'+i+'"'+active(tab===i)+'>'+tabs[i]+'</button>').join('');
  $('eyebrow').textContent='0'+(p.shape+1)+'   /   '+['RECTANGLE','CIRCLE','CYLINDER'][p.shape];
@@ -248,19 +199,18 @@ function toolbar(){
  $('light').setAttribute('aria-pressed',String(lit));$('light').lastElementChild.textContent=lit?'Lamp on':'Lamp off';
  const size=bodySize();
  let text=[
-  ['Assembled lamp',d.tube?'The wraparound picture slides over a separate opal sleeve. A snap cap closes the top. The rechargeable kit sits in the base.':'Lift the lamp out of its stand and release the snap bezel to change your picture. The electronics stay in the rear housing.'],
+  ['Assembled lamp',d.tube?'The wraparound picture slides over a separate opal sleeve under the cap.':'Lift the lamp out of its stand and release the snap bezel to change your picture.'],
   ['The display side',d.tube?'The picture wraps once around the tower. Its seam faces the back.':'A fixed border locates the picture. Resizing changes the viewing area while preserving the thickness and snap fit.'],
-  ['Five recessed M3 screws',d.tube?'Lift the lamp from its stand to access the screws underneath. The electronics tray separates from the light tower.':'The screws engage heat-set inserts in the lighting housing. Two slots per battery take a flexible strap.'],
-  ['Electronics tray',p.quantity+(p.quantity===1?' battery bay':' battery bays')+', 70 × '+d.pcbWidth+' mm controller and side sensor. The transparent extension shows USB plug space. Blue and coral samples mark lead clips at the board and battery bays.'],
-  ['Strip placement',d.cutError||d.pairs+' pairs of edge hooks · '+d.segments.length+' straight sections totalling '+(d.total/1000).toFixed(2)+' m. '+(d.tube?'Mount them facing outward on the tower.':'Mount them facing the diffuser on the flat floor.')+' The blue and coral samples mark wire guides.'],
-  ['Touch and charge',d.tube?'The power mark and USB-C port share a flat section of the base. The sensor is offset along the side so the base stays shallow.':'The power mark identifies the touch area above the USB-C opening. The sensor slides into two upright rails through the open housing.'],
+  ['Five recessed M3 screws',d.tube?'Lift the lamp from its stand to access the screws underneath. The cable cover separates from the light tower.':'The screws engage heat-set inserts in the lighting housing.'],
+  ['Inside · USB lighting',globalThis.Wind.label(d.route)+' · The teal cable leaves through the bottom of the 8.5 mm cover and runs back through the stand.'],
+  ['Light placement',globalThis.Wind.label(d.route)+(p.kit?' · Check the plug and cable bend before fixing the disc.':d.tube?' · Start with the USB end at the foot and wrap upwards.':' · Start with the free end at the centre. Face the light towards the picture. Seat the adhesive between the clip pairs.')],
+  ['Bottom exit','Align the open 7.2 mm bottom notch with the recessed stand groove. Test the actual lead and allow slack. The plug stays outside.'],
   ['Assembly order',d.tube?'Remove the cap, lift off the picture and then the diffuser. Both sleeves are shown beside the tower for clarity.':'From left to right, the screw-fastened back, light well, opal plate, picture and snap bezel. The stand lifts off independently.'],
   ['Picture relief',lit?'Simulated backlight through the relief and '+(p.colour?'CMY layers. ':'white filament. ')+'LED placement and scattering affect brightness. Switch off to inspect the surface.':'Drag to see the modeled height changes. Switch on the light to simulate transmission through the same relief.'],
   ['Picture on the bed',d.tube?'The sleeve stands on its full circular edge. Check a brim in your slicer.':p.colour?'Print flat. Slot 1 is white, followed by cyan, magenta and yellow. Use the picture 3MF for the colour layers.':p.vertical?p.brace?'Gold marks the removable print aids. They print in the same filament as the picture.':'Upright without braces. Add your own support in the slicer.':'The smooth side rests on the bed. The image relief faces up.'],
   [(d.tube?plinths:feet)[p.stand]+(d.tube?' base':' stand'),standNote()+' Drag to rotate. Select Lamp to return.'],
-  [controls[part][1],controls[part][3]]
  ][mode];
- $('viewTitle').textContent=text[0];$('caption').textContent=text[1];$('metric').textContent=mode===10?'70 × 50 mm':mode===9?'Fits '+size+' mm':(mode>=7?picSize():size)+' mm'
+ $('viewTitle').textContent=text[0];$('caption').textContent=text[1];$('metric').textContent=mode===9?'Fits '+size+' mm':(mode>=7?picSize():size)+' mm'
 }
 function bodySize(){return (d.round?'Ø ':'')+[2*d.A,...(d.round?[]:[2*d.B]),d.tube?d.zt+3.75:d.F].map(rnd).join(' × ')}
 function picSize(){return (d.round?'Ø ':'')+d.w+(d.circle?'':' × '+d.h)}
@@ -285,7 +235,7 @@ function bedWarning(){
  return ''
 }
 function standNote(){
- return (d.tube?['A low ring seats the electronics base.','Three splayed legs under one ring.','Eight open arches run around the base.','A continuous hourglass profile.','Diagonal struts form an open lattice.','Twelve swept vanes link two rings. Check bridges below the upper ring.','A ripple of vertical fins around a flared foot.','Two tilted rings cross over a recessed drum. Use local supports under the rings.']:['A continuous shallow groove runs along the rounded base.','Two separate angled feet. Fit one under each side.','The arch supports the lamp in a saddle across its crown.','A flared pedestal cups the lower edge.','The crossed beams terminate in slotted tips.','The lamp drops directly into the oval. Check support under the upper curve.','The grooved fins support the lamp directly.','Slide the edge into the crescent with its long arm opposite the USB port.'])[p.stand]
+ return (d.tube?['A low ring seats the cable base.','Three splayed legs under one ring.','Eight open arches run around the base.','A continuous hourglass profile.','Diagonal struts form an open lattice.','Twelve swept vanes link two rings. Check bridges below the upper ring.','A ripple of vertical fins around a flared foot.','Two tilted rings cross over a recessed drum. Use local supports under the rings.']:['A continuous shallow groove runs along the rounded base.','Two separate angled feet. Fit one under each side.','The arch supports the lamp in a saddle across its crown.','A flared pedestal cups the lower edge.','The crossed beams terminate in slotted tips.','The lamp drops directly into the oval. Check support under the upper curve.','The grooved fins support the lamp directly.','Slide the edge into the crescent with its long arm opposite the cable exit.'])[p.stand]
 }
 function standPicker(){
  const paths=d.tube?['M4 23H56V29H4Z','M4 9H56V14H4ZM12 14L7 29H15L20 14M40 14L45 29H53L48 14','M4 29V8H56V29H51V22A8 8 0 0 0 35 22V29H25V22A8 8 0 0 0 9 22V29Z','M4 4H56V9Q29 19 53 26V29H7V26Q31 19 4 9Z','M4 6H56V10H4ZM4 26H56V30H4ZM4 10L18 26L30 10L42 26L56 10H51L42 20L30 6L18 20L10 10Z']:['M3 23H57V29H3ZM12 16H19V23H12ZM41 16H48V23H41Z','M14 11H22L15 29H4ZM46 11H38L45 29H56Z','M3 29C6 0 54 0 57 29H50C44 8 16 8 10 29Z','M10 6H50V11Q30 18 51 26V29H9V26Q30 18 10 11Z','M5 6H16L55 29H44ZM55 6H44L5 29H16Z'];
@@ -334,22 +284,19 @@ function meshControls(){
 function picButton(){return down('photo3mf',p.colour?'CMY + white picture 3MF':'Monochrome picture 3MF',true)}
 function screen(reset=false){
  const scroll=reset?0:panel.scrollTop,expand=reset?[]:[...panel.querySelectorAll('details[open] summary')].map(t=>t.textContent);toolbar();
- let res=resolution(p,false),max=d.batteries.length,c=palette(p);
+ let res=resolution(p,false),c=palette(p);
  let text='';
  if(tab===0){
  let svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>'];
  text=heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder'][i]+'</small>')).join('')+'</div><hr>'+
  heading('Lithophane size',!d.round?(p.lock?'Unlock ratio':'Lock ratio'):'', 'lock')+
  (d.tube?pair(num('diam','Edge diameter'),num('tall','Height')):d.circle?'<div class="two">'+num('d','Diameter')+'<div>'+note('The image crops to a circle.')+'</div></div>':pair(num('w','Width'),num('h','Height')))+
- (d.cutError?'<div class="box warn">'+d.cutError+' <button id="cutEdit" class="link">Edit LED interval ↘</button></div>':'')+note('80–350 mm per picture dimension. '+(d.round?d.A>d.R+(d.tube?9:13)?'The electronics need a 190 mm '+(d.tube?'base.':'housing.'):'':d.w<106||d.h<110?'The board and battery need a housing at least 132 × 136 mm.':''))+
+ (d.cutError?'<div class="box warn">'+d.cutError+' <button id="cutEdit" class="link">Edit light ↘</button></div>':'')+note('80–350 mm per picture dimension. The bottom cable exit stays the same size.')+
  '<div class="box">'+row('Housing, no stand',bodySize()+' mm')+row('Picture edge',p.edge+' mm')+(d.tube?row('Wrap length',rnd(d.lightWidth)+' mm'):'')+'</div>'+
- bedWarning()+heading('Battery bays','See inside ↗','inside')+seg('quantity',[1,2,3,4].filter(i=>i<=max),i=>i+' ×')+
- note(max+' of 4 bays fit this size. Each holds one 67 × 36 × 10.4 mm pack. '+(max===4?'':'Enlarge the lamp for more space.'))+
- (p.quantity>1?'<div class="box warn">Extra bays are for fit only. The reference circuit uses one protected pack. Do not join separate packs.</div>':'')+
- '<div class="between"><small>'+mounts[p.mount]+'</small><button class="link" id="mountTab">Board options ↗</button></div>'+
+ bedWarning()+heading('USB lighting','See inside ↗','inside')+kitPicker()+note(globalThis.Wind.label(d.route))+reelAlert()+
  '<hr>'+heading('Removable stand',mode===9?'Show lamp ↗':'Inspect stand ↗','isolate')+standPicker()+note(standNote())+
  heading('Your lithophane','Edit photo ↗','edit')+'<button class="upload full" id="pick">'+(custom?'Replace photo':'Add your own photo')+'</button>'+
- '<details><summary>LED strip and wire guides</summary>'+ledControls()+'</details>'
+ '<details><summary>Light and cable fit</summary>'+ledControls()+'</details>'
  }else if(tab===1){
  text=heading('Lithophane maker',custom||waitingForPhoto?'Use sample':'Reset edits','sample')+
  '<button class="upload full" id="pick">'+(waitingForPhoto?'Choose original photo':custom?'Change photo':'Upload a photo')+'</button>'+
@@ -371,17 +318,17 @@ function screen(reset=false){
  '<hr>'+heading(styles[p.style]+' finish')+seg(k,[0,1,2],i=>materials[p.style-3][i][0])+checkbox('monoView','Use a single custom filament colour')+note('Custom colour turns off the simulated material and keeps the printed relief.');
  if(!k)text+='<label class="field">Palette<select id="palette"><option value="-1">Choose palette</option>'+presets.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select></label>';
  text+='<div class="colors">'+[0,1,2,3].filter(i=>i===3||(!k||p.monoView)&&i<n).map(i=>'<label><input id="col'+i+'" type="color" value="'+p.cols[i]+'">'+['Body','Accent','Outer band',n===4?'Light + stripe':'Light parts'][i]+'</label>').join('')+'</div>'+
- note('Use translucent white for the picture and diffuser. Single-colour frames have a recessed power mark. Multicolour versions use a flush accent.')+
+ note('Use translucent white for the picture and diffuser.')+
  '<div class="box">'+row('Distinct filaments',new Set(c).size+' of 4')+row('Frame finish',styles[p.style])+'</div>'
- }else if(tab===4){text=boardPanel()}else if(tab===5){text=buildPanel()}else{
+ }else if(tab===4){text=ledControls()}else if(tab===5){text=buildPanel()}else{
  text='<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
  qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF')+(p.colour?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide')+
  pair('<button class="secondary" data-dl="picture">Picture STL ↓</button>','<button class="secondary" data-dl="test">Fit test ↓</button>')+
  heading('Stand only')+pair('<button class="secondary" data-dl="standmf">Stand 3MF ↓</button>','<button class="secondary" data-dl="stand">Stand STL ↓</button>')+
  note('Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.'+(bedInfo(p).large?' Switch to a suitable printer before slicing. Keep the scale at 100%.':'')+' Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in Bambu Studio. No G-code.')+
  (p.colour?note('Selected colour profile · '+looks[p.look]+'. The STL contains only the relief. For colour, open the picture 3MF as a project and keep all parts together. Check that the purge tower and its brim fit on the bed and clear the picture before printing. Slice plate → Preview → Filament. Check white at 0.10–0.20 mm, then colour where needed at 0.30–0.90 mm, then white relief. The frame downloads separately.'):'')+
- '<div class="box warn">Fit test includes a PCB tray, USB port and a holder for '+d.fitLen+' mm of tape, wire guides, snap and insert sample. '+(d.fitLen+20>256?'The test holder is '+rnd(d.fitLen+20)+' mm long. Check your bed.':'Print these first.')+' Check the actual PCB, sensor, cable, stand stability and strip temperature before use.</div>'+
- precision(res)+'<hr>'+ledControls()+'<hr>'+heading('Assembly notes')+note('Five M3 × 12 rear screws, five inserts and one strap per battery. The front snaps closed. Fit the tape under the hooks and secure it with adhesive. Extra bays describe space only. Verify that your power system supports your chosen packs and strip.')+
+ note('Test the USB lead, stand groove, latch and insert using the fit samples. Check cable slack, stability and temperature before use.')+
+ precision(res)+'<hr>'+ledControls()+'<hr>'+heading('Assembly notes')+note('Five M3 × 10 rear screws and five inserts. Check screw length and head seating. Keep the controller outside the cover.')+
  '<button id="notes2" class="link">Save the build notes ↓</button>'
  }
  if(waitingForPhoto&&[0,1,3].includes(tab)){
@@ -412,22 +359,26 @@ function precision(res){
  (tab===1?qualityPanel():'')+note('0.06 mm is the finest image spacing. Layer height is separate.'+(p.colour?' The white relief uses the full grid. Colour samples are grouped so the nozzle can print small patches.':'')+(size>3500000?' Large files can take several minutes to build and slice.':''))+
  (p.nozzle===.2?checkbox('x1','X1 Carbon · PLA Basic reference profile'):'')+((p.nozzle!==.2||!p.x1)?note('X1 Carbon · Generic PLA. Select your printer and filament before slicing.'):'')
 }
+function kitPicker(){return seg('kit',[0,1],i=>['USB strip','USB puck'][i])}
 function intervals(){
  const map=new Map();
- for(const q of d.segments)map.set(q.len,(map.get(q.len)||0)+1);
+
  return '<label class="field">Cut interval<select id="cut">'+choices.cut.map(i=>'<option value="'+i+'"'+selected(!p.manualCut&&p.cut===i)+'>'+i+' mm</option>').join('')+'<option value="custom"'+selected(p.manualCut)+'>Custom</option></select></label>'+
- (p.manualCut?num('customCut','Distance between cut marks')+note('Measure from one cut mark to the next. You can enter decimals, such as 16.67 mm. The longest available run is '+d.maxRun+' mm.'):'')+
- (d.cutError?'<div class="box warn">'+d.cutError+'</div>':
- (p.manualCut?'<div class="box">'+[...map.entries()].sort((a,b)=>b[0]-a[0]).map(([len,k])=>row(k+' × '+len+' mm',Math.round(len/p.cut)+' intervals each')).join('')+'</div>':''))
+ (p.manualCut?num('customCut','Distance between cut marks')+note('Measure from one cut mark to the next. You can enter decimals, such as 16.67 mm. The path capacity is '+d.route.capacity+' mm.'):'')+
+ (d.cutError?'<div class="box warn">'+d.cutError+'</div>':'')
 }
-function ledControls(){return heading('Lighting and fit','Show strips ↗','strips')+pair(num('ledH','Tape height'),num('fit','Fit per side'))+
- select('tape',choices.tape,'Strip width',i=>i+' mm')+intervals()+select('gap',choices.gap,'LED to diffuser',i=>i+' mm')+
- '<div class="box">'+row('Straight lengths',d.segments.length+' · '+rnd(d.total/1000)+' m')+row('Hook pairs',d.pairs)+row('Twin-wire guides',d.wireCount)+row('Gap under hook',rnd(p.ledH+.25)+' mm')+
- '<svg viewBox="0 0 260 65" width="100%" role="img" aria-label="Cross section through the two strip hooks"><rect x="27" y="52" width="206" height="9" rx="2" fill="#284c50"/><path fill="#284c50" d="M37 53V12H71V24H52V53ZM223 53V12H189V24H208V53Z"/><rect x="57" y="32" width="146" height="19" rx="3" fill="#dfa154"/><rect x="112" y="16" width="36" height="17" rx="3" fill="#ffdb83"/></svg></div>'+
- note('Allow 0.65 mm of clear tape along each edge. Include backing and LEDs in the tape height. Thread a test length under the hooks before sticking it down. Low corner stops restrain both ends. See the guide for the cut list.')+
- heading('Wire routing','Inside ↗','inside')+
- note('Clips at both ends of each strip guide the jumpers. '+(d.tube?'Take the lower leads through the slot at the base.':'Use the centre guides to return to the lower opening.')+' Each battery outlet has a clip. Seat the board first, then use the raised guides around its edge to clear the springs. Blue and coral marks show how the wires pass through.')+
- note('For two insulated wires up to 1.8 mm across each. Thread loose ends through the 4 × 2.05 mm channel before adding connectors. The test strip includes both cable guides.')}
+function reelAlert(){return d.route.sparse||!p.kit&&!d.tube&&Math.max(d.w,d.h)>2.8*d.route.outer?note('The edges may look dim. Check illumination before printing the final picture.'):''}
+function ledControls(){return heading('USB lighting','See inside ↗','inside')+kitPicker()+
+ note('8.5 mm rear cover · Place the lead in the bottom notch, then follow the groove to the back of the stand. The teal guide represents a 3 mm cable.')+
+ (p.kit?'<div class="box"><b>USB LED · Ø60 × 8 mm</b><p>Fixed 60.7 mm locating seat. Check the actual light, cord attachment and temperature. A single puck may give uneven light on a large picture.</p><a class="link" href="https://www.amazon.de/dp/B0FKBWM7K1" target="_blank" rel="noopener noreferrer">LED 001 style on Amazon.de ↗</a></div>'+range('dimmer','Preview brightness')+num('fit','Fit per side')+select('gap',choices.gap,'Light gap',i=>i+' mm'):
+ '<div class="box"><b>'+product(d.tube)+'</b>'+globalThis.Wind.supplies(d.tube).map(([url,title,info])=>'<p><a class="link" href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a><br>'+info+'</p>').join('')+'</div>'+
+ range('dimmer','Preview level · 1–10')+note('The slider simulates the light. Use the inline dimmer on the actual strip.')+
+ reelAlert()+(d.tube?pair(num('ledH','Tape thickness'),num('fit','Fit per side'))+select('tape',choices.tape,'Strip width',i=>i+' mm'):pair(num('flatW','Strip width'),num('flatH','Mounted height'))+num('fit','Fit per side'))+
+ intervals()+select('gap',choices.gap,'Minimum light gap',i=>i+' mm')+
+ pair(num('length','Available strip'),num('bend','Min. bend radius'))+
+ '<div class="box">'+row('One continuous piece',d.cutError?'Check fit':d.total+' mm')+row('Full intervals',Math.round(d.total/p.cut))+(d.tube?'':row('Clip pairs',d.route.clips.length))+row('Turns',d.route.turns)+row('Pitch',d.route.pitch+' mm')+row('Unused',rnd(p.length-d.total)+' mm')+(d.tube?'':row('Actual clearance to diffuser',rnd(d.dz-2.1-d.thick)+' mm'))+'</div>'+
+ note(globalThis.Wind.caution+' '+globalThis.Wind.note)+
+ note(d.tube?'Feed the loose tape end through the base slot first. Wind upwards from the USB end.':globalThis.Wind.guide))}
 function change(k,v){
  if((k==='w'||k==='h')&&p.lock){
   let a=k==='w'?'h':'w',ratio=p[a]/p[k],u=clamp(v*ratio,bounds[a][0],bounds[a][1]);
@@ -442,13 +393,7 @@ function change(k,v){
  if(k==='wood'||k==='metal'||k==='marble')p.monoView=false;
  if(k==='shape'||k==='stand'||k==='style')mode=mode===9?9:0;
  if(k==='shape'||k==='style')lit=true;
- if(k==='quantity'||k==='mount'||k==='port')mode=3;
- if(k==='strip'&&!v)p.voltage=5;
- if(['watts','loss','ceiling','cellLimit','capacity','eff','voltage','converter'].includes(k)){
-  if($('powerResults'))$('powerResults').outerHTML=energy();
-  if($(k))$(k).value=p[k];refreshEstimate();return
- }
- if(k==='strip'){p.watts=0;screen();return}
+ if(k==='dimmer'){p.dimmer=Math.round(v);lit=true;toolbar();draw();return}
  if(![...photoKeys,'pitch','nozzle','lock','x1'].includes(k)){checks.fill(false);step=-1}
  update();screen();
  if([...photoKeys,'look','strongDots','compact','cluster','nozzle','pitch','wood','metal','marble','monoView','x1','lock'].includes(k))draw();else build()
@@ -567,10 +512,10 @@ async function load(file,photo,original){
    let src=await read(file),el=await image(src);source=el;custom=src;checks.fill(false);step=-1;if(!waitingForPhoto)resetImg();waitingForPhoto=false;tab=1;mode=0;lit=true;screen(true);draw(true)
   }else{
    const a=JSON.parse(await file.text());if(a.luma!==1||!a.settings)throw Error('Choose a Luma design JSON file.');
-   let v=settings();if(!Object.hasOwn(a.settings,'mount'))v.mount=2;
+   let v=settings();
    
    for(let [k,u] of Object.entries(a.settings)){
-    if(Object.hasOwn(bounds,k)&&Number.isFinite(u))v[k]=clamp(u,bounds[k][0],bounds[k][1]);
+    if(Object.hasOwn(bounds,k)&&Number.isFinite(u))v[k]=clamp(k==='dimmer'?Math.round(u):u,bounds[k][0],bounds[k][1]);
     if(Object.hasOwn(choices,k)&&choices[k].includes(u))v[k]=u;
     if(k==='pitch'&&typeof u==='number'&&u<.06)v[k]=.06;
     if(typeof defaults[k]==='boolean'&&typeof u==='boolean')v[k]=u;
@@ -582,7 +527,7 @@ async function load(file,photo,original){
    const picture=quote?(original?await read(original):''):(a.photo||'');
    if(picture)source=await image(picture);
    waitingForPhoto=quote&&!picture;
-   checks=Array.from({length:10},(_,i)=>!quote&&a.checks?.[i]===true);step=-1;custom=picture;p=v;tab=quote?1:0;mode=0;lit=true;update();screen(true);build()
+   checks=Array.from({length:10},(_,i)=>!quote&&a.version>=12&&a.checks?.[i]===true);step=-1;custom=picture;p=v;tab=quote?1:0;mode=0;lit=true;update();screen(true);build()
   }
  }catch(e){msg(e.message)}
 }
@@ -596,21 +541,20 @@ $('project').onchange=e=>{
 let raf=0;
 panel.addEventListener('input',e=>{
  let t=e.target,k=t.id;
- if(t.type==='range'){p[k]=+t.value;$('o'+k).textContent=t.value;if(k==='zoom')showSource()}
+ if(t.type==='range'){p[k]=+t.value;$('o'+k).textContent=t.value;if(k==='zoom')showSource();if(k==='dimmer'){lit=true;if(![0,1,7].includes(mode))go(1);else toolbar()}}
  else if(t.type==='color')p.cols[+k[3]]=t.value;
  else return;
  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>draw())
 });
 panel.addEventListener('change',e=>{
  let t=e.target,k=t.id;
- if(k==='boardItem'){hwSelect(+t.value);return}
  if(t.dataset.check!==undefined){checks[+t.dataset.check]=t.checked;screen();return}
  if(t.type==='checkbox'){change(k,t.checked);return}
  if(t.type==='number'){
   let [lo,hi]=bounds[k],u=t.valueAsNumber;
   if(!Number.isFinite(u)){t.value=p[k];return}
   if(k==='customCut'&&(u<lo||u>hi)){t.value=p[k];msg('Enter a cut interval from 0.01 to 350 mm.');return}
-  let v=clamp(k==='port'?Math.round(u*1000)/1000:rnd(u),lo,hi);if(k==='customCut'&&u!==v)msg('Cut interval rounded to '+v+' mm.');else if(v!==u)msg('Allowed range is '+lo+'–'+hi+' mm.');
+  let v=clamp(rnd(u),lo,hi);if(k==='customCut'&&u!==v)msg('Cut interval rounded to '+v+' mm.');else if(v!==u)msg('Allowed range is '+lo+'–'+hi+' mm.');
   change(k,v)
  }else if(t.type==='select-one'){
   if(k==='cut'){
@@ -630,27 +574,20 @@ document.addEventListener('click',e=>{
  if(b.key)return change(b.key,b.val==='true'?true:b.val==='false'?false:+b.val);
  if(b.tab!==undefined){
   tab=+b.tab;
-  if(tab===4)go([10,4,3][hw]);else if(tab===5)go(step<0?6:steps(p)[step][1]);else if(mode===10||tab===2||tab===1&&mode!==7)go(0);
+  if(tab===4)go(4);else if(tab===5)go(step<0?6:steps(p)[step][1]);else if(tab===2||tab===1&&mode!==7)go(0);
   screen(true);return
  }
- if(b.layer!==undefined){layer=+b.layer;boardStage();return}
- if(b.hw!==undefined){hw=+b.hw;go([10,4,3][hw]);screen(true);return}
  if(b.step!==undefined){step=step===+b.step?-1:+b.step;go(step<0?6:steps(p)[step][1]);screen();return}
- if(['getKit','getParts','getIno','getManual'].includes(t.id))return extra(t.id);
- if(b.mode!==undefined){if(+b.mode===10&&mode!==10){hwSelect(part);return}go(+b.mode===mode?0:+b.mode);if($('isolate'))$('isolate').textContent=mode===9?'Show lamp ↗':'Inspect stand ↗';return}
+ if(['getParts','getManual'].includes(t.id))return extra(t.id);
+ if(b.mode!==undefined){go(+b.mode===mode?0:+b.mode);if($('isolate'))$('isolate').textContent=mode===9?'Show lamp ↗':'Inspect stand ↗';return}
  if(b.dl)return run(b.dl);
  switch(t.id){
-  case 'seeBoard':hwSelect(part);break;
-  case 'leaveBoard':go(3);break;
-  case 'mountTab':hw=2;tab=4;go(3);screen(true);break;
   case 'resetColour':Object.assign(p,{look:0,cyan:1,magenta:1,yellow:1,ink:1,blend:.78,strongDots:false,cluster:false});screen();draw();break;
-  case 'portReset':change('port',13.965);break;
   case 'explode':go(6);break;
   case 'recommend':change('pitch',quality(p).optimum);break;
-  case 'readBench':$('manual').querySelector('h2').textContent='Controller guide';$('manual').querySelector('pre').textContent=assets.bench;$('notes').hidden=true;$('manual').showModal();break;
   case 'isolate':go(mode===9?0:9);screen();break;
-  case 'cutEdit':panel.querySelector('details').open=true;$('cut').scrollIntoView({block:'center'});$('cut').focus();break;
-  case 'reset':waitingForPhoto=false;checks.fill(false);step=-1;hw=0;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
+  case 'cutEdit':tab=4;screen();break;
+  case 'reset':waitingForPhoto=false;checks.fill(false);step=-1;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
   case 'inspectBtn':inspect();break;
   case 'closeImage':inspector.close();break;
   case 'fitImage':scaleDetail(0);break;
@@ -661,7 +598,7 @@ document.addEventListener('click',e=>{
   case 'sample':waitingForPhoto=false;if(custom)custom='';resetImg();screen();draw();break;
   case 'resetCrop':for(let k of ['zoom','rotation','dx','dy','mirror'])p[k]=defaults[k];screen();draw();break;
   case 'edit':tab=1;screen(true);go(0);break;
-  case 'review':case 'printFiles':case 'check':tab=3;if(mode===10)go(0);screen(true);$('tabs').scrollIntoView({block:'nearest'});break;
+  case 'review':case 'printFiles':case 'check':tab=3;screen(true);$('tabs').scrollIntoView({block:'nearest'});break;
   case 'original':case 'pick':$('photo').click();break;
   case 'lock':change('lock',!p.lock);break;
   case 'inside':go(3);break;
@@ -681,10 +618,3 @@ document.addEventListener('click',e=>{
 for(let b of document.querySelectorAll('header .action'))b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>');
 update();screen();build();
 
-for(const event of ['click','keydown'])$('boardStage').addEventListener(event,e=>{
- const t=e.target.closest('[data-part]');
- if(t&&(event==='click'||e.key==='Enter'||e.key===' ')){
-  e.preventDefault();hwSelect(+t.dataset.part);
-  if(event==='keydown')document.querySelector('[data-part="'+part+'"]')?.focus()
- }
-});

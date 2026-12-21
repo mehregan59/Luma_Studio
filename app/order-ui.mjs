@@ -2,12 +2,12 @@ import bundled from '../docs/settings.json' with {type:'json'};
 import {readSettings,estimate,euros,describe,summary,draftLink,designFile} from './quotes.mjs';
 
 const $=id=>document.getElementById(id);
-const local=location.protocol==='file:';
+const local=new URL(document.baseURI).protocol==='file:';
 async function liveSettings(){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
   try{
-    const resource=/\/Luma_Studio[^/]*\.html$/i.test(location.pathname)?'./docs/settings.json':'./settings.json';
-    const result=await fetch(resource,{cache:'no-store',credentials:'omit',mode:'same-origin',redirect:'error',
+    const resource=/\/Luma_Studio[^/]*\.html$/i.test(new URL(document.baseURI).pathname)?'./docs/settings.json':'./settings.json';
+    const result=await fetch(resource,{cache:'no-store',credentials:'same-origin',mode:'same-origin',redirect:'error',
       referrerPolicy:'no-referrer',signal:controller.signal});
     if(!result.ok)throw Error('Settings unavailable');
     return readSettings(await result.json());
@@ -52,7 +52,8 @@ export function orderUI(state,download){
     $('quoteWhy').textContent=price.reason;
     if(!price.reason){
       $('printingFee').textContent=euros(price.printing);
-      $('partsFee').textContent=euros(price.electronics);
+      $('partsFee').textContent=price.strip===null?'Separate quote':euros(price.strip);
+      $('estimateTitle').textContent=price.strip===null?'Print subtotal':'Estimated total';
       $('grandTotal').textContent=euros(price.total);
     }
     $('quoteTime').hidden=!config.leadTime;
@@ -74,7 +75,7 @@ export function orderUI(state,download){
     if($('printChoice'))$('printChoice').hidden=!config;
     if(!config)return;
     const s=state(),price=priceOf(s);
-    for(const node of document.querySelectorAll('[data-price]'))node.textContent=price.reason?'':euros(price.total);
+    for(const node of document.querySelectorAll('[data-price]'))node.textContent=price.reason?'':(price.strip===null?'Print ':'')+euros(price.total);
     for(const node of document.querySelectorAll('[data-action-text]'))node.textContent=price.reason?'Individual quote':'View estimate';
     for(const b of document.querySelectorAll('[data-estimate],#freeFiles'))b.disabled=s.busy;
     if(dialog.open)paint(s,price);

@@ -1,7 +1,7 @@
-#!/usr/bin/env bash
+#!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-(cd app && npm run build && npm run test:quick)
-cp app/Luma_Studio.html Luma_Studio.html
-cp app/Luma_Studio.html docs/index.html
-echo "Standalone and Pages files updated. Regenerate any example projects affected by the changes."
+(cd app && npm run build)
+python3 scripts/combine.py
+cmp docs/index.html Luma_Studio.html
+node app/examples.mjs
