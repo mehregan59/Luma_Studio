@@ -28,10 +28,9 @@ function boundaryOf(s,d,N=160){
  }
  return points
 }
-// A small plane seats the rigid light in the centre of Bend.
-// On each side the rear returns to the arc of the picture.
+// Powered designs have a flat rear seat. Open Bend frames follow the picture.
 function bendBack(s){
- if(s.i!==9)return ()=>0;
+ if(s.i!==9||s.power<2)return ()=>0;
  const r=s.power===0?routeFor(s).outer+s.tape/2+2:s.power===1?32:0;
  return x=>tilePoint(s,clamp(Math.max(r,Math.abs(x))/s.w+.5,0,1),0)[2]
 }
@@ -81,31 +80,60 @@ const lampBases=[
  ['Low',14,[1,1,1,1,1,1,1]],
  ['Step',22,[1,1,.97,.88,.88,.88,.88]],
  ['Flare',36,[1,.88,.78,.72,.69,.76,.87]],
- ['Arc',44,[1,.96,.93,.91,.9,.89,.87]]
+ ['Arc',44,[1,.96,.93,.91,.9,.89,.87]],
+ ['Line',12,[.96,.97,1,1,1,1,1]],
+ ['Grove',58,[1,1,.95,.98,1,1,1]],
+ ['Trunk',58,[1,1,.95,.98,1,1,1]]
 ];
 const deskLamp=s=>s.power<2&&[3,4,5,6].includes(s.i);
 function lampBase(s){
  const [name,foot,curve]=lampBases[s.pedestal||0];
  const w=s.i===3||s.i===5?s.w*1.04:Math.max(hardware(s).opening+12,s.w*Math.max(.7,s.r[0]));
  const width=w/curve[6],reach=s.i===5?Math.max(58,s.w*.38):width;
- return {name,foot,curve,width,reach,slot:reach-10,W:width,H:s.h,stand:true}
+ return {name,foot:s.pedestal>=5?s.treeRise:foot,curve,width,reach,slot:reach-10,W:width,H:s.h,stand:true}
+}
+// Build the whole tree on one grid. Two openings run through the
+// branching crown. The unbroken top rows carry the seat and cord channel.
+function treeShape(s){
+ return deskLamp(s)?s.pedestal===5?1:s.pedestal===6?2:0:s.stand===4?1:s.stand===5?2:0
+}
+function treeRow(s,g,j,w,normal){
+ const style=treeShape(s),t=j/24;
+ if(!style||j>=24)return normal;
+ const span=g.width*.5;
+ const neck=Math.min(span*.54,s.treeStem*.5+span*.045);
+ const drift=span*s.treeLean*.008*Math.sin(t*Math.PI)*(style===1?1:Math.cos(t*3));
+ const u=clamp((t-.36)/.56,0,1),crown=u*u*(3-2*u);
+ const root=1-Math.pow(clamp((t-.13)/.24,0,1),.6);
+ let edge=neck+(w-neck)*root**2;
+ const branch=style===1?(s.bough*.006+.35):1;
+ edge=mix(edge,Math.max(neck,w*branch),style===1?crown:crown**2);
+ const h=Math.min(edge*.28,neck*.55);
+ const cols=[-edge,-edge*.85,-edge*.70,-h,0,h,edge*.70,edge*.85,edge];
+ const finish=clamp((j-21)/3,0,1);
+ return cols.map((x,i)=>mix(x+drift,normal[i],finish))
 }
 function standMesh(s){
  if(s.stand===3)return teaMesh(s);
  const lamp=deskLamp(s),g=lamp?lampBase(s):artSize(s),obj=piece(),v=lamp?g.curve:s.foot,slot=g.slot/2,anchor=slot+5;
  const lift=lamp?g.foot:s.lift;
- const powered=s.power<2,n=24,m=8;
+ const powered=s.power<2,n=30,m=8,tree=treeShape(s);
  let prev;
  for(let j=0;j<=n;j++){
   const t=j/n,u=Math.min(1,t/.8),w=Math.max(9,g.width*furnitureProfile(v,u)/2),d=anchor+(g.reach/2-anchor)*(1-u)**1.5;
-  const xs=lamp?[-w,-w*.77,-4.5,-3.6,0,3.6,4.5,w*.77,w]:[-w,-w*.66,-4.5,-3.6,0,3.6,4.5,w*.66,w];
+  const normal=lamp?[-w,-w*.77,-4.5,-3.6,0,3.6,4.5,w*.77,w]:[-w,-w*.66,-4.5,-3.6,0,3.6,4.5,w*.66,w];
+  const xs=treeRow(s,g,j,w,normal);
   const zs=[-d,-slot-1.6,-slot,-slot+.2,0,slot-.95,slot,slot+1.6,d];
   const a=xs.map((x,i)=>zs.map((z,k)=>{
    const lip=!lamp&&(k<=1||k>=7),channel=powered&&Math.abs(x)<=3.601&&k<=5; 
    if(lamp){
     const rect=s.i===3||s.i===5;
-    const fac=rect?(Math.abs(x)>.98*w?.89:1):Math.sqrt(1-.93*(x/w)**2);
+    const fac=tree&&j<24?1:rect?(Math.abs(x)>.98*w?.89:1):Math.sqrt(1-.93*(x/w)**2);
     z=fac*furnitureProfile(v,u)*[ -d,-.86*d,-.58*d,-.21*d,0,.14*d,.25*d,.7*d,d ][k]
+   }
+   if(tree&&j<24){
+    const t=j/24,ratio=1-(lamp?.72:.32)*Math.sin(Math.PI*t)**2;
+    z*=ratio
    }
    // Rise only where the actual lower contour rises, with clearance.
    const rise=s.i===11||s.i===13||s.i===12?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,s.gap+s.bezel)[1]+g.H/2):0;
@@ -120,8 +148,19 @@ function standMesh(s){
    if(j===n)obj.quad(...p.reverse())
   }
   if(j)for(let i=0;i<m;i++){
-   obj.quad(prev[i][0],a[i][0],a[i+1][0],prev[i+1][0]);
-   obj.quad(prev[i+1][m],a[i+1][m],a[i][m],prev[i][m]);
+   const window=tree===1&&j>11&&j<=22;
+   if(!window||i!==2&&i!==5){
+    obj.quad(prev[i][0],a[i][0],a[i+1][0],prev[i+1][0]);
+    obj.quad(prev[i+1][m],a[i+1][m],a[i][m],prev[i][m]);
+   }
+   if(tree===1)for(const col of [2,5]){
+     if(j===11)obj.quad(a[col][i+1],a[col+1][i+1],a[col+1][i],a[col][i]);
+     if(j===22)obj.quad(a[col][i],a[col+1][i],a[col+1][i+1],a[col][i+1]);
+     if(window){
+       obj.quad(prev[col][i],a[col][i],a[col][i+1],prev[col][i+1]);
+       obj.quad(prev[col+1][i+1],a[col+1][i+1],a[col+1][i],prev[col+1][i])
+     }
+   }
    obj.quad(prev[0][i+1],a[0][i+1],a[0][i],prev[0][i]);
    obj.quad(prev[m][i],a[m][i],a[m][i+1],prev[m][i+1])
   }
@@ -133,7 +172,7 @@ function standMesh(s){
 // with each tab base so the printed plate is one continuous solid.
 function clipPlate(s){
  const q=routeFor(s);
- if(!panel(s)||s.power!==0||fitIssue(s)||!q.clips.length)throw Error('Check the light fit first.');
+ if(!panel(s)||s.power!==0||fitIssue(s)||!q.points.length)throw Error('Check the light fit first.');
  const obj=piece(),N=180,R=q.outer+s.tape/2+3.1;
  const ring=Array.from({length:N},(_,i)=>[R*Math.cos(TAU*i/N),R*Math.sin(TAU*i/N),2]);
  const at=ring.slice(),holes=[],centre=[0,0,0];
@@ -144,7 +183,7 @@ function clipPlate(s){
  for(const [x,y,a] of q.clips)for(const angle of [a,a+Math.PI]){
    let prev;
    const c=Math.cos(angle),sn=Math.sin(angle);
-   for(const [u,v,h] of globalThis.Wind.tab(s.tape,s.tapeH)){
+   for(const [u,v,h] of globalThis.Wind.tab(s.tape,s.tapeH,s.clipLift,s.grip)){
      // Slight taper prevents co-linear edges across the two facing tabs.
      const loop=[[u,-1.6],[v,-1.5],[v,1.5],[u,1.6]].map(([r,t])=>[x+c*r-sn*t,y-q.cy+sn*r+c*t,2+h]);
      if(prev)sides(prev,loop);
@@ -236,4 +275,10 @@ function teaMesh(s){
   }
  }
  return obj.tris
+}
+
+// Use the same tessellation for both the shell and the mating rear plate.
+function pairedInput(s){
+ if(s.frame!==1||s.power>1||fitIssue(s))throw Error(fitIssue(s)||'Choose a USB light and a designed frame first.');
+ return {s,tris:frameMesh(s),inner:boundaryOf(s,s.gap,192),outer:boundaryOf(s,s.gap+s.bezel,192),cy:lightCircle(s)[1],clips:s.power===0?routeFor(s).clips:[]}
 }

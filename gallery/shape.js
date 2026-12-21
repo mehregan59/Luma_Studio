@@ -18,9 +18,9 @@ const gallery=[
  ['Kite','Pendant','Faceted pendant',218,140,6,0,0,2,1,'A crisp diamond silhouette with six broad faces. Choose an image that reads well across folds.'],
  ['Twist','Pendant','Spiral pendant',124,224,4,62,0,2,3,'A slender lantern with gently turning edges. Fine botanical patterns follow the spiral.'],
  ['Tide','Wall','Wall sconce',240,125,0,0,0,0,1,'A bowed panorama with a wave along the upper and lower edges. Try a wide photo.'],
- ['Folio','Table','Photo lantern',144,164,4,0,0,0,4,'Four flat faces sit in a slim frame. The preview repeats your picture on each side.'],
+ ['Folio','Table','Photo lantern',144,164,4,0,0,0,4,'Four flat faces sit in a slim frame. The model repeats your picture on each side.'],
  ['Bloom','Bedside','Bedside lamp',194,126,0,0,8,1,3,'A scalloped rim and fluted sides open like petals. A close-up works well on the curved surface.'],
- ['Portal','Desk','Portrait light',142,186,0,0,0,0,1,'A flat arched frame with room for a portrait. Try the colour preview with your own picture.'],
+ ['Portal','Desk','Portrait light',142,186,0,0,0,0,1,'A flat arched frame with room for a portrait. Try the colour setting with your own picture.'],
  ['Custom','Studio','Your own shade',156,170,0,0,0,1,1,''],
  ['Dune','Pendant','Fluted pendant',244,132,0,0,16,2,1,'A broad flared shade for a continuous landscape. The narrow end keeps the same opening as Kite and Twist.'],
  ['Tile','Flat','Window tile',170,130,0,0,0,3,1,'A flat rectangular lithophane for a window or an existing frame.'],
@@ -31,15 +31,15 @@ const gallery=[
  ['Oval','Flat','Oval medallion',124,160,0,0,0,3,1,'Make an oval portrait or set equal dimensions for a circle.'],
  ['Freeform','Custom','Custom photo art',150,175,0,0,0,3,1,'Drag the handles to design a mirrored outline. Your photo stays in proportion as you trim the edges.']
 ];
-const samples=[6,3,6,1,0,5,6,6,2,6,5,4,0,1,3];
+const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3];
 const isArt=s=>s.i>=8;
 const panel=s=>isArt(s)||s.i===2||s.i===5;
 const allowed=i=>i>=8?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1];
 function start(i){
  const [, , ,w,h,sides,twist,ribs,power,repeats]=gallery[i];
  return {i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(profiles[i]||profiles[3]).slice(),low:1,high:2.8,
-    picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:0,bend:20,length:2000,cut:25,arc:80,brightness:100,origin:i,
-    frame:1,bezel:12,depth:12,gap:.3,lip:2.4,finish:0,mould:[.12,.34,.25,.95,.8,.36,.15],
+    picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:0,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:80,brightness:100,origin:i,
+    frame:1,fastener:0,bezel:i===11?22:i===12?16:12,depth:12,gap:.3,lip:2.4,finish:0,mould:[.12,.34,.25,.95,.8,.36,.15],
     stand:1,foot:[1,.94,.66,.48,.51,.75,.81],lift:27,spread:62,reach:66,baseFinish:1,
     recessW:150,recessH:100,sightW:144,sightH:94,stockDepth:10,stockW:174,stockH:124,stockT:16,teaStyle:0,teaCount:0,teaD:38,teaH:35,teaBase:10,setback:12,plan:teaDesigns[0][1].slice()}
 }
@@ -182,11 +182,11 @@ function lightCircle(s){
  return [best,axis]
 }
 function routeFor(s){
- const key=[s.i,s.w,s.h,s.tape,s.tapeH,s.length,s.cut,s.bend,s.r].join('/');
+ const key=[s.i,s.w,s.h,s.tape,s.tapeH,s.length,s.cut,s.bend,s.r,s.mounts,s.clipStep].join('/');
  const old=routeMemo.get(s);if(old&&old.key===key)return old.value;
  const [r,cy]=panel(s)?lightCircle(s):[0,0];
  const core=panel(s)?null:Math.max(s.bend,clamp(s.w*.166,21,35));
- const value=globalThis.Wind.plan({radius:r-5-s.tape/2,cy,core,height:s.h-22,tape:s.tape,thick:s.tapeH,length:s.length,cut:s.cut,bend:s.bend});
+ const value=globalThis.Wind.plan({radius:r-5-s.tape/2,cy,core,height:s.h-22,tape:s.tape,thick:s.tapeH,length:s.length,cut:s.cut,bend:s.bend,mounts:s.mounts,clipStep:s.clipStep});
  routeMemo.set(s,{key,value});return value
 }
 const bloomBlock='Bloom has a narrow, flared throat. An LED strip tower and its wiring cannot be installed in this design. Choose the USB puck.';

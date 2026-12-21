@@ -1,3 +1,4 @@
+import {artArchive} from './artback.mjs';
 import {proof} from './proof.mjs';
 import {fullPreview} from './inspect.mjs';
 import M from 'manifold-3d';
@@ -16,7 +17,7 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto}})=>{
   }
   if(kind==='save'){
    stage('Serializing settings and photo',28);
-   const payload=JSON.stringify({luma:1,version:12,settings:p,photo,checks,...(waitingForPhoto?{purpose:'quote'}:{})});
+   const payload=JSON.stringify({luma:1,version:13,settings:p,photo,checks,...(waitingForPhoto?{purpose:'quote'}:{})});
    stage('Preparing design file',83);
    postMessage({file:new Blob([payload],{type:'application/json'}),name:families[p.shape]+'_Design.json'});return
   }
@@ -35,6 +36,11 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto}})=>{
   if(kind!=='show')stage('Starting geometry engine',13);
   const mod=await M({locateFile:()=> 'inline.wasm',wasmBinary:Uint8Array.from(atob('WASMSTRING'),c=>c.charCodeAt(0))});mod.setup();
   if(['3mf','frame','stl'].includes(kind)&&layout(p).cutError)throw Error(layout(p).cutError);
+  if(kind==='pairedArt'){
+   stage('Checking frame and rear plate',40);
+   const archive=artArchive(mod,p);
+   postMessage({file:new Blob([archive],{type:'application/zip'}),name:'Luma_Photo_Art_'+(p.s.fastener?'M3':'Snap')+'.zip'});return
+  }
   let data;
   if(!one){
    if(kind!=='show')stage('Building parts and checking fit',18);

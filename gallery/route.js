@@ -6,10 +6,10 @@ globalThis.Wind=(()=>{
    const term=r=>.5*(r*Math.hypot(r,k)+k*k*Math.asinh(r/k));
    return (term(b)-term(a))/k
  };
- function plan({radius,core,height,tape,thick,length=2000,cut=25,bend=20,cy=0}){
-  const tower=core!=null,inner=bend+tape/2+1,step=tape+5.25,limit=Math.max(0,radius||0);
+ function plan({radius,core,height,tape,thick,length=2000,cut=25,bend=20,cy=0,mounts=1,clipStep=40}){
+  const tower=core!=null,inner=bend+tape/2+1,step=tape+(mounts?5.25:3),limit=Math.max(0,radius||0);
   const r=tower?core:inner,space=Math.max(0,height-tape);
-  const minimum=tape+4;
+  const minimum=tape+(mounts?5:3);
   const capacity=Math.max(0,Math.floor(tower?(core<bend||!space?0:space*Math.hypot(tau*r,minimum)/minimum):
     limit<=inner?0:integral(inner,limit,step/tau)));
   const ticks=Math.round(100*cut); const total=ticks>0?Math.floor(Math.min(2000,length,capacity)*100/ticks)*ticks/100:0;
@@ -46,10 +46,14 @@ globalThis.Wind=(()=>{
   }
   // Use arc length, leaving both ends clear for the lead and sealed tip.
   const clips=[];
-  if(!tower&&points.length){
-    const count=Math.max(3,Math.ceil(L/40)),inset=Math.min(13,L/6);
+  if(mounts&&points.length){
+    const count=Math.max(2,Math.ceil(L/clipStep)),inset=Math.min(13,L/6);
     for(let i=0;i<count;i++){
       const target=inset+i*(L-2*inset)/(count-1),k=pitch/tau;
+      if(tower){
+        const t=target/L,angle=-Math.PI/2+tau*turns*t;
+        clips.push([core*Math.cos(angle),core*Math.sin(angle),angle,t*rise]);continue
+      }
       let lo=inner,hi=outer;
       for(let j=0;j<30;j++){
         const mid=(lo+hi)/2;
@@ -67,7 +71,7 @@ globalThis.Wind=(()=>{
   const side=(p,d)=>[p[0]+Math.cos(p[4])*d,p[1]+Math.sin(p[4])*d];
   return [...points.map(p=>side(p,high)),...points.slice().reverse().map(p=>side(p,low))]
  }
- function label(plan){if(plan.puck)return plan.error||plan.name;return plan.error||plan.name+' · '+plan.total+' mm in one piece · '+plan.turns+' turns · '+plan.pitch+' mm pitch'+(plan.clips.length?' · '+plan.clips.length+' clip pairs':'')}
+ function label(plan){if(plan.puck)return plan.error||plan.name;return plan.error||plan.name+' · '+plan.total+' mm in one piece · '+plan.turns+' turns · '+plan.pitch+' mm pitch'+(plan.clips.length?' · '+plan.clips.length+' clip pairs':' · adhesive only')}
  const note='With power disconnected, trim only at a manufacturer cut mark. Keep the USB end. Never kink the strip, overlap turns or pack loose excess inside. Check the actual bend limit, adhesive, heat and diffusion before use.';
  const hardware={
    strip:'https://www.amazon.de/s?k=KISUFU+USB+Neon+LED+Strip+5V+2835+120+6X12MM+weiss',
@@ -82,11 +86,15 @@ globalThis.Wind=(()=>{
     [hardware.dimmer,'USB inline dimmer · Amazon.de search','Only for compatible bare 5 V strips within the current rating. Use one controller only.']]
  }
  const guide='Test a clip pair first. Use a side-bending strip that can curve flat with the light facing the picture. Dry-fit the free tip at the centre, then work out to the bottom USB lead. Press the adhesive onto the clean plate between the clips. Keep the centre of the emitting face clear. Do not force the strip.';
+ function fitting(p){
+   if(!p.mounts)return 'Adhesive only. Dry-fit the strip on the clean surface with the light facing the picture and the USB end at the bottom. Check the bond before closing.';
+   return guide+' Allow '+p.clipLift+' mm above the strip. Each lip overlaps the edge by '+p.grip+' mm.'
+ }
  const caution='The 20 mm starting radius is a design estimate. Enter the actual minimum bend radius, cut interval and mounted dimensions before printing. Verify the 5 V supply and dimmer current ratings for the full selected length.';
  // Horizontal slices of the chamfered lip, measured from the plate surface.
- function tab(width,height){
-   const g=width/2+.38,z=.1+height+.32;
-   return [[g,0],[g,z],[g-.76,z+.70],[g-.76,z+.94],[g+.08,z+1.70]].map(([x,h])=>[x,g+1.35,h])
+ function tab(width,height,lift=.32,grip=.38){
+   const g=width/2+.38,z=.1+height+lift;
+   return [[g,0],[g,z],[g-.38-grip,z+.38+grip],[g-.38-grip,z+.63+grip],[g+.08,z+1.80]].map(([x,h])=>[x,g+1.35,h])
  }
- return {plan,stripPoly,label,note,hardware,supplies,guide,caution,tab}
+ return {plan,stripPoly,label,note,hardware,supplies,guide,caution,tab,fitting}
 })();

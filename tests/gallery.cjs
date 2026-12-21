@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root,f), 'utf8');
 assert.match(read('docs/index.html'), /id="diy-source"/);
 assert.match(read("gallery/index.html"), /data-diy/);
-assert.match(read('gallery/picture-sheet.js'), /data:image\/png;base64,iVBOR/);
+assert.match(read('gallery/picture-sheet.js'), /scenes\.webp/);
 const src = ['route','shape','frames'].map(n=>read('gallery/'+n+'.js')).join('\n');
 const model = vm.runInNewContext(src+'\n;({start,withLight,artSize,fitIssue,framePartSTL,teaSizing,teaDesigns,syncInsert,gallery})');
 const {start,withLight,artSize,fitIssue,framePartSTL,teaSizing,teaDesigns,syncInsert}=model;

@@ -20,7 +20,8 @@ export const product=tower=>tower?'5 V USB wrap tape · inline dimmer':'5 V USB 
 export function bill(p){
  const d=layout(p);
  return [['Printed',1,'USB cable cover','7.2 × 6.5 mm bottom exit'],['Printed',1,d.tube?'Light tower':'Light well',d.route.name],['Printed',1,d.tube?'Opal sleeve':'Opal plate','Translucent white'],['Printed',1,d.tube?'Top cap':'Snap bezel',styles[p.style]],['Printed',1,'Lithophane',p.colour?'CMY + white, flat':d.tube?'Upright sleeve':p.vertical?'Upright':'Flat'],['Printed',!d.tube&&p.stand===1?2:1,'Stand pieces',(d.tube?plinths:feet)[p.stand]],
- ['Hardware',5,'M3 × 10 mm round head screws','Check head in 6.5 mm recess'],['Hardware',5,'M3 heat-set inserts','4 mm printed bore, 5.6 mm deep. Check insert spec.'],
+ ...(p.fastener?[[ 'Hardware',5,'M3 × 10 mm round head screws','Check head in 6.5 mm recess'],['Hardware',5,'M3 heat-set inserts','4 mm printed bore, 5.6 mm deep. Check insert spec.']]:[['Printed feature',d.latches.length,'Rear snap tabs','Integral to cover, with side release windows']]),
+ ...(!p.kit?[[ 'Mounting',d.route.clips.length,p.mounts?'Printed clip pairs':'Adhesive only',p.mounts?p.clipStep+' mm target spacing, '+p.clipLift+' mm headroom, '+p.grip+' mm grip per edge':'Use the strip adhesive on a clean plate']]:[]),
  ...(p.kit?[[ 'Lighting',1,d.route.name,'Verify actual dimensions · https://www.amazon.de/dp/B0FKBWM7K1']]:[['Lighting',1,product(d.tube),globalThis.Wind.label(d.route)+' · '+d.tape+' × '+d.thick+' mm · verify '+p.cut+' mm cut pitch.'],...globalThis.Wind.supplies(d.tube).map(([url,title,note])=>['Reference','',title,note+' '+url])]),
  ['Lighting',1,'5 V USB supply','Match the rating of your light.']];
 }

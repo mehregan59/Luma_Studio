@@ -46,7 +46,7 @@ export function stl(q,report){
 export function guide(p){
  const l=layout(p),res=resolution(p);let map=new Map();
  if(p.colour){const g=grid(p);res.m=g.m;res.n=g.n;res.step=g.u/g.m}
- if(p.calibration)return 'Print all fit samples. Test any strip clips with the actual light and adhesive. Check the 7.2 × 6.5 mm notch, the open stand channel, snap fit and 4 mm insert bore. Test your own cable without squeezing it.';
+ if(p.calibration)return 'Print all fit samples. Test any strip clips with the actual light and adhesive. Check the 7.2 × 6.5 mm notch, the open stand channel, snap fit and the selected rear fasteners. Test your own cable without squeezing it.';
  return `LUMA    /    ${families[p.shape].toUpperCase()}    /    BUILD NOTES
 All dimensions are in mm. Prototype design. Test the fit samples first.
 
@@ -63,13 +63,13 @@ STLs are single-material solids. The lamp 3MF keeps the frame colours on separat
 Print the rear housing and lighting part open side up, the plain rim or cap face down and the stand on its feet. Check the stand for bridges and overhangs. Loop, Helix, Orrery and other open designs may need local supports. Keep supports clear of the seats and check stability before fitting the lamp. For textured parts including the back, review the first-layer lands and bridges or orient the textured face up with local support under the rim. Check the latch windows and lead guides. ${l.tube?'Print both sleeves upright. The model limits outward relief growth to 0.92 mm per mm of height, which can soften sharp tonal changes. Use a brim if needed. The image joins at the back.':p.colour?'Print the CMY + white picture flat. In the sliced filament preview, look for white up to 0.20 mm, pigment only between 0.20 and 0.90 mm, and white relief above 0.90 mm. Individual pigment layers depend on the picture. Use white in slot 1 and C, M, Y in slots 2, 3, 4. The colour zones are quantized at 0.10 mm. With a 0.2 nozzle inspect the 0.04 layer override above 1 mm in Bambu Studio.':p.vertical?'Print upright along the bed Y axis. '+(p.brace?'Four sacrificial side ribs are included. Keep aligned as one assembly. Remove ribs and any arc cradle after cooling and trim the contact points before fitting.':'Add slicer supports for the upright plate.'):'Print flat with the relief up.'} Check 100% infill on the picture. CMY + white is a simulated colour separation. Local photo conversion uses a 0.2 mm white foundation, up to seven 0.1 mm pigment steps and white relief. Keep all colour inserts assembled in the white relief. Check the actual sliced paths and use a test image to calibrate the colour dose. For upright monochrome use 0.12 mm layers. Inspect the sliced preview and test exposure with your filament. Deburr all mating surfaces and check snap flex before installing the strip.
 
 2    Install the lighting
-Check the five 4 mm insert bores and 5.6 mm depth before fitting. Test your inserts first.
-${p.kit?'Seat the puck with the lead aligned to the bottom.':globalThis.Wind.note+(l.tube?' Feed the free tip through the base. Wind from the USB end at the foot upwards.':' '+globalThis.Wind.guide+' '+globalThis.Wind.caution)}
+${p.fastener?'Check the five 4 mm insert bores and 5.6 mm depth before fitting. Test your inserts first.':'Try the rear latch and release-window samples. The printed tabs flex inward during assembly. Check the latch for damage after release.'}
+${p.kit?'Seat the puck with the lead aligned to the bottom.':globalThis.Wind.note+(l.tube?' Feed the free tip through the base. Wind from the USB end at the foot upwards.':' '+globalThis.Wind.fitting(p)+' '+globalThis.Wind.caution)}
 
 3    Route the USB cable
 ${p.kit?'Ø60 × 8 mm USB disc · https://www.amazon.de/dp/B0FKBWM7K1':product(l.tube)+' · '+globalThis.Wind.supplies(l.tube).map(([url,title])=>title+' '+url).join('\n')}
 ${safety}
-Seat the lead in the bottom notch of the 8.5 mm cover. Check slack and close with five M3 × 10 round head screws. Verify engagement and clearance before tightening.
+Seat the lead in the bottom notch of the 8.5 mm cover. ${p.fastener?'Check slack and close with five M3 × 10 round head screws. Verify engagement and clearance before tightening.':'Align the edges. Press gradually until all '+l.latches.length+' tabs engage. Release by pushing the tongues inward through the side windows, one at a time.'}
 
 4    Fit the picture
 ${p.kit&&l.tube?'Slide the opal sleeve and picture into their bottom seats. Set the lift-off cap on both sleeves. Check stability before use.':l.tube?'Slide the opal sleeve into the inner channel and the picture into the outer channel with the relief outside. Align the cap with the four tower windows and engage evenly. The sleeve hides these catches. Check that the cap can pull free during a dry fit before installing the sleeves.':'Engage the opal plate under the four small tabs. Lay the picture in the locating rim with the relief facing the display side. Bring the lighting well down onto the face-down rim, align the hooks and press evenly. To change the picture, lift the lamp from the base and release each hook through its side window.'}

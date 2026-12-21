@@ -1,7 +1,7 @@
 'use strict';
 const frameProfiles=[[.12,.34,.25,.95,.8,.36,.15],[.1,.14,.22,.35,.55,.81,1],[.22,.84,.3,.76,.26,.88,.18]];
 const feetProfiles=[[1,.94,.66,.48,.51,.75,.81],[1,.86,.61,.41,.42,.49,.5],[.94,.7,.87,.99,.86,.66,.84]];
-const frameKeys={frame:[0,2],bezel:[6,32],depth:[5,65],gap:[.1,1],lip:[1,4],finish:[0,5],stand:[0,3],teaCount:[0,4],teaStyle:[0,3],teaD:[30,48],teaH:[22,60],teaBase:[8,22],setback:[8,44],lift:[12,95],spread:[38,88],reach:[38,120],baseFinish:[0,5],recessW:[80,352],recessH:[80,352],sightW:[30,350],sightH:[30,350],stockDepth:[1,80],stockW:[81,450],stockH:[81,450],stockT:[2,100],origin:[0,14]};
+const frameKeys={frame:[0,2],bezel:[6,32],depth:[5,65],gap:[.1,1],lip:[1,4],finish:[0,5],stand:[0,6],teaCount:[0,4],teaStyle:[0,3],teaD:[30,48],teaH:[22,60],teaBase:[8,22],setback:[8,44],lift:[12,95],spread:[38,88],reach:[38,120],baseFinish:[0,5],recessW:[80,352],recessH:[80,352],sightW:[30,350],sightH:[30,350],stockDepth:[1,80],stockW:[81,450],stockH:[81,450],stockT:[2,100],origin:[0,14]};
 function readFurniture(v,a,version){
  if(version<3){
   if(isArt(v)){v.frame=0;v.stand=0;v.power=3}
@@ -34,7 +34,7 @@ function artShape(){
  '<div class="row slim"><button class="link" id="matchImage">Match photo ratio</button><button class="link" id="existing">Fit my frame ↗</button></div>')+
  (s.i===9?range('arc','Curve angle',20,135,'°'):'')+
  '<h3 class="spaced">Relief thickness</h3>'+range('low','Highlights',.8,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+
- '<button class="custom wide" data-switch="1">'+icon('photo')+'Choose picture</button><button class="primary wide spaced" id="export">'+icon('cube')+'Preview insert STL</button>'
+ '<button class="custom wide" data-switch="1">'+icon('photo')+'Choose picture</button><button class="primary wide spaced" id="export">'+icon('cube')+'Export insert STL</button>'
 }
 function profilePanel(key,labels){
  return `<div class="presets">${labels.map((l,i)=>`<button data-curve="${key}" data-val="${i}">${l}</button>`).join('')}</div>
@@ -49,25 +49,34 @@ function frameControls(){
  '<h3>Visible window</h3><div class="numgrid">'+numberField('sightW','Window width')+numberField('sightH','Window height')+'</div>'+
  '<h3>Outside measurements</h3><div class="numgrid">'+numberField('stockW','Outer width')+numberField('stockH','Outer height')+numberField('stockT','Thickness')+'</div>'+
  '<p class="sub">The insert is centred with a gap on each side. The existing frame is a visual reference. The stand uses the outside measurements.</p>'+
- '<button class="custom wide spaced" data-switch="1">Position picture</button><button class="primary wide spaced" id="export">Preview insert STL</button>';
+ '<button class="custom wide spaced" data-switch="1">Position picture</button><button class="primary wide spaced" id="export">Export insert STL</button>';
  return head+'<div class="row slim"><h3>Draw the rim</h3><button data-curve="mould" data-val="0" class="link">Reset</button></div>'+
  '<p class="sub">Shape the raised edge from the picture out to the frame.</p>'+profilePanel('mould',['Crown','Slope','Ripple'])+
  '<div class="row spaced"><h3>Frame finish</h3><small>'+materials[s.finish][0]+'</small></div>'+palette('finish')+
  '<div id="frameReadout" class="note"></div>'+artIssue+
  range('bezel','Border width',6,32,' mm',.5)+range('depth','Depth behind insert',5,65,' mm',.5)+range('lip','Picture overlap',1,4,' mm',.1)+range('gap','Gap per edge',.1,1,' mm',.05)+
- '<button class="custom wide" data-switch="4">Design stand ↗</button><button class="primary wide spaced" data-part="frame">'+icon('cube')+'Preview frame STL</button><p class="sub">Open-backed bezel and insert ledge. Rear retention and powered hardware are separate prototypes.</p>'
+ (s.power<2?'<h3 class="spaced">Back attachment</h3>'+segments('fastener',[['Snap-in',0],['M3 screws',1]])+
+ '<p class="sub">'+(s.fastener?'Four insert seats · M3 × 7 mm screws':'Four spring tabs · press the side windows to release')+'. Use a wider border on sloped sides. Try 22 mm on Heart.</p>'+
+ '<button class="primary wide spaced" id="rearKit">Download frame + back ZIP</button><p class="sub">Matching test parts for the selected light. Print the picture and stand separately. Check clearances before installation.</p>':'')+
+ '<button class="custom wide" data-switch="4">Design stand ↗</button><button class="primary wide spaced" data-part="frame">'+icon('cube')+'Export open frame STL</button><p class="sub">Standalone bezel and insert ledge without a rear plate or fastener sockets.</p>'
 }
+function treeControls(lamp=false){
+ if(!treeShape(s))return '';
+ return (lamp?range('treeRise','Base height',40,95,' mm'):'')+range('treeStem','Stem thickness',10,24,' mm')+range('treeLean','Lean',-24,24,'%')+
+ (treeShape(s)===1?range('bough','Crown spread',30,95,'%'):'')
+}
+function baseLabel(s){return ['None','Pedestal','Arch','LED tea light','Grove','Trunk','Line'][s.stand]}
 function standControls(){
  const head=title('Design a stand')+segments('stand',[['None',0],['Pedestal',1],['Arch',2]])+
  '<button id="teaStand" aria-pressed="'+(s.stand===3)+'" class="choice">'+icon('bulb')+'<span>LED tea-light stand<small>Four designs · draw your own base</small></span></button>';
  if(s.stand===3)return head+teaPanel();
  if(!s.stand)return head+'<p>Choose a pedestal or an arched base. Then draw the side profile, set its proportions and pick a finish.</p>'+(!s.frame?'<p class="note">Choosing a stand also adds a frame.</p>':'');
- return head+standShelf()+'<p class="sub">Drag the dots to change the width at each height. The cradle follows the frame thickness.</p>'+
+ return head+standShelf()+treeControls()+'<p class="sub">Drag the dots to change the width at each height. The cradle follows the frame thickness.</p>'+
  profilePanel('foot',['Flare','Taper','Wave'])+
  '<div class="row spaced"><h3>Stand finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+palette('baseFinish')+
  '<div id="frameReadout" class="note"></div>'+artIssue+
- range('lift','Height below frame',12,95,' mm')+range('spread',s.stand===2?'Combined width limit':'Width limit',38,88,'%')+range('reach','Extra foot depth',38,120,' mm')+
- '<button class="primary wide" data-part="stand">'+icon('cube')+'Preview stand STL</button><p class="sub">The cradle leaves 0.4 mm per side. USB designs include a bottom-to-back groove. Check balance, strength and fit with a physical test.</p>'
+ range('lift','Height below frame',treeShape(s)?40:12,95,' mm')+range('spread',s.stand===2?'Combined width limit':'Width limit',38,88,'%')+range('reach','Extra foot depth',38,120,' mm')+
+ '<button class="primary wide" data-part="stand">'+icon('cube')+'Export stand STL</button><p class="sub">The cradle leaves 0.4 mm per side. USB designs include a bottom-to-back groove. Check balance, strength and fit with a physical test.</p>'
 }
 function initCurve(){
  const div=$('drawCurve'),key=div.dataset.key,values=s[key],foot=key==='foot',min=foot?.32:.05;
@@ -118,7 +127,7 @@ function updateArtUI(){
  }
  if($('planEditor')?.redraw)$('planEditor').redraw();
  if(f){
-  f.textContent=tab===4&&box.tea?'Base '+roundMM(box.width)+' × '+roundMM(box.reach)+' mm · Ø'+roundMM(s.teaD+.8)+' mm × '+box.tea.count+(box.tea.count>1?' recesses · '+roundMM(box.tea.guide.spacing)+' mm centre spacing · ':' recess · ')+roundMM(box.slot)+' mm frame slot.':tab===4?(s.stand===2?'Single arch':'One pedestal')+' · '+roundMM(box.width*Math.max(...s.foot))+' mm wide · '+roundMM(box.reach)+' mm deep · '+roundMM(box.slot)+' mm slot.':
+  f.textContent=tab===4&&box.tea?'Base '+roundMM(box.width)+' × '+roundMM(box.reach)+' mm · Ø'+roundMM(s.teaD+.8)+' mm × '+box.tea.count+(box.tea.count>1?' recesses · '+roundMM(box.tea.guide.spacing)+' mm centre spacing · ':' recess · ')+roundMM(box.slot)+' mm frame slot.':tab===4?baseLabel(s)+' · '+roundMM(box.width*Math.max(...s.foot))+' mm wide · '+roundMM(box.reach)+' mm deep · '+roundMM(box.slot)+' mm slot.':
   measured(s)?'Insert '+s.w+' × '+s.h+' mm · '+roundMM(box.depth)+' mm behind relief.':
   'Outside '+roundMM(box.W)+' × '+roundMM(box.H)+' × '+roundMM(box.seat)+' mm · '+(s.power===3?'daylight':s.power===4?'open back for LED':roundMM(minTray(s))+' mm minimum rear depth.')
  }
@@ -153,6 +162,7 @@ function furnitureAction(b){
  const d=b.dataset;
  if(d.base!==undefined){
   const [,stand,lift,spread,reach,foot]=standPresets[+d.base];
+  if(s.power===4)s.power=3;if(!s.frame)s.frame=1;
   Object.assign(s,{stand,lift,spread,reach,foot:foot.slice()});controls(false);view(true);return true
  }
  if(b.id==='teaStand'){
@@ -172,7 +182,7 @@ function furnitureAction(b){
   const box=artSize(s),foot=d.part==='stand';
   if(fitIssue(s)){notify('Resolve the fit warning first.');return true}
   $('fileTitle').textContent=foot&&box.tea?teaDesigns[s.teaStyle][0]+' · LED only':foot?'Stand · test print':'Frame · test print';
-  $('fileInfo').textContent=foot&&box.tea?roundMM(box.width)+' × '+roundMM(box.reach)+' × '+(s.teaBase+7)+' mm. '+box.tea.count+' × Ø'+roundMM(s.teaD+.8)+' mm, 4 mm deep.':foot?roundMM(box.width*Math.max(...s.foot))+' × '+roundMM(box.reach)+' × '+(s.lift+5)+' mm. '+(s.stand===2?'Print one arched cradle.':'Print one pedestal.'):roundMM(box.W)+' × '+roundMM(box.H)+' × '+roundMM(box.seat)+' mm · frame only.';
+  $('fileInfo').textContent=foot&&box.tea?roundMM(box.width)+' × '+roundMM(box.reach)+' × '+(s.teaBase+7)+' mm. '+box.tea.count+' × Ø'+roundMM(s.teaD+.8)+' mm, 4 mm deep.':foot?roundMM(box.width*Math.max(...s.foot))+' × '+roundMM(box.reach)+' × '+(s.lift+5)+' mm. '+baseLabel(s)+' · one piece.':roundMM(box.W)+' × '+roundMM(box.H)+' × '+roundMM(box.seat)+' mm · frame only.';
   $('fileNotes').textContent=foot&&box.tea?teaWarning+' '+box.tea.guide.tip:foot?'Check the cradle, tipping resistance and strength before use.':'Open rear with a front ledge. The insert needs separate rear retention. Back plate and clips are separate.'+(s.power<2?' The open cable notch is 7.2 mm wide and 6.5 mm deep. Check your cord before printing.':'');
   $('report').textContent='For unpowered fit tests. Check supports and bed size before printing.';
   $('build').disabled=false;$('build').dataset.part=d.part;$('exportDialog').showModal();return true
@@ -194,10 +204,17 @@ const standPresets=[
  ['Arch',2,50,78,66,[1,.99,.96,.93,.87,.78,.72]],
  ['Tulip',1,49,66,71,[1,.74,.43,.33,.41,.62,.86]],
  ['Wave',1,38,64,69,[1,.78,.92,.72,.56,.81,.74]],
- ['Easel',2,40,78,80,[.82,.8,.76,.73,.75,.86,1]]
+ ['Easel',2,40,78,80,[.82,.8,.76,.73,.75,.86,1]],
+ ['Line',6,12,88,52,[.94,.94,1,1,1,.99,.97]],
+ ['Grove',4,64,78,76,[1,.95,.8,.69,.78,.96,1]],
+ ['Trunk',5,52,74,68,[1,.98,.85,.77,.94,1,1]]
 ];
 function standShelf(){
  return '<h3 class="spaced">Start with a stand</h3><div class="footShelf">'+standPresets.map(([label,style,lift,spread,reach,foot],i)=>{
+  if(style>=4){
+   const path=style===6?'M5 33H79V40H5ZM9 41H75V43H9ZM9 30H75V32H9Z':style===4?'M11 40H74V44H11ZM32 40L40 21 15 8H23L41 17 42 7H46L47 18 62 8H71L47 23 51 40ZM9 4H75V8H9Z':'M10 39H74V43H10ZM9 5H75V9C33 10 54 34 68 38H17C50 26 41 12 9 9Z';
+   return `<button data-base="${i}" aria-pressed="${style===s.stand}"><svg viewBox="0 0 84 46" aria-hidden="true"><path d="${path}" fill="currentColor"/></svg>${label}</button>`
+  }
   const left=[],right=[],h=Math.min(35,lift*.76);
   for(let j=0;j<=36;j++){
    const w=furnitureProfile(foot,j/36)*32,y=41-j*h/36;
@@ -222,7 +239,16 @@ function drawInside(){
  let f='',ey=0,txt=bad?'Needs adjustment · see Light':q?q.total+' mm   /   '+q.turns+' turns':s.power===1?'Ø60 × 8 mm':'Open rear';
  if(g.stand){
   let outline=[];
-  if(art){
+  if(treeShape(s)){
+    const lines=Array.from({length:25},(_,j)=>{
+     const w=Math.max(9,g.width*furnitureProfile(art?s.foot:g.curve,j/24)/2);
+     return treeRow(s,g,j,w,[-w,-w*.7,-4.5,-3.6,0,3.6,4.5,w*.7,w]).map(x=>[x,-g.foot+(g.foot-8)*j/24])
+    });
+    const trace=(a,b,i,j)=>[...lines.slice(i,j).map(row=>row[a]),...lines.slice(i,j).reverse().map(row=>row[b])];
+    f+=band(trace(0,8,0,25),'#45695f','#8aafa4');
+    if(treeShape(s)===1)for(const c of [2,5])f+=band(trace(c,c+1,11,23),'#192c2c','#638776');
+    f+=band([...lines[24].filter((_,i)=>!i||i===8),[lines[24][8][0],0],[lines[24][0][0],0]],'#45695f','#8aafa4')
+  }else if(art){
    // Use a clean projection of the profile at all base stations.
    for(let j=0;j<=24;j++)outline.push([Math.max(9,g.width*furnitureProfile(s.foot,j/24)/2),-8-(s.lift-8)*(1-j/24)]);
    outline.unshift([outline[0][0],-g.foot]);outline.push([outline.at(-1)[0],0])
@@ -230,7 +256,7 @@ function drawInside(){
    for(let j=0;j<=24;j++)outline.push([g.width*furnitureProfile(g.curve,j/24)/2,-8-(g.foot-8)*(1-j/24)]);
    outline.push([outline.at(-1)[0],0])
   }
-  f+=band([...outline,...outline.slice().reverse().map(([x,y])=>[-x,y])],'#45695f','#8aafa4');
+  if(outline.length)f+=band([...outline,...outline.slice().reverse().map(([x,y])=>[-x,y])],'#45695f','#8aafa4');
   if((art&&s.stand===2)||(!art&&s.pedestal===3))f+=`<path d="M${-g.width*.35*(art?s.foot[0]:1)} ${-g.foot} Q0 ${-.2*g.foot} ${g.width*.35*(art?s.foot[0]:1)} ${-g.foot}" fill="#192c2c"/>`;
   if(powered)f+=line([[0,2],[0,-6.5]],'#162727',7.2)
  }
@@ -255,7 +281,7 @@ function drawInside(){
    f+=`<circle cy="${q.cy}" r="${q.outer+s.tape/2+3.1}" fill="#405855" stroke="#688480"/>`;
    f+=line(q.points,'#8b6038',s.tape+.4)+line(q.points,led,s.tape-.4);
    for(const [x,y,a] of q.clips)for(const e of [-1,1]){
-    const tick=[s.tape/2-.38,s.tape/2+1.73].map(r=>[x+e*r*Math.cos(a),y+e*r*Math.sin(a)]);
+    const tick=[s.tape/2-s.grip,s.tape/2+1.73].map(r=>[x+e*r*Math.cos(a),y+e*r*Math.sin(a)]);
     f+=line(tick,'#e1f4eb',2.2)
    }
    const p=q.points[0];f+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.65" fill="#ffefc0"/>`
@@ -270,6 +296,9 @@ function drawInside(){
    for(const front of [false,true])for(let i=1;i<q.points.length;i++){
     const a=q.points[i-1],b=q.points[i];
     if((b[1]<0)===front)f+=line([[a[0],ey+a[2]],[b[0],ey+b[2]]],front?led:'#947753',s.tape*.82)
+   }
+   for(const [x,y,a,z] of q.clips)if(y<0)for(const e of [-1,1]){
+    f+=line([[x,ey+z+e*(s.tape/2-s.grip)],[x,ey+z+e*(s.tape/2+1.73)]],'#e1f4eb',2)
    }
   }
  }
@@ -307,7 +336,7 @@ function teaPanel(){
  '<h3>Measure your LED</h3><p class="sub">The default is an example. Check the diameter of the body and total height including the LED tip.</p>'+
  range('teaD','LED diameter',30,48,' mm',.1)+range('teaH','Total LED height',22,60,' mm',.5)+range('setback','Rear spacing',8,44,' mm')+
  range('teaBase','Base thickness',8,22,' mm')+range('spread','Base spread',38,88,'%')+
- '<button class="primary wide" data-part="stand">'+icon('cube')+'Preview LED stand STL</button>'+
+ '<button class="primary wide" data-part="stand">'+icon('cube')+'Export LED stand STL</button>'+
  '<p class="sub">4 mm recess · 0.4 mm clearance per side. The dim glow is illustrative. Use an open back. Check stability with an unpowered test.</p>'
 }
 function teaDrawing(s,editing){

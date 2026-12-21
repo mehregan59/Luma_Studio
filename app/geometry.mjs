@@ -2,7 +2,7 @@ import {finish} from './texture.mjs';
 import {layout,rad,polar,pi,rnd,styles,feet,plinths} from './spec.mjs';
 export function construct(mod,p){
  const M=mod.Manifold;
- const {tape,thick,lift,A,B,w,h,R,round,tube,circle,posts,dz,D,C,F,zi,zt,ri,rd,rt,route,capA}=layout(p);
+ const {latches,tape,thick,lift,A,B,w,h,R,round,tube,circle,posts,dz,D,C,F,zi,zt,ri,rd,rt,route,capA}=layout(p);
  const move=(m,x,y,z)=>m.translate([x,y,z]),turn=(m,a)=>m.rotate([0,0,a]);
  const U=(...a)=>M.union(a.flat()),cut=(a,...b)=>M.difference([a,...b.flat()]),I=(a,b)=>a.intersect(b);
  const box=(x,y,z,a,b,c)=>move(M.cube([a,b,c],true),x,y,z);
@@ -27,7 +27,16 @@ export function construct(mod,p){
  const count=p.style===1?p.pin:p.style===2?p.tide:1;
  // Open entry accommodates an attached plug and inline dimmer outside.
  const base=2;
+ // Outward spring hooks with a lead-in bevel and a short retaining shoulder.
+ // The slot opens through the side so the tab can be released without prying.
+ function rearHook(){
+   return xz([[0,1.8],[1.22,1.8],[1.22,10.36],[1.94,10.53],[1.94,11.02],[1.22,12.37],[0,12.37]],6.4)
+ }
+ function rearSocket(){
+   return U(slab(-1.16,1.22+cf,-3.2-cf,3.2+cf,8.27,12.85),slab(-.2,7.3,-3.2-cf,3.2+cf,10.09,12.85))
+ }
  let rear=cut(outline(0,0,21+lift),outline(-2,2,23+lift)),join=[],tools=[];
+ if(!p.fastener)join.push(...latches.map(a=>loc(rearHook(),...a)));
  for(let [x,y] of posts){
   join.push(disk(4.6,1.8,20.98+lift,x,y,48));
   tools.push(disk(1.7,-.3,22+lift,x,y,40),disk(3.25,-.2,15+lift,x,y,48));
@@ -45,7 +54,7 @@ export function construct(mod,p){
  if(!tube)for(const x of [-4.6,4.6])join.push(box(x,-B+7,4.5,1.8,11,5.3));
  rear=cut(U(rear,join),tools);
  if(tube)put('USB cable cover',rear,'rear');
- const screwCuts=posts.map(([x,y])=>disk(2,20.83+lift,26.6+lift,x,y,40));
+ const rearCuts=p.fastener?posts.map(([x,y])=>disk(2,20.83+lift,26.6+lift,x,y,40)):latches.map(a=>loc(rearSocket(),...a));
  // Snap arms and receiver windows. Local positive X points outward.
  function hook(x,y,a,T,width=7.6){
   const z=T;
@@ -91,16 +100,16 @@ export function construct(mod,p){
   return {frame,paint}
  }
  let retainer=null;
- if(!tube&&!p.kit){
-   const layers=globalThis.Wind.tab(tape,thick);
-   layers[0][2]=-.17;
+ if(p.mounts&&!p.kit){
+   const layers=globalThis.Wind.tab(tape,thick+(tube?.13:0),p.clipLift,p.grip);
+   layers[0][2]=tube?-.48:-.17;
    const lip=xz([...layers.map(([x,,h])=>[x,base+h]),...layers.reverse().map(([,x,h])=>[x,base+h])].reverse(),3.2);
    retainer=U(lip,turn(lip,180))
  }
  if(!tube){
   const outer=outline(0,21+lift,C);
   // One-piece lighting well and recessed seat for the opal sheet.
-  let tray=cut(outer,plate(-.89,20.8+lift,C+1,2.4),plate(2.54+cf,dz,C+1,2.15),plate(cf,D,C+1,.63),screwCuts);
+  let tray=cut(outer,plate(-.89,20.8+lift,C+1,2.4),plate(2.54+cf,dz,C+1,2.15),plate(cf,D,C+1,.63),rearCuts);
   // The cover floor carries the light. The ring spaces the diffuser and accepts inserts.
   const snaps=circle?[6,86,151,213,286,337].map(a=>[...polar(R+8,a),a]):
   [[R+8,15,0],[-R-8,15,180],[0,h/2+8,90],[13,-h/2-8,270]];
@@ -122,7 +131,7 @@ export function construct(mod,p){
     addRef('LED tape',disk(30,base+.1,base+8.1),0xffbd55)
   }else if(route.points.length){
     // The plate remains flat under the adhesive. Each pair only catches the edges.
-    rear=U(rear,route.clips.map(([x,y,a])=>loc(retainer,x,y,a*180/pi)));
+    if(retainer)rear=U(rear,route.clips.map(([x,y,a])=>loc(retainer,x,y,a*180/pi)));
     addRef('LED tape',prism(globalThis.Wind.stripPoly(route.points,-tape/2,tape/2),base+.1,base+.1+thick),0xffbd55)
   }
   put('USB cable cover',rear,'rear');
@@ -139,7 +148,7 @@ export function construct(mod,p){
   const Df=rd-1, Q=zt+.3,loZ=zi+4;
   let lower=A>capA+.01?U(outline(0,21+lift,28.28+lift),disk(capA,28+lift,loZ,0,0,192)):outline(0,21+lift,loZ);
   lower=cut(lower,tubeR(ri-cf,R+cf,zi,loZ+.2),tubeR(Df-cf,rd+cf,zi,loZ+.2),
-   ...(p.kit?[]:[disk(rt-2.25,23.05+lift,loZ+.3,0,0,192)]),screwCuts);
+   ...(p.kit?[]:[disk(rt-2.25,23.05+lift,loZ+.3,0,0,192)]),rearCuts);
   // Screw zone check at radial edge. Leave an open pass from the inside into the LED annulus.
   lower=cut(lower,slab(-6.3,6.3,lightY-3.1,lightY+2.8,20.6+lift,loZ+.2));
   const tip=rt;
@@ -165,8 +174,11 @@ export function construct(mod,p){
      }
      const n=v.length/3;t.push(0,1,2,0,2,3,n-1,n-2,n-3,n-1,n-3,n-4);
      addRef('LED tape',new M(new mod.Mesh({numProp:3,vertProperties:new Float32Array(v),triVerts:new Uint32Array(t)})),0xffbd55);
-     for(let i=0;i<rows.length;i+=Math.max(1,Math.floor(rows.length/(5*route.turns)))){
-      const [x,y,z,a]=rows[i];clips.push(turn(box(rt+.6,0,zi+9+z-2,2.1,2,1.25),a*180/pi))
+     if(retainer){
+       const slope=Math.atan2(route.pitch,2*pi*route.inner)*180/pi;
+       const pair=move(retainer,0,0,-base).rotate([0,90,0]).rotate([slope,0,0]);
+       for(const [,,a,z] of route.clips)
+         clips.push(turn(move(pair,rt,0,zi+9+z+tape/2),a*180/pi))
      }
     }
     lower=U(lower,spine,clips)
@@ -179,7 +191,7 @@ export function construct(mod,p){
  // Eight different load paths. The actual outline cuts the seat on all flat lamps.
  const style=p.stand;
  if(!tube){
-  const half=Math.min(A-4,Math.max(51,.83*A)),deep=Math.max(32,.225*h),m=F/2,L=[12,25,43,47,45,54,49,39][style],
+  const half=style>=8?Math.max(35,(A-2)*p.baseWidth/100):Math.min(A-4,Math.max(51,.83*A)),deep=style>=8?Math.max(p.baseDepth/2,F/2+7):Math.max(32,.225*h),m=F/2,L=style===8?12:style>=9?p.baseRise:[12,25,43,47,45,54,49,39][style],
     bottom=-B-L,spacing=.61*half,clearance=outline(cf,-cf,F+cf);
   const sole=(a,b,y0,y1,r)=>move(rr(a,b,r,-y1,-y0).rotate([90,0,0]),0,0,m);
   const leg=(pts,dep=m+3.7)=>prism(pts.reduce((a,[x,y],j)=>a+x*pts[(j+1)%pts.length][1]-y*pts[(j+1)%pts.length][0],0)<0?pts.reverse():pts,-dep+m,dep+m);
@@ -290,6 +302,38 @@ export function construct(mod,p){
    core.push(sole(A+3,deep+4,bottom,bottom+10,9),cut(crescent,moons))
   }
 
+  if(style===8){
+   // A shadow line separates the slim plinth from its inset foot.
+   core.push(sole(half-3,deep-3,bottom,bottom+2.7,5),sole(half,deep,bottom+2.4,-B-2.4,6),
+     bearing(Math.min(half-4,A-15),4,4.2,-2.15,2.15))
+  }else if(style>=9){
+   const tilt=p.lean/100*half,arm=half*(.29+.005*p.branch),waist=p.stem*.5;
+   const joint=(x,y,r,d)=>move(M.cylinder(1.16,1,1,36).scale([r,d,1]).rotate([-90,0,0]),x,y-.58,m);
+   const sweep=(sections)=>{
+    const rings=sections.map(a=>joint(...a));
+    for(let i=1;i<rings.length;i++)core.push(M.hull([rings[i-1],rings[i]]))
+   };
+   core.push(sole(half,deep,bottom,bottom+5.2,Math.min(14,deep-3)));
+   if(style===9){
+    // Branches rise into the seat. The three root flares share a single foot.
+    const node=[tilt,bottom+L*.44,waist,m+1];
+    sweep([[-tilt*.38,bottom+4,waist*1.65,m+6],[-tilt*.44,bottom+L*.25,waist*1.18,m+3],node,[0,-B-5,waist*.72,m+1]]);
+    for(const t of S){
+     sweep([[t*half*.72,bottom+4,waist*.85,m], [t*half*.35,bottom+L*.17,waist*.70,m-.8],[-tilt*.44,bottom+L*.26,waist,m+1]]);
+     const mid=[tilt*.55+t*arm*.48,bottom+L*(t===1?.59:.68),waist*.72,m+.9];
+     sweep([node,mid,[t*arm,-B-4,waist*.63,m+1.2]]);
+     sweep([mid,[t*arm*.42,-B-5,waist*.53,m+.7]])
+    }
+   }else{
+    const trunk=[];
+    for(let j=0;j<=16;j++){
+     const a=j/16,t=2*a-1;
+     trunk.push([tilt*Math.sin(a*pi*1.4),bottom+4+a*(L-9),waist+(half*.44-waist)*t**4,m+.8+(deep-m-3)*t**4])
+    }
+    sweep(trunk)
+   }
+   core.push(bearing(Math.min(A-15,Math.max(24,arm+2)),8,5.2,-2.5,2.5))
+  }
   // A common grooved saddle links the seat to the rear edge.
   const span=style===1||style===4?spacing+4:12;
   core.push(slab(-span,span,-B-9.6,-B-.65,-5,13));
@@ -355,6 +399,29 @@ export function construct(mod,p){
     move(ring.rotate([a,0,17]),0,0,-29),move(ring.rotate([-a,0,17]),0,0,-29))
   }
 
+  if(style>=8){
+   const outer=ro+(p.baseWidth-72)*.32,H=style===8?12:p.baseRise;
+   if(style===8){
+    base=U(base,tubeR(A-14,outer,-10,-6.5),tubeR(A-13,outer-2,-12,-9.6))
+   }else{
+    const strength=p.stem*.42,root=outer-10;
+    base=U(base,tubeR(root-8,outer,-H,-H+5.5));
+    const discs=[];
+    const knot=(r,a,z,v)=>move(disk(v,z-.55,z+.55,0,0,24),...polar(r,a),0);
+    const limbs=style===9?5:10;
+    for(let i=0;i<limbs;i++){
+     const a=360*i/limbs+9,lean=p.lean*.35;
+     const bottom=knot(root,a,-H+4,strength+1);
+     const mid=knot(A-9,a+lean,-H*.57,strength);
+     discs.push(M.hull([bottom,mid]));
+     if(style===9)for(let side of S){
+       const fork=knot(A-6,a+lean+side*p.branch*.12,-H*.36,strength*.76);
+       discs.push(M.hull([mid,fork]),M.hull([fork,knot(A-5,a+side*p.branch*.25,-6.2,strength*.69)]))
+     }else discs.push(M.hull([mid,knot(A-5,a+lean*1.65,-6.2,strength+.8)]))
+    }
+    base=U(base,discs)
+   }
+  }
   base=cut(base,slab(-3.6,3.6,-A-10,-A+15,-4.95,6));
   const inlays=[];
   for(let i=1;i<count;i++)inlays.push([i,tubeR(ro-1.08,ro+.35,-6.8+i*1.34,-5.9+i*1.34)]);
@@ -366,7 +433,12 @@ export function construct(mod,p){
   put('Stand groove test',cut(slab(13,33,-12,12,0,9),slab(19.4,26.6,-13,13,2.5,10)),'light');
   if(retainer)put('Strip clip test',U(slab(-tape/2-5,tape/2+5,-10,10,0,base),retainer).translate([-24,0,0]),'rear');
   put('Snap test',U(slab(-6,5,-10,10,12,15),hook(0,0,0,12)),'rim',0,[],'flip');
-  put('Receiver and insert test',cut(slab(-6,5,-10,21,0,12),socket(0,0,0,12),disk(2,6.4,12.2,0,15,40),disk(1.7,-.1,7,0,15,40)),'light');
+  if(p.fastener)put('Receiver and insert test',cut(slab(-6,5,-10,21,0,12),socket(0,0,0,12),disk(2,6.4,12.2,0,15,40),disk(1.7,-.1,7,0,15,40)),'light');
+  else {
+   put('Front receiver test',cut(slab(-6,5,-10,10,0,12),socket(0,0,0,12)),'light');
+   put('Rear latch test',move(U(slab(-6,5.8,-8,8,0,2),rearHook()),-47,0,0),'rear');
+   put('Rear release window test',move(cut(slab(-5.3,5.8,-8,8,8.5,15),rearSocket()),-47,0,0),'light')
+  }
  }
  const blocks=[];
  function raw(m){

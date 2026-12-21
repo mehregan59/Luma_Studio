@@ -64,7 +64,9 @@ export function describe(p,d,bodySize){
     'Picture – '+title+', '+picture,
     'Housing without stand – '+bodySize+' mm',
     'Finish – '+finish.join(' · ')+' ('+colours.join(', ')+')',
-    'Stand – '+stand,
+    'Stand – '+stand+(p.stand>=8?' · spread '+p.baseWidth+'%'+(d.tube?'':' · depth '+p.baseDepth+' mm')+(p.stand>=9?' · rise '+p.baseRise+' mm · lean '+p.lean+'% · stem '+p.stem+' mm'+(p.stand===9?' · spread of branches '+p.branch+'%':''):''):''),
+    'Back – '+(p.fastener?'M3 screws':'Snap-in'),
+    ...(!p.kit?[p.mounts?'Strip clips – '+d.route.clips.length+' pairs, '+p.clipStep+' mm spacing, '+p.clipLift+' mm clearance, '+p.grip+' mm grip':'Strip – adhesive only']:[]),
     p.kit?'USB puck Ø60 × 8 mm':'5 V USB '+(d.tube?'wrap':'side-bending')+' strip with inline dimmer, '+d.tape+' × '+d.thick+' mm, '+p.cut+' mm cut interval, '+d.total+' mm total',
     'Relief – '+p.lo+'–'+p.hi+' mm, '+p.pitch+' mm sampling, '+p.nozzle+' mm nozzle'
   ];
@@ -88,5 +90,5 @@ export function draftLink(config,design,body){
 export function designFile(p){
   // Only copy public parameters supported by this version of the designer.
   const settings=Object.fromEntries(Object.keys(defaults).map(key=>[key,p[key]]));
-  return JSON.stringify({luma:1,version:12,purpose:'quote',settings},null,2);
+  return JSON.stringify({luma:1,version:13,purpose:'quote',settings},null,2);
 }

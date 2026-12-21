@@ -1,9 +1,9 @@
 'use strict';
 // A depth-buffered software preview. No GPU or external renderer is required.
-function makeRenderer(canvas){
+function makeRenderer(canvas,viewport){
  const ctx=canvas.getContext('2d',{alpha:true});let target,depth,screen;
  return function render(s,img,cam,lit,fast){
-  const area=canvas.getBoundingClientRect();
+  const area=viewport||canvas.getBoundingClientRect();
   if(!area.width)return;
   const density=Math.min(fast?.82:Math.max(devicePixelRatio,1.3),(fast?610:1300)/Math.max(area.width,area.height));
   const w=Math.round(area.width*density),h=Math.round(area.height*density);

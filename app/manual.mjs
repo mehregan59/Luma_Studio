@@ -3,13 +3,13 @@ import {bill,product,safety} from './electrical.mjs';
 export function steps(p){
  const d=layout(p);
  return [['Measure the light',4,p.kit?'Verify the Ø60 × 8 mm puck and lead.':'Confirm the strip, marked interval, cut permission and bend radius.'],
- ['Test the fit',5,'Check any strip clips with the actual light. Try the cable notch and stand groove. Check the latch and insert samples.'],
+ ['Test the fit',5,'Check any strip clips with the actual light. Try the cable notch and stand groove. Check both mating fastener samples.'],
  ['Print the parts',8,'Keep mating faces clean. Inspect your sliced picture and check bed size before printing.'],
- ['Fit five inserts',2,'Check the insert sample first. Install from the rear of the lighting part.'],
+ !p.fastener?['Try the rear latches',2,'Fit the rear latch test to its window sample. Press the tongue through the side opening to release. Check for cracking.']:['Fit five inserts',2,'Check the insert sample first. Install from the rear of the lighting part.'],
  ['Prepare the light',4,globalThis.Wind.label(d.route)+(p.kit?'':' · Unplug the reel. Trim at one approved mark, keeping the USB end.')],
- ['Mount the light',4,p.kit?'Seat the puck with the cable at the bottom. Check adhesive and fit.':d.tube?'Feed the free end up through the base slot. Wind from the powered end at the base to the free end at the top.':globalThis.Wind.guide],
+ ['Mount the light',4,p.kit?'Seat the puck with the cable at the bottom. Check adhesive and fit.':d.tube?'Feed the free end up through the base slot. Wind from the powered end at the base to the free end at the top.':globalThis.Wind.fitting(p)],
  ['Route the lead',3,'Lay the cord in the open lower notch. Align the stand groove and leave slack.'],
- ['Close the cover',5,'Use five M3 × 10 screws. Check engagement. Keep the plug and any inline control outside.'],
+ ['Close the cover',5,!p.fastener?'Align the cable opening. Press the edges in sequence and verify all '+d.latches.length+' tabs click into their windows. To open, press the tabs inwards one at a time.':'Use five M3 × 10 screws. Check engagement. Keep the plug and any inline control outside.'],
  ['Fit the picture',6,d.tube?'Fit both sleeves and seat the top cap.':'Seat the diffuser, align the image and snap on the rim.'],
  ['Check the assembled lamp',0,'Check stability and cable slack before connecting a suitable 5 V USB supply. Test brightness and heat.']]
 }
@@ -21,7 +21,7 @@ export function manual(p,guide,checks){
  <h1>Luma Studio · ${families[p.shape]}</h1><a href="${p.kit?'https://www.amazon.de/dp/B0FKBWM7K1':globalThis.Wind.supplies(d.tube)[0][0]}">${p.kit?route.name:product(d.tube)} ↗</a><p>${safety}</p>
  <aside>${globalThis.Wind.label(route)} · 8.5 mm rear cover · bottom cable groove</aside>
  <h2>${p.kit?'Puck and cable':d.tube?'Tower wrap':'Strip path'}</h2>
- <svg width="340" viewBox="${-span} ${-span} ${2*span} ${2*span}">${p.kit?'<circle r="30" fill="#dfa154"/>':'<polyline stroke="#d69634" stroke-width="'+(d.tube?2.4:d.tape)+'" fill="none" points="'+route.points.map(([x,y,z])=>x.toFixed(2)+','+(d.tube?(span*.8-z*1.6*span/route.rise+.11*y):-y).toFixed(2)).join(' ')+'"/>'}${(route.clips||[]).map(([x,y,a])=>`<g fill="#295656" transform="translate(${x} ${-y}) rotate(${-a*180/Math.PI})"><rect x="${d.tape/2-.38}" y="-1.6" width="2.11" height="3.2"/><rect x="${-d.tape/2-1.73}" y="-1.6" width="2.11" height="3.2"/></g>`).join('')}<path d="M0 ${p.kit?30:d.tube?.8*span:route.outer}V${span}" stroke="#148881" stroke-width="3"/></svg>
+ <svg width="340" viewBox="${-span} ${-span} ${2*span} ${2*span}">${p.kit?'<circle r="30" fill="#dfa154"/>':'<polyline stroke="#d69634" stroke-width="'+(d.tube?2.4:d.tape)+'" fill="none" points="'+route.points.map(([x,y,z])=>x.toFixed(2)+','+(d.tube?(span*.8-z*1.6*span/route.rise+.11*y):-y).toFixed(2)).join(' ')+'"/>'}${(d.tube?[]:route.clips||[]).map(([x,y,a])=>`<g fill="#295656" transform="translate(${x} ${-y}) rotate(${-a*180/Math.PI})"><rect x="${d.tape/2-p.grip}" y="-1.6" width="${1.73+p.grip}" height="3.2"/><rect x="${-d.tape/2-1.73}" y="-1.6" width="${1.73+p.grip}" height="3.2"/></g>`).join('')}<path d="M0 ${p.kit?30:d.tube?.8*span:route.outer}V${span}" stroke="#148881" stroke-width="3"/></svg>
  <h2>Assembly checklist</h2><ol>${steps(p).map(([name,,t],i)=>`<li><label><input type="checkbox" ${checks[i]?'checked':''}> <b>${esc(name)}</b> · ${esc(t)}</label></li>`).join('')}</ol>
  <h2>Parts</h2><table>${bill(p).map(([,n,t,k])=>`<tr><td>${n?n+" ×":""} ${esc(t)}</td><td>${esc(k)}</td></tr>`).join('')}</table>
  <h2>Print and assembly details</h2><pre>${esc(guide)}</pre></html>`;

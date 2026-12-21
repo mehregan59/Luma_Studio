@@ -1,0 +1,103 @@
+// Powered Photo art uses the exact front mesh from the gallery. Work in
+// millimetres, measuring Z from the outside of its removable back.
+import {zipSync,strToU8} from 'fflate';
+import {stl} from './print.mjs';
+
+function stations(inner,outer){
+ function edge(poly,y){
+  let x=-Infinity;
+  for(let j=0;j<poly.length;j++){
+   const u=poly[j][0],v=poly[j][1],q=poly[(j+1)%poly.length],a=q[0],b=q[1];
+   if((v<=y&&y<b)||(b<=y&&y<v))x=Math.max(x,u+(a-u)*(y-v)/(b-v));
+  }
+  return x
+ }
+ const H=Math.max(...inner.map(p=>p[1]))-Math.min(...inner.map(p=>p[1]));
+ const sites=[];
+ // Choose two broad sections of each side. The entire slot and its lands
+ // must fit even on a sloping or highly curved border.
+ for(const sign of [-1,1]){
+  let best=-Infinity,site;
+  for(let k=0;k<=70;k++){
+   const y=sign*(8+H*.004*k);
+   let lo=Infinity,hi=-Infinity,out=Infinity;
+   for(let j=-22;j<=22;j++){
+    const a=edge(inner,y+j*.25);
+    lo=Math.min(lo,a);hi=Math.max(hi,a);out=Math.min(out,edge(outer,y+j*.25));
+   }
+   const x=hi+.35,score=-(hi-lo)-Math.abs(sign*y-.18*H)*.18;
+   if(lo>12&&out-x>8.85&&score>best){best=score;site={x,y,reach:x-lo+1.6}}
+  }
+  if(!site)throw Error('Increase the border width to leave room for the four fasteners. Try 22 mm or more.');
+  sites.push(site)
+ }
+ return sites
+}
+
+export function pairedArt(mod,{s,tris,inner,outer,cy,clips}){
+ const M=mod.Manifold,C=mod.CrossSection;
+ const cube=(a,b,c,x,y,z)=>M.cube([a,b,c]).translate([x,y,z]);
+ const slot=(x0,x1,y,z0,z1)=>cube(x1-x0,y,z1-z0,x0,-y/2,z0);
+ const disk=(r,z0,z1,x,y)=>M.cylinder(z1-z0,r,r,64).translate([x,y,z0]);
+ const xz=(points,w)=>M.extrude([points],w).translate([0,0,-w/2]).rotate([90,0,0]);
+ const verts=[],ids=[],seen=new Map();
+ for(const tri of tris)for(const p of tri.slice(0,3)){
+  const a=[p[0],p[1],p[2]+s.depth].map(Math.fround),key=a.join(',');
+  if(!seen.has(key)){seen.set(key,verts.length/3);verts.push(...a)}
+  ids.push(seen.get(key))
+ }
+ const mesh=()=>new M(new mod.Mesh({numProp:3,vertProperties:Float32Array.from(verts),triVerts:Uint32Array.from(ids)}));
+ let front=mesh();
+ if(front.volume()<0){ids.reverse();front=mesh()}
+ const outline=new C([inner],'EvenOdd').offset(-.32,'Miter',2);
+ const seat=outline.extrude(2);
+ const rim=outline.subtract(outline.offset(-1.22,'Miter',2)).extrude(s.depth-2.08).translate([0,0,1.88])
+  .subtract(cube(9,390,s.depth+1,-4.5,-390,0));
+ const parts=[seat,rim],tools=[],drills=[];
+ const hook=xz([[0,1.8],[1.22,1.8],[1.22,10.36],[1.94,10.53],[1.94,11.02],[1.22,12.37],[0,12.37]],6.4).translate([3,0,0]);
+ const socket=slot(1.84,4.52,7,1.95,12.85).add(slot(2.8,400,7,10.09,12.85));
+ for(const {x,y,reach} of stations(inner,outer))for(const side of [-1,1]){
+  const at=m=>m.rotate([0,0,side===1?0:180]).translate([side*x,y,0]);
+  parts.push(at(slot(-reach,8,9,0,2)));
+  tools.push(at(slot(-reach-.3,8.35,9.7,-.5,2.24)));
+  if(s.fastener){
+   drills.push(at(disk(1.7,-.4,2.5,4,0)));
+   tools.push(at(disk(2,2,7.84,4,0)));
+  }else{
+   parts.push(at(hook));tools.push(at(socket))
+  }
+ }
+ if(s.power===1){
+  parts.push(disk(31.55,1.84,5.4,0,cy).subtract(disk(30.35,1.6,5.6,0,cy))
+   .subtract(cube(9,6,6,-4.5,cy-34,1)));
+ }else if(s.mounts&&clips.length){
+  const layers=globalThis.Wind.tab(s.tape,s.tapeH,s.clipLift,s.grip);
+  layers[0][2]=-.17;
+  const lip=xz([...layers.map(([x,,h])=>[x,2+h]),...layers.reverse().map(([,x,h])=>[x,2+h])].reverse(),3.2);
+  const pair=lip.add(lip.rotate([0,0,180]));
+  for(const [x,y,a] of clips)parts.push(pair.rotate([0,0,a*180/Math.PI]).translate([x,y,0]))
+ }
+ front=M.difference([front,...tools]);
+ const back=M.difference([M.union(parts),...drills]);
+ if(front.intersect(back).volume()>.0001)throw Error('Rear plate interference. Increase the border or adjust the profile.');
+ function solid(m,name){
+  if(m.status()!=='NoError'||m.volume()<1||m.decompose().length!==1)throw Error('Check the '+name+' fit. Try a wider border.');
+  const mesh=m.getMesh();
+  return {name,orient:'z',mono:{v:mesh.vertProperties,t:mesh.triVerts}}
+ }
+ return [solid(front,'Frame'),solid(back,'Rear plate')]
+}
+export function artArchive(mod,p){
+ const [frame,back]=pairedArt(mod,p),s=p.s;
+ const guide=[
+ 'Luma Studio · Photo art · test fit in millimetres',
+ 'Use these two parts together. The separate open frame has no fastener sockets.',
+ 'Export your picture insert and optional stand separately with the same measurements.',
+ 'Print flat backs down. Review bridges, overhangs and the release windows in your slicer. Keep supports clear of the snap fingers.',
+ 'Try the fit unpowered. Check insert clearance, tab flexibility and cable space before installation.',
+ s.fastener?'Use four M3 heat-set inserts for 4 mm bores (5.6 mm deep). Confirm the insert maker’s dimensions first. Fit M3 × 7 mm pan heads from behind. Check the screw length before tightening.':'Press the four tabs into their windows. To open, gently depress the tabs through the side windows, one side at a time.',
+ s.power?'Seat the USB puck on its adhesive in the locating ring with the wire facing down.':'Use the strip adhesive on the flat surface. '+(s.mounts?'Ease the strip edges under the paired clips.':'No strip clips selected.'),
+ 'Place the picture against the front ledge. Run the wire out through the bottom notch and the stand groove. Keep the dimmer outside. Never pinch the cable.'
+ ].join('\n');
+ return zipSync({'Frame.stl':stl(frame),'Rear_plate.stl':stl(back),'Assembly.txt':strToU8(guide)})
+}

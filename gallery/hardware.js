@@ -30,9 +30,9 @@ function lightControls(){
  const hw=hardware(s);
  const heading=title(s.i===6?'Choose a light':s.power===2?'Hanging lamp':'Lighting')+
  (allowed(s.i).length>1?allowed(s.i).map(i=>powerRow(i)).join(''):'')+
- (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+segments('pedestal',lampBases.map(([n],i)=>[n,i]))+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'');
+ (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+'<div class="baseList">'+segments('pedestal',lampBases.map(([n],i)=>[n,i]))+'</div>'+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'');
  if(s.power===4)return heading+'<p class="note warn">'+teaWarning+'</p><p>Use an open frame. Each proposed seat is Ø'+hw.opening+' mm, 4 mm deep.</p>'+teaSelector()+'<button id="teaStand" class="custom wide spaced">Design LED stand ↗</button><div id="fitAlert" hidden></div>';
- if(s.power===3)return heading+'<p class="note">Use daylight through an open back. Select an available light to preview its layout. A new printed frame can deepen automatically. A measured frame stays fixed.</p><button class="link" data-switch="3">Edit frame ↗</button>';
+ if(s.power===3)return heading+'<p class="note">Use daylight through an open back. Select an available light to see its layout. A new printed frame can deepen automatically. A measured frame stays fixed.</p><button class="link" data-switch="3">Edit frame ↗</button>';
  if(s.power===2)return heading+segments('holder',[['E14 · white',14],['E27 · black',27]])+diagram()+
  '<h3>One shade opening</h3><p>Kite, Twist, Dune and hanging custom shades share a fixed 42 mm top opening.</p>'+
  (s.holder===14?'<p>The switched ChiliTec cord takes a 28 mm opening. A separate compatible 42 to 28 mm reducer is required. Check that the reducer seats securely with this holder.</p>':'<p>The Behogan ring must be measured before purchase or printing. The listing’s 100 mm dimension does not confirm the shade opening.</p>')+
@@ -43,11 +43,13 @@ function lightControls(){
  (isArt(s)?'<p class="note">Rear space · '+roundMM(artSize(s).depth)+' mm. The puck and proposed optical gap require '+minTray(s)+' mm.</p>':'')+'<div id="fitAlert" hidden></div><h3 class="spaced">Amazon.de</h3>'+buy(1)+'<button class="link" data-parts>All parts &amp; links ↗</button>';
  return heading+'<h3 class="spaced">'+(panel(s)?'Side-bending strip':'Tower wrap')+' · wired USB</h3>'+diagram()+
  '<p>5 V · Keep the lead and inline dimmer outside the lamp. '+globalThis.Wind.caution+'</p>'+
- range('brightness','Preview brightness',10,100,'%',10)+
- '<button id="fullPower" class="link">Full brightness</button><p class="sub">The preview simulates ten levels. Use the inline dimmer on the strip to set the actual brightness.</p>'+
+ range('brightness','Brightness',10,100,'%',10)+
+ '<button id="fullPower" class="link">Full brightness</button><p class="sub">The view simulates ten levels. Use the inline dimmer on the strip to set the actual brightness.</p>'+
  '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+range('tape','Strip width',4,panel(s)?10:16,' mm',.5)+range('tapeH','Mounted height',.5,panel(s)?14:4,' mm',.1)+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,2000,' mm',5)+range('bend','Min. bend radius',12,100,' mm',.5)+
- '<div class="note" id="stripPlan"></div><div id="fitAlert" hidden></div>'+
- (panel(s)?'<button id="plateTest" class="custom wide">Download clip plate test STL ↓</button><p class="sub">A separate round test plate. Position it as shown in Inside. Frame attachment still needs testing. Print flat, clips up. Keep unplugged for fit checks.</p>':'')+
+ '<h3 class="spaced">Strip mounting</h3>'+segments('mounts',[['Clips + adhesive',1],['Adhesive only',0]])+
+ (s.mounts?range('clipStep','Clip spacing',24,90,' mm')+range('clipLift','Height above strip',.15,1.2,' mm',.01)+range('grip','Edge grip',.1,.65,' mm',.01)+'<p class="sub">Reduce spacing for more clips. Height adds clearance above the measured strip. Grip is the overlap on each edge.</p>':'<p class="sub">Leaves the mounting surface clear. Test adhesion before use.</p>')+
+ '<div class="note" id="stripPlan" ></div><div id="fitAlert" hidden></div>'+
+ (panel(s)?'<button id="plateTest" class="custom wide">Download '+(s.mounts?'clip':'plain')+' plate test STL ↓</button><p class="sub">A separate round test plate. Position it as shown in Inside. For a powered Photo art frame, use the matching ZIP in Frame. Print with the flat back on the bed. Keep unplugged for fit checks.</p>':'')+
  '<p>Measure your reel before printing. Verify bend radius and cut interval. Unplug before fitting and trim the tail at an approved mark. Keep the USB end. Never kink the strip or overlap turns. Check light spread and heat.</p><button class="link" data-parts>All parts &amp; links ↗</button>';
 }
 function updateHardware(){
@@ -55,7 +57,7 @@ function updateHardware(){
  stage.style.setProperty('--brightness',wire?.25+.0075*s.brightness:1);
  if($('stripPlan')){
   const route=routeFor(s);
-  $('stripPlan').textContent=fitIssue(s)||globalThis.Wind.label(route)+' · '+Math.round(route.total/s.cut)+' intervals · '+roundMM(s.length-route.total)+' mm left. '+(panel(s)?globalThis.Wind.guide:'Wind upwards from the USB end at the foot.')+(route.sparse?' Check for dim areas.':'');
+  $('stripPlan').textContent=fitIssue(s)||globalThis.Wind.label(route)+' · '+Math.round(route.total/s.cut)+' intervals · '+roundMM(s.length-route.total)+' mm left. '+(panel(s)?globalThis.Wind.fitting(s):'Wind upwards from the USB end at the foot.')+(route.sparse?' Check for dim areas.':'');
   $('stripPlan').classList.toggle('warn',!!route.sparse||!!fitIssue(s));
  }
  for(const option of document.querySelectorAll('button[data-choice="power"]')){

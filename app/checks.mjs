@@ -54,14 +54,14 @@ for(let i=8;i<=14;i++)for(const type of [0,1]){
  }
  gallery++;
 }
-for(const i of [3,4,5,6])for(const pedestal of [0,1,2,3]){
+for(const i of [3,4,5,6])for(const pedestal of [0,1,2,3,4,5,6]){
  const opt={...f.start(i),pedestal},pts=triangles(new Uint8Array(f.framePartSTL(opt,'stand')));
  assert.ok(pts.some(v=>Math.abs(v[0]-3.6)<.001&&v[1]>5));
 }
 for(const size of [80,160,250,350])for(let i=0;i<15;i++){
  const opt=f.withLight({...f.start(i),w:size,h:size},0),hw=f.hardware(opt);
  assert.ok(hw.total<=2000);
- if(!f.fitIssue(opt)&&hw.clipPairs){triangles(new Uint8Array(f.clipPlate(opt)));plates++}
+ if(!f.fitIssue(opt)&&hw.path==='Centre-out spiral'&&hw.clipPairs){triangles(new Uint8Array(f.clipPlate(opt)));plates++}
 }
 assert.match(page,/globalThis.Earcut=Earcut/);
 assert.match(page,/plateTest/);
@@ -76,9 +76,9 @@ for(const [flatW,flatH,cut] of [[4,1,10],[7,2,16.67],[10,14,25]]){
 assert.ok(plates>0);console.log('PASS',plates,'closed gallery clip plates');
 let cases=0,pairs=0;
 const all=process.argv.includes('--all');
-for(const shape of [0,1,2])for(const size of [0,80,350])for(const kitType of [0,1]){
+for(const fastener of [0,1])for(const shape of [0,1,2])for(const size of [0,80,350])for(const kitType of [0,1]){
  const mod=await M();mod.setup();
- const p={...defaults,kit:kitType,shape,...size?{w:size,h:size,d:size,diam:size,tall:size}:{}},d=layout(p);
+ const p={...defaults,kit:kitType,fastener,shape,...size?{w:size,h:size,d:size,diam:size,tall:size}:{}},d=layout(p);
  assert.ok(!d.cutError&&d.total<=2000);
  for(const step of [5,16.67,25,33,50,67,100,250,350]){
   const L=layout({...p,cut:step});assert.ok(L.total<=2000);
@@ -89,9 +89,23 @@ for(const shape of [0,1,2])for(const size of [0,80,350])for(const kitType of [0,
    assert.ok(Math.abs(length-total)<.3)
   }
  }
- for(let stand=0;stand<(all?8:1);stand++){
+ assert.equal(d.posts.length,fastener?5:0);
+ assert.equal(csv(p).includes('M3'),!!fastener);
+ if(!kitType&&!size){
+  const no=construct(mod,{...p,mounts:0});
+  assert.deepEqual(no.issues,[]);
+  assert.equal(layout({...p,mounts:0}).route.clips.length,0);
+  assert.ok(layout({...p,clipStep:24}).route.clips.length>layout({...p,clipStep:72}).route.clips.length);
+  for(const [grip,clipLift,clipStep] of [[.1,1.2,75],[.65,.15,26]]){
+   const variant=construct(mod,{...p,grip,clipLift,clipStep});
+   assert.deepEqual(variant.issues,[]);
+   assert.ok(variant.parts[shape===2?1:0].volume>no.parts[shape===2?1:0].volume)
+  }
+ }
+ for(let stand=0;stand<(all?11:1);stand++){
   const data=construct(mod,{...p,stand,lite:true,auditWire:true});
   assert.deepEqual(data.issues,[]);cases++;pairs+=data.checks;
+  if(stand>=8&&size===0)triangles(stl(data.parts.find(part=>part.zone==='foot')));
   if(stand!==0)continue;
   const rear=data.parts.find(q=>q.zone==='rear');
   assert.equal(rear.name,'USB cable cover');assert.equal(rear.pieces.length,1);
@@ -106,7 +120,7 @@ for(const shape of [0,1,2])for(const size of [0,80,350])for(const kitType of [0,
   }
   if(!size){
    const log=()=>{};
-   const test=construct(mod,{...p,calibration:true});assert.equal(test.parts.length,shape===2||kitType?4:5);assert.deepEqual(test.issues,[]);
+   const test=construct(mod,{...p,calibration:true});assert.equal(test.parts.length,(fastener?4:6)+(kitType?0:1));assert.deepEqual(test.issues,[]);
    for(const q of test.parts)triangles(stl(q));
    const parts=construct(mod,p).parts;
    const files=unzipSync(new Uint8Array(await kit(parts,p,log).arrayBuffer()));
@@ -117,4 +131,4 @@ for(const shape of [0,1,2])for(const size of [0,80,350])for(const kitType of [0,
   }
  }
 }
-console.log('PASS',gallery,'photo frame exports,',cases,'Simple DIY layouts,',pairs,'pair checks, 84 Photo Art and 16 lamp stand exports, 6 sets of fit coupons, STL and 3MF archives, pricing and guides.');
+console.log('PASS',gallery,'photo frame exports,',cases,'Simple DIY layouts,',pairs,'pair checks, Photo Art and lamp stand exports, 12 sets of fit coupons, STL and 3MF archives, pricing and guides.');

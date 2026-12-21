@@ -1,4 +1,9 @@
 // Load the larger print engine only on first use. Both workspaces retain their edits.
+function simpleSource(){
+ const payload=document.getElementById('diy-source');
+ if(!payload)return '';
+ return new TextDecoder().decode(Uint8Array.from(atob(payload.textContent.trim()),c=>c.charCodeAt(0)))
+}
 (()=>{
  const pane=document.createElement('iframe');
  pane.id='simpleWorkspace';
@@ -15,9 +20,7 @@
     if(first){
      const payload=document.getElementById('diy-source');
      if(payload){
-      const bytes=Uint8Array.from(atob(payload.textContent.trim()),c=>c.charCodeAt(0));
-      pane.srcdoc=new TextDecoder().decode(bytes);
-      payload.remove()
+      pane.srcdoc=simpleSource()
      }else pane.src='../app/Luma_Studio.html';
      first=false
     }

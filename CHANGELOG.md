@@ -1,3 +1,10 @@
+# Release 13 · Snap-in backs and adjustable stands
+
+- Replaced lamp illustrations and all samples with new scenes mapped onto the live 3D models. Simple DIY follows Photo art in the tab row.
+- Added releasable snap backs with optional M3 fastening to Halo, Orbit, Luna and seven powered Photo art frames. The open frame remains available.
+- Added optional strip clips with adjustable spacing, clearance and edge grip, plus Line, Grove and Trunk stands.
+- Added rear fit samples and tests for matching back plates, stand exports and mechanical clearances.
+
 # Release 12 · USB lighting and clip plates
 
 - Combined the lamp and photo art gallery with Simple DIY, including mobile layouts, custom shades, frame profiles and stand tests.
