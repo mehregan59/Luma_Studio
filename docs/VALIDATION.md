@@ -1,4 +1,12 @@
-# Luma Studio 13 · validation
+# Luma Studio 13.0.1 · validation
+
+## Textured frame slicing
+
+Use **Simple DIY → Orbit**, choose a USB puck, M3 fasteners, the Simple stand, a 0.4 mm nozzle and Wood. Export the frame 3MF, then repeat with **Finish → Smooth rear face** enabled. Slice all five plates in Bambu Studio. Check the first-layer contact and support placement before printing.
+
+The full-texture project should set a 45° bridge angle on the cover and bezel. The smooth version should keep it on the bezel only. Automatic tree supports belong to the Simple stand in both projects. Switching rear finish should leave the remaining four meshes identical. The automated tests also check these object settings for a one-part export and check the number of filament slots in multi-colour projects.
+
+The check addresses time spent finding bridge directions on bed-facing texture. Slicing time still depends on the design, machine and settings. The check does not measure print adhesion or physical fit.
 
 ## Simple DIY
 

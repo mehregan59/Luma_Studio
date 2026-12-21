@@ -8,6 +8,14 @@
 - For a USB strip, select adhesive only or add paired clips. Reduce spacing to increase the clip count, adjust height for adhesive thickness, and set how far each lip reaches over an edge. Test with your actual strip before a full print.
 - **Line** is a slim rectangular pedestal. **Grove** opens into branches, and **Trunk** has a curved stem. Adjust the tree proportions and lean before printing.
 
+## If Bambu Studio pauses at 25%
+
+Re-export your Simple DIY frame in Luma Studio 13.0.1 or later. A previously downloaded 3MF keeps its original settings. The new 3MF sets a **45° bridge angle** on textured rear covers, bezels and caps to reduce the time Bambu Studio spends preparing infill. If using STL, set the angle on these objects in the slicer.
+
+For a faster option with wood, metal or marble, turn on **Finish → Smooth rear face**. This removes the relief on the bed-facing surface of the USB cable cover only. The sides, rim, stand, lighting mounts and lithophane keep their detail. The setting is saved in the design JSON.
+
+Orbit’s Simple stand requests automatic tree supports in the 3MF. Inspect supports and the cable channel before printing. For all projects select your actual printer, nozzle and filament presets in Bambu Studio and check the first layer and any overhang warnings.
+
 ## What can I print?
 
 | Workspace | Output and limitations |

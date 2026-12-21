@@ -66,6 +66,9 @@ export function finish(solid,zone,p,mod,lite=false){
    }
    depth=.34;
   }else if(back&&c<-.99&&z<.01){
+   // Keep the entire bed-facing surface flat in fast mode. Retain the
+   // exterior wall detail, cable exit, latches and insert geometry.
+   if(p.smoothBack)continue;
    // Keep screw access clear.
    if(l.posts.some(([a,b])=>hypot(a-x,b-y)<5.35))continue;
    depth=.265;u=x;w=y;ox=oy=0;oz=-1;

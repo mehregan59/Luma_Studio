@@ -58,6 +58,7 @@ export function describe(p,d,bodySize){
   const finish=[styles[p.style]];
   if(p.style>=3){
     finish.push(grains[p.style-3][p.grain]);
+    if(p.smoothBack)finish.push('Smooth rear face');
     if(!p.monoView)finish.push(materials[p.style-3][[p.wood,p.metal,p.marble][p.style-3]][0]);
   }
   const lines=[

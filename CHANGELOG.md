@@ -1,3 +1,10 @@
+# Release 13.0.1 · Textured frame slicing
+
+- Set a 45° bridge angle on textured rear covers and front rims or caps in Simple DIY 3MF exports. This reduces automatic direction searches while Bambu Studio prepares infill.
+- Added **Finish → Smooth rear face** for wood, metal and marble. It leaves the side walls, stand and picture unchanged. Full texture remains the default.
+- Request automatic tree supports on the Orbit Simple stand. Keep all other parts on their own settings.
+- Reserve a blank start-script slot for each filament in multi-material projects and include the selected process layer heights in the export.
+
 # Release 13 · Snap-in backs and adjustable stands
 
 - Replaced lamp illustrations and all samples with new scenes mapped onto the live 3D models. Simple DIY follows Photo art in the tab row.

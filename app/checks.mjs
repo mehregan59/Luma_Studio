@@ -74,6 +74,44 @@ for(const [flatW,flatH,cut] of [[4,1,10],[7,2,16.67],[10,14,25]]){
  triangles(stl(data.parts.find(part=>part.zone==='rear')))
 }
 assert.ok(plates>0);console.log('PASS',plates,'closed gallery clip plates');
+// Test both real rear meshes and the object-level overrides read by Bambu.
+// The cover is not always first, e.g. when exporting individual plates.
+async function checkProject(parts,p){
+ const archive=unzipSync(new Uint8Array(await project(parts,p,()=>{}).arrayBuffer()));
+ const cfg=JSON.parse(strFromU8(archive['Metadata/project_settings.config']));
+ if(cfg.filament_colour.length>1)
+  assert.deepEqual(cfg.filament_start_gcode,cfg.filament_colour.map(()=>''));
+ const xml=strFromU8(archive['Metadata/model_settings.config']);
+ const objects=[...xml.matchAll(/<object id="\d+">([\s\S]*?)<\/object>/g)];
+ assert.equal(objects.length,parts.length);
+ for(const [i,q] of parts.entries()){
+  const attributes=objects[i][1].split('<part ')[0];
+  const expected=p.style>=3&&(q.zone==='rim'||(q.zone==='rear'&&!p.smoothBack));
+  assert.equal(attributes.includes('key="bridge_angle" value="45"'),expected);
+  const tree=q.zone==='foot'&&p.stand===0&&p.shape===1;
+  assert.equal(attributes.includes('key="enable_support" value="1"'),tree);
+  assert.equal(attributes.includes('key="support_type" value="tree(auto)"'),tree);
+ }
+ return archive
+}
+{
+ const meshes=[];
+ for(const smoothBack of [false,true]){
+  const mod=await M();mod.setup();
+  const p={...defaults,shape:1,d:90,kit:1,style:3,stand:0,smoothBack,nozzle:.4};
+  const {parts,issues}=construct(mod,p);assert.deepEqual(issues,[]);
+  const cover=parts.find(q=>q.zone==='rear'),stand=parts.find(q=>q.zone==='foot');
+  const verts=triangles(stl(cover));
+  const inside=verts.filter(([x,y])=>Math.hypot(x,y)<40);
+  assert.equal(inside.some(([,,z])=>z>.025&&z<.3),!smoothBack);
+  await checkProject(parts,p);
+  await checkProject([stand],p);
+  await checkProject([cover],p);
+  meshes.push(parts.filter(q=>q!==cover).map(q=>stl(q)));
+ }
+ assert.deepEqual(meshes[0],meshes[1]);
+ console.log('PASS textured and smooth covers, per-object bridge and support settings, and unchanged mating parts.');
+}
 let cases=0,pairs=0;
 const all=process.argv.includes('--all');
 for(const fastener of [0,1])for(const shape of [0,1,2])for(const size of [0,80,350])for(const kitType of [0,1]){
@@ -125,7 +163,7 @@ for(const fastener of [0,1])for(const shape of [0,1,2])for(const size of [0,80,3
    const parts=construct(mod,p).parts;
    const files=unzipSync(new Uint8Array(await kit(parts,p,log).arrayBuffer()));
    assert.ok(files['usb_cable_cover.stl']);clean(strFromU8(files['Parts.csv']));clean(strFromU8(files['Assembly.txt']));
-   const projectFiles=unzipSync(new Uint8Array(await project(parts,p,log).arrayBuffer()));
+   const projectFiles=await checkProject(parts,p);
    assert.ok(projectFiles['3D/3dmodel.model']);assert.ok(projectFiles['Metadata/model_settings.config']);
    clean(strFromU8(projectFiles['Metadata/model_settings.config']));
   }
