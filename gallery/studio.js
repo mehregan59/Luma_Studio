@@ -20,7 +20,7 @@ function readFurniture(v,a,version){
  }
  if((v.power===4)!==(v.stand===3))throw Error();
  if((v.i!==6&&v.origin!==v.i)||(v.i===6&&v.origin>7)||(measured(v)&&v.i!==8))throw Error();
- if(isArt(v)&&!v.frame&&(v.power!==3||v.stand))throw Error();
+ if(isArt(v)&&!v.frame&&!(v.power===3&&!v.stand||v.power===4&&v.stand===3))throw Error();
  syncInsert(v)
 }
 const artIssue='<div id="fitAlert" hidden></div>';
@@ -150,10 +150,11 @@ function setFrame(n){
   defaults[8]=s=v;lastArt=8;menu();reset();notify('Fit my frame uses a rectangular Tile. Your original shape is still in the gallery.')
  }
  s.frame=n;
- if(!n){s.stand=0;s.power=3}
+ // A tea-light stand can hold the bare insert, so it stays when the frame is removed.
+ if(!n&&s.power!==4){s.stand=0;s.power=3}
  if(n===2){syncInsert(s);if(fitIssue(s)&&s.power!==4)s.power=3}
  if(n===1){s.depth=Math.max(s.depth,Math.ceil(minTray(s)));s.w=clamp(Math.round(s.w),80,350);s.h=clamp(Math.round(s.h),80,350)}
- section=false;tab=3;controls();view(true)
+ section=false;if(s.power!==4)tab=3;controls();view(true)
 }
 function matchRatio(){
  const source=s.picture===7?personal:null;
@@ -329,7 +330,8 @@ function teaSelector(){
  '<p class="sub">Auto plans one light per 100 mm of image width, up to four. Above 105 mm of visible height, expect a dimmer top. These are estimates.</p>'
 }
 function teaPanel(){
- return '<p class="note warn teaNotice">'+teaWarning+'</p>'+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
+ return '<p class="note warn teaNotice">'+teaWarning+'</p>'+segments('frame',[['With frame',1],['Stand only',0]])+
+ (s.frame?'':'<p class="sub">The picture insert sits directly in the stand slot, without a frame.'+(s.i===11||s.i===13?' This shape has a rounded or pointed base, so test that it stands firmly.':'')+'</p>')+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
  '<div class="row"><h3>Draw the base</h3><button class="link" id="rearCam">See LED ↗</button></div><div class="sub">Drag any dot sideways. The recess stays fixed. The front slot follows the frame thickness.</div>'+
  '<div id="planEditor"></div><div class="row slim"><small>Top view · front at bottom</small><button class="link" id="resetTea">Reset outline</button></div>'+
  '<div class="row spaced"><h3>Base finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+colourLink()+

@@ -890,7 +890,7 @@ function artSize(s){
  const curve=s.i===9?s.w*.5*Math.tan(s.arc*Math.PI/720):0;
  const depth=bare?0:stock?s.stockDepth-s.high:s.depth;
  const front=bare?s.high:stock?s.stockT-depth:curve+s.high+2.35+4*Math.max(...s.mould);
- const seat=depth+front,stand=s.stand&&!bare;
+ const seat=depth+front,stand=s.stand&&(!bare||s.stand===3);
  const slim=stand&&s.stand===7;
  const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+.8;
  const reach=slim?Math.max(slot+10,H*.28):slot+s.reach,foot=stand?s.lift:0;
@@ -986,7 +986,7 @@ function fitIssue(s){
  if(isArt(s)&&((s.power===4)!==(s.stand===3)))return 'Choose a compatible stand and light.';
  if(s.power===4){
   if(teaSizing(s).maxCount<1)return 'The visible width is too small for this LED recess. Use a smaller LED or a wider frame.';
-  if(!s.frame)return 'An LED tea light needs a supported frame.';
+  if(!s.frame&&s.i===9)return 'A curved insert cannot stand without its frame. Add a frame.';
   const g=artSize(s);
   if(s.teaH-4<(g.H-(measured(s)?s.sightH:s.h-2*s.lip))/2+4)return 'The LED sits below the window. Choose a taller LED or a narrower bottom border.';
   return ''
@@ -1362,7 +1362,7 @@ function standMesh(s){
  return obj.tris
 }
 function framePartSTL(s,kind){
- if(!(isArt(s)&&s.frame||kind==='stand'&&deskLamp(s))||fitIssue(s))throw Error('Check the frame and light first.');
+ if(!(isArt(s)&&s.frame||kind==='stand'&&(deskLamp(s)||isArt(s)&&s.stand===3))||fitIssue(s))throw Error('Check the frame and light first.');
  if(kind==='frame'&&measured(s))throw Error('The measured frame is for reference only.');
  if(kind==='stand'&&!s.stand&&!deskLamp(s))throw Error('Choose a stand.');
  const foot=kind==='stand',f=foot?standMesh(s):frameMesh(s),g=deskLamp(s)?lampBase(s):artSize(s);
@@ -1470,7 +1470,7 @@ function readFurniture(v,a,version){
  }
  if((v.power===4)!==(v.stand===3))throw Error();
  if((v.i!==6&&v.origin!==v.i)||(v.i===6&&v.origin>7)||(measured(v)&&v.i!==8))throw Error();
- if(isArt(v)&&!v.frame&&(v.power!==3||v.stand))throw Error();
+ if(isArt(v)&&!v.frame&&!(v.power===3&&!v.stand||v.power===4&&v.stand===3))throw Error();
  syncInsert(v)
 }
 const artIssue='<div id="fitAlert" hidden></div>';
@@ -1600,10 +1600,11 @@ function setFrame(n){
   defaults[8]=s=v;lastArt=8;menu();reset();notify('Fit my frame uses a rectangular Tile. Your original shape is still in the gallery.')
  }
  s.frame=n;
- if(!n){s.stand=0;s.power=3}
+ // A tea-light stand can hold the bare insert, so it stays when the frame is removed.
+ if(!n&&s.power!==4){s.stand=0;s.power=3}
  if(n===2){syncInsert(s);if(fitIssue(s)&&s.power!==4)s.power=3}
  if(n===1){s.depth=Math.max(s.depth,Math.ceil(minTray(s)));s.w=clamp(Math.round(s.w),80,350);s.h=clamp(Math.round(s.h),80,350)}
- section=false;tab=3;controls();view(true)
+ section=false;if(s.power!==4)tab=3;controls();view(true)
 }
 function matchRatio(){
  const source=s.picture===7?personal:null;
@@ -1779,7 +1780,8 @@ function teaSelector(){
  '<p class="sub">Auto plans one light per 100 mm of image width, up to four. Above 105 mm of visible height, expect a dimmer top. These are estimates.</p>'
 }
 function teaPanel(){
- return '<p class="note warn teaNotice">'+teaWarning+'</p>'+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
+ return '<p class="note warn teaNotice">'+teaWarning+'</p>'+segments('frame',[['With frame',1],['Stand only',0]])+
+ (s.frame?'':'<p class="sub">The picture insert sits directly in the stand slot, without a frame.'+(s.i===11||s.i===13?' This shape has a rounded or pointed base, so test that it stands firmly.':'')+'</p>')+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
  '<div class="row"><h3>Draw the base</h3><button class="link" id="rearCam">See LED ↗</button></div><div class="sub">Drag any dot sideways. The recess stays fixed. The front slot follows the frame thickness.</div>'+
  '<div id="planEditor"></div><div class="row slim"><small>Top view · front at bottom</small><button class="link" id="resetTea">Reset outline</button></div>'+
  '<div class="row spaced"><h3>Base finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+colourLink()+
@@ -1856,7 +1858,7 @@ function makeRenderer(canvas,viewport){
   depth.fill(-Infinity);screen.fill(0);
   const W=s.w,H=s.h,tilt=cam.tilt,rot=cam.yaw,c=Math.cos(rot),q=Math.sin(rot),b=Math.cos(tilt),r=Math.sin(tilt);
   const lamp=hardware(s),base=s.power===0?Math.max(31,W*.37):Math.max(39,W*.33);
-  const framed=isArt(s)&&s.frame&&!frameIssue(s),box=framed?artSize(s):null;
+  const framed=isArt(s)&&(s.frame||s.stand===3)&&!frameIssue(s),box=framed?artSize(s):null;
   const scale=(box?Math.min(w*.8/(Math.hypot(box.W,box.stand?box.reach:box.seat)),h*.68/(box.H+box.foot+box.seat*.18)):Math.min(w*.83/(Math.max(!isArt(s)&&!panel(s)&&!lamp.top?base*2:0,W)*(s.i===3?1.35:1.04)+8),h*.67/(H+(isArt(s)?0:lamp.top?18:deskLamp(s)?lampBase(s).foot*1.5:24)+W*.12)))*cam.zoom;
   const mx=w*.5,my=h*.49-(box?box.foot*.5*scale:0);
   const trace=s.power===0?routeFor(s):null;
@@ -2009,7 +2011,7 @@ function makeRenderer(canvas,viewport){
     grid(1,m,(k,t)=>k?surface(end,t):back(end,t))
    }
    if(box){
-    showPart(frameMesh(s,fast?.18:.5),s.finish);
+    if(s.frame)showPart(frameMesh(s,fast?.18:.5),s.finish);
     if(box.stand){
      const foot=standMesh(s);
      showPart(foot,s.baseFinish,0,-box.H/2,(box.front-box.depth)/2)
@@ -7081,7 +7083,7 @@ three/build/three.module.js:
       for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){const q=tilePoint(s,i/40,j/40);x(q[0]);y(q[1]*s.h);z(q[2])}
       w=x.len();h=y.len();d=z.len()+(art?s.high:minTray(s));
     }else{w=d=analyse(s).span;h=s.h}
-    if(box&&box.stand&&(!art||framed)){
+    if(box&&box.stand&&(!art||framed||!s.frame)){
       const x=range(),y=range(),z=range();
       for(const tri of standMesh(s))for(const q of tri.slice(0,3)){x(q[0]);y(q[1]);z(q[2])}
       w=Math.max(w,x.len());d=Math.max(d,z.len());h+=Math.max(0,-y.r[0]);

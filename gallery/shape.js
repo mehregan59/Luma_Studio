@@ -126,7 +126,7 @@ function artSize(s){
  const curve=s.i===9?s.w*.5*Math.tan(s.arc*Math.PI/720):0;
  const depth=bare?0:stock?s.stockDepth-s.high:s.depth;
  const front=bare?s.high:stock?s.stockT-depth:curve+s.high+2.35+4*Math.max(...s.mould);
- const seat=depth+front,stand=s.stand&&!bare;
+ const seat=depth+front,stand=s.stand&&(!bare||s.stand===3);
  const slim=stand&&s.stand===7;
  const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+.8;
  const reach=slim?Math.max(slot+10,H*.28):slot+s.reach,foot=stand?s.lift:0;
@@ -222,7 +222,7 @@ function fitIssue(s){
  if(isArt(s)&&((s.power===4)!==(s.stand===3)))return 'Choose a compatible stand and light.';
  if(s.power===4){
   if(teaSizing(s).maxCount<1)return 'The visible width is too small for this LED recess. Use a smaller LED or a wider frame.';
-  if(!s.frame)return 'An LED tea light needs a supported frame.';
+  if(!s.frame&&s.i===9)return 'A curved insert cannot stand without its frame. Add a frame.';
   const g=artSize(s);
   if(s.teaH-4<(g.H-(measured(s)?s.sightH:s.h-2*s.lip))/2+4)return 'The LED sits below the window. Choose a taller LED or a narrower bottom border.';
   return ''

@@ -13,7 +13,7 @@
       for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){const q=tilePoint(s,i/40,j/40);x(q[0]);y(q[1]*s.h);z(q[2])}
       w=x.len();h=y.len();d=z.len()+(art?s.high:minTray(s));
     }else{w=d=analyse(s).span;h=s.h}
-    if(box&&box.stand&&(!art||framed)){
+    if(box&&box.stand&&(!art||framed||!s.frame)){
       const x=range(),y=range(),z=range();
       for(const tri of standMesh(s))for(const q of tri.slice(0,3)){x(q[0]);y(q[1]);z(q[2])}
       w=Math.max(w,x.len());d=Math.max(d,z.len());h+=Math.max(0,-y.r[0]);

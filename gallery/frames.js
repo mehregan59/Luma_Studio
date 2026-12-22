@@ -182,7 +182,7 @@ function standMesh(s){
  return obj.tris
 }
 function framePartSTL(s,kind){
- if(!(isArt(s)&&s.frame||kind==='stand'&&deskLamp(s))||fitIssue(s))throw Error('Check the frame and light first.');
+ if(!(isArt(s)&&s.frame||kind==='stand'&&(deskLamp(s)||isArt(s)&&s.stand===3))||fitIssue(s))throw Error('Check the frame and light first.');
  if(kind==='frame'&&measured(s))throw Error('The measured frame is for reference only.');
  if(kind==='stand'&&!s.stand&&!deskLamp(s))throw Error('Choose a stand.');
  const foot=kind==='stand',f=foot?standMesh(s):frameMesh(s),g=deskLamp(s)?lampBase(s):artSize(s);
