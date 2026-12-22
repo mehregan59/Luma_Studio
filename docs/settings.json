@@ -11,8 +11,8 @@
   "teaAtCost": 2,
   "framePercent": 30,
   "standPercent": 15,
-  "discountPercent": 0,
-  "minimumPrice": 0,
+  "discountPercent": 15,
+  "minimumPrice": 25,
   "roundTo90": false,
   "tiers": [
     { "upToMm": 120, "printAndAssembly": 19.90, "colourExtra": 5.00 },
