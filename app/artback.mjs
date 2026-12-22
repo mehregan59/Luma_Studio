@@ -105,7 +105,9 @@ export function artArchive(mod,p){
  s.power?'Seat the USB puck on its adhesive in the locating ring with the wire facing down.':globalThis.Wind.label(p.route)+' · '+globalThis.Wind.note+' '+globalThis.Wind.fitting(s,p.route),
  'Place the picture against the front ledge. Run the wire out through the bottom notch and the stand groove. Keep the dimmer outside. Never pinch the cable.'
  ].join('\n');
- return zipSync({...extras(caps,p),'Frame.stl':stl(frame),'Rear_plate.stl':stl(back),'Assembly.txt':strToU8(guide)})
+ const files={...extras(caps,p),'Frame.stl':stl(frame),'Rear_plate.stl':stl(back),'Assembly.txt':strToU8(guide)},i18n=globalThis.I18n;
+ if(i18n&&i18n.lang!=='en')files['Assembly_'+i18n.lang+'.txt']=strToU8(i18n.doc(guide));
+ return zipSync(files)
 }
 
 function meshFile(m){

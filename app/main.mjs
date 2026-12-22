@@ -50,10 +50,11 @@ async function extra(k){
   await tick();if(dlTask!==id)return;
   const name=families[p.shape];
   let file;
+  const i18n=globalThis.I18n?.lang&&globalThis.I18n.lang!=='en'?globalThis.I18n:null;
   switch(k){
-   case 'getParts':file=[name+'_Parts.csv',csv(p),'text/csv;charset=utf-8'];break;
-   case 'getManual':file=[name+'_Build_Guide.html',manual(p,guide(p),checks),'text/html;charset=utf-8'];break;
-   case 'notes2':file=[name+'_Assembly.txt',guide(p),'text/plain;charset=utf-8'];break;
+   case 'getParts':file=[name+'_Parts.csv',i18n?i18n.table(csv(p)):csv(p),'text/csv;charset=utf-8'];break;
+   case 'getManual':file=[name+'_Build_Guide.html',i18n?i18n.page(manual(p,guide(p),checks)):manual(p,guide(p),checks),'text/html;charset=utf-8'];break;
+   case 'notes2':file=[name+'_Assembly.txt',i18n?i18n.doc(guide(p)):guide(p),'text/plain;charset=utf-8'];break;
   }
   task('Preparing '+file[0],85);await tick();if(dlTask!==id)return;
   stop();notifyDone(file[0],new Blob([file[1]],{type:file[2]}))
@@ -208,7 +209,7 @@ async function run(kind){
     task('Sampling image',Math.round(3+9*t.value));await tick();if(dlTask!==w)return
    }
   }
-  w.postMessage({p,img,kind},img?[img.p.buffer,...(img.rgb?[img.rgb.buffer]:[])]:[])
+  w.postMessage({p,img,kind,lang:globalThis.I18n?.lang},img?[img.p.buffer,...(img.rgb?[img.rgb.buffer]:[])]:[])
  }catch(e){if(dlTask===w){stop();msg(e.message)}}
 }
 const views=['Lamp','Front','Back','Inside','Lighting','Cable exit','Exploded','Relief','Print view'],tabs=['Lamp','Photo','Finish','Print','Light','Build'];

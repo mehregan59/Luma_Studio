@@ -124,8 +124,11 @@ function assemblyFiles(p){
  const zip=archive();
  if(p.standOnly)return zip;
  zip.add('Assembly.txt',guide(p));
+ const i18n=globalThis.I18n?.lang&&globalThis.I18n.lang!=='en'?globalThis.I18n:null;
+ if(i18n)zip.add('Assembly_'+i18n.lang+'.txt',i18n.doc(guide(p)));
  if(p.calibration)return zip;
  zip.add('Parts.csv',csv(p));
+ if(i18n)zip.add('Parts_'+i18n.lang+'.csv',i18n.table(csv(p)));
  const {route,tape,A,B}=layout(p);
  if(route.runs?.length){
   const span=Math.max(A,B)+3;

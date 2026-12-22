@@ -8,6 +8,8 @@
     if(en.includes('{}'))patterns.push([new RegExp('^'+en.split('{}').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)')+'$'),[fr,de]]);
     else exact.set(en,[fr,de]);
   }
+  // The most specific pattern wins, so "{} edge" cannot swallow a longer phrase that ends the same way.
+  patterns.sort((a,b)=>b[0].source.length-a[0].source.length);
   let lang='en';
   try{lang=localStorage.getItem('lumaLang')||navigator.language.slice(0,2)}catch{}
   if(!codes.includes(lang))lang='en';
@@ -23,6 +25,10 @@
     if(out===undefined){
       const parts=key.split(/( · | – )/);
       if(parts.length>1)out=parts.map((p,i)=>i%2?p:t(p)).join('');
+    }
+    if(out===undefined){
+      const sentences=key.split(/(?<=[.!?…])(?<!approx\.) +/);
+      if(sentences.length>1)out=sentences.map(t).join(' ');
     }
     return out===undefined?text:text.replace(text.trim(),()=>out);
   }
@@ -51,9 +57,19 @@
     }
     walk(root);
   }
+  // Downloadable guides: translate sentence by sentence and keep the layout.
+  const doc=text=>text.split('\n').map(line=>line.split(/( {3,}| \| | · | – |(?<=[.!?])(?<!approx\.) +)/).map((part,i)=>i%2?part:t(part)).join('')).join('\n');
+  const table=text=>text.replace(/"((?:[^"]|"")*)"/g,(all,cell)=>'"'+doc(cell.replaceAll('""','"')).replaceAll('"','""')+'"');
+  function page(html){
+    const parsed=new DOMParser().parseFromString(html,'text/html'),walker=parsed.createTreeWalker(parsed.body,NodeFilter.SHOW_TEXT);
+    for(let node;(node=walker.nextNode());){const [,dot='',rest]=/^(\s*·\s*)?([\s\S]*)$/.exec(node.data);node.data=dot+doc(rest)}
+    parsed.documentElement.lang=lang;parsed.title=t(parsed.title);
+    return '<!doctype html>'+parsed.documentElement.outerHTML;
+  }
   // The order email is written in the customer's language with an English copy below.
   const mail=body=>lang==='en'?body:body.split('\n').map(line=>t(line)).join('\n')+'\n\n--- English ---\n\n'+body;
-  globalThis.I18n={t,mail,get lang(){return lang}};
+  globalThis.I18n={t,mail,doc,table,page,get lang(){return lang},set lang(v){lang=v}};
+  if(!globalThis.document)return;
   const select=document.createElement('select');select.id='language';select.setAttribute('aria-label','Language');
   select.style.cssText='font:inherit;padding:6px;border-radius:8px;border:1px solid #cbd8d2;background:#fff';
   codes.forEach((c,i)=>select.add(new Option(names[i],c)));select.value=lang;

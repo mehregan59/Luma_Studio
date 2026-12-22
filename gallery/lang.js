@@ -458,4 +458,625 @@ Fluted pendant|Suspension cannelée|Geriffelte Hängelampe
 Bedside lamp|Lampe de chevet|Nachttischlampe
 Desk lamp|Lampe de bureau|Schreibtischlampe
 Window tile|Vitrail plat|Fensterbild
+BUILD NOTES|NOTICE DE MONTAGE|BAUHINWEISE
+All dimensions are in mm.|Toutes les cotes sont en mm.|Alle Maße in mm.
+Prototype design.|Conception prototype.|Prototyp-Entwurf.
+Test the fit samples first.|Testez d’abord les échantillons d’ajustement.|Zuerst die Passmuster testen.
+{} relief|relief {}|{} Relief
+{} edge|bord {}|{} Rand
+{} border|bordure {}|{} Einfassung
+Sampling {} intervals, approx. {} mm|Échantillonnage {} intervalles, env. {} mm|Abtastung {} Intervalle, ca. {} mm
+CMY grid {} intervals, approx. {} mm|Grille CMY {} intervalles, env. {} mm|CMY-Raster {} Intervalle, ca. {} mm
+nozzle selection {} mm|buse choisie {} mm|gewählte Düse {} mm
+Mesh|Maillage|Netz
+Compact, 0.010 mm threshold along sampled lines|Compact, seuil de 0,010 mm le long des lignes échantillonnées|Kompakt, 0,010 mm Schwellwert entlang der Abtastlinien
+Original Studio 6 mesh|Maillage d’origine Studio 6|Originalnetz Studio 6
+standard colour dither|tramage couleur standard|Standard-Farbraster
+clustered colour dither|tramage couleur groupé|gebündeltes Farbraster
+Pattern|Motif|Muster
+clearance {} per side|jeu {} par côté|Spiel {} je Seite
+{} mm strip, {} mm thick.|Ruban de {} mm, épaisseur {} mm.|{}-mm-Streifen, {} mm dick.
+Verify {} mm marks.|Vérifiez les repères de {} mm.|{}-mm-Markierungen prüfen.
+{} intervals.|{} intervalles.|{} Abschnitte.
+{} mm unused.|{} mm inutilisés.|{} mm ungenutzt.
+Bend limit {} mm.|Limite de pliage {} mm.|Biegegrenze {} mm.
+Print and dry-fit|Imprimer et assembler à blanc|Drucken und probeweise zusammensetzen
+STLs are single-material solids.|Les STL sont des volumes mono-matière.|STL-Dateien sind Körper aus einem Material.
+The lamp 3MF keeps the frame colours on separate plates by part.|Le 3MF de la lampe répartit les couleurs par pièce sur des plateaux séparés.|Die Lampen-3MF legt die Farben je Teil auf getrennte Platten.
+In colour picture mode, export a separate CMY + white 3MF for the image to stay within four spools per project.|En image couleur, exportez un 3MF CMY + blanc séparé pour rester à quatre bobines par projet.|Bei Farbbildern das Bild als eigene CMY-+-Weiß-3MF exportieren, damit je Projekt vier Spulen reichen.
+A picture STL only retains the surface shape.|Un STL d’image ne garde que la forme de la surface.|Ein Bild-STL enthält nur die Oberflächenform.
+The layout assumes 256 × 256 mm plates.|La disposition suppose des plateaux de 256 × 256 mm.|Die Anordnung geht von 256 × 256 mm großen Platten aus.
+The selected profile requests X1 Carbon, a 0.2 mm nozzle and Bambu PLA Basic.|Le profil choisi demande une X1 Carbon, une buse de 0,2 mm et du Bambu PLA Basic.|Das gewählte Profil verlangt X1 Carbon, eine 0,2-mm-Düse und Bambu PLA Basic.
+The project requests X1 Carbon with the selected nozzle and Generic PLA.|Le projet demande une X1 Carbon avec la buse choisie et un PLA générique.|Das Projekt verlangt X1 Carbon mit der gewählten Düse und Generic PLA.
+Select your installed printer and filament presets in Bambu Studio.|Choisissez votre imprimante et vos filaments dans Bambu Studio.|Wähle in Bambu Studio deinen Drucker und deine Filamentprofile.
+Confirm the nozzle, build plate, filament mapping and purge tower location.|Vérifiez la buse, le plateau, l’affectation des filaments et la place de la tour de purge.|Prüfe Düse, Druckplatte, Filamentzuordnung und Position des Spülturms.
+Slice the plate and check Preview by filament before printing.|Tranchez et contrôlez l’aperçu par filament avant d’imprimer.|Vor dem Drucken slicen und die Vorschau nach Filament prüfen.
+No print speeds or G-code are supplied.|Aucune vitesse d’impression ni G-code n’est fourni.|Druckgeschwindigkeiten und G-Code werden nicht mitgeliefert.
+Wood, metal and marble use physical relief on the rim, exterior walls, rear and stand.|Bois, métal et marbre sont rendus par un relief réel sur la bordure, les parois extérieures, le dos et le support.|Holz, Metall und Marmor entstehen als echtes Relief auf Rand, Außenwänden, Rückseite und Ständer.
+Fit surfaces are protected.|Les surfaces d’ajustement sont préservées.|Passflächen bleiben glatt.
+Their appearance depends on filament.|Le rendu dépend du filament.|Die Wirkung hängt vom Filament ab.
+Use a translucent neutral material for both image and diffuser.|Utilisez une matière translucide neutre pour l’image et le diffuseur.|Für Bild und Diffusor ein neutrales, transluzentes Material verwenden.
+Print the rear housing and lighting part open side up, the plain rim or cap face down and the stand on its feet.|Imprimez le boîtier arrière et la pièce d’éclairage ouverture vers le haut, la bordure ou le chapeau lisse face vers le bas et le support sur ses pieds.|Rückgehäuse und Lichtteil mit der Öffnung nach oben drucken, glatten Rand oder Deckel mit der Sichtseite nach unten und den Ständer auf den Füßen.
+Check the stand for bridges and overhangs.|Vérifiez les ponts et porte-à-faux du support.|Den Ständer auf Brücken und Überhänge prüfen.
+Loop, Helix, Orrery and other open designs may need local supports.|Loop, Helix, Orrery et les autres formes ouvertes peuvent demander des supports locaux.|Loop, Helix, Orrery und andere offene Formen brauchen eventuell örtliche Stützen.
+Keep supports clear of the seats and check stability before fitting the lamp.|Gardez les logements sans supports et vérifiez la stabilité avant de poser la lampe.|Stützen von den Sitzflächen fernhalten und vor dem Einsetzen die Standfestigkeit prüfen.
+For textured parts including the back, review the first-layer lands and bridges or orient the textured face up with local support under the rim.|Pour les pièces texturées, dos compris, contrôlez les appuis et ponts de la première couche, ou placez la face texturée vers le haut avec un support local sous la bordure.|Bei strukturierten Teilen samt Rückseite die Auflageflächen und Brücken der ersten Schicht prüfen oder die Struktur nach oben legen und den Rand örtlich stützen.
+Check the latch windows and lead guides.|Vérifiez les fenêtres des loquets et les guides du câble.|Rastfenster und Kabelführungen prüfen.
+Print upright along the bed Y axis.|Imprimez debout, le long de l’axe Y du plateau.|Aufrecht entlang der Y-Achse drucken.
+Four sacrificial side ribs are included.|Quatre nervures latérales sacrificielles sont incluses.|Vier abtrennbare Seitenrippen sind enthalten.
+Keep aligned as one assembly.|Gardez l’ensemble aligné.|Als eine Baugruppe ausgerichtet lassen.
+Remove ribs and any arc cradle after cooling and trim the contact points before fitting.|Après refroidissement, retirez les nervures et le berceau éventuel, puis ébarbez les points de contact avant montage.|Nach dem Abkühlen Rippen und Bogenauflage entfernen und die Kontaktstellen vor dem Einbau versäubern.
+Check 100% infill on the picture.|Vérifiez un remplissage de 100 % sur l’image.|Beim Bild 100 % Füllung prüfen.
+CMY + white is a simulated colour separation.|CMY + blanc est une séparation des couleurs simulée.|CMY + Weiß ist eine simulierte Farbtrennung.
+Local photo conversion uses a 0.2 mm white foundation, up to seven 0.1 mm pigment steps and white relief.|La conversion locale utilise une base blanche de 0,2 mm, jusqu’à sept paliers de pigment de 0,1 mm et un relief blanc.|Die lokale Umwandlung nutzt 0,2 mm weißen Grund, bis zu sieben Farbstufen zu 0,1 mm und ein weißes Relief.
+Keep all colour inserts assembled in the white relief.|Gardez tous les volumes de couleur assemblés dans le relief blanc.|Alle Farbkörper im weißen Relief zusammengesetzt lassen.
+Check the actual sliced paths and use a test image to calibrate the colour dose.|Contrôlez les trajectoires tranchées et calibrez le dosage des couleurs avec une image test.|Die geslicten Bahnen prüfen und die Farbmenge mit einem Testbild abstimmen.
+For upright monochrome use 0.12 mm layers.|En monochrome debout, utilisez des couches de 0,12 mm.|Bei aufrechtem Einfarbdruck 0,12-mm-Schichten verwenden.
+Inspect the sliced preview and test exposure with your filament.|Inspectez l’aperçu et testez la luminosité avec votre filament.|Vorschau prüfen und die Helligkeit mit deinem Filament testen.
+Deburr all mating surfaces and check snap flex before installing the strip.|Ébarbez les surfaces de contact et vérifiez la flexion des clips avant de poser le ruban.|Alle Passflächen entgraten und die Federung der Rasten prüfen, bevor der Streifen eingebaut wird.
+Install the lighting|Installer l’éclairage|Beleuchtung einbauen
+Try the rear latch and release-window samples.|Essayez les échantillons de loquet arrière et de fenêtre d’ouverture.|Die Muster für Rastnase und Lösefenster ausprobieren.
+The printed tabs flex inward during assembly.|Les languettes imprimées fléchissent vers l’intérieur au montage.|Die gedruckten Rastnasen federn beim Zusammenbau nach innen.
+Check the latch for damage after release.|Après ouverture, vérifiez que le loquet n’est pas abîmé.|Nach dem Lösen die Rastnase auf Schäden prüfen.
+With power disconnected, trim only at a manufacturer cut mark.|Hors tension, coupez uniquement sur un repère du fabricant.|Nur stromlos und an einer Herstellermarke kürzen.
+Keep the USB end.|Gardez le côté USB.|Das USB-Ende behalten.
+Never kink the strip, overlap turns or pack loose excess inside.|Ne pliez jamais brusquement le ruban, ne superposez pas les tours et ne tassez pas l’excédent à l’intérieur.|Den Streifen nie knicken, Windungen nicht überlappen und Überstand nicht hineinstopfen.
+Check the actual bend limit, adhesive, heat and diffusion before use.|Avant usage, vérifiez la limite de pliage réelle, l’adhésif, la chaleur et la diffusion.|Vor Gebrauch echte Biegegrenze, Klebung, Wärme und Lichtverteilung prüfen.
+Keep the USB end at the bottom.|Gardez le côté USB en bas.|Das USB-Ende bleibt unten.
+Dry-fit the entire path.|Essayez tout le parcours à blanc.|Den ganzen Weg zuerst probeweise auslegen.
+Check the bend direction, radius and adhesive.|Vérifiez le sens de pliage, le rayon et l’adhésif.|Biegerichtung, Radius und Klebung prüfen.
+Snap-in clips.|Clips.|Rastclips.
+Test a sample first.|Testez d’abord un échantillon.|Zuerst ein Muster testen.
+Allow {} mm headroom and {} mm grip.|Prévoyez {} mm de jeu et {} mm de prise.|{} mm Luft und {} mm Griff vorsehen.
+The 20 mm starting radius is a design estimate.|Le rayon initial de 20 mm est une estimation.|Der Startradius von 20 mm ist ein Schätzwert.
+Enter the actual minimum bend radius, cut interval and mounted dimensions before printing.|Saisissez le rayon minimal réel, l’intervalle de coupe et les dimensions montées avant d’imprimer.|Vor dem Drucken echten Mindestradius, Schnittabstand und Einbaumaße eingeben.
+Verify the 5 V supply and dimmer current ratings for the full selected length.|Vérifiez l’alimentation 5 V et le courant du variateur pour toute la longueur choisie.|5-V-Netzteil und Dimmer für die gesamte gewählte Länge prüfen.
+Route the USB cable|Passer le câble USB|USB-Kabel verlegen
+inline dimmer|variateur en ligne|Kabeldimmer
+size reference {}|référence de taille {}|Größenreferenz {}
+Amazon.de search {}|recherche Amazon.de {}|Suche auf Amazon.de {}
+USB inline dimmer|Variateur USB en ligne|USB-Kabeldimmer
+Seat the lead in the bottom notch of the 8.5 mm cover.|Logez le câble dans l’encoche inférieure du capot de 8,5 mm.|Das Kabel in die untere Kerbe der 8,5-mm-Abdeckung legen.
+Align the edges.|Alignez les bords.|Kanten ausrichten.
+Press gradually until all {} tabs engage.|Appuyez progressivement jusqu’à l’enclenchement des {} languettes.|Nach und nach andrücken, bis alle {} Rastnasen greifen.
+Release by pushing the tongues inward through the side windows, one at a time.|Pour ouvrir, poussez les languettes vers l’intérieur par les fenêtres latérales, une à une.|Zum Lösen die Zungen nacheinander durch die Seitenfenster nach innen drücken.
+Engage the opal plate under the four small tabs.|Glissez la plaque opale sous les quatre petites pattes.|Die Opalplatte unter die vier kleinen Laschen einsetzen.
+Lay the picture in the locating rim with the relief facing the display side.|Posez l’image dans la bordure de guidage, relief vers le côté visible.|Das Bild mit dem Relief zur Sichtseite in den Führungsrand legen.
+Bring the lighting well down onto the face-down rim, align the hooks and press evenly.|Abaissez le puits de lumière sur la bordure posée face contre table, alignez les crochets et appuyez uniformément.|Den Lichtschacht auf den mit der Sichtseite unten liegenden Rand setzen, die Haken ausrichten und gleichmäßig drücken.
+To change the picture, lift the lamp from the base and release each hook through its side window.|Pour changer d’image, soulevez la lampe du socle et libérez chaque crochet par sa fenêtre latérale.|Zum Bildwechsel die Lampe vom Sockel heben und jeden Haken durch sein Seitenfenster lösen.
+Lower into the stand, routing the cable back through the centred groove.|Posez dans le support en faisant passer le câble vers l’arrière par la rainure centrale.|In den Ständer setzen und das Kabel durch die mittlere Nut nach hinten führen.
+Keep the cable off the bearing faces.|Le câble ne doit pas passer sur les surfaces d’appui.|Das Kabel darf nicht auf den Auflageflächen liegen.
+The groove guides the cable and provides no pull protection.|La rainure guide le câble mais ne le protège pas contre la traction.|Die Nut führt das Kabel nur und ist keine Zugentlastung.
+Confirm the strip, marked interval, cut permission and bend radius.|Confirmez le ruban, l’intervalle marqué, la possibilité de coupe et le rayon de pliage.|Streifen, markierten Abstand, Kürzbarkeit und Biegeradius klären.
+Check any strip clips with the actual light.|Vérifiez les clips avec le ruban réel.|Clips mit dem echten Licht prüfen.
+Try the cable notch and stand groove.|Essayez l’encoche du câble et la rainure du support.|Kabelkerbe und Ständernut ausprobieren.
+Check both mating fastener samples.|Vérifiez les deux échantillons de fixation.|Beide zusammengehörigen Befestigungsmuster prüfen.
+Keep mating faces clean.|Gardez les surfaces de contact propres.|Passflächen sauber halten.
+Inspect your sliced picture and check bed size before printing.|Contrôlez l’image tranchée et la taille du plateau avant d’imprimer.|Vor dem Drucken das geslicte Bild und die Plattengröße prüfen.
+Fit the rear latch test to its window sample.|Assemblez le test de loquet avec son échantillon de fenêtre.|Das Rastmuster in das Fenstermuster einsetzen.
+Press the tongue through the side opening to release.|Poussez la languette par l’ouverture latérale pour libérer.|Zum Lösen die Zunge durch die Seitenöffnung drücken.
+Check for cracking.|Vérifiez l’absence de fissures.|Auf Risse prüfen.
+Unplug the reel.|Débranchez la bobine.|Die Rolle ausstecken.
+Trim at one approved mark, keeping the USB end.|Coupez sur un repère autorisé en gardant le côté USB.|An einer zugelassenen Marke kürzen und das USB-Ende behalten.
+Lay the cord in the open lower notch.|Posez le câble dans l’encoche inférieure ouverte.|Das Kabel in die offene untere Kerbe legen.
+Align the stand groove and leave slack.|Alignez la rainure du support et laissez du mou.|Ständernut ausrichten und etwas Kabelspiel lassen.
+Align the cable opening.|Alignez le passage du câble.|Kabelöffnung ausrichten.
+Press the edges in sequence and verify all {} tabs click into their windows.|Appuyez sur les bords à tour de rôle et vérifiez que les {} languettes s’enclenchent.|Die Ränder nacheinander andrücken und prüfen, dass alle {} Rastnasen einrasten.
+To open, press the tabs inwards one at a time.|Pour ouvrir, poussez les languettes vers l’intérieur une à une.|Zum Öffnen die Nasen nacheinander nach innen drücken.
+Seat the diffuser, align the image and snap on the rim.|Placez le diffuseur, alignez l’image et clipsez la bordure.|Diffusor einlegen, Bild ausrichten und den Rand aufrasten.
+Check stability and cable slack before connecting a suitable 5 V USB supply.|Vérifiez la stabilité et le mou du câble avant de brancher une alimentation USB 5 V adaptée.|Standfestigkeit und Kabelspiel prüfen, dann erst ein passendes 5-V-USB-Netzteil anschließen.
+Test brightness and heat.|Testez la luminosité et l’échauffement.|Helligkeit und Wärme testen.
+Printed|Imprimé|Gedruckt
+USB cable cover|Cache-câble USB|USB-Kabelabdeckung
+Light well|Puits de lumière|Lichtschacht
+Opal plate|Plaque opale|Opalplatte
+Snap bezel|Lunette clipsée|Rastblende
+Lithophane|Lithophanie|Lithophanie
+Stand pieces|Pièces du support|Ständerteile
+Printed feature|Détail imprimé|Angedrucktes Detail
+Rear snap tabs|Languettes arrière|Hintere Rastnasen
+Mounting|Fixation|Befestigung
+{} mm target spacing, {} mm headroom, {} mm grip per edge|espacement visé {} mm, jeu {} mm, prise {} mm par bord|{} mm Sollabstand, {} mm Luft, {} mm Griff je Kante
+verify {} mm cut pitch.|vérifiez le pas de coupe de {} mm.|Schnittraster {} mm prüfen.
+Reference|Référence|Referenz
+5 V USB dimmer kit|Kit USB 5 V à variateur|Dimmbares 5-V-USB-Set
+25 mm marks.|repères de 25 mm.|25-mm-Markierungen.
+Verify the bend direction and radius.|Vérifiez le sens et le rayon de pliage.|Biegerichtung und Radius prüfen.
+Candidate only.|Simple suggestion.|Nur ein Vorschlag.
+Confirm flat side bending, adhesive, cut marks and dimming for your exact variant.|Confirmez le pliage latéral à plat, l’adhésif, les repères de coupe et la gradation sur votre variante exacte.|Bei deiner Variante seitliches Biegen, Klebefläche, Schnittmarken und Dimmbarkeit prüfen.
+Only for compatible bare 5 V strips within the current rating.|Uniquement pour des rubans 5 V nus compatibles, dans la limite de courant.|Nur für passende, blanke 5-V-Streifen innerhalb der Stromgrenze.
+Use one controller only.|Un seul contrôleur.|Nur einen Regler verwenden.
+5 V USB supply|Alimentation USB 5 V|5-V-USB-Netzteil
+Unplug before assembly.|Débranchez avant le montage.|Vor der Montage ausstecken.
+Trim tape only at approved marks.|Coupez le ruban uniquement aux repères prévus.|Band nur an zugelassenen Marken kürzen.
+Keep the plug and controller outside.|Gardez la fiche et le contrôleur à l’extérieur.|Stecker und Regler bleiben außen.
+Never power a wound reel or overlapping tape.|N’alimentez jamais une bobine enroulée ni un ruban superposé.|Niemals eine aufgerollte Spule oder überlappendes Band betreiben.
+Verify bend limits, the 5 V supply and temperature with the actual light.|Vérifiez les limites de pliage, l’alimentation 5 V et la température avec la lumière réelle.|Biegegrenzen, 5-V-Netzteil und Temperatur mit dem echten Licht prüfen.
+5 V USB wrap tape|Ruban USB 5 V enroulable|5-V-USB-Wickelband
+5 V dimmable wrap tape|Ruban enroulable 5 V à variateur|Dimmbares 5-V-Wickelband
+Print all fit samples.|Imprimez tous les échantillons d’ajustement.|Alle Passmuster drucken.
+Test any strip clips with the actual light and adhesive.|Testez les clips avec le ruban et l’adhésif réels.|Clips mit dem echten Licht und Klebstoff testen.
+Check the 7.2 × 6.5 mm notch, the open stand channel, snap fit and the selected rear fasteners.|Vérifiez l’encoche de 7,2 × 6,5 mm, le canal ouvert du support, l’enclenchement et les fixations arrière choisies.|Die 7,2 × 6,5-mm-Kerbe, den offenen Ständerkanal, die Rastung und die gewählten Rückwandbefestigungen prüfen.
+Test your own cable without squeezing it.|Testez votre propre câble sans l’écraser.|Mit dem eigenen Kabel testen, ohne es zu quetschen.
+Check puck and cable fit.|Vérifiez l’ajustement de la pastille et du câble.|Passung von Puck und Kabel prüfen.
+Seat the puck with the lead aligned to the bottom.|Placez la pastille avec le câble vers le bas.|Den Puck mit dem Kabel nach unten einsetzen.
+Ø60 × 8 mm USB disc|Disque USB Ø60 × 8 mm|USB-Scheibe Ø60 × 8 mm
+Verify the Ø60 × 8 mm puck and lead.|Vérifiez la pastille Ø60 × 8 mm et son câble.|Puck Ø60 × 8 mm und Zuleitung prüfen.
+Seat the puck with the cable at the bottom.|Placez la pastille avec le câble en bas.|Den Puck mit dem Kabel unten einsetzen.
+Check adhesive and fit.|Vérifiez l’adhésif et l’ajustement.|Klebung und Passung prüfen.
+Verify actual dimensions|Vérifiez les dimensions réelles|Tatsächliche Maße prüfen
+Centre-out spiral|Spirale depuis le centre|Spirale von der Mitte
+Continuous helix|Hélice continue|Durchgehende Wendel
+{} base|socle {}|Sockel {}
+The light tower requests normal supports under the clip pairs.|La tour lumineuse demande des supports normaux sous les paires de clips.|Der Lichtturm verlangt normale Stützen unter den Clippaaren.
+Remove supports carefully and check each lip before installing the strip.|Retirez les supports avec soin et vérifiez chaque lèvre avant de poser le ruban.|Stützen vorsichtig entfernen und vor dem Einbau jede Lippe prüfen.
+Print both sleeves upright.|Imprimez les deux manchons debout.|Beide Hülsen aufrecht drucken.
+The model limits outward relief growth to 0.92 mm per mm of height, which can soften sharp tonal changes.|Le modèle limite l’avancée du relief à 0,92 mm par mm de hauteur, ce qui peut adoucir les contrastes nets.|Das Modell begrenzt den Reliefanstieg auf 0,92 mm je mm Höhe, wodurch harte Tonwechsel weicher werden können.
+Use a brim if needed.|Ajoutez une bordure d’impression si nécessaire.|Bei Bedarf einen Brim verwenden.
+The image joins at the back.|L’image se raccorde à l’arrière.|Das Bild stößt hinten zusammen.
+Feed the free tip through the base.|Passez l’extrémité libre par le socle.|Das freie Ende durch den Fuß führen.
+Wind from the USB end at the foot upwards.|Enroulez du côté USB, en bas, vers le haut.|Vom USB-Ende am Fuß nach oben wickeln.
+Slide the opal sleeve into the inner channel and the picture into the outer channel with the relief outside.|Glissez le manchon opale dans le canal intérieur et l’image dans le canal extérieur, relief vers l’extérieur.|Die Opalhülse in den inneren und das Bild mit dem Relief nach außen in den äußeren Kanal schieben.
+Align the cap with the four tower windows and engage evenly.|Alignez le chapeau sur les quatre fenêtres de la tour et enclenchez uniformément.|Den Deckel auf die vier Turmfenster ausrichten und gleichmäßig einrasten.
+The sleeve hides these catches.|Le manchon cache ces crochets.|Die Hülse verdeckt diese Rasten.
+Check that the cap can pull free during a dry fit before installing the sleeves.|Lors d’un essai à blanc, vérifiez que le chapeau se retire avant de poser les manchons.|Vor dem Einsetzen der Hülsen probeweise prüfen, ob sich der Deckel wieder abziehen lässt.
+Feed the free end up through the base slot.|Faites monter l’extrémité libre par la fente du socle.|Das freie Ende durch den Schlitz im Fuß nach oben führen.
+Wind from the powered end at the base to the free end at the top.|Enroulez du côté alimenté, en bas, vers l’extrémité libre, en haut.|Vom Einspeiseende am Fuß zum freien Ende oben wickeln.
+Fit both sleeves and seat the top cap.|Placez les deux manchons et le chapeau.|Beide Hülsen einsetzen und den Deckel aufsetzen.
+Light tower|Tour lumineuse|Lichtturm
+Opal sleeve|Manchon opale|Opalhülse
+Top cap|Chapeau|Deckel
+Upright sleeve|Manchon debout|Aufrechte Hülse
+Check the five 4 mm insert bores and 5.6 mm depth before fitting.|Avant le montage, vérifiez les cinq perçages de 4 mm et la profondeur de 5,6 mm.|Vor dem Einbau die fünf 4-mm-Bohrungen und 5,6 mm Tiefe prüfen.
+Test your inserts first.|Testez d’abord vos inserts.|Zuerst deine Gewindeeinsätze testen.
+Check slack and close with five M3 × 10 round head screws.|Vérifiez le mou et fermez avec cinq vis M3 × 10 à tête ronde.|Kabelspiel prüfen und mit fünf M3-×-10-Halbrundschrauben schließen.
+Verify engagement and clearance before tightening.|Vérifiez la prise et le dégagement avant de serrer.|Vor dem Festziehen Gewindeeingriff und Freiraum prüfen.
+Fit five inserts|Poser cinq inserts|Fünf Gewindeeinsätze setzen
+Check the insert sample first.|Vérifiez d’abord l’échantillon d’insert.|Zuerst das Einsatzmuster prüfen.
+Install from the rear of the lighting part.|Posez-les par l’arrière de la pièce d’éclairage.|Von der Rückseite des Lichtteils einsetzen.
+Use five M3 × 10 screws.|Utilisez cinq vis M3 × 10.|Fünf M3-×-10-Schrauben verwenden.
+Check engagement.|Vérifiez la prise.|Gewindeeingriff prüfen.
+Keep the plug and any inline control outside.|Gardez la fiche et tout variateur en ligne à l’extérieur.|Stecker und Kabelregler bleiben außen.
+Hardware|Quincaillerie|Kleinteile
+M3 × 10 mm round head screws|Vis M3 × 10 mm à tête ronde|M3-×-10-mm-Halbrundschrauben
+Check head in 6.5 mm recess|Vérifiez la tête dans le lamage de 6,5 mm|Sitz des Kopfs in der 6,5-mm-Senkung prüfen
+M3 heat-set inserts|Inserts M3 à chaud|M3-Einschmelzgewinde
+4 mm printed bore, 5.6 mm deep.|Perçage imprimé de 4 mm, profondeur 5,6 mm.|Gedruckte 4-mm-Bohrung, 5,6 mm tief.
+Check insert spec.|Vérifiez la fiche de l’insert.|Daten des Einsatzes prüfen.
+White base 0–0.20 mm|Base blanche 0–0,20 mm|Weißer Grund 0–0,20 mm
+CMY in layers 3–9|CMY dans les couches 3–9|CMY in den Schichten 3–9
+white relief above 0.90 mm.|relief blanc au-dessus de 0,90 mm.|weißes Relief über 0,90 mm.
+Colour|Couleur|Farbe
+Inspect sliced layers by filament under the intended lighting.|Contrôlez les couches par filament sous l’éclairage prévu.|Geslicte Schichten nach Filament unter der vorgesehenen Beleuchtung prüfen.
+Print the CMY + white picture flat.|Imprimez l’image CMY + blanc à plat.|Das CMY-+-Weiß-Bild flach drucken.
+In the sliced filament preview, look for white up to 0.20 mm, pigment only between 0.20 and 0.90 mm, and white relief above 0.90 mm.|Dans l’aperçu tranché, cherchez du blanc jusqu’à 0,20 mm, du pigment seulement entre 0,20 et 0,90 mm et un relief blanc au-dessus de 0,90 mm.|In der Filamentvorschau sollten Weiß bis 0,20 mm, Farbe nur zwischen 0,20 und 0,90 mm und weißes Relief über 0,90 mm liegen.
+Individual pigment layers depend on the picture.|Les couches de pigment dépendent de l’image.|Die einzelnen Farbschichten hängen vom Bild ab.
+Use white in slot 1 and C, M, Y in slots 2, 3, 4.|Mettez le blanc en emplacement 1 et C, M, Y en 2, 3, 4.|Weiß in Schacht 1, C, M, Y in die Schächte 2, 3, 4.
+The colour zones are quantized at 0.10 mm.|Les zones de couleur sont arrondies à 0,10 mm.|Die Farbzonen sind auf 0,10 mm gerastert.
+With a 0.2 nozzle inspect the 0.04 layer override above 1 mm in Bambu Studio.|Avec une buse 0,2, vérifiez dans Bambu Studio les couches de 0,04 au-dessus de 1 mm.|Mit 0,2-Düse in Bambu Studio die 0,04-Schichtvorgabe über 1 mm prüfen.
+CMY + white, flat|CMY + blanc, à plat|CMY + Weiß, flach
+Adhesive only.|Adhésif seul.|Nur Klebstoff.
+Check the bond before closing.|Vérifiez le collage avant de fermer.|Vor dem Schließen die Klebung prüfen.
+adhesive only|adhésif seul|nur Klebstoff
+Use the strip adhesive on a clean plate|Collez l’adhésif du ruban sur une plaque propre|Die Klebefläche des Streifens auf eine saubere Platte kleben
+Locking bridges.|Ponts de verrouillage.|Sperrbügel.
+Print caps flat face down, then press them over the rails.|Imprimez les caches face plate vers le bas, puis enfoncez-les sur les rails.|Kappen mit der flachen Seite nach unten drucken und auf die Schienen drücken.
+Lock caps|Caches de verrouillage|Sperrkappen
+Print flat side down|Imprimer face plate vers le bas|Mit der flachen Seite nach unten drucken
+Side retainers.|Retenues latérales.|Seitenhalter.
+Wood|Bois|Holz
+Metal|Métal|Metall
+Marble|Marbre|Marmor
+The outside rear face is smooth for faster slicing.|La face arrière extérieure est lisse pour accélérer le tranchage.|Die äußere Rückseite ist glatt, damit das Slicen schneller geht.
+The 3MF sets a 45° bridge angle on any textured rim, cap or cover face.|Le 3MF règle un angle de pont de 45° sur les bordures, chapeaux ou capots texturés.|Die 3MF setzt bei strukturiertem Rand, Deckel oder Abdeckung einen Brückenwinkel von 45°.
+For STL, set this angle on those parts in the slicer.|En STL, réglez cet angle dans le slicer pour ces pièces.|Bei STL diesen Winkel für diese Teile im Slicer einstellen.
+If slicing is slow, enable Smooth rear face in Finish.|Si le tranchage est lent, activez la face arrière lisse dans Finition.|Wenn das Slicen langsam ist, unter „Oberfläche“ die glatte Rückseite aktivieren.
+The outside cap face is smooth.|La face extérieure du chapeau est lisse.|Die äußere Deckelfläche ist glatt.
+Print flat with the relief up.|Imprimez à plat, relief vers le haut.|Flach mit dem Relief nach oben drucken.
+Add slicer supports for the upright plate.|Ajoutez des supports dans le slicer pour la plaque debout.|Für die aufrechte Platte Stützen im Slicer hinzufügen.
+LARGE DESIGN.|GRAND MODÈLE.|GROSSER ENTWURF.
+One full-size 3MF per part in the ZIP.|Un 3MF en taille réelle par pièce dans le ZIP.|Im ZIP liegt je Teil eine 3MF in Originalgröße.
+Some parts can exceed 256 mm.|Certaines pièces peuvent dépasser 256 mm.|Einige Teile können größer als 256 mm sein.
+Select a printer with enough XY and Z travel, centre each object at 100% and check for errors.|Choisissez une imprimante au volume suffisant, centrez chaque objet à 100 % et vérifiez les erreurs.|Einen Drucker mit genügend XY- und Z-Weg wählen, jedes Objekt bei 100 % zentrieren und auf Fehler prüfen.
+No panel splitting.|Les pièces ne sont pas découpées.|Die Teile werden nicht geteilt.
+{} sections|{} sections|{} Abschnitte
+{} two-wire links|{} liaisons à deux fils|{} zweiadrige Verbindungen
+{} mm between ends, plus slack|{} mm entre les extrémités, plus du mou|{} mm zwischen den Enden, plus Reserve
+{} strip-to-wire ends|{} raccords ruban-fil|{} Streifen-Kabel-Anschlüsse
+Locking covers.|Caches de verrouillage.|Sperrabdeckungen.
+Unplug first.|Débranchez d’abord.|Zuerst ausstecken.
+Only use a strip approved for cutting and reconnecting.|N’utilisez qu’un ruban prévu pour être coupé et reconnecté.|Nur einen Streifen verwenden, der gekürzt und neu verbunden werden darf.
+Follow the numbered list, cut on marks, keep the USB end on section 1 and match polarity.|Suivez la liste numérotée, coupez sur les repères, gardez le côté USB sur la section 1 et respectez la polarité.|Der nummerierten Liste folgen, an den Marken schneiden, das USB-Ende an Abschnitt 1 lassen und die Polung beachten.
+Prefer a solder-free connection?|Une connexion sans soudure ?|Lieber ohne Löten?
+Look online for compatible solderless LED strip connectors.|Cherchez en ligne des connecteurs de ruban LED sans soudure compatibles.|Online nach passenden lötfreien LED-Streifenverbindern suchen.
+Check the strip dimensions, contact layout, polarity and current rating before buying.|Avant d’acheter, vérifiez dimensions, contacts, polarité et courant.|Vor dem Kauf Maße, Kontaktbelegung, Polung und Strombelastbarkeit prüfen.
+Insulate connections.|Isolez les connexions.|Verbindungen isolieren.
+Lock the insulated wires behind the joints, leaving slack.|Bloquez les fils isolés derrière les jonctions en laissant du mou.|Die isolierten Kabel hinter den Verbindungen sichern und etwas Spiel lassen.
+Printed holders provide mechanical retention only.|Les supports imprimés ne font qu’un maintien mécanique.|Gedruckte Halter dienen nur der mechanischen Befestigung.
+Numbered cuts|Coupes numérotées|Nummerierte Schnitte
+Two-wire links|Liaisons à deux fils|Zweiadrige Verbindungen
+{} mm insulated diameter per wire|diamètre isolé {} mm par fil|{} mm Außendurchmesser je Ader
+Compatible connector ends|Embouts de connecteurs compatibles|Passende Steckverbinder
+{} mm, verify fit|{} mm, vérifiez l’ajustement|{} mm, Passung prüfen
+Set the lift-off cap on both sleeves.|Posez le chapeau amovible sur les deux manchons.|Den abnehmbaren Deckel auf beide Hülsen setzen.
+Slide the opal sleeve and picture into their bottom seats.|Glissez le manchon opale et l’image dans leurs logements du bas.|Opalhülse und Bild in ihre unteren Sitze schieben.
+Check stability before use.|Vérifiez la stabilité avant usage.|Vor Gebrauch die Standfestigkeit prüfen.
+The Simple stand requests tree supports in the 3MF.|Le support Simple demande des supports arborescents dans le 3MF.|Der Ständer „Schlicht“ verlangt in der 3MF Baumstützen.
+The Simple stand requests normal supports in the 3MF.|Le support Simple demande des supports normaux dans le 3MF.|Der Ständer „Schlicht“ verlangt in der 3MF normale Stützen.
+For STL, enable supports on this stand.|En STL, activez les supports sur ce support.|Bei STL Stützen für diesen Ständer aktivieren.
+Arcade|Arcade|Arkade
+Lattice|Treillis|Gitter
+Helix|Hélice|Helix
+Flute|Cannelure|Kannelur
+Orrery|Planétaire|Orrery
+Group|Groupe|Gruppe
+Quantity|Quantité|Anzahl
+Part|Pièce|Teil
+Specification|Caractéristiques|Angaben
+Print and assembly details|Détails d’impression et de montage|Hinweise zu Druck und Montage
+Puck and cable|Pastille et câble|Puck und Kabel
+Tower wrap|Enroulement de la tour|Turmwicklung
+Strip path|Parcours du ruban|Streifenverlauf
+8.5 mm rear cover|capot arrière de 8,5 mm|8,5-mm-Rückabdeckung
+bottom cable groove|rainure de câble en bas|Kabelnut unten
+{} build guide|notice de montage {}|Bauanleitung {}
+Luma Studio · Photo art · test fit in millimetres|Luma Studio · Art photo · test d’ajustement en millimètres|Luma Studio · Fotokunst · Passtest in Millimetern
+Use these two parts together.|Utilisez ces deux pièces ensemble.|Diese zwei Teile gehören zusammen.
+The separate open frame has no fastener sockets.|Le cadre ouvert séparé n’a pas de logements de fixation.|Der einzelne offene Rahmen hat keine Befestigungen.
+Export your picture insert and optional stand separately with the same measurements.|Exportez la plaque image et le support éventuel séparément, avec les mêmes dimensions.|Bildeinsatz und optionalen Ständer getrennt mit denselben Maßen exportieren.
+Print flat backs down.|Imprimez les dos plats contre le plateau.|Die flachen Rückseiten nach unten drucken.
+Review bridges, overhangs and the release windows in your slicer.|Contrôlez ponts, porte-à-faux et fenêtres d’ouverture dans le slicer.|Brücken, Überhänge und Lösefenster im Slicer prüfen.
+Keep supports clear of the snap fingers.|Pas de supports sur les clips.|Die Rastfinger frei von Stützen halten.
+Try the fit unpowered.|Essayez l’ajustement hors tension.|Die Passung ohne Strom testen.
+Check insert clearance, tab flexibility and cable space before installation.|Avant montage, vérifiez le jeu de la plaque, la souplesse des languettes et la place du câble.|Vor dem Einbau Spiel des Einsatzes, Federung der Nasen und Platz fürs Kabel prüfen.
+Use four M3 heat-set inserts for 4 mm bores (5.6 mm deep).|Utilisez quatre inserts M3 à chaud pour des perçages de 4 mm (profondeur 5,6 mm).|Vier M3-Einschmelzgewinde für 4-mm-Bohrungen (5,6 mm tief) verwenden.
+Confirm the insert maker’s dimensions first.|Vérifiez d’abord les cotes du fabricant d’inserts.|Zuerst die Herstellermaße der Einsätze prüfen.
+Fit M3 × 7 mm pan heads from behind.|Vissez par l’arrière des vis M3 × 7 mm à tête cylindrique.|Von hinten M3-×-7-mm-Flachkopfschrauben einsetzen.
+Check the screw length before tightening.|Vérifiez la longueur des vis avant de serrer.|Vor dem Festziehen die Schraubenlänge prüfen.
+Press the four tabs into their windows.|Enclenchez les quatre languettes dans leurs fenêtres.|Die vier Rastnasen in ihre Fenster drücken.
+To open, gently depress the tabs through the side windows, one side at a time.|Pour ouvrir, enfoncez doucement les languettes par les fenêtres latérales, un côté à la fois.|Zum Öffnen die Nasen vorsichtig durch die Seitenfenster drücken, eine Seite nach der anderen.
+Seat the USB puck on its adhesive in the locating ring with the wire facing down.|Collez la pastille USB dans la bague de guidage, câble vers le bas.|Den USB-Puck mit der Klebefläche in den Führungsring setzen, Kabel nach unten.
+Place the picture against the front ledge.|Posez l’image contre le rebord avant.|Das Bild an die vordere Auflage legen.
+Run the wire out through the bottom notch and the stand groove.|Faites sortir le câble par l’encoche du bas et la rainure du support.|Das Kabel durch die untere Kerbe und die Ständernut führen.
+Keep the dimmer outside.|Gardez le variateur à l’extérieur.|Der Dimmer bleibt außen.
+Never pinch the cable.|Ne pincez jamais le câble.|Das Kabel niemals einklemmen.
+{} ↗|{} ↗|{} ↗
+size reference|référence de taille|Größenreferenz
+Amazon.de search|recherche Amazon.de|Suche auf Amazon.de
+0.06 mm is the finest image spacing.|0,06 mm est l’espacement d’image le plus fin.|0,06 mm ist der feinste Punktabstand.
+Layer height is separate.|La hauteur de couche est indépendante.|Die Schichthöhe ist davon unabhängig.
+The white relief uses the full grid.|Le relief blanc utilise toute la grille.|Das weiße Relief nutzt das volle Raster.
+Colour samples are grouped so the nozzle can print small patches.|Les échantillons de couleur sont groupés pour que la buse imprime de petites zones.|Farbpunkte werden gebündelt, damit die Düse kleine Flächen drucken kann.
+{} mm is suggested for this nozzle and picture type.|{} mm est conseillé pour cette buse et ce type d’image.|Für diese Düse und Bildart werden {} mm empfohlen.
+Adjust spacing without changing layer height.|Réglez l’espacement sans changer la hauteur de couche.|Der Abstand lässt sich ohne Änderung der Schichthöhe anpassen.
+{} million|{} million|{} Millionen
+01 / RECTANGLE|01 / RECTANGLE|01 / RECHTECK
+02 / CIRCLE|02 / CERCLE|02 / KREIS
+03 / CYLINDER|03 / CYLINDRE|03 / ZYLINDER
+1 × USB strip kit|1 × kit ruban USB|1 × USB-Streifenset
+10 × Snap-in clips|10 × clips|10 × Rastclips
+2 m per kit with dimmer · {} used|2 m par kit avec variateur · {} utilisés|2 m je Set mit Dimmer · {} verbraucht
+2 m per kit with dimmer|2 m par kit avec variateur|2 m je Set mit Dimmer
+{} used|{} utilisés|{} verbraucht
+{} release tabs hold the cover.|{} languettes retiennent le capot.|{} Rastnasen halten die Abdeckung.
+Print the two rear latch samples to check the fit first.|Imprimez d’abord les deux échantillons de loquet pour vérifier l’ajustement.|Zuerst die zwei Rastmuster drucken und die Passung prüfen.
+{} printable parts.|{} pièces imprimables.|{} druckbare Teile.
+{} pair checks passed.|{} contrôles par paires réussis.|{} Paarprüfungen bestanden.
+Includes housing, light and cable and picture envelope.|Inclut le boîtier, la lumière, le câble et l’espace image.|Umfasst Gehäuse, Licht und Kabel sowie den Bildraum.
+Test cable bends, adhesive and snap forces on a print.|Testez pliage du câble, adhésif et force des clips sur une impression.|Kabelbiegung, Klebung und Rastkräfte am Druck testen.
+{} release windows.|{} fenêtres d’ouverture.|{} Lösefenster.
+Unplug the lamp and gently press each tab inwards while lifting the edge.|Débranchez la lampe et enfoncez doucement chaque languette en soulevant le bord.|Lampe ausstecken und jede Nase vorsichtig nach innen drücken, während du den Rand anhebst.
+A broad flared shade for a continuous landscape.|Un large abat-jour évasé pour un paysage continu.|Ein breiter, ausgestellter Schirm für eine durchgehende Landschaft.
+The narrow end keeps the same opening as Kite and Twist.|Le côté étroit garde la même ouverture que Kite et Twist.|Das schmale Ende hat dieselbe Öffnung wie Kite und Twist.
+A fixed border locates the picture.|Une bordure fixe positionne l’image.|Ein fester Rand führt das Bild.
+Resizing changes the viewing area while preserving the thickness and snap fit.|Redimensionner change la zone visible sans toucher à l’épaisseur ni aux clips.|Beim Skalieren ändert sich die Sichtfläche, Dicke und Rastung bleiben.
+Align the open 7.2 mm bottom notch with the recessed stand groove.|Alignez l’encoche ouverte de 7,2 mm avec la rainure du support.|Die offene 7,2-mm-Kerbe unten auf die vertiefte Ständernut ausrichten.
+Test the actual lead and allow slack.|Testez votre câble et laissez du mou.|Mit dem echten Kabel testen und etwas Spiel lassen.
+The plug stays outside.|La fiche reste à l’extérieur.|Der Stecker bleibt außen.
+Backlight simulation|Simulation du rétroéclairage|Simulation der Hinterleuchtung
+Backlit colour|Couleur rétroéclairée|Farbe mit Hinterleuchtung
+Balanced|Équilibré|Ausgewogen
+Base|Socle|Sockel
+Body|Corps|Körper
+Bottom exit|Sortie par le bas|Ausgang unten
+Brightness|Luminosité|Helligkeit
+Centre a colourful detail.|Centrez un détail coloré.|Ein farbiges Detail mittig setzen.
+A small 3MF repeats the centre crop at print scale.|Un petit 3MF reprend le centre à l’échelle d’impression.|Eine kleine 3MF wiederholt den mittleren Ausschnitt in Druckgröße.
+Left to right, Classic · Balanced · Rich.|De gauche à droite : Classique · Équilibré · Intense.|Von links nach rechts: Klassisch · Ausgewogen · Kräftig.
+All three use your current dose, channel balance and patch width.|Les trois utilisent votre dosage, votre balance et votre largeur de zone.|Alle drei nutzen deine Farbmenge, Kanalbalance und Flächenbreite.
+Choose palette|Choisir une palette|Palette wählen
+Choose picture type|Choisir le type d’image|Bildart wählen
+Classic|Classique|Klassisch
+Rich|Intense|Kräftig
+Clay|Argile|Ton
+Colour dither|Tramage couleur|Farbraster
+Colour dose|Dosage des couleurs|Farbmenge
+Colour grid|Grille couleur|Farbraster-Auflösung
+Colour patch|Zone de couleur|Farbfläche
+Colour patterns|Motifs de couleur|Farbmuster
+Colour test strip · 3MF ↓|Bande test couleur · 3MF ↓|Farbteststreifen · 3MF ↓
+Crop|Cadrage|Ausschnitt
+Cropped image|Image recadrée|Zugeschnittenes Bild
+Cyan|Cyan|Cyan
+Magenta|Magenta|Magenta
+Yellow|Jaune|Gelb
+Darkest|Le plus sombre|Am dunkelsten
+Lightest|Le plus clair|Am hellsten
+Diameter|Diamètre|Durchmesser
+Distinct filaments|Filaments distincts|Einzelne Filamente
+Drag to pan.|Glissez pour déplacer.|Zum Verschieben ziehen.
+This view estimates light transmission through the white relief and colour layers.|Cette vue estime la transmission de la lumière à travers le relief blanc et les couches de couleur.|Diese Ansicht schätzt den Lichtdurchlass durch weißes Relief und Farbschichten.
+For individual materials, choose Filament layers.|Pour voir chaque matière, choisissez Couches de filament.|Für einzelne Materialien „Filamentschichten“ wählen.
+Drag to see the modeled height changes.|Glissez pour voir les variations de hauteur.|Ziehe, um die Höhenunterschiede zu sehen.
+Switch on the light to simulate transmission through the same relief.|Allumez la lumière pour simuler la transmission à travers ce relief.|Schalte das Licht ein, um den Durchlass durch dasselbe Relief zu simulieren.
+Edge diameter|Diamètre du bord|Randdurchmesser
+Edge thickness|Épaisseur du bord|Randdicke
+Feed the loose tape end through the base slot first.|Passez d’abord l’extrémité libre du ruban par la fente du socle.|Zuerst das lose Bandende durch den Schlitz im Fuß führen.
+Wind upwards from the USB end.|Enroulez vers le haut depuis le côté USB.|Vom USB-Ende aus nach oben wickeln.
+Filament balance|Balance des filaments|Filamentbalance
+Fits {} mm|Tient dans {} mm|Passt in {} mm
+Flutes|Cannelures|Kanneluren
+Full-colour lithophane|Lithophanie en couleurs|Vollfarb-Lithophanie
+Gamma|Gamma|Gamma
+Gold marks the removable print aids.|Les aides d’impression amovibles sont en doré.|Gold markiert die abnehmbaren Druckhilfen.
+They print in the same filament as the picture.|Elles s’impriment avec le même filament que l’image.|Sie werden mit demselben Filament wie das Bild gedruckt.
+Graphite|Graphite|Graphit
+Image tones|Tons de l’image|Bildtöne
+Increase to soften colour bands.|Augmentez pour adoucir les bandes de couleur.|Höher stellen, um Farbstreifen zu glätten.
+Reduce for smoother solid areas and smaller files.|Réduisez pour des aplats plus lisses et des fichiers plus petits.|Niedriger für glattere Flächen und kleinere Dateien.
+Ink|Encre|Tinte
+Inspect at full resolution ↗|Voir en pleine résolution ↗|In voller Auflösung ansehen ↗
+Intensity|Intensité|Intensität
+Invert tones|Inverser les tons|Töne umkehren
+Lamp off|Lampe éteinte|Lampe aus
+Layer {} · top Z {} mm|Couche {} · Z haut {} mm|Schicht {} · Oberkante Z {} mm
+Layer {}|Couche {}|Schicht {}
+top Z {} mm|Z haut {} mm|Oberkante Z {} mm
+Light parts|Pièces d’éclairage|Lichtteile
+Linen|Lin|Leinen
+Lithophane maker|Créateur de lithophanies|Lithophanie-Werkstatt
+Low rounded ring with a rear cable exit.|Anneau bas arrondi avec sortie de câble à l’arrière.|Niedriger runder Ring mit Kabelausgang hinten.
+Test balance with the actual lamp.|Testez l’équilibre avec la vraie lampe.|Die Standfestigkeit mit der echten Lampe testen.
+Match stand to frame|Support assorti au cadre|Ständer passend zum Rahmen
+Material finishes|Finitions matière|Materialoptik
+Midnight graphite|Graphite nuit|Mitternachtsgraphit
+Minimal · {} mm wide × {} mm deep.|Minimal · {} mm de large × {} mm de profondeur.|Minimal · {} mm breit × {} mm tief.
+{} mm wide × {} mm deep.|{} mm de large × {} mm de profondeur.|{} mm breit × {} mm tief.
+A recessed seat and bottom cable groove keep the profile low.|Une assise encastrée et une rainure pour le câble gardent un profil bas.|Eingelassener Sitz und Kabelnut unten halten das Profil flach.
+Test stability with the installed cable.|Testez la stabilité avec le câble installé.|Standfestigkeit mit eingelegtem Kabel testen.
+Drag to rotate.|Glissez pour tourner.|Zum Drehen ziehen.
+Select Lamp to return.|Choisissez Lampe pour revenir.|Zurück mit „Lampe“.
+Mirror|Miroir|Spiegeln
+Moderate colour boost for natural skin tones.|Couleurs modérément renforcées pour des carnations naturelles.|Leicht verstärkte Farben für natürliche Hauttöne.
+Night|Nuit|Nacht
+Original colour separation.|Séparation des couleurs d’origine.|Ursprüngliche Farbtrennung.
+For an exact older design, also switch off wider patches.|Pour un ancien modèle identique, désactivez aussi les zones élargies.|Für einen exakten älteren Entwurf auch die breiteren Flächen ausschalten.
+Palette|Palette|Palette
+Picture on the bed|Image sur le plateau|Bild auf dem Druckbett
+Pinstripe|Fines rayures|Nadelstreifen
+Plum|Prune|Pflaume
+Porcelain|Porcelaine|Porzellan
+Preview only.|Aperçu uniquement.|Nur Vorschau.
+Light passes through the modelled thickness and pigment layers.|La lumière traverse l’épaisseur et les couches de pigment modélisées.|Das Licht durchläuft die modellierte Dicke und die Farbschichten.
+Actual results vary with filament, LEDs and diffuser.|Le résultat réel dépend du filament, des LED et du diffuseur.|Das echte Ergebnis hängt von Filament, LEDs und Diffusor ab.
+Print flat.|Imprimez à plat.|Flach drucken.
+Slot 1 is white, followed by cyan, magenta and yellow.|L’emplacement 1 est le blanc, puis cyan, magenta et jaune.|Schacht 1 ist Weiß, danach Cyan, Magenta und Gelb.
+Use the picture 3MF for the colour layers.|Utilisez le 3MF de l’image pour les couches de couleur.|Für die Farbschichten die Bild-3MF verwenden.
+Print upright with removable braces or choose flat below.|Imprimez debout avec étais amovibles ou choisissez à plat ci-dessous.|Aufrecht mit abnehmbaren Streben drucken oder unten „flach“ wählen.
+Radio Kölsch · E27 reference|Radio Kölsch · référence E27|Radio Kölsch · E27-Referenz
+Reference settings|Réglages de référence|Referenzeinstellungen
+Reset crop|Réinitialiser le cadrage|Ausschnitt zurücksetzen
+Review print files →|Voir les fichiers d’impression →|Druckdateien ansehen →
+Sampling picture · 100%|Échantillonnage de l’image · 100 %|Bild wird abgetastet · 100 %
+Scattering|Diffusion|Streuung
+Show lamp ↗|Voir la lampe ↗|Lampe zeigen ↗
+Simulated backlight through the relief and CMY layers.|Rétroéclairage simulé à travers le relief et les couches CMY.|Simulierte Hinterleuchtung durch Relief und CMY-Schichten.
+LED placement and scattering affect brightness.|La position des LED et la diffusion influent sur la luminosité.|LED-Position und Streuung beeinflussen die Helligkeit.
+Switch off to inspect the surface.|Éteignez pour examiner la surface.|Ausschalten, um die Oberfläche zu prüfen.
+Simulating the backlight…|Simulation du rétroéclairage…|Hinterleuchtung wird simuliert…
+Snap-in cover|Capot clipsé|Rastabdeckung
+Start at 1.00.|Commencez à 1,00.|Bei 1,00 beginnen.
+Change one channel by 0.05 at a time.|Modifiez un canal de 0,05 à la fois.|Immer nur einen Kanal um 0,05 ändern.
+If the print looks too red, raise cyan.|Si le tirage paraît trop rouge, augmentez le cyan.|Ist der Druck zu rot, Cyan erhöhen.
+For green, raise magenta.|S’il est trop vert, augmentez le magenta.|Bei Grünstich Magenta erhöhen.
+For blue, raise yellow.|S’il est trop bleu, augmentez le jaune.|Bei Blaustich Gelb erhöhen.
+Check light and neutral areas.|Contrôlez les zones claires et neutres.|Helle und neutrale Bereiche prüfen.
+Stronger colour for pale prints.|Couleurs plus fortes pour les tirages pâles.|Kräftigere Farben für blasse Drucke.
+Check a small sample under your lamp.|Vérifiez un petit échantillon sous votre lampe.|Ein kleines Muster unter deiner Lampe prüfen.
+Tape thickness|Épaisseur du ruban|Banddicke
+The crop shows the image inside the border.|Le cadrage montre l’image à l’intérieur de la bordure.|Der Ausschnitt zeigt das Bild innerhalb des Rands.
+The display side|Le côté visible|Die Sichtseite
+The fine line marks the border.|Le trait fin marque la bordure.|Die feine Linie markiert den Rand.
+Dark pixels print thicker.|Les pixels sombres s’impriment plus épais.|Dunkle Bildpunkte werden dicker gedruckt.
+The image crops to a circle.|L’image est recadrée en cercle.|Das Bild wird rund zugeschnitten.
+The seat follows the edge thickness.|Le logement suit l’épaisseur du bord.|Der Sitz richtet sich nach der Randdicke.
+Regenerate the light housing and bezel after changing it.|Régénérez le boîtier et la lunette après modification.|Nach einer Änderung Lichtgehäuse und Blende neu erzeugen.
+Keep the same edge size for interchangeable pictures.|Gardez le même bord pour des images interchangeables.|Für austauschbare Bilder dieselbe Randgröße beibehalten.
+The wraparound picture slides over a separate opal sleeve under the cap.|L’image enveloppante glisse sur un manchon opale séparé sous le chapeau.|Das Rundum-Bild gleitet unter dem Deckel über eine eigene Opalhülse.
+Try all three on one strip|Essayer les trois sur une bande|Alle drei auf einem Streifen testen
+Two white base layers, colour in layers 3–9, then white relief.|Deux couches de base blanches, couleur aux couches 3–9, puis relief blanc.|Zwei weiße Grundschichten, Farbe in den Schichten 3–9, dann weißes Relief.
+Compare with light behind the flat side.|Comparez avec la lumière derrière la face plate.|Mit Licht hinter der flachen Seite vergleichen.
+Use the same backlight and brightness for each test.|Utilisez le même éclairage et la même intensité à chaque test.|Für jeden Test dasselbe Licht und dieselbe Helligkeit verwenden.
+Upload a photo|Importer une photo|Foto hochladen
+Use translucent white for the picture and diffuser.|Utilisez un blanc translucide pour l’image et le diffuseur.|Für Bild und Diffusor transluzentes Weiß verwenden.
+Use wider colour patches|Utiliser des zones de couleur plus larges|Breitere Farbflächen verwenden
+Wider patches span at least two nozzle diameters to help retain pigment when slicing.|Les zones larges couvrent au moins deux diamètres de buse pour conserver le pigment au tranchage.|Breite Flächen sind mindestens zwei Düsendurchmesser groß, damit beim Slicen keine Farbe verloren geht.
+Switch off for finer colour boundaries.|Désactivez pour des contours de couleur plus fins.|Für feinere Farbgrenzen ausschalten.
+Wrap length|Longueur d’enroulement|Wickellänge
+X1 Carbon · Generic PLA.|X1 Carbon · PLA générique.|X1 Carbon · Generic PLA.
+Generic PLA.|PLA générique.|Generic PLA.
+Select your printer and filament before slicing.|Choisissez imprimante et filament avant de trancher.|Vor dem Slicen Drucker und Filament wählen.
+Large meshes can take minutes to export and slice. A finer grid does not guarantee more printable detail.|Les grands maillages peuvent mettre des minutes à exporter et trancher. Une grille plus fine ne garantit pas plus de détails imprimables.|Große Netze brauchen beim Export und Slicen oft Minuten. Ein feineres Raster bringt nicht unbedingt mehr druckbare Details.
+The 3D preview could not start in this browser. File exports still work.|L’aperçu 3D n’a pas pu démarrer dans ce navigateur. Les exports fonctionnent toujours.|Die 3D-Vorschau konnte in diesem Browser nicht starten. Der Dateiexport funktioniert trotzdem.
+Luna prints upright. The photo is preserved in monochrome.|Luna s’imprime debout. La photo est conservée en monochrome.|Luna wird aufrecht gedruckt. Das Foto bleibt einfarbig erhalten.
+Preview failed.|L’aperçu a échoué.|Vorschau fehlgeschlagen.
+Rebuilding geometry…|Reconstruction de la géométrie…|Geometrie wird neu berechnet…
+Geometry worker stopped. Open the saved file in a desktop browser.|Le calcul de géométrie s’est arrêté. Ouvrez le fichier enregistré sur un ordinateur.|Die Geometrieberechnung wurde beendet. Öffne die gespeicherte Datei in einem Desktop-Browser.
+Export failed. Try a coarser image spacing.|L’export a échoué. Essayez un espacement d’image plus grand.|Export fehlgeschlagen. Versuche einen gröberen Punktabstand.
+The picture wraps once around the tower. Its seam faces the back.|L’image fait une fois le tour de la tour. La jointure est à l’arrière.|Das Bild läuft einmal um den Turm. Die Naht liegt hinten.
+Lift the lamp from its stand to access the screws underneath. The cable cover separates from the light tower.|Sortez la lampe du support pour accéder aux vis du dessous. Le cache-câble se sépare de la tour lumineuse.|Hebe die Lampe aus dem Ständer, um an die Schrauben unten zu kommen. Die Kabelabdeckung lässt sich vom Lichtturm lösen.
+The screws engage heat-set inserts in the lighting housing.|Les vis s’engagent dans les inserts du boîtier d’éclairage.|Die Schrauben greifen in die Gewindeeinsätze im Lichtgehäuse.
+The teal cable leaves through the bottom of the cover and runs back through the stand.|Le câble turquoise sort par le bas du capot et repart par le support.|Das türkise Kabel tritt unten aus der Abdeckung aus und läuft durch den Ständer zurück.
+Remove the cap, lift off the picture and then the diffuser. Both sleeves are shown beside the tower for clarity.|Retirez le chapeau, l’image puis le diffuseur. Les deux manchons sont montrés à côté de la tour pour plus de clarté.|Deckel abnehmen, dann Bild und Diffusor abheben. Beide Hülsen werden zur Übersicht neben dem Turm gezeigt.
+CMY layers.|Couches CMY.|CMY-Schichten.
+The sleeve stands on its full circular edge. Check a brim in your slicer.|Le manchon repose sur tout son bord circulaire. Vérifiez une bordure d’impression dans le slicer.|Die Hülse steht auf ihrem ganzen runden Rand. Prüfe im Slicer, ob ein Brim nötig ist.
+Upright without braces. Add your own support in the slicer.|Debout sans étais. Ajoutez vos propres supports dans le slicer.|Aufrecht ohne Streben. Füge im Slicer eigene Stützen hinzu.
+The smooth side rests on the bed. The image relief faces up.|La face lisse repose sur le plateau. Le relief est vers le haut.|Die glatte Seite liegt auf dem Druckbett. Das Bildrelief zeigt nach oben.
+A slim plinth and recessed foot create a fine shadow line.|Un socle fin sur pied en retrait dessine une ligne d’ombre délicate.|Ein schmaler Sockel mit zurückgesetztem Fuß erzeugt eine feine Schattenfuge.
+The trunk divides into branches beneath the seat. Adjust their spread and lean.|Le tronc se divise en branches sous l’assise. Réglez leur écartement et leur inclinaison.|Der Stamm teilt sich unter dem Sitz in Äste. Spreizung und Neigung sind einstellbar.
+A sculpted stem rises into the cradle. Adjust the height, thickness and lean.|Une tige sculptée monte dans le berceau. Réglez hauteur, épaisseur et inclinaison.|Ein geformter Stiel führt in die Schale. Höhe, Dicke und Neigung sind einstellbar.
+Check balance at the chosen dimensions.|Vérifiez l’équilibre aux dimensions choisies.|Prüfe die Standfestigkeit bei den gewählten Maßen.
+A low ring seats the cable base.|Un anneau bas accueille la base du câble.|Ein niedriger Ring nimmt den Kabelfuß auf.
+Three splayed legs under one ring.|Trois pieds écartés sous un anneau.|Drei gespreizte Beine unter einem Ring.
+Eight open arches run around the base.|Huit arches ouvertes entourent la base.|Acht offene Bögen umlaufen den Sockel.
+A continuous hourglass profile.|Un profil continu en sablier.|Ein durchgehendes Sanduhrprofil.
+Diagonal struts form an open lattice.|Des montants diagonaux forment un treillis ouvert.|Schräge Streben bilden ein offenes Gitter.
+Twelve swept vanes link two rings. Check bridges below the upper ring.|Douze ailettes courbes relient deux anneaux. Vérifiez les ponts sous l’anneau supérieur.|Zwölf geschwungene Lamellen verbinden zwei Ringe. Prüfe die Brücken unter dem oberen Ring.
+A ripple of vertical fins around a flared foot.|Une ondulation d’ailettes verticales autour d’un pied évasé.|Eine Welle senkrechter Rippen um einen ausgestellten Fuß.
+Two tilted rings cross over a recessed drum. Use local supports under the rings.|Deux anneaux inclinés se croisent sur un tambour en retrait. Supports locaux sous les anneaux.|Zwei geneigte Ringe kreuzen sich über einer eingelassenen Trommel. Unter den Ringen örtlich stützen.
+A continuous shallow groove runs along the rounded base.|Une rainure continue peu profonde suit la base arrondie.|Eine flache, durchgehende Rille läuft um den runden Sockel.
+Two separate angled feet. Fit one under each side.|Deux pieds inclinés séparés. Placez-en un de chaque côté.|Zwei getrennte schräge Füße. Je einen unter jede Seite setzen.
+The arch supports the lamp in a saddle across its crown.|L’arche porte la lampe dans une selle au sommet.|Der Bogen trägt die Lampe in einem Sattel auf seinem Scheitel.
+A flared pedestal cups the lower edge.|Un piédestal évasé enserre le bord inférieur.|Ein ausgestellter Sockel umfasst die untere Kante.
+The crossed beams terminate in slotted tips.|Les barres croisées se terminent par des embouts rainurés.|Die gekreuzten Balken enden in geschlitzten Spitzen.
+The lamp drops directly into the oval. Check support under the upper curve.|La lampe se pose directement dans l’ovale. Vérifiez le support sous la courbe supérieure.|Die Lampe setzt direkt im Oval ein. Prüfe die Stützen unter der oberen Rundung.
+The grooved fins support the lamp directly.|Les ailettes rainurées portent directement la lampe.|Die genuteten Lamellen tragen die Lampe direkt.
+Slide the edge into the crescent with its long arm opposite the cable exit.|Glissez le bord dans le croissant, son long bras à l’opposé de la sortie du câble.|Schiebe die Kante in die Sichel, der lange Arm gegenüber dem Kabelausgang.
+Luna prints upright in monochrome. Choose Halo or Orbit for flat colour printing.|Luna s’imprime debout en monochrome. Choisissez Halo ou Orbit pour la couleur à plat.|Luna wird aufrecht und einfarbig gedruckt. Für flachen Farbdruck wähle Halo oder Orbit.
+Upright on the bottom ring. Check brim and seam placement.|Debout sur l’anneau du bas. Vérifiez bordure d’impression et jointure.|Aufrecht auf dem unteren Ring. Brim und Nahtposition prüfen.
+Uses the Studio 6 triangulation. Large files can take longer to open and slice.|Utilise la triangulation Studio 6. Les gros fichiers sont plus longs à ouvrir et trancher.|Nutzt die Studio-6-Triangulation. Große Dateien brauchen länger zum Öffnen und Slicen.
+Nearby patches share a dither threshold. Small dots may merge and grain may change. Check the sliced colour layers for gaps. The white relief stays the same.|Les zones voisines partagent un seuil de tramage. De petits points peuvent fusionner et le grain changer. Vérifiez les trous dans les couches couleur. Le relief blanc ne change pas.|Benachbarte Flächen teilen sich einen Rasterschwellwert. Kleine Punkte können verschmelzen und die Körnung sich ändern. Prüfe die Farbschichten auf Lücken. Das weiße Relief bleibt gleich.
+Standard colour keeps every pigment patch. Grouping dots changes the colour pattern and can reduce slicing time.|La couleur standard garde chaque zone de pigment. Grouper les points change le motif et peut réduire le temps de tranchage.|Die Standardfarbe behält jede Farbfläche. Das Bündeln der Punkte ändert das Muster und kann das Slicen verkürzen.
+Use a panorama. Both sides meet at the back. The sleeve limits outward slopes to reduce overhangs.|Utilisez un panorama. Les deux côtés se rejoignent à l’arrière. Le manchon limite les pentes pour réduire les porte-à-faux.|Nimm ein Panorama. Beide Seiten treffen sich hinten. Die Hülse begrenzt Schrägen, um Überhänge zu verringern.
+The fourth accent uses the same filament as the picture and diffuser.|La quatrième teinte utilise le même filament que l’image et le diffuseur.|Der vierte Akzent nutzt dasselbe Filament wie Bild und Diffusor.
+The picture and diffuser share the light parts swatch below.|L’image et le diffuseur partagent la couleur des pièces d’éclairage ci-dessous.|Bild und Diffusor verwenden die Farbe der Lichtteile unten.
+Smooth the cap or rear face independently to speed up slicing. Side texture, fit and photo detail stay the same.|Lissez le chapeau ou la face arrière séparément pour accélérer le tranchage. Texture latérale, ajustement et détails restent identiques.|Deckel oder Rückseite lassen sich einzeln glätten, um das Slicen zu beschleunigen. Seitenstruktur, Passung und Fotodetails bleiben gleich.
+Only the bed-facing side of the cover is smoothed. The rim, sides, stand and picture keep their detail.|Seule la face côté plateau du capot est lissée. Bordure, côtés, support et image gardent leurs détails.|Nur die auf dem Druckbett liegende Seite der Abdeckung wird geglättet. Rand, Seiten, Ständer und Bild behalten ihre Details.
+The 3MF uses a 45° bridge angle on the textured cover and rim or cap. If slicing pauses at 25%, try a smooth rear face.|Le 3MF utilise un angle de pont de 45° sur le capot et la bordure ou le chapeau texturés. Si le tranchage bloque à 25 %, essayez une face arrière lisse.|Die 3MF nutzt 45° Brückenwinkel bei strukturierter Abdeckung sowie Rand oder Deckel. Hängt das Slicen bei 25 %, versuche eine glatte Rückseite.
+Custom colour turns off the simulated material and keeps the printed relief.|La couleur personnalisée désactive la matière simulée et garde le relief imprimé.|Eine eigene Farbe schaltet das simulierte Material aus, das gedruckte Relief bleibt.
+Stand uses the selected slot. Shared accents use the same filament.|Le support utilise l’emplacement choisi. Les accents communs utilisent le même filament.|Der Ständer nutzt den gewählten Schacht. Gemeinsame Akzente nutzen dasselbe Filament.
+If slicing is slow, use Finish to smooth the cap or rear face.|Si le tranchage est lent, lissez le chapeau ou la face arrière dans Finition.|Ist das Slicen langsam, glätte unter „Oberfläche“ Deckel oder Rückseite.
+Smooth rear face enabled.|Face arrière lisse activée.|Glatte Rückseite aktiviert.
+Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.|Capot et bordure ou chapeau texturés · angle de pont 45° dans le 3MF. Pour trancher plus vite : Finition → face arrière lisse.|Abdeckung und Rand oder Deckel strukturiert · 45° Brückenwinkel in der 3MF. Schneller slicen: Oberfläche → glatte Rückseite.
+The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.|La tour à ruban de Luna demande des supports normaux sous les clips dans le 3MF. Retirez-les avec soin avant de poser le ruban.|Der Luna-Streifenturm verlangt in der 3MF normale Stützen unter den Clips. Entferne sie vorsichtig, bevor du den Streifen montierst.
+Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.|Recherchez trous ou zones flottantes dans les couches tranchées. Le profil de départ utilise des plateaux de 256 × 256 mm.|Prüfe die geslicten Schichten auf Lücken oder schwebende Bereiche. Das Startprofil nutzt Platten mit 256 × 256 mm.
+Switch to a suitable printer before slicing. Keep the scale at 100%.|Passez à une imprimante adaptée avant de trancher. Gardez l’échelle à 100 %.|Vor dem Slicen auf einen passenden Drucker wechseln. Maßstab bei 100 % lassen.
+Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in Bambu Studio. No G-code.|Choisissez votre imprimante et vos filaments. Vérifiez buse, plateau, supports et tour de purge dans Bambu Studio. Aucun G-code.|Wähle Drucker- und Filamentprofile. Prüfe Düse, Druckbett, Stützen und Spülturm in Bambu Studio. Kein G-Code.
+Five M3 × 10 rear screws and five inserts. Check screw length and head seating. Keep the controller outside the cover.|Cinq vis arrière M3 × 10 et cinq inserts. Vérifiez longueur et assise des têtes. Gardez le contrôleur à l’extérieur.|Fünf M3-×-10-Schrauben hinten und fünf Einsätze. Schraubenlänge und Kopfsitz prüfen. Der Regler bleibt außen.
+The export enlarges the crop. A larger original or less zoom can reveal more detail.|L’export agrandit le cadrage. Un original plus grand ou moins de zoom révèle plus de détails.|Der Export vergrößert den Ausschnitt. Ein größeres Original oder weniger Zoom zeigt mehr Details.
+Your photo covers the export grid.|Votre photo couvre la grille d’export.|Dein Foto deckt das Exportraster ab.
+Large files can take several minutes to build and slice.|Les gros fichiers peuvent mettre plusieurs minutes à se créer et se trancher.|Große Dateien können beim Erstellen und Slicen mehrere Minuten brauchen.
+The edges may look dim. Check illumination before printing the final picture.|Les bords peuvent paraître sombres. Vérifiez l’éclairage avant d’imprimer l’image finale.|Die Ränder können dunkel wirken. Prüfe die Ausleuchtung, bevor du das fertige Bild druckst.
+Five rear screws and inserts. Reprint both mating parts after changing the attachment.|Cinq vis arrière et inserts. Réimprimez les deux pièces jointives après changement de fixation.|Fünf Schrauben hinten mit Einsätzen. Nach einem Wechsel der Befestigung beide Gegenstücke neu drucken.
+Unplug and check polarity.|Débranchez et vérifiez la polarité.|Ausstecken und Polung prüfen.
+Image area before slicing. The first two layers are white. Layers 3–9 may contain colour. Compare with Bambu Studio’s Filament preview. Small details can change when sliced.|Zone d’image avant tranchage. Les deux premières couches sont blanches. Les couches 3–9 peuvent contenir de la couleur. Comparez avec l’aperçu filament de Bambu Studio. Les petits détails peuvent changer au tranchage.|Bildbereich vor dem Slicen. Die ersten zwei Schichten sind weiß. Die Schichten 3–9 können Farbe enthalten. Vergleiche mit der Filamentvorschau in Bambu Studio. Kleine Details können sich beim Slicen ändern.
+White foundation.|Base blanche.|Weißer Grund.
+Compare this layer with the Filament view in your slicer.|Comparez cette couche avec la vue Filament du slicer.|Vergleiche diese Schicht mit der Filamentansicht im Slicer.
+The upper white relief controls transmitted light.|Le relief blanc supérieur règle la lumière transmise.|Das obere weiße Relief steuert den Lichtdurchlass.
+Preview failed. Try a wider sample spacing.|L’aperçu a échoué. Essayez un espacement plus grand.|Vorschau fehlgeschlagen. Versuche einen größeren Punktabstand.
+Please use PNG, JPG or WebP.|Utilisez PNG, JPG ou WebP.|Bitte PNG, JPG oder WebP verwenden.
+Could not decode the picture.|Impossible de lire l’image.|Das Bild konnte nicht gelesen werden.
+Choose a Luma design JSON file.|Choisissez un fichier JSON de modèle Luma.|Wähle eine Luma-Entwurfsdatei (JSON).
+This older design has an embedded print file. Upload the original photo to make a new picture.|Cet ancien modèle contient un fichier d’impression intégré. Importez la photo originale pour créer une nouvelle image.|Dieser ältere Entwurf enthält eine eingebettete Druckdatei. Lade das Originalfoto hoch, um ein neues Bild zu erzeugen.
+Choose a Luma settings JSON and the original photo, or open a saved project on its own.|Choisissez un JSON de réglages Luma et la photo originale, ou ouvrez un projet enregistré seul.|Wähle eine Luma-Einstellungsdatei und das Originalfoto, oder öffne ein gespeichertes Projekt allein.
+Select one design JSON and optionally its original photo.|Sélectionnez un JSON de modèle et, si vous le souhaitez, sa photo originale.|Wähle eine Entwurfsdatei und optional das Originalfoto.
+Enter a cut interval from 0.01 to 350 mm.|Saisissez un intervalle de coupe entre 0,01 et 350 mm.|Gib einen Schnittabstand von 0,01 bis 350 mm ein.
+The shop opens separately. Copy the details below to share your design. No photo or settings are transferred.|La boutique s’ouvre à part. Copiez les détails ci-dessous pour partager votre modèle. Aucune photo ni réglage n’est transmis.|Der Shop öffnet separat. Kopiere die Angaben unten, um deinen Entwurf zu teilen. Fotos und Einstellungen werden nicht übertragen.
+Email requests are paused. Keep a copy of the details for later. Your photo stays on this device.|Les demandes par e-mail sont suspendues. Gardez une copie des détails. Votre photo reste sur cet appareil.|E-Mail-Anfragen sind pausiert. Speichere die Angaben für später. Dein Foto bleibt auf diesem Gerät.
+Request copied.|Demande copiée.|Anfrage kopiert.
+Text selected. Use Copy on your device or save the text file.|Texte sélectionné. Utilisez Copier ou enregistrez le fichier texte.|Text markiert. Nutze „Kopieren“ oder speichere die Textdatei.
+Made-to-order estimates are off or unavailable. DIY files remain available.|Les estimations sur commande sont désactivées ou indisponibles. Les fichiers DIY restent disponibles.|Schätzungen zur Auftragsfertigung sind aus oder nicht verfügbar. Die DIY-Dateien bleiben nutzbar.
+This size needs an individual quote.|Cette taille demande un devis individuel.|Für diese Größe ist ein individuelles Angebot nötig.
+The fit or LED layout needs a check before pricing.|L’ajustement ou la disposition des LED doit être vérifié avant de chiffrer.|Passung oder LED-Anordnung müssen vor der Preisangabe geprüft werden.
+Individual quote requested.|Devis individuel demandé.|Individuelles Angebot angefragt.
+Use a flat plate for CMY + white.|Utilisez une plaque plate pour CMY + blanc.|Für CMY + Weiß eine flache Platte verwenden.
+This mesh exceeds the ZIP entry size. Choose a wider sample spacing.|Ce maillage dépasse la taille d’une entrée ZIP. Choisissez un espacement plus grand.|Dieses Netz ist zu groß für einen ZIP-Eintrag. Wähle einen größeren Punktabstand.
+Empty or invalid surface. Adjust the dimensions.|Surface vide ou non valide. Ajustez les dimensions.|Leere oder ungültige Fläche. Passe die Maße an.
+Increase diameter for the puck and its cable.|Augmentez le diamètre pour la pastille et son câble.|Vergrößere den Durchmesser für Puck und Kabel.
+Colour is available for flat prints only.|La couleur n’est disponible que pour les impressions à plat.|Farbe gibt es nur für flache Drucke.
+Try a taller shade or a gentler profile to reduce overhang.|Essayez un abat-jour plus haut ou un profil plus doux pour réduire le porte-à-faux.|Versuche einen höheren Schirm oder ein sanfteres Profil gegen Überhänge.
+Inspect the wall and overhangs in your slicer.|Vérifiez la paroi et les porte-à-faux dans le slicer.|Wand und Überhänge im Slicer prüfen.
+Restored the last valid measurement.|Dernière mesure valide rétablie.|Letztes gültiges Maß wiederhergestellt.
+Check the light fit first.|Vérifiez d’abord l’ajustement de la lumière.|Zuerst die Passung des Lichts prüfen.
+Stand only. Check fit and mounting before use.|Support seul. Vérifiez ajustement et fixation avant usage.|Nur der Ständer. Passung und Befestigung vor Gebrauch prüfen.
+Monochrome relief only. Check the orientation, bed size and supports in the slicer.|Relief monochrome uniquement. Vérifiez orientation, plateau et supports dans le slicer.|Nur einfarbiges Relief. Ausrichtung, Bettgröße und Stützen im Slicer prüfen.
+For unpowered fit checks only.|Pour les essais d’ajustement hors tension uniquement.|Nur für Passproben ohne Strom.
+First restore the original photo or select a sample.|Rétablissez d’abord la photo originale ou choisissez un exemple.|Stelle zuerst das Originalfoto wieder her oder wähle ein Beispiel.
+Please wait for the image to load.|Attendez le chargement de l’image.|Bitte warte, bis das Bild geladen ist.
+Steep or narrow profile. Inspect supports and wall thickness.|Profil raide ou étroit. Contrôlez supports et épaisseur de paroi.|Steiles oder enges Profil. Stützen und Wandstärke prüfen.
+Preview resolution. Fine photo details may be lost.|Résolution d’aperçu. Les détails fins peuvent être perdus.|Vorschauauflösung. Feine Fotodetails können fehlen.
+Preparing STL…|Préparation du STL…|STL wird vorbereitet…
+Check the test STL in your slicer.|Vérifiez le STL de test dans le slicer.|Prüfe das Test-STL im Slicer.
+Use JPG, PNG or WebP.|Utilisez JPG, PNG ou WebP.|Verwende JPG, PNG oder WebP.
+Could not read the image. Choose a larger JPG, PNG or WebP.|Impossible de lire l’image. Choisissez un JPG, PNG ou WebP plus grand.|Das Bild konnte nicht gelesen werden. Wähle ein größeres JPG, PNG oder WebP.
+Choose one Luma design JSON and optionally its original photo.|Choisissez un JSON de modèle Luma et éventuellement sa photo originale.|Wähle eine Luma-Entwurfsdatei und optional das Originalfoto.
+Bloom excludes strips. Restored with the USB puck.|Bloom exclut les rubans. Restauré avec la pastille USB.|Bloom ist nicht für Streifen geeignet. Mit USB-Puck wiederhergestellt.
+Choose the original photo to restore the saved crop.|Choisissez la photo originale pour rétablir le cadrage.|Wähle das Originalfoto, um den Ausschnitt wiederherzustellen.
+Older design restored. Review the updated light and photos.|Ancien modèle restauré. Vérifiez la lumière et les photos mises à jour.|Älterer Entwurf wiederhergestellt. Prüfe das aktualisierte Licht und die Fotos.
+Design restored.|Modèle restauré.|Entwurf wiederhergestellt.
+Choose a design JSON saved in this gallery.|Choisissez un JSON de modèle enregistré dans cette galerie.|Wähle eine in dieser Galerie gespeicherte Entwurfsdatei.
+Preparing parts…|Préparation des pièces…|Teile werden vorbereitet…
+Parts saved. Verify fit before use.|Pièces enregistrées. Vérifiez l’ajustement avant usage.|Teile gespeichert. Passung vor Gebrauch prüfen.
+Unable to build these parts. Check your profile and try again.|Impossible de créer ces pièces. Vérifiez le profil et réessayez.|Diese Teile konnten nicht erzeugt werden. Profil prüfen und erneut versuchen.
+No light fits. Use a smaller LED or widen the window.|Aucune lumière ne convient. Utilisez une LED plus petite ou élargissez la fenêtre.|Kein Licht passt. Kleinere LED verwenden oder das Fenster verbreitern.
+Fit my frame uses a rectangular Tile. Your original shape is still in the gallery.|Adapter mon cadre utilise une plaque rectangulaire. Votre forme d’origine reste dans la galerie.|„Meinen Rahmen anpassen“ nutzt eine rechteckige Fliese. Deine ursprüngliche Form bleibt in der Galerie.
+This photo needs cropping to stay within 80–350 mm.|Cette photo doit être recadrée pour rester entre 80 et 350 mm.|Dieses Foto muss beschnitten werden, um in 80–350 mm zu bleiben.
+Insert proportions matched to the picture. The outline may crop its edges.|Proportions de la plaque adaptées à l’image. Le contour peut en rogner les bords.|Einsatz an das Bildformat angepasst. Die Kontur kann Ränder abschneiden.
+Resolve the fit warning first.|Résolvez d’abord l’alerte d’ajustement.|Löse zuerst die Passungswarnung.
+Check the cradle, tipping resistance and strength before use.|Vérifiez le berceau, la résistance au basculement et la solidité avant usage.|Vor Gebrauch Auflage, Kippsicherheit und Festigkeit prüfen.
+Open rear with a front ledge. The insert needs separate rear retention. Back plate and clips are separate.|Arrière ouvert avec rebord avant. La plaque demande un maintien arrière séparé. Plaque arrière et clips sont à part.|Offene Rückseite mit vorderer Auflage. Der Einsatz braucht hinten eine eigene Sicherung. Rückplatte und Clips sind separat.
+The open cable notch is 7.2 mm wide and 6.5 mm deep. Check your cord before printing.|L’encoche ouverte fait 7,2 mm de large et 6,5 mm de profondeur. Vérifiez votre câble avant d’imprimer.|Die offene Kabelkerbe ist 7,2 mm breit und 6,5 mm tief. Prüfe dein Kabel vor dem Druck.
+For unpowered fit tests. Check supports and bed size before printing.|Pour des essais hors tension. Vérifiez supports et taille du plateau avant d’imprimer.|Für Passtests ohne Strom. Vor dem Drucken Stützen und Bettgröße prüfen.
+This shape has a rounded or pointed base, so test that it stands firmly.|Cette forme a une base arrondie ou pointue : vérifiez sa stabilité.|Diese Form hat eine runde oder spitze Unterseite, prüfe also den festen Stand.
+A slender lantern with gently turning edges. Fine botanical patterns follow the spiral.|Une lanterne élancée aux arêtes en douce torsion. Les motifs végétaux fins suivent la spirale.|Eine schlanke Laterne mit sanft gedrehten Kanten. Feine Pflanzenmuster folgen der Spirale.
+A bowed panorama with a wave along the upper and lower edges. Try a wide photo.|Un panorama cintré avec une vague en haut et en bas. Essayez une photo large.|Ein gewölbtes Panorama mit Welle an Ober- und Unterkante. Probiere ein breites Foto.
+Four flat faces sit in a slim frame. The model repeats your picture on each side.|Quatre faces planes dans un cadre fin. Le modèle répète votre image sur chaque côté.|Vier flache Seiten in einem schlanken Rahmen. Das Bild wiederholt sich auf jeder Seite.
+A scalloped rim and fluted sides open like petals. A close-up works well on the curved surface.|Un bord festonné et des côtés cannelés s’ouvrent comme des pétales. Un gros plan rend bien sur la surface courbe.|Gewellter Rand und geriffelte Seiten öffnen sich wie Blütenblätter. Eine Nahaufnahme wirkt auf der Rundung gut.
+A flat arched frame with room for a portrait. Try the colour setting with your own picture.|Un cadre plat en arche avec place pour un portrait. Essayez la couleur avec votre image.|Ein flacher Bogenrahmen mit Platz für ein Porträt. Probiere die Farbeinstellung mit eigenem Bild.
+A flat rectangular lithophane for a window or an existing frame.|Une lithophanie rectangulaire plate pour une fenêtre ou un cadre existant.|Eine flache rechteckige Lithophanie für ein Fenster oder einen vorhandenen Rahmen.
+A soft arch for portraits and tall subjects.|Une arche douce pour les portraits et les sujets hauts.|Ein sanfter Bogen für Porträts und hohe Motive.
+Centre two faces under the lobes or frame a favourite detail.|Centrez deux visages sous les lobes ou encadrez un détail favori.|Setze zwei Gesichter unter die Rundungen oder rahme ein Lieblingsdetail.
+A six-sided photo tile. Use the same dimensions for a matching collection.|Une plaque photo à six côtés. Gardez les mêmes dimensions pour une collection assortie.|Eine sechseckige Fotofliese. Gleiche Maße ergeben eine passende Serie.
+Make an oval portrait or set equal dimensions for a circle.|Faites un portrait ovale ou des dimensions égales pour un cercle.|Gestalte ein ovales Porträt oder mit gleichen Maßen einen Kreis.
+Drag the handles to design a mirrored outline. Your photo stays in proportion as you trim the edges.|Déplacez les points pour dessiner un contour symétrique. La photo garde ses proportions quand vous rognez les bords.|Ziehe die Griffe für eine gespiegelte Kontur. Das Foto behält beim Beschneiden seine Proportionen.
+The edges may look dark.|Les bords peuvent paraître sombres.|Die Ränder können dunkel wirken.
+LED tea lights.|Bougies LED.|LED-Teelichter.
+The top may look dark even with more lights along the base.|Le haut peut paraître sombre même avec plus de lumières à la base.|Oben kann es trotz mehr Lichtern am Boden dunkel wirken.
+The image may look dark at this distance.|L’image peut paraître sombre à cette distance.|Bei diesem Abstand kann das Bild dunkel wirken.
+Consider a strip backlight in a suitably deep frame or use a smaller lithophane.|Envisagez un ruban en rétroéclairage dans un cadre assez profond, ou une lithophanie plus petite.|Erwäge einen LED-Streifen in einem ausreichend tiefen Rahmen oder eine kleinere Lithophanie.
+Consider an LED strip backlight or reduce the lithophane size.|Envisagez un rétroéclairage à ruban LED ou réduisez la lithophanie.|Erwäge eine Hinterleuchtung mit LED-Streifen oder verkleinere die Lithophanie.
+Allow for a soft glow. Test brightness with your actual LED and print.|Prévoyez une lueur douce. Testez la luminosité avec votre LED et votre impression.|Rechne mit sanftem Leuchten. Teste die Helligkeit mit deiner LED und deinem Druck.
+A measured rectangular frame needs a flat Tile insert.|Un cadre rectangulaire mesuré demande une plaque plate.|Ein ausgemessener rechteckiger Rahmen braucht einen flachen Einsatz.
+The resulting insert must be 80–350 mm on each side.|La plaque obtenue doit mesurer entre 80 et 350 mm par côté.|Der Einsatz muss je Seite 80–350 mm groß sein.
+Check the outside dimensions. Each must exceed the matching recess measurement.|Vérifiez les cotes extérieures. Chacune doit dépasser la feuillure correspondante.|Prüfe die Außenmaße. Jedes muss größer als das Falzmaß sein.
+Leave at least 1 mm of overlap per edge beyond the visible window.|Laissez au moins 1 mm de recouvrement par bord au-delà de la fenêtre visible.|Je Kante mindestens 1 mm Überdeckung über das sichtbare Fenster hinaus lassen.
+The relief needs more recess depth. Reduce the shadows or use a deeper frame.|Le relief demande une feuillure plus profonde. Réduisez les ombres ou prenez un cadre plus profond.|Das Relief braucht einen tieferen Falz. Schatten reduzieren oder einen tieferen Rahmen nehmen.
+Bloom has a narrow, flared throat. An LED strip tower and its wiring cannot be installed in this design. Choose the USB puck.|Bloom a un col étroit et évasé. Une tour à ruban et son câblage ne peuvent pas s’y installer. Choisissez la pastille USB.|Bloom hat einen engen, ausgestellten Hals. Ein Streifenturm samt Verkabelung passt nicht hinein. Wähle den USB-Puck.
+This light is incompatible with the selected shape.|Cette lumière n’est pas compatible avec la forme choisie.|Dieses Licht passt nicht zur gewählten Form.
+Choose a compatible stand and light.|Choisissez un support et une lumière compatibles.|Wähle passenden Ständer und passendes Licht.
+The visible width is too small for this LED recess. Use a smaller LED or a wider frame.|La largeur visible est trop faible pour ce logement LED. Prenez une LED plus petite ou un cadre plus large.|Die sichtbare Breite ist zu klein für diesen LED-Sitz. Kleinere LED oder breiteren Rahmen wählen.
+The LED sits below the window. Choose a taller LED or a narrower bottom border.|La LED est sous la fenêtre. Choisissez une LED plus haute ou une bordure basse plus étroite.|Die LED sitzt unterhalb des Fensters. Höhere LED oder schmaleren unteren Rand wählen.
+A backlight needs a supporting frame.|Un rétroéclairage demande un cadre porteur.|Eine Hinterleuchtung braucht einen tragenden Rahmen.
+A Ø60 mm light and seat need a wider part of the picture. Enlarge it or choose daylight.|Une lumière Ø60 mm et son logement demandent une image plus large. Agrandissez-la ou choisissez la lumière du jour.|Ein Ø60-mm-Licht mit Sitz braucht einen breiteren Bildbereich. Vergrößern oder Tageslicht wählen.
+Widen the profile or use another light.|Élargissez le profil ou utilisez une autre lumière.|Profil verbreitern oder anderes Licht verwenden.
+Unavailable for this shape.|Indisponible pour cette forme.|Für diese Form nicht verfügbar.
+Use Create shape to make a test shell.|Utilisez Créer un abat-jour pour faire une coque de test.|Nutze „Schirm erstellen“ für eine Testhülle.
+Review the lighting fit.|Vérifiez l’ajustement de l’éclairage.|Passung der Beleuchtung prüfen.
+Degenerate face. Change the outline.|Face dégénérée. Modifiez le contour.|Ungültige Fläche. Ändere die Kontur.
+Incomplete file.|Fichier incomplet.|Unvollständige Datei.
+Increase the neck diameter.|Augmentez le diamètre du col.|Halsdurchmesser vergrößern.
+Check the frame and light first.|Vérifiez d’abord le cadre et la lumière.|Zuerst Rahmen und Licht prüfen.
+The measured frame is for reference only.|Le cadre mesuré sert uniquement de référence.|Der ausgemessene Rahmen dient nur als Referenz.
+Choose a stand.|Choisissez un support.|Wähle einen Ständer.
+Please review the profile.|Veuillez vérifier le profil.|Bitte das Profil prüfen.
+Choose a USB light and a designed frame first.|Choisissez d’abord une lumière USB et un cadre créé.|Wähle zuerst ein USB-Licht und einen eigenen Rahmen.
+Unpowered prototype only. Have a qualified professional check the suspension, socket, bulb clearance, heat and electrical safety before use. The printed shell must never support the fixture.|Prototype hors tension uniquement. Faites vérifier la suspension, la douille, le dégagement de l’ampoule, la chaleur et la sécurité électrique par un professionnel. La coque imprimée ne doit jamais porter le luminaire.|Nur Prototyp ohne Strom. Lass Aufhängung, Fassung, Abstand zum Leuchtmittel, Wärme und elektrische Sicherheit vor Gebrauch von einer Fachkraft prüfen. Die gedruckte Hülle darf niemals die Leuchte tragen.
+Wind upwards from the USB end at the foot.|Enroulez vers le haut depuis le côté USB, en bas.|Vom USB-Ende am Fuß nach oben wickeln.
+Check for dim areas.|Vérifiez les zones sombres.|Auf dunkle Bereiche prüfen.
+Increase size or check the marked interval.|Augmentez la taille ou vérifiez l’intervalle marqué.|Größe erhöhen oder den markierten Abstand prüfen.
+Insufficient space for the selected bend radius. Enlarge the design or choose a different light.|Espace insuffisant pour ce rayon de pliage. Agrandissez le modèle ou choisissez une autre lumière.|Zu wenig Platz für den gewählten Biegeradius. Entwurf vergrößern oder anderes Licht wählen.
+Insufficient length for a useful spiral. Increase the frame or strip length, or choose the USB puck.|Longueur insuffisante pour une spirale utile. Augmentez le cadre ou le ruban, ou choisissez la pastille USB.|Zu kurz für eine sinnvolle Spirale. Rahmen oder Streifen vergrößern oder den USB-Puck wählen.
+No room for two sections and the selected connections. Check the connector height, marked interval, direction and margins.|Pas de place pour deux sections et les connexions choisies. Vérifiez hauteur du connecteur, intervalle, sens et marges.|Kein Platz für zwei Abschnitte mit den gewählten Verbindungen. Steckerhöhe, Schnittabstand, Richtung und Ränder prüfen.
+No continuous route fits these settings. Check the bend radius and length, enlarge the frame or select Cut & Join if your strip permits reconnection.|Aucun parcours continu ne convient. Vérifiez rayon et longueur, agrandissez le cadre ou choisissez Couper et raccorder si votre ruban le permet.|Kein durchgehender Weg passt. Biegeradius und Länge prüfen, Rahmen vergrößern oder „Schneiden und verbinden“ wählen, falls dein Streifen das erlaubt.
+Check bend direction and radius. Position the powered end near the bottom cable exit. Test with the real strip before closing.|Vérifiez le sens et le rayon de pliage. Placez le côté alimenté près de la sortie du câble. Testez avec le vrai ruban avant de fermer.|Biegerichtung und Radius prüfen. Das Einspeiseende nahe am Kabelausgang unten platzieren. Vor dem Schließen mit dem echten Streifen testen.
 `;

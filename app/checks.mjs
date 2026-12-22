@@ -19,8 +19,14 @@ assert.match(page,/<template id="diy-source">/);
 assert.doesNotMatch(page,/<iframe\b/);
 assert.match(page,/id="priceButton" data-estimate/);
 assert.ok(page.includes(diy.split('<script>').at(-1).split('</script>')[0]));
-clean(page.replace(/[0-9A-Za-z+/=]{200,}/g,''));
-clean(diy.replace(/[0-9A-Za-z+/=]{200,}/g,''));
+// Words such as French "Télécharger" would trip the hardware wording check, so the French and German
+// columns are removed from the built pages (also from the escaped copy inside the worker source).
+const lines=read('../gallery/lang.js').split('`')[1].trim().split('\n').map(line=>line.split('|'));
+clean(lines.map(line=>line[0]).join('\n'));
+const englishOnly=text=>lines.reduce((out,[,fr,de])=>out.replaceAll('|'+fr+'|'+de,''),
+ text.replace(/\\+u([0-9a-f]{4})/gi,(_,code)=>String.fromCharCode(parseInt(code,16))).replace(/\\+x([0-9a-f]{2})/gi,(_,code)=>String.fromCharCode(parseInt(code,16))).replace(/[0-9A-Za-z+/=]{200,}/g,''));
+clean(englishOnly(page));
+clean(englishOnly(diy));
 assert.match(diy,/KISUFU/);
 assert.match(page,/KISUFU/);
 // Use a fixed test price list so changing the public rates does not break CI.

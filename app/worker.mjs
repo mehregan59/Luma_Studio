@@ -1,3 +1,5 @@
+import '../gallery/lang.js';
+import '../gallery/i18n.js';
 import {artArchive,sampleArchive} from './artback.mjs';
 import {proof} from './proof.mjs';
 import {fullPreview} from './inspect.mjs';
@@ -7,7 +9,8 @@ import {makeRelief} from './relief.mjs';
 import {scaffold,attach} from './scaffold.mjs';
 import {stl,kit,project,projects} from './print.mjs';
 import {families,bedInfo,layout,feet,plinths} from './spec.mjs';
-onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto}})=>{
+onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto,lang}})=>{
+ globalThis.I18n.lang=lang||'en';
  try{
   let last=0,previous='';
   function stage(status,value=last){
