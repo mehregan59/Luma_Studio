@@ -102,7 +102,7 @@ Dimensions|Dimensions|Maße
 Width|Largeur|Breite
 Height|Hauteur|Höhe
 Facets|Facettes|Facetten
-Edit as a custom shade|Modifier comme abat-jour personnalisé|Als eigenen Schirm bearbeiten
+Edit as a custom shade|Personnaliser cet abat-jour|Als eigenen Schirm bearbeiten
 Start from this silhouette and shape a new open-ended shell.|Partez de cette silhouette et façonnez une nouvelle coque ouverte.|Geh von dieser Silhouette aus und forme eine neue, offene Hülle.
 Check each fit before printing|Vérifiez chaque ajustement avant d’imprimer|Vor dem Drucken jede Passung prüfen
 Your pictures stay on your device.|Vos images restent sur votre appareil.|Deine Bilder bleiben auf deinem Gerät.

@@ -75,6 +75,10 @@
   codes.forEach((c,i)=>select.add(new Option(names[i],c)));select.value=lang;
   select.onchange=()=>{lang=select.value;try{localStorage.setItem('lumaLang',lang)}catch{}document.documentElement.lang=lang;for(const r of roots)walk(r)};
   (document.querySelector('header')||document.body).append(select);
+  // Longer French and German labels need a second header row on phones.
+  const narrow=document.createElement('style');
+  narrow.textContent='@media(max-width:700px){header{flex-wrap:wrap;height:auto!important;min-height:64px;row-gap:6px;padding-block:8px}header nav{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}#language{margin-left:auto}}';
+  document.head.append(narrow);
   document.documentElement.lang=lang;watch(document.body);
   // The DIY builder mounts its shadow tree later.
   new MutationObserver(()=>{for(const e of document.querySelectorAll('*'))if(e.shadowRoot&&!roots.has(e.shadowRoot))watch(e.shadowRoot)}).observe(document.body,{subtree:true,childList:true,attributes:true});
