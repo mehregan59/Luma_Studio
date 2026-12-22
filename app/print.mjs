@@ -74,7 +74,7 @@ ${p.style>=3?(p.smoothBack?'The outside rear face is smooth for faster slicing. 
 
 2    Install the lighting
 ${p.fastener?'Check the five 4 mm insert bores and 5.6 mm depth before fitting. Test your inserts first.':'Try the rear latch and release-window samples. The printed tabs flex inward during assembly. Check the latch for damage after release.'}
-${p.kit?'Seat the puck with the lead aligned to the bottom.':globalThis.Wind.note+(l.tube?' Feed the free tip through the base. Wind from the USB end at the foot upwards.':' '+globalThis.Wind.fitting(p)+' '+globalThis.Wind.caution)}
+${p.kit?'Seat the puck with the lead aligned to the bottom.':globalThis.Wind.note+(l.tube?' Feed the free tip through the base. Wind from the USB end at the foot upwards.':' '+globalThis.Wind.fitting(p,l.route)+' '+globalThis.Wind.caution)}
 
 3    Route the USB cable
 ${p.kit?'Ø60 × 8 mm USB disc · https://www.amazon.de/dp/B0FKBWM7K1':product(l.tube)+' · '+globalThis.Wind.supplies(l.tube).map(([url,title])=>title+' '+url).join('\n')}
@@ -120,8 +120,22 @@ function archive(){
  }
  return {start,add,finish}
 }
+function assemblyFiles(p){
+ const zip=archive();
+ if(p.standOnly)return zip;
+ zip.add('Assembly.txt',guide(p));
+ if(p.calibration)return zip;
+ zip.add('Parts.csv',csv(p));
+ const {route,tape,A,B}=layout(p);
+ if(route.runs?.length){
+  const span=Math.max(A,B)+3;
+  const exit='<path d="M0 '+(-route.lead.at(-1)[1])+'V'+B+'" stroke="#148881" stroke-width="3"/>';
+  zip.add('Installation.svg','<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="'+[-span,-span,2*span,2*span].join(' ')+'">'+globalThis.Wind.diagram(route,tape)+exit+'</svg>')
+ }
+ return zip
+}
 export function kit(parts,p,tell){
- const zip=archive();if(!p.standOnly)zip.add('Assembly.txt',guide(p));if(!p.calibration&&!p.standOnly)zip.add('Parts.csv',csv(p));
+ const zip=assemblyFiles(p);
  const work=parts.reduce((s,q)=>s+q.mono.t.length,0);let done=0;
  for(let q of parts){
   const n=q.mono.t.length,task='STL · '+q.name;
@@ -255,7 +269,7 @@ export function project(parts,p,tell){
 
 // Separate oversized parts so a large model cannot cross into another virtual plate.
 export async function projects(parts,p,tell){
- const zip=archive();if(!p.standOnly)zip.add('Assembly.txt',guide(p));if(!p.calibration&&!p.standOnly)zip.add('Parts.csv',csv(p));
+ const zip=assemblyFiles(p);
  for(const [i,q] of parts.entries()){
   tell('Packing '+q.name,i/parts.length);
   const bytes=new Uint8Array(await project([q],{...p,separations:false},(msg,k=0)=>tell(msg,(i+k)/parts.length)).arrayBuffer());

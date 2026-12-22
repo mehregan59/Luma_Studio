@@ -37,10 +37,10 @@ const panel=s=>isArt(s)||s.i===2||s.i===5;
 const allowed=i=>i>=8?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1];
 function start(i){
  const [, , ,w,h,sides,twist,ribs,power,repeats]=gallery[i];
- return {i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(profiles[i]||profiles[3]).slice(),low:1,high:2.8,
-    picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:0,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:80,brightness:100,origin:i,
-    frame:1,fastener:0,bezel:i===11?22:i===12?16:12,depth:12,gap:.3,lip:2.4,finish:0,mould:[.12,.34,.25,.95,.8,.36,.15],
-    stand:1,foot:[1,.94,.66,.48,.51,.75,.81],lift:27,spread:62,reach:66,baseFinish:1,
+ return {...globalThis.Wind.options,matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(profiles[i]||profiles[3]).slice(),low:1,high:2.8,
+    picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:80,brightness:100,origin:i,
+    frame:1,fastener:0,bezel:i===11?22:i===12?16:12,depth:12,gap:.3,lip:2.4,finish:6,mould:[.12,.34,.25,.95,.8,.36,.15],
+    stand:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
     recessW:150,recessH:100,sightW:144,sightH:94,stockDepth:10,stockW:174,stockH:124,stockT:16,teaStyle:0,teaCount:0,teaD:38,teaH:35,teaBase:10,setback:12,plan:teaDesigns[0][1].slice()}
 }
 const roundMM=x=>Math.round(x*100)/100;
@@ -127,8 +127,9 @@ function artSize(s){
  const depth=bare?0:stock?s.stockDepth-s.high:s.depth;
  const front=bare?s.high:stock?s.stockT-depth:curve+s.high+2.35+4*Math.max(...s.mould);
  const seat=depth+front,stand=s.stand&&!bare;
- const width=W*s.spread/100,slot=seat+.8;
- const reach=slot+s.reach,foot=stand?s.lift:0;
+ const slim=stand&&s.stand===7;
+ const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+.8;
+ const reach=slim?Math.max(slot+10,H*.28):slot+s.reach,foot=stand?s.lift:0;
  const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand};
  if(stand&&s.stand===3){
   const tea=teaPlan(s,geom);
@@ -157,7 +158,7 @@ function hardware(s){
  if(s.power===2)return {name:'E'+s.holder+' · Ø42 mm shade',opening:42,top:true,adapter:s.holder===14?28:0};
  if(s.power===1)return {name:'USB · Ø60 × 8 mm',opening:60.6,top:false};
  const q=routeFor(s),side=q.tower?2*q.inner:0;
- return {name:(q.tower?'USB wrap · ':'USB side bend · ')+s.tape+' mm strip',supply:'5 V USB with inline dimmer',sources:globalThis.Wind.supplies(q.tower),clipPairs:q.clips.length,level:s.brightness/10,opening:q.tower?Math.ceil(side+2*s.tapeH+12):0,top:false,core:side,side,len:q.tower?q.rise+s.tape:q.outer*2+s.tape,count:q.total?1:0,total:q.total,turns:q.turns,path:q.name}
+ return {name:(q.tower?'USB wrap · ':'USB side bend · ')+s.tape+' mm strip',supply:'5 V USB with inline dimmer',sources:globalThis.Wind.supplies(q.tower),mounts:q.clips.length,clipPairs:s.mounts===1?q.clips.length:0,sections:q.runs?.map(r=>r.mm),links:q.joins?.length,level:s.brightness/10,opening:q.tower?Math.ceil(side+2*s.tapeH+12):0,top:false,core:side,side,len:q.tower?q.rise+s.tape:q.outer*2+s.tape,count:q.total?1:0,total:q.total,turns:q.turns,path:q.name}
 }
 // Largest centred lighting circle on a planar carrier, with room for
 // the keeper and return lead. Shift the circle away from heart lobes.
@@ -181,12 +182,23 @@ function lightCircle(s){
  }
  return [best,axis]
 }
+function carrierOutline(s){
+ if(isArt(s))return boundaryOf(s,0,96);
+ const a=[],b=[];
+ for(let i=0;i<=120;i++){
+  const u=i/120,x=(u-.5)*s.w,h=s.i===5?0:.061*s.h*Math.sin(TAU*u);
+  a.push([x,-s.h/2+h]);b.unshift([x,s.h/2+h-(s.i===5?Math.min(s.w*.5,s.h*.59)*(1-Math.sqrt(1-(2*u-1)**2)):0)])
+ }
+ return a.concat(b)
+}
 function routeFor(s){
- const key=[s.i,s.w,s.h,s.tape,s.tapeH,s.length,s.cut,s.bend,s.r,s.mounts,s.clipStep].join('/');
+ const key=[s.i,s.w,s.h,s.tape,s.tapeH,s.length,s.cut,s.bend,s.r,s.mounts,s.clipStep,s.depth,s.arc,...Object.keys(globalThis.Wind.options).map(k=>s[k])].join('/');
  const old=routeMemo.get(s);if(old&&old.key===key)return old.value;
  const [r,cy]=panel(s)?lightCircle(s):[0,0];
  const core=panel(s)?null:Math.max(s.bend,clamp(s.w*.166,21,35));
- const value=globalThis.Wind.plan({radius:r-5-s.tape/2,cy,core,height:s.h-22,tape:s.tape,thick:s.tapeH,length:s.length,cut:s.cut,bend:s.bend,mounts:s.mounts,clipStep:s.clipStep});
+ const kind=s.i===13?(Math.abs(s.w-s.h)<2?'round':'oval'):'rect';
+ const outline=panel(s)?carrierOutline(s):null;
+ const value=globalThis.Wind.flat({...s,kind,outline,clearHeight:(isArt(s)?artSize(s).depth:minTray(s))-2,radius:r-5-s.tape/2,cy,core,height:s.h-22,tape:s.tape,thick:s.tapeH,length:s.length,cut:s.cut,bend:s.bend,mounts:s.mounts,clipStep:s.clipStep});
  routeMemo.set(s,{key,value});return value
 }
 const bloomBlock='Bloom has a narrow, flared throat. An LED strip tower and its wiring cannot be installed in this design. Choose the USB puck.';
@@ -241,7 +253,7 @@ function withLight(s,power){
   config.stand=3;if(!config.frame)config.frame=1;
   return config
  }
- if(isArt(s)&&config.stand===3)config.stand=1;
+ if(isArt(s)&&config.stand===3)config.stand=7;
  if(isArt(s)&&power!==3&&!measured(s)){
   config.frame=1;config.depth=Math.max(s.depth,Math.ceil(minTray(s,power)))
  }
@@ -250,7 +262,12 @@ function withLight(s,power){
 function choiceIssue(s,p){
  if(!allowed(s.i).includes(p))return 'Unavailable for this shape.';
  if(p===3||p===2)return '';
- return fitIssue(withLight(s,p))
+ const next=withLight(s,p);
+ // A user must be able to select the strip in order to edit the route.
+ // Keep hard size and fixture exclusions, and block exports on a bad fit.
+ const reason=fitIssue(next);
+ if(p===0&&panel(next)&&reason&&reason===routeFor(next).error)return '';
+ return reason
 }
 function border(s,t){
  const top=s.power===2,d=(top?1-t:t)*s.h;

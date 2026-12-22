@@ -93,7 +93,7 @@ export function viewer($){
   scene.environmentIntensity=(view===7&&!lit||view===8)?.19:.46;
   let zones=[null,null,null,['rear','foot','light'],d.tube?['light']:['rear'],null,null,['picture'],['picture'],['foot']][view];
   for(let q of data.parts){
-   if(zones&&!zones.includes(q.zone))continue;
+   if(q.zone==='locks'||zones&&!zones.includes(q.zone))continue;
    for(let r of q.pieces)append(r,q.zone,q.name)
   }
   if(!zones||zones.includes('picture'))append(makeRelief(p,img,true).mono,'picture','Lithophane');
@@ -104,14 +104,14 @@ export function viewer($){
     if([0,2,3,4,5,9].includes(view))append(r,'guide',r.name,{color:r.c,emissive:r.c,emissiveIntensity:.31});
     continue
    }
-   if(view===6||view===3||view===4&&led){
+   if(view===6||view===3||view===4){
     append(r,led?'strip':'kit',r.name,{color:r.c,...(led&&lit?{emissive:0xffae46,emissiveIntensity:.054*p.dimmer}:{})})
    }
   }
   if(view===6)for(let o of root.children){
    let z=o.userData.zone;
    if(!d.tube){
-    o.position.z={foot:0,rear:-72,kit:-72,light:-15,strip:-72,diffuser:34,picture:81,rim:129}[z];
+    o.position.z={guide:-72,foot:0,rear:-72,kit:-72,light:-15,strip:-72,diffuser:34,picture:81,rim:129}[z];
     if(z==='foot')o.position.y=-38
    }else{
     o.position.z={foot:-67,rear:-30,kit:-30,light:10,strip:10,picture:10,diffuser:10,rim:63}[z];

@@ -6,8 +6,8 @@ globalThis.Wind=(()=>{
    const term=r=>.5*(r*Math.hypot(r,k)+k*k*Math.asinh(r/k));
    return (term(b)-term(a))/k
  };
- function plan({radius,core,height,tape,thick,length=2000,cut=25,bend=20,cy=0,mounts=1,clipStep=40}){
-  const tower=core!=null,inner=bend+tape/2+1,step=tape+(mounts?5.25:3),limit=Math.max(0,radius||0);
+ function plan({radius,core,height,tape,thick,length=2000,cut=25,bend=20,cy=0,clear=5.25,mounts=1,clipStep=40}){
+  const tower=core!=null,inner=bend+tape/2+1,step=tape+(mounts?clear:3),limit=Math.max(0,radius||0);
   const r=tower?core:inner,space=Math.max(0,height-tape);
   const minimum=tape+(mounts?5:3);
   const capacity=Math.max(0,Math.floor(tower?(core<bend||!space?0:space*Math.hypot(tau*r,minimum)/minimum):
@@ -71,7 +71,285 @@ globalThis.Wind=(()=>{
   const side=(p,d)=>[p[0]+Math.cos(p[4])*d,p[1]+Math.sin(p[4])*d];
   return [...points.map(p=>side(p,high)),...points.slice().reverse().map(p=>side(p,low))]
  }
- function label(plan){if(plan.puck)return plan.error||plan.name;return plan.error||plan.name+' · '+plan.total+' mm in one piece · '+plan.turns+' turns · '+plan.pitch+' mm pitch'+(plan.clips.length?' · '+plan.clips.length+' clip pairs':' · adhesive only')}
+ // All flat carriers use these dimensions and this same path in preview and export.
+ const options={routing:0,axis:0,spacing:42,margin:4,join:0,wireHold:1,wireD:1.6,
+   plugW:10,plugL:12,plugH:12,slack:.32};
+ const limits={routing:[0,4],axis:[0,2],spacing:[15,90,1],margin:[2,30,1],join:[0,1],wireHold:[0,2],
+   wireD:[1,3,.1],plugW:[6,20,.5],plugL:[5,28,.5],plugH:[3,16,.5],slack:[.2,.6,.01]};
+ const layouts=['Auto','Spiral','Oval','Serpentine','Cut & Join'];
+ const mountNames=['Adhesive only','Snap-in clips','Locking bridges','Side retainers'];
+ const wireNames=['No wire clips','Press-in clips','Locking covers'];
+ const alt='Prefer a solder-free connection? Look online for compatible solderless LED strip connectors. Check the strip dimensions, contact layout, polarity and current rating before buying.';
+ const details=q=>!q?.joins?.length?'':q.runs.map((r,i)=>(i+1)+' · '+r.mm+' mm').join('   /   ')+
+  '. '+q.joins.length+' two-wire links · '+q.joins.map(j=>Math.ceil(lengthOf(j.path)-(q.join?2*q.plugL:0))+' mm').join(' / ')+' between ends, plus slack · '+(q.join?2*q.joins.length+' strip-to-wire ends':'soldered wires')+' · '+wireNames[q.wireHold]+'.';
+ const lengthOf=pts=>pts.slice(1).reduce((a,p,i)=>a+Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),0);
+ function sample(pts,d){
+   for(let i=1;i<pts.length;i++){
+    const p=pts[i-1],q=pts[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    if(d<=l&&l>1e-8){
+     const a=Math.atan2(p[0]-q[0],q[1]-p[1]);
+     return [p[0]+(q[0]-p[0])*d/l,p[1]+(q[1]-p[1])*d/l,0,a,a]
+    }
+    d-=l
+   }
+   return pts.at(-1)
+ }
+ function trim(points,L){
+   const out=[points[0]];
+   for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    if(L<d+1e-6){
+     if(L>.0001)out.push(sample([a,b],L));
+     break
+    }
+    out.push(b);L-=d
+   }
+   return out
+ }
+ function finish(p,q){
+   if(q.error||q.tower)return q;
+   q.runs??=[{points:q.points,mm:q.total}];q.joins??=[];
+   q.plugW=p.plugW;q.plugL=p.plugL;q.join=p.join;q.wireHold=p.wireHold;q.mounts=p.mounts;
+   q.clips=[];
+   for(const run of q.runs){
+    const L=run.mm,n=L<23?1:Math.max(2,Math.ceil(L/p.clipStep)),offset=Math.min(13,L/4);
+    if(p.mounts)for(let i=0;i<n;i++){
+     const [x,y,,,a]=sample(run.points,n===1?L/2:offset+(L-2*offset)*i/(n-1));
+     q.clips.push([x,y,a])
+    }
+   }
+   q.entry=q.runs[0].points[0].slice(0,2);
+   q.lead??=[q.entry,[0,q.entry[1]-p.tape/2-2]];
+   return q
+ }
+ // Erode the available section at each station by the full clip/connector
+ // envelope. Only use the span that is free across the whole turn.
+ function lanes(p,cutMode,horizontal){
+   const {w,h,tape,bend,cut,spacing,margin,length,join,plugW,plugL}=p;
+   const turn=horizontal?([x,y])=>[-y,x]:a=>a;
+   const poly=p.outline?.map(turn);
+   const W=(horizontal?h:w)/2,H=(horizontal?w:h)/2;
+   const pad=margin+Math.max(tape/2+(p.mounts===2?4:p.mounts?2.45:.5),cutMode&&join?plugW/2+2:0);
+   const service=cutMode?(join?plugL:0)+Math.max(8,p.wireD+5+(p.wireHold===2?1.5:0)):0;
+   const room=2*(W-pad-1),dist=Math.max(spacing,cutMode?Math.max(16,2*(pad-margin)+3):2*bend);
+   if(room<dist)return;
+   const spans=new Map();
+   function station(x){
+    if(spans.has(x))return spans.get(x);
+    let lo=-H,hi=H;
+    if(poly){
+     const cuts=[];
+     for(let i=0;i<poly.length;i++){
+      const a=poly[i],b=poly[(i+1)%poly.length];
+      if((a[0]<=x&&x<b[0])||(b[0]<=x&&x<a[0]))cuts.push(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]))
+     }
+     cuts.sort((a,b)=>a-b);lo=hi=0;
+     for(let j=1;j<cuts.length;j+=2)if(cuts[j]-cuts[j-1]>hi-lo){lo=cuts[j-1];hi=cuts[j]}
+    }
+    const result=[lo+pad+service+(!horizontal?5:0),hi-pad-service];
+    spans.set(x,result);return result
+   }
+   function space(a,b){
+    let lo=-Infinity,hi=Infinity;
+    for(let i=Math.floor(a-pad);i<=Math.ceil(b+pad);i++){
+     const [l,h]=station(i);lo=Math.max(lo,l);hi=Math.min(hi,h)
+    }
+    return [lo,hi]
+   }
+   const point=(x,y,a=0)=>horizontal?[y,-x,0,a-Math.PI/2,a-Math.PI/2]:[x,y,0,a,a];
+   const available=Math.min(2000,length);
+   for(let n=Math.floor(room/dist)+1;n>=2;n--){
+    const pitch=Math.min(room/(n-1),dist*1.17),R=pitch/2;
+    const cols=Array.from({length:n},(_,i)=>{
+      const x=(n-1-2*i)*R,[lo,hi]=space(x,x);
+      return {x,lo,hi}
+    });
+    let capacity=0,runs=[],joins=[],lead,failed=false;
+    if(!cutMode){
+     const path=[];
+     for(let i=0;i<n;i++){
+      const c=cols[i],next=cols[i+1],sign=i%2?-1:1;
+      const y0=i?path.at(-1):point(c.x,c.lo);
+      let end=sign===1?c.hi:c.lo;
+      if(next){
+       const [a,b]=space(next.x,c.x);
+       end=sign===1?b-R:a+R
+      }
+      if(sign*(end-(horizontal?y0[0]:y0[1]))<4){failed=true;break}
+      if(!i)path.push(y0);
+      path.push(point(c.x,end,i%2?Math.PI:0));
+      if(next)for(let j=1;j<=96;j++){
+       const a=Math.PI*j/96;
+       path.push(point(c.x-R+R*Math.cos(a),end+sign*R*Math.sin(a),sign*a+(sign===1?0:Math.PI)))
+      }
+     }
+     if(failed)continue;
+     capacity=lengthOf(path);
+     const mm=precision(Math.floor((Math.min(available,capacity)+1e-7)/cut)*cut);
+     if(mm<Math.max(20,capacity*.56)||n>2&&available<capacity*.92)continue;
+     runs=[{points:trim(path,mm),mm}]
+    }else{
+     if(join&&p.plugH>p.clearHeight-.5)return;
+     // Keep the entire wire bridge inside both neighbouring cross sections.
+     for(let i=0;i<n-1;i++){
+      const a=cols[i],b=cols[i+1],span=space(b.x,a.x);
+      if(i%2)a.lo=b.lo=span[0];else a.hi=b.hi=span[1]
+     }
+     const budget=Math.floor((available+.00001)/cut);
+     if(budget<n)continue;
+     const units=cols.map(c=>Math.floor((c.hi-c.lo+.00001)/cut));
+     if(units.some(v=>v*cut<Math.max(12,join?16:10)))continue;
+     capacity=units.reduce((s,j)=>s+j,0)*cut;
+     if(capacity>available*1.3&&n>2)continue;
+     let spare=budget;
+     for(let i=0;i<n;i++){
+      const c=cols[i],m=Math.min(units[i],Math.floor(spare/(n-i)));
+      spare-=m;
+      const mm=precision(m*cut);
+      if(mm<12){failed=true;break}
+      const dy=(c.hi+c.lo-mm)/2,pts=[point(c.x,dy),point(c.x,dy+mm)];
+      if(i%2){pts.reverse();for(const t of pts)t[4]+=Math.PI}
+      runs.push({points:pts,mm});
+      if(!i)continue;
+      const a=runs[i-1].points.at(-1),b=pts[0],d=i%2?1:-1;
+      const reach=(join?plugL:0)+5.5;
+      const shift=(v,k)=>[v[0]+(horizontal?k*d:0),v[1]+(horizontal?0:k*d)];
+      const pa=shift(a,reach),pb=shift(b,reach);
+      const mid=[(pa[0]+pb[0])/2,(pa[1]+pb[1])/2,Math.atan2(pb[1]-pa[1],pb[0]-pa[0])-Math.PI/2];
+      joins.push({path:[a.slice(0,2),pa,pb,b.slice(0,2)],mid,
+       sockets:join?[a,b].map(v=>[...shift(v,plugL/2),horizontal?-Math.PI/2:0]):[]})
+     }
+     if(failed)continue
+    }
+    const total=precision(runs.reduce((a,r)=>a+r.mm,0)),first=runs[0].points[0];
+    // Route the feed under the links, following the lower outline to the
+    // bottom notch. For horizontal rows the first end is on the bottom row.
+    lead=[first.slice(0,2)];
+    const steps=Math.max(1,Math.ceil(Math.abs(first[0])/3));
+    for(let i=0;i<=steps;i++){
+     const x=first[0]*(1-i/steps);
+     let y=-p.h/2;
+     if(p.outline){
+      let min=Infinity;
+      for(let j=0;j<p.outline.length;j++){
+       const a=p.outline[j],b=p.outline[(j+1)%p.outline.length];
+       if(a[0]!==b[0]&&(x-a[0])*(x-b[0])<=0)min=Math.min(min,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]))
+      }
+      if(Number.isFinite(min))y=min
+     }
+     lead.push([x,y+4.4])
+    }
+    if(!p.outline)lead=[lead[0],lead[1],lead.at(-1)];
+    const outer=Math.max(...runs.flatMap(r=>r.points.map(v=>Math.max(Math.abs(v[0]),Math.abs(v[1])))));
+    return {runs,joins,lead,total,points:runs[0].points,clips:[],capacity:precision(capacity),outer,inner:0,cy:0,
+     turns:cutMode?0:n-1,pitch:precision(pitch),horizontal,rows:n,error:'',sparse:pitch>45||room-(n-1)*pitch>pitch||total<capacity*.83,
+     name:cutMode?'Cut & Join':'Serpentine'}
+   }
+ }
+ function flat(input){
+  const p={...options,...input},b=p.bend,cy=p.cy||0;
+  if(p.core!=null)return plan(p);
+  const penalty=p.margin-4+(p.mounts===2?2:0);
+  const limit=p.radius-penalty;
+  function spiral(oval){
+   const k=oval?Math.max(1.05,Math.max(p.w,p.h)/Math.min(p.w,p.h)):1;
+   const stretch=Math.min(k,Math.max(1,(limit-3)/(b+1)));
+   const sx=p.w>=p.h?stretch:1,sy=p.h>p.w?stretch:1;
+   if(oval&&stretch<1.03)return;
+   const bend=oval?(b+1)*stretch:b;
+   let radius=oval?Math.min(limit,(p.w/2-p.tape/2-5-penalty)/sx,(p.h/2-p.tape/2-5-penalty)/sy):limit;
+   if(oval&&p.outline){
+    // Find the inscribed circle in scaled space, so stretching the path
+    // cannot push the ends into the arch, heart or freeform rim.
+    const inset=5+penalty+p.tape/2;
+    for(const [x,y] of p.outline)radius=Math.min(radius,Math.hypot(x/sx,(y-cy)/sy)-inset)
+   }
+   const q=plan({...p,bend,radius,clear:p.mounts===2?9:5.25});
+   if(q.error)return;
+   if(oval){
+    // Affine scaling preserves separation. Inflate the inner radius to
+    // account for the higher curvature at the ends of the long axis.
+    const path=q.points.map(([x,y])=>[sx*x,sy*(y-cy)+cy,0,0,0]);
+    const L=lengthOf(path),baseLength=lengthOf(q.points);
+    q.total=precision(Math.floor(Math.min(p.length,2000,L)/p.cut)*p.cut);
+    if(!q.total||q.total<L*.5)return;
+    q.points=trim(path.reverse(),q.total);
+    for(let i=0;i<q.points.length;i++){
+     const a=q.points[Math.max(0,i-1)],c=q.points[Math.min(i+1,q.points.length-1)];
+     q.points[i][4]=Math.atan2(a[0]-c[0],c[1]-a[1])
+    }
+    q.capacity=Math.floor(q.capacity*L/baseLength);
+    q.outer=Math.max(...q.points.map(v=>Math.hypot(v[0],v[1]-cy)));q.name='Oval';
+    q.turns=precision(q.turns*q.total/L);return q
+   }
+   q.points.reverse();for(const t of q.points)t[4]+=Math.PI;return q
+  }
+  const prefer=p.kind==='round'?1:p.kind==='oval'?2:3;
+  const order=p.routing?[p.routing]:[...new Set([prefer,3,1])];
+  for(const style of order){
+   const axes=p.axis?[p.axis===2]:[p.w>p.h*1.25,p.w<=p.h*1.25];
+   for(const axis of style<3?[false]:axes){
+    const q=style<3?spiral(style===2):lanes(p,style===4,axis);
+    if(!q)continue;
+    q.style=style;
+    return finish(p,q)
+   }
+  }
+  return {points:[],runs:[],joins:[],clips:[],capacity:0,outer:0,total:0,error:
+    p.routing===4?'No room for two sections and the selected connections. Check the connector height, marked interval, direction and margins.':
+    'No continuous route fits these settings. Check the bend radius and length, enlarge the frame or select Cut & Join if your strip permits reconnection.'}
+ }
+ const lightSamples=new WeakMap();
+ function flux(q,x,y,den){
+  let samples=lightSamples.get(q);
+  if(!samples){
+   samples=[];
+   for(const r of q.runs){
+    const n=Math.ceil(r.mm/3);
+    for(let i=0;i<n;i++)samples.push([...sample(r.points,(i+.5)*r.mm/n).slice(0,2),r.mm/n])
+   }
+   lightSamples.set(q,samples)
+  }
+  let sum=0;
+  for(const [a,b,s] of samples){
+   const f=den+(x-a)**2+(y-b)**2;sum+=s/(f*Math.sqrt(f))
+  }
+  return sum
+ }
+ function label(q){
+  if(q.error||q.puck)return q.error||q.name;
+  return q.name+' · '+q.total+' mm'+(q.joins?.length?' · '+q.runs.length+' sections':' in one piece')+
+    (q.rows?' · '+q.rows+(q.horizontal?' rows':' columns'):' · '+q.turns+' turns')+
+    ' · '+q.pitch+' mm pitch'+(q.clips.length?' · '+q.clips.length+' mounts':' · adhesive only')
+ }
+ function fitting(p,q){
+  const cut=q?.joins?.length;
+  return (cut?'Unplug first. Only use a strip approved for cutting and reconnecting. Follow the numbered list, cut on marks, keep the USB end on section 1 and match polarity. '+details(q)+' '+alt+
+    ' Insulate connections. Lock the insulated wires behind the joints, leaving slack. Printed holders provide mechanical retention only. ':
+    'Keep the USB end at the bottom. Dry-fit the entire path. Check the bend direction, radius and adhesive. ')+
+    (p.mounts?mountNames[p.mounts]+'. Test a sample first. '+(p.mounts===2?'Print caps flat face down, then press them over the rails. ':'')+
+     'Allow '+p.clipLift+' mm headroom and '+p.grip+' mm grip.':'Adhesive only. Check the bond before closing.')
+ }
+ function diagram(q,tape,scale=1){
+  if(!q.runs?.length)return '';
+  const line=(pts,c,w)=>'<polyline points="'+pts.map(([x,y])=>precision(x)+','+precision(-y)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+  let v=line(q.lead,'#1ea7a4',2.7);
+  for(const j of q.joins){
+   v+=line(j.path,'#1ea7a4',2.8);
+   for(const [x,y,a] of j.sockets)v+='<rect x="'+(-q.plugW/2)+'" y="'+(-q.plugL/2)+'" width="'+q.plugW+'" height="'+q.plugL+'" fill="#758ca8" transform="translate('+x+' '+(-y)+') rotate('+(-a*180/Math.PI)+')"/>';
+   if(q.wireHold)v+='<circle cx="'+j.mid[0]+'" cy="'+(-j.mid[1])+'" r="2.6" fill="#8d7af1"/>'
+  }
+  for(const r of q.runs)v+=line(r.points,'#efaf50',tape)+line(r.points,'#ffde95',tape*.55);
+  for(const [i,[x,y,a]] of q.clips.entries())for(const e of q.mounts===3?[i%2?-1:1]:[-1,1]){
+    const tick=[q.mounts===2?0:tape/2-.45,tape/2+1.6].map(r=>[x+e*r*Math.cos(a),y+e*r*Math.sin(a)]);
+    v+=line(tick,'#7893aa',2.1)
+  }
+  if(q.joins.length)q.runs.forEach((r,i)=>{
+   const a=r.points[0],b=r.points.at(-1),k=Math.min(8,Math.max(4,6/scale));
+   v+='<g transform="translate('+((a[0]+b[0])/2)+' '+(-(a[1]+b[1])/2)+')"><circle r="'+k+'" fill="#293446"/><text text-anchor="middle" fill="white" font-size="'+(k*1.35)+'" y="'+(.45*k)+'">'+(i+1)+'</text></g>'
+  });
+  return v
+ }
  const note='With power disconnected, trim only at a manufacturer cut mark. Keep the USB end. Never kink the strip, overlap turns or pack loose excess inside. Check the actual bend limit, adhesive, heat and diffusion before use.';
  const hardware={
    strip:'https://www.amazon.de/s?k=KISUFU+USB+Neon+LED+Strip+5V+2835+120+6X12MM+weiss',
@@ -85,16 +363,12 @@ globalThis.Wind=(()=>{
     [hardware.strip,'KISUFU Neon Flex · Amazon.de search','Candidate only. Confirm flat side bending, adhesive, cut marks and dimming for your exact variant.'],
     [hardware.dimmer,'USB inline dimmer · Amazon.de search','Only for compatible bare 5 V strips within the current rating. Use one controller only.']]
  }
- const guide='Test a clip pair first. Use a side-bending strip that can curve flat with the light facing the picture. Dry-fit the free tip at the centre, then work out to the bottom USB lead. Press the adhesive onto the clean plate between the clips. Keep the centre of the emitting face clear. Do not force the strip.';
- function fitting(p){
-   if(!p.mounts)return 'Adhesive only. Dry-fit the strip on the clean surface with the light facing the picture and the USB end at the bottom. Check the bond before closing.';
-   return guide+' Allow '+p.clipLift+' mm above the strip. Each lip overlaps the edge by '+p.grip+' mm.'
- }
+ const guide='Check bend direction and radius. Position the powered end near the bottom cable exit. Test with the real strip before closing.';
  const caution='The 20 mm starting radius is a design estimate. Enter the actual minimum bend radius, cut interval and mounted dimensions before printing. Verify the 5 V supply and dimmer current ratings for the full selected length.';
  // Horizontal slices of the chamfered lip, measured from the plate surface.
  function tab(width,height,lift=.32,grip=.38){
    const g=width/2+.38,z=.1+height+lift;
    return [[g,0],[g,z],[g-.38-grip,z+.38+grip],[g-.38-grip,z+.63+grip],[g+.08,z+1.80]].map(([x,h])=>[x,g+1.35,h])
  }
- return {plan,stripPoly,label,note,hardware,supplies,guide,caution,tab,fitting}
+ return {flux,options,limits,layouts,mountNames,wireNames,details,diagram,alt,flat,plan,stripPoly,label,note,hardware,supplies,guide,caution,tab,fitting}
 })();

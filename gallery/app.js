@@ -225,7 +225,7 @@ function initProfile(){
  };drawProfile()
 }
 function galleryJSON(){
- return JSON.stringify({lumaGallery:7,shape:s,hardware:hardware(s),fitWarning:fitIssue(s)||undefined},null,2)
+ return JSON.stringify({lumaGallery:8,shape:s,hardware:hardware(s),fitWarning:fitIssue(s)||undefined},null,2)
 }
 function saveFile(filename,data,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=filename;
@@ -248,6 +248,9 @@ function choosePicture(n,restore=false){
 }
 $('controls').addEventListener('input',e=>{
  let t=e.target,k=t.dataset.param;
+ if(t.id==='matchBase'){
+  s.matchBase=+t.checked;if(s.matchBase)s.baseFinish=s.finish;controls(false);view(true);return
+ }
  if(t.dataset.size){
   if(!t.validity.valid||!t.value){t.classList.add('bad');$('fitAlert').hidden=false;$('fitAlert').textContent='Enter '+t.min+'–'+t.max+' mm.';if($('export'))$('export').disabled=true;return}
   t.classList.remove('bad');s[t.dataset.size]=+t.value;syncInsert(s);texture();dimensionsUI();toggleLive();return
@@ -272,10 +275,7 @@ document.addEventListener('click',e=>{
   if(fitIssue(s)){notify('Check the light fit first.');return}
   saveFile('Luma_'+gallery[s.i][0]+'_'+lampBase(s).name+'_Stand_Test.stl',framePartSTL(s,'stand'),'model/stl');notify('Stand only. Check fit and mounting before use.');return
  }
- if(b.id==='plateTest'){
-  try{saveFile('Luma_'+gallery[s.i][0]+(s.mounts?'_Clip_Plate_Test.stl':'_Plain_Plate_Test.stl'),clipPlate(s),'model/stl');notify('Clip plate only. Verify fit before mounting.')}
-  catch(err){notify(err.message)}return
- }
+ if(b.id==='plateTest'||b.id==='coupon'){downloadRear(b,'mountSample');return}
  if(d.parts!==undefined){$('partLinks').innerHTML=[0,1,2,3,4].map(buy).join('')+'<h3>Size reference</h3>'+ringSource;$('partsDialog').showModal();return}
  if(d.design!==undefined){const i=+d.design;select(i,JSON.stringify(defaults[i])!==JSON.stringify(start(i)));return}
  if(d.tab!==undefined||d.switch!==undefined){handleTab(+(d.tab??d.switch));return}
@@ -284,11 +284,15 @@ document.addEventListener('click',e=>{
   if(d.choice==='power'){
    if(choiceIssue(s,+d.val))return;
    const next=withLight(s,+d.val);
+   if(+d.val===0&&!panel(next)&&next.mounts>1)next.mounts=1;
    if(isArt(s)&&+d.val<2&&(next.frame!==s.frame||next.depth!==s.depth))notify('Custom frame set to '+next.depth+' mm behind the insert.');
    if(s.power===4&&+d.val!==4)reset();
    Object.assign(s,next);lit=true;
    if(s.power===4&&!section){cam.yaw=-.48;cam.tilt=.25}
   }
+  if(d.choice==='finish'&&s.matchBase)s.baseFinish=+d.val;
+  if(d.choice==='routing')section=true;
+  if(d.choice==='stand'&&s.stand===7&&+d.val===1)Object.assign(s,{foot:[1,.94,.66,.48,.51,.75,.81],lift:27,spread:62,reach:66});
   s[d.choice]=d.choice==='colour'?d.val==='true':+d.val;controls(d.choice==='power');view(true);return
  }
  if(d.pic!==undefined){choosePicture(+d.pic);return}
@@ -299,11 +303,12 @@ document.addEventListener('click',e=>{
   case 'fullPower':section=false;s.brightness=100;lit=true;controls(false);view(true);break;
   case 'create':{
    if(s.i!==6&&!isArt(s))for(const k of ['power','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough'])if(!panel(s)||!['tape','tapeH'].includes(k))defaults[6][k]=s[k];
-   select(6,true);break
+   if(defaults[6].mounts>1)defaults[6].mounts=1;select(6,true);break
   }
   case 'remix':{
    const fresh=start(6);fresh.origin=s.i;
    for(const k of ['w','h','r','sides','ribs','twist','power','picture','repeats','contrast','zoom','offset','vertical','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough'])if(!panel(s)||!['tape','tapeH'].includes(k))fresh[k]=structuredClone(s[k]);
+   if(fresh.mounts>1)fresh.mounts=1;
    if(s.i===2||s.i===5)fresh.repeats=s.picture===6?1:3;
    if(personal)selectedPictures.set(6,personal);else selectedPictures.delete(6);defaults[6]=fresh;select(6,true);break
   }
@@ -368,7 +373,7 @@ $('project').onchange=async e=>{
   const file=JSON.parse(await f.text()),a=file.shape;
   if(file.luma===1&&file.settings){openDIY(f,photo);return}
   if(f.size>100000)throw Error();
-  if(![1,2,3,4,5,6,7].includes(file.lumaGallery)||!Number.isInteger(a.i)||a.i<0||a.i>=(file.lumaGallery===1?7:gallery.length))throw Error();
+  if(![1,2,3,4,5,6,7,8].includes(file.lumaGallery)||!Number.isInteger(a.i)||a.i<0||a.i>=(file.lumaGallery===1?7:gallery.length))throw Error();
   const v=start(a.i),legacy=file.lumaGallery===1;
   if(file.lumaGallery<3&&a.power>2&&!(a.i>=8&&a.power===3))throw Error();
   if(legacy){
@@ -384,11 +389,22 @@ $('project').onchange=async e=>{
    if(![0,1].includes(a.fastener))throw Error();
    v.fastener=a.fastener
   }
-  if(![0,1].includes(a.mounts))throw Error();
+  if(![0,1,2,3].includes(a.mounts))throw Error();
+  if(!panel(v)&&a.mounts>1)a.mounts=1;
+  if(file.lumaGallery<8){
+   v.routing=1;v.matchBase=0
+  }else{
+   if(![0,1].includes(a.matchBase))throw Error();
+   v.matchBase=a.matchBase;
+   for(const [k,[lo,hi,step]] of Object.entries(Wind.limits)){
+    if(!Number.isFinite(a[k])||a[k]<lo||a[k]>hi||(!step&&!Number.isInteger(a[k])))throw Error();
+    v[k]=a[k]
+   }
+  }
   if(file.lumaGallery<6&&panel(v)){a.tape=v.tape;a.tapeH=v.tapeH}
   if(file.lumaGallery<5){a.bend=20;a.length=2000;a.pedestal=0}
-  if(!Number.isInteger(a.pedestal)||a.pedestal<0||a.pedestal>6)throw Error();v.pedestal=a.pedestal;
-  const bounds={treeRise:[40,95],treeLean:[-24,24],treeStem:[10,24],bough:[30,95],mounts:[0,1],clipStep:[24,90],clipLift:[.15,1.2],grip:[.1,.65],w:[80,350],h:[80,350],sides:[0,12],power:[0,4],twist:[-100,100],ribs:[0,16],low:[.8,1.5],high:[1.8,3.8],repeats:[1,6],zoom:[1,3],offset:[-100,100],vertical:[-100,100],contrast:[.5,1.7],picture:[0,7],holder:[14,27],tape:[4,panel(v)?10:16],tapeH:[.5,panel(v)?14:4],cut:[.01,350],length:[50,2000],bend:[12,100],arc:[20,135],brightness:[10,100]};
+  if(!Number.isInteger(a.pedestal)||a.pedestal<0||a.pedestal>7)throw Error();v.pedestal=a.pedestal;
+  const bounds={treeRise:[40,95],treeLean:[-24,24],treeStem:[10,24],bough:[30,95],mounts:[0,3],clipStep:[24,90],clipLift:[.15,1.2],grip:[.1,.65],w:[80,350],h:[80,350],sides:[0,12],power:[0,4],twist:[-100,100],ribs:[0,16],low:[.8,1.5],high:[1.8,3.8],repeats:[1,6],zoom:[1,3],offset:[-100,100],vertical:[-100,100],contrast:[.5,1.7],picture:[0,7],holder:[14,27],tape:[4,panel(v)?10:16],tapeH:[.5,panel(v)?14:4],cut:[.01,350],length:[50,2000],bend:[12,100],arc:[20,135],brightness:[10,100]};
   for(let [k,[min,max]] of Object.entries(bounds)){
    if(!Number.isFinite(a[k])||a[k]<min||a[k]>max)throw Error();v[k]=a[k]
   }
@@ -433,11 +449,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySele
 select(7);fit()
 
 // Reuse the bundled Simple DIY worker, including its offline geometry engine.
-async function downloadRear(b){
+async function downloadRear(b,kind='pairedArt'){
+ const original=b.textContent;
  let worker,url;
- const done=()=>{worker?.terminate();if(url)URL.revokeObjectURL(url);b.disabled=false;b.textContent='Download frame + back ZIP'};
+ const done=()=>{worker?.terminate();if(url)URL.revokeObjectURL(url);b.disabled=false;b.textContent=original};
  try{
-  const p=pairedInput(structuredClone(s));
+  const small=b.id==='coupon';
+  if(!small&&fitIssue(s))throw Error(fitIssue(s));
+  const p=kind==='pairedArt'?pairedInput(structuredClone(s)):{s,small,outline:carrierOutline(s),route:routeFor(s)};
   b.disabled=true;b.textContent='Preparing parts…';
   url=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
   worker=new Worker(url);
@@ -445,9 +464,9 @@ async function downloadRear(b){
    if(data.status){b.textContent=data.status+' · '+data.progress+'%';return}
    done();
    if(data.error)notify(data.error);
-   else{saveFile(data.name,data.file,'application/zip');notify('Matching frame and back saved. Check the fit before use.')}
+   else{saveFile(data.name,data.file,'application/zip');notify('Parts saved. Verify fit before use.')}
   };
   worker.onerror=()=>{done();notify('Unable to build these parts. Check your profile and try again.')};
-  worker.postMessage({kind:'pairedArt',p})
+  worker.postMessage({kind,p})
  }catch(err){done();notify(err.message)}
 }

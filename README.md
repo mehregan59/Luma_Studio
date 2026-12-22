@@ -1,11 +1,12 @@
-# Luma Studio 13.1 · One workspace and live estimates
+# Luma Studio 14 · LED layouts and minimal stands
 
 [Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. Select the price tag in the header to see an itemised estimate for the active design.
 
 ## Choosing the hardware
 
 - In **Simple DIY → Lamp** or a powered **Photo art → Frame**, choose a snap-in back or M3 screws. Photo art uses four tabs or four M3 × 7 mm screws with inserts. Follow the specific guide in your ZIP. The separate open bezel omits the receiver geometry.
-- For a USB strip, select adhesive only or add paired clips. Reduce spacing to increase the clip count, adjust height for adhesive thickness, and set how far each lip reaches over an edge. Test with your actual strip before a full print.
+- **Minimal** is the new low stand for compatible frames and desk lights. Its footprint adapts to the frame. New projects use midnight graphite on a pale background. Match the stand to the frame or give it its own colour.
+- For flat LED carriers, choose snap-in clips, locking bridges, alternating side retainers or adhesive alone. Reduce clip spacing to increase the count. Adjust clearance and grip, then print the small sample with the intended material before the full plate. Print separate caps flat face down. Check how much light the bridges cover.
 - **Line** is a slim rectangular pedestal. **Grove** opens into branches, and **Trunk** has a curved stem. Adjust the tree proportions and lean before printing.
 
 ## If Bambu Studio pauses at 25%
@@ -21,8 +22,8 @@ Orbit’s Simple stand requests automatic tree supports in the 3MF. Inspect supp
 | Workspace | Output and limitations |
 | --- | --- |
 | Simple DIY | Halo rectangle, Orbit circle and Luna cylinder. Download frame, stand, diffuser and image parts as STL or 3MF, plus fit tests and a build guide. Inspect sliced layers, support and bed size before printing. |
-| Lamps | Seven live 3D concepts with new, AI-generated sample scenes. Use **Create shade** or edit a suitable preset to make a custom monochrome shell for a fit test. Desk lamps offer seven grooved base test files under Lighting. The light mount and shade attachment remain concepts. |
-| Photo art | Seven insert shapes with matching rims and nine editable stand presets. Design a frame or fit a rectangular frame you already own. Select a USB light and open **Frame** for the paired frame and back ZIP. Export the picture and stand separately. The open bezel STL omits the sockets. Keep daylight and LED tea-light frames open. |
+| Lamps | Seven live 3D concepts with new, AI-generated sample scenes. Use **Create shade** or edit a suitable preset to make a custom monochrome shell for a fit test. Desk lamps offer eight grooved base test files under Lighting. The light mount and shade attachment remain concepts. |
+| Photo art | Seven insert shapes with matching rims and ten stand presets. Design a frame or fit a rectangular frame you already own. Select a USB light and open **Frame** for the paired frame and back ZIP. Export the picture and stand separately. The open bezel STL omits the sockets. Keep daylight and LED tea-light frames open. |
 | Flameless LED stands | Four editable designs. Check the diameter, height and count in the stand editor and watch for lighting warnings. Never use an open flame. |
 
 ## Wired light
@@ -31,13 +32,16 @@ For Halo, Orbit and flat gallery layouts, choose a **side-bending 5 V USB strip*
 
 1. Print [Luma_Cable_and_Groove_Test.stl](Luma_Cable_and_Groove_Test.stl) at 100% in your intended material. Place your unplugged cord in the open 7.2 × 6.5 mm notch. Check that the closed edge will clear it without crushing the insulation. Allow slack and provide suitable strain relief.
 2. Choose **Light** in Simple DIY. Print [Luma_Strip_Clip_Test.stl](Luma_Strip_Clip_Test.stl) for the default 6 × 12 mm section. For different dimensions, set the strip width and mounted height and download **Print → Fit test**. Test a short piece with its adhesive. Check that the clips seat gently along the edges and leave the light face clear. Do not force them.
-3. Choose **Inside** to see how the light sits. For a strip, enter the available length, width, thickness, bend limit and distance between approved cut marks. The example 20 mm bend limit is an assumption. Check the strip instructions before printing. The plan rounds down to a whole number of intervals within the available length and the space in the model. Leave the factory USB lead attached. Trim only the unused tail with power disconnected.
-4. On Halo and Orbit, dry-fit the loose centre tip and work outwards so the USB lead finishes at the lower edge. Use a clean, flat, light-coloured surface for the adhesive. The small clip pairs around the path help retain the edges. Check for dim spots. Luna uses conventional flexible wrap tape around its tower. Feed the free end up through the base slot and wind from the USB end at the foot upwards. Avoid overlapping turns or trapping excess tape.
+3. Choose **Inside** to see how the light sits. For a strip, enter the available length, width, thickness, bend limit and distance between approved cut marks. The example 20 mm bend limit is an assumption. Check the strip instructions before printing. The plan rounds down to a whole number of intervals within the available length and the space in the model. Leave the factory USB lead attached. Disconnect power before trimming.
+4. For flat strips, use **Auto** for a continuous route, or choose **Spiral**, **Oval** or **Serpentine**. Check the direction, pitch and margin in **Inside**. Start at the USB end and dry-fit the route. Trim only the unused tail at a permitted mark. Luna uses flexible wrap tape around its tower. Feed the free end up through the base slot and wind from the USB end at the foot upwards. Avoid overlapping turns or trapping excess tape.
+   - Choose **Cut & Join** only for strips approved for cutting and reconnecting. Use the numbered diagram and cut list. The USB end stays on section 1. Allow slack in the two-wire links. Match polarity, insulate the connections and test them before closing.
+   - For a solder-free option, look online for compatible strip-to-wire connectors. Check the contact pattern, voltage, current and dimensions. Enter the measured body size before printing. The printed guides and wire clips only hold parts in position. They cannot make electrical connections.
+   - Select press-in wire clips, locking covers or no wire clips. Check that the clips hold the insulated leads without pinching them. The strip diagrams in the ZIP files are assembly references. Use the listed measurements for cutting.
 5. The alternative [fixed disc](https://www.amazon.de/dp/B0FKBWM7K1) uses a nominal Ø60 × 8 mm envelope with 0.35 mm radial clearance in Simple DIY. Verify the actual light including adhesive, connector position and lead bend before committing to a print.
 6. Try the [rear snap test](Luma_Rear_Snap_Test.stl) first. Press the side tabs to release. New Simple DIY designs use snap-in covers by default. Choose M3 screws for five M3 × 10 mm round-head screws with matching inserts. Older saved Simple DIY designs retain their screw setting. Confirm engagement and regenerate both halves together. Route the USB cable down through the centred notch and back through the open stand channel. The blue-green path represents a 3 mm lead. Check a physical sample for strain relief and slack before using the lamp.
 7. With the default 7.5 mm gap setting and 3.2 mm picture edge, Halo and Orbit are 29.48 mm deep for a 12 mm high strip and 25.48 mm for the puck or a strip up to 8 mm high. The shallowest tray preserves the latch and cable space. Regenerate mating parts together after changing dimensions.
 
-The gallery offers a separate printable circular plate with optional clips for flat strip layouts. It is an unpowered fit test. Its positioning matches the **Inside** diagram. Final frame attachment, retention and thermal performance need physical prototyping. Older board and firmware files in the repository apply only to earlier releases.
+The gallery offers a separate printable plate that follows the selected outline, with optional clips for flat strip layouts. It is an unpowered fit test. Its positioning matches the **Inside** diagram. Final frame attachment, retention and thermal performance need physical prototyping. Older board and firmware files in the repository apply only to earlier releases.
 
 The gallery also offers the fixed USB puck where it fits, E14 and E27 suspension concepts, daylight and flameless LED tea lights. Keep concept prints unpowered for fit tests. Suspended installations require independent support and professional verification of the mount, clearances and temperature.
 

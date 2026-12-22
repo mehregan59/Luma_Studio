@@ -26,11 +26,22 @@ function diagram(){
  return '<svg class="fig" viewBox="0 0 280 80" fill="#164a41" font-size="15" aria-label="Hardware concept" role="img">'+[cable,puck,ring][s.power]+'</svg>'
 }
 const safetyNote='Unpowered prototype only. Have a qualified professional check the suspension, socket, bulb clearance, heat and electrical safety before use. The printed shell must never support the fixture.';
+function routeControls(){
+ const modes=Wind.layouts.map((n,i)=>[n,i]);
+ const size=(k,title)=>range(k,title,...Wind.limits[k].slice(0,2),' mm',Wind.limits[k][2]);
+ return '<h3 class="spaced">LED layout</h3><div class="routeChoices">'+segments('routing',modes)+'</div>'+
+ '<p class="sub">Auto tries continuous routes first. Cut &amp; Join is optional and requires a reconnectable strip.</p>'+
+ (s.routing!==1&&s.routing!==2?segments('axis',[['Auto direction',0],['Vertical',1],['Horizontal',2]])+size('spacing','Target row spacing'):'')+size('margin','Edge clearance')+
+ (s.routing===4?'<h3 class="spaced">Electrical connection</h3>'+segments('join',[['Solder wires',0],['Solderless',1]])+
+ '<p class="note warn">Unplug first. Use only a strip approved for reconnection. Cut on marks and match polarity. '+Wind.alt+'</p>'+
+ (s.join?size('plugW','Connector width')+size('plugL','Connector length')+size('plugH','Connector height'):'')+
+ '<h3>Wire retention</h3>'+segments('wireHold',Wind.wireNames.map((x,i)=>[x,i]))+size('wireD','One insulated wire Ø'):'')
+}
 function lightControls(){
  const hw=hardware(s);
  const heading=title(s.i===6?'Choose a light':s.power===2?'Hanging lamp':'Lighting')+
  (allowed(s.i).length>1?allowed(s.i).map(i=>powerRow(i)).join(''):'')+
- (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+'<div class="baseList">'+segments('pedestal',lampBases.map(([n],i)=>[n,i]))+'</div>'+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'');
+ (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+'<div class="baseList">'+segments('pedestal',[7,0,1,2,3,4,5,6].map(i=>[lampBases[i][0],i]))+'</div><h3 class="spaced">Trim colour</h3>'+palette('finish')+colourLink()+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'');
  if(s.power===4)return heading+'<p class="note warn">'+teaWarning+'</p><p>Use an open frame. Each proposed seat is Ø'+hw.opening+' mm, 4 mm deep.</p>'+teaSelector()+'<button id="teaStand" class="custom wide spaced">Design LED stand ↗</button><div id="fitAlert" hidden></div>';
  if(s.power===3)return heading+'<p class="note">Use daylight through an open back. Select an available light to see its layout. A new printed frame can deepen automatically. A measured frame stays fixed.</p><button class="link" data-switch="3">Edit frame ↗</button>';
  if(s.power===2)return heading+segments('holder',[['E14 · white',14],['E27 · black',27]])+diagram()+
@@ -46,10 +57,12 @@ function lightControls(){
  range('brightness','Brightness',10,100,'%',10)+
  '<button id="fullPower" class="link">Full brightness</button><p class="sub">The view simulates ten levels. Use the inline dimmer on the strip to set the actual brightness.</p>'+
  '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+range('tape','Strip width',4,panel(s)?10:16,' mm',.5)+range('tapeH','Mounted height',.5,panel(s)?14:4,' mm',.1)+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,2000,' mm',5)+range('bend','Min. bend radius',12,100,' mm',.5)+
- '<h3 class="spaced">Strip mounting</h3>'+segments('mounts',[['Clips + adhesive',1],['Adhesive only',0]])+
+ (panel(s)?routeControls():'')+
+ '<h3 class="spaced">Strip mounting</h3><div class="routeChoices">'+segments('mounts',panel(s)?[1,2,3,0].map(i=>[Wind.mountNames[i],i]):[['Clips + adhesive',1],['Adhesive only',0]])+'</div>'+
+ (panel(s)&&(s.mounts||s.routing===4)?range('slack','Print clearance',.2,.6,' mm',.01):'')+
  (s.mounts?range('clipStep','Clip spacing',24,90,' mm')+range('clipLift','Height above strip',.15,1.2,' mm',.01)+range('grip','Edge grip',.1,.65,' mm',.01)+'<p class="sub">Reduce spacing for more clips. Height adds clearance above the measured strip. Grip is the overlap on each edge.</p>':'<p class="sub">Leaves the mounting surface clear. Test adhesion before use.</p>')+
  '<div class="note" id="stripPlan" ></div><div id="fitAlert" hidden></div>'+
- (panel(s)?'<button id="plateTest" class="custom wide">Download '+(s.mounts?'clip':'plain')+' plate test STL ↓</button><p class="sub">A separate round test plate. Position it as shown in Inside. For a powered Photo art frame, use the matching ZIP in Frame. Print with the flat back on the bed. Keep unplugged for fit checks.</p>':'')+
+ (panel(s)?'<button id="coupon" class="custom wide">Small clip test · ZIP ↓</button><button id="plateTest" class="custom wide spaced">LED plate test · ZIP ↓</button><p class="sub">Print the sample before the full plate. Caps are supplied flat side down. Powered Photo art designs include the mounting features in the frame + back ZIP.</p>':'')+
  '<p>Measure your reel before printing. Verify bend radius and cut interval. Unplug before fitting and trim the tail at an approved mark. Keep the USB end. Never kink the strip or overlap turns. Check light spread and heat.</p><button class="link" data-parts>All parts &amp; links ↗</button>';
 }
 function updateHardware(){
@@ -57,7 +70,7 @@ function updateHardware(){
  stage.style.setProperty('--brightness',wire?.25+.0075*s.brightness:1);
  if($('stripPlan')){
   const route=routeFor(s);
-  $('stripPlan').textContent=fitIssue(s)||globalThis.Wind.label(route)+' · '+Math.round(route.total/s.cut)+' intervals · '+roundMM(s.length-route.total)+' mm left. '+(panel(s)?globalThis.Wind.fitting(s):'Wind upwards from the USB end at the foot.')+(route.sparse?' Check for dim areas.':'');
+  $('stripPlan').textContent=fitIssue(s)||globalThis.Wind.label(route)+' · '+Math.round(route.total/s.cut)+' intervals · '+roundMM(s.length-route.total)+' mm left. '+(panel(s)?globalThis.Wind.fitting(s,route):'Wind upwards from the USB end at the foot.')+(route.sparse?' Check for dim areas.':'');
   $('stripPlan').classList.toggle('warn',!!route.sparse||!!fitIssue(s));
  }
  for(const option of document.querySelectorAll('button[data-choice="power"]')){

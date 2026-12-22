@@ -1,3 +1,4 @@
+import {retainers,coupon} from './retainers.mjs';
 import {finish} from './texture.mjs';
 import {layout,rad,polar,pi,rnd,styles,feet,plinths} from './spec.mjs';
 export function construct(mod,p){
@@ -45,7 +46,7 @@ export function construct(mod,p){
  const cableY=tube?-A+9:-B-3.55;
  tools.push(tube?slab(-3.6,3.6,-A-2,-A+12,-1,6.65):slab(-3.6,3.6,-B-2,-B+5,2,10));
  const run=(y0,y1,z)=>move(disk(1.5,y0,y1,0,0,20).rotate([-90,0,0]),0,0,z);
- const lightY=p.kit?-31.8:tube?-rt-4:-route.outer-tape/2-.4;
+ const lightY=p.kit?-31.8:tube?-rt-4:route.lead?.at(-1)[1]??-route.outer-tape/2-.4;
  if(!route.error){
    const wire=tube?U(run(-A-17,cableY+.2,-2.36),disk(1.5,-2.45,4.7,0,cableY),run(cableY-.1,lightY+.1,4.7),disk(1.5,4.6,zi+8,0,lightY)):
     U(disk(1.5,-Math.max(33,.25*h),5.35,0,cableY),run(cableY-.1,lightY,5.25));
@@ -100,7 +101,7 @@ export function construct(mod,p){
   return {frame,paint}
  }
  let retainer=null;
- if(p.mounts&&!p.kit){
+ if(p.mounts&&!p.kit&&tube){
    const layers=globalThis.Wind.tab(tape,thick+(tube?.13:0),p.clipLift,p.grip);
    layers[0][2]=tube?-.48:-.17;
    const lip=xz([...layers.map(([x,,h])=>[x,base+h]),...layers.reverse().map(([,x,h])=>[x,base+h])].reverse(),3.2);
@@ -130,9 +131,20 @@ export function construct(mod,p){
     rear=U(rear,holder);
     addRef('LED tape',disk(30,base+.1,base+8.1),0xffbd55)
   }else if(route.points.length){
-    // The plate remains flat under the adhesive. Each pair only catches the edges.
-    if(retainer)rear=U(rear,route.clips.map(([x,y,a])=>loc(retainer,x,y,a*180/pi)));
-    addRef('LED tape',prism(globalThis.Wind.stripPoly(route.points,-tape/2,tape/2),base+.1,base+.1+thick),0xffbd55)
+    const m=retainers(mod,{...p,tape,tapeH:thick},route);
+    if(m.feet.length)rear=U(rear,m.feet);
+    if(m.shown.length){
+      addRef('Lock covers',M.union(m.shown),0x92a6bd);
+      put('Lock caps',m.rack(),'locks')
+    }
+    if(m.hardware.length)addRef('Connectors',M.union(m.hardware),0x97a4b4);
+    for(const run of route.runs)addRef('LED tape',prism(globalThis.Wind.stripPoly(run.points,-tape/2,tape/2),base+.1,base+.1+thick),0xffbd55);
+    const link=(pts,w,h)=>pts.slice(1).map(([x,y],j)=>{
+     const [a,b]=pts[j],len=Math.hypot(x-a,y-b);
+     if(len>.01)addRef('Cable link',loc(box(0,0,base+.1+h/2,len,w,h),(x+a)/2,(y+b)/2,Math.atan2(y-b,x-a)*180/pi),0x33c6c2,false)
+    });
+    link(route.lead,3,3);
+    for(const j of route.joins)link(j.path,p.wireD*2,p.wireD)
   }
   put('USB cable cover',rear,'rear');
   put('LED housing',tray,'light');
@@ -191,7 +203,7 @@ export function construct(mod,p){
  // Eight different load paths. The actual outline cuts the seat on all flat lamps.
  const style=p.stand;
  if(!tube){
-  const half=style>=8?Math.max(35,(A-2)*p.baseWidth/100):Math.min(A-4,Math.max(51,.83*A)),deep=style>=8?Math.max(p.baseDepth/2,F/2+7):Math.max(32,.225*h),m=F/2,L=style===8?12:style>=9?p.baseRise:[12,25,43,47,45,54,49,39][style],
+  const half=style===11?A*(circle?.65:.985):style>=8?Math.max(35,(A-2)*p.baseWidth/100):Math.min(A-4,Math.max(51,.83*A)),deep=style===11?Math.max(F/2+5,(h+26)*.136):style>=8?Math.max(p.baseDepth/2,F/2+7):Math.max(32,.225*h),m=F/2,L=style===11?11:style===8?12:style>=9?p.baseRise:[12,25,43,47,45,54,49,39][style],
     bottom=-B-L,spacing=.61*half,clearance=outline(cf,-cf,F+cf);
   const sole=(a,b,y0,y1,r)=>move(rr(a,b,r,-y1,-y0).rotate([90,0,0]),0,0,m);
   const leg=(pts,dep=m+3.7)=>prism(pts.reduce((a,[x,y],j)=>a+x*pts[(j+1)%pts.length][1]-y*pts[(j+1)%pts.length][0],0)<0?pts.reverse():pts,-dep+m,dep+m);
@@ -302,7 +314,11 @@ export function construct(mod,p){
    core.push(sole(A+3,deep+4,bottom,bottom+10,9),cut(crescent,moons))
   }
 
-  if(style===8){
+  if(style===11){
+    // Full-width, rounded foot. Cut a shallow flat seat or a curved saddle.
+    const top=circle?Math.min(floorAt(half)+B+4,18):4.4;
+    core.push(sole(half,deep,bottom,-B+top,Math.min(8,deep-2)));
+  }else if(style===8){
    // A shadow line separates the slim plinth from its inset foot.
    core.push(sole(half-3,deep-3,bottom,bottom+2.7,5),sole(half,deep,bottom+2.4,-B-2.4,6),
      bearing(Math.min(half-4,A-15),4,4.2,-2.15,2.15))
@@ -336,7 +352,7 @@ export function construct(mod,p){
   }
   // A common grooved saddle links the seat to the rear edge.
   const span=style===1||style===4?spacing+4:12;
-  core.push(slab(-span,span,-B-9.6,-B-.65,-5,13));
+  if(style!==11)core.push(slab(-span,span,-B-9.6,-B-.65,-5,13));
   let support=cut(U(core,pads),clearance,slab(-3.6,3.6,-B-6.5,-B+130,-110,10.75));
   const stripes=[];
   for(let k=1;k<count;k++)stripes.push([k,slab(-A-38,A+38,bottom+.1+k*1.35,bottom+1.05+k*1.35,m-deep-15,m+deep+15)]);
@@ -399,7 +415,12 @@ export function construct(mod,p){
     move(ring.rotate([a,0,17]),0,0,-29),move(ring.rotate([-a,0,17]),0,0,-29))
   }
 
-  if(style>=8){
+  if(style===11){
+    // Low, solid rim with a chamfered lower edge, no external legs.
+    base=U(base,tubeR(A-14,ro,-9,-6.8),
+      cut(move(M.cylinder(1.3,ro-1.2,ro,128),0,0,-10.15),disk(A-14,-11,-8)))
+  }
+  if(style>=8&&style!==11){
    const outer=ro+(p.baseWidth-72)*.32,H=style===8?12:p.baseRise;
    if(style===8){
     base=U(base,tubeR(A-14,outer,-10,-6.5),tubeR(A-13,outer-2,-12,-9.6))
@@ -431,6 +452,11 @@ export function construct(mod,p){
   terms.length=0;refs.length=0;
   put('USB lead test',cut(U(slab(42,72,-6,6,0,2),slab(42,72,-1,1,1.8,10)),slab(53.4,60.6,-7,7,3.5,11)),'rear');
   put('Stand groove test',cut(slab(13,33,-12,12,0,9),slab(19.4,26.6,-13,13,2.5,10)),'light');
+  if(!tube&&!p.kit&&(p.mounts||p.routing===4)){
+   const [piece,caps]=coupon(mod,{...p,tape,tapeH:thick},p.routing===4);
+   put('Strip clip test',piece.translate([0,44,0]),'rear');
+   if(caps)put('Lock caps',caps,'locks')
+  }
   if(retainer)put('Strip clip test',U(slab(-tape/2-5,tape/2+5,-10,10,0,base),retainer).translate([-24,0,0]),'rear');
   put('Snap test',U(slab(-6,5,-10,10,12,15),hook(0,0,0,12)),'rim',0,[],'flip');
   if(p.fastener)put('Receiver and insert test',cut(slab(-6,5,-10,21,0,12),socket(0,0,0,12),disk(2,6.4,12.2,0,15,40),disk(1.7,-.1,7,0,15,40)),'light');
@@ -449,13 +475,17 @@ export function construct(mod,p){
  const issues=[];
  for(let q of terms){
   let solid=q.m.simplify(.00018);
-  if(solid.decompose().length!==1)issues.push(q.name+' has disconnected sections');
+  if(q.zone!=='locks'&&solid.decompose().length!==1)issues.push(q.name+' has disconnected sections');
+  if(q.zone==='foot'&&!p.matchBase){
+   q.idx=p.standInk;
+   q.paint=q.paint.map(([i,m])=>[i===p.standInk?0:i,m])
+  }
   let painted=q.paint.map(([idx,mask])=>({idx,m:I(solid,mask)})).filter(b=>b.m.volume()>.001);
-  const carved=p.style>=3&&!p.calibration&&q.zone!=='diffuser'?finish(solid,q.zone,p,mod,p.lite):solid;
+  const carved=p.style>=3&&!p.calibration&&q.zone!=='diffuser'&&q.zone!=='locks'?finish(solid,q.zone,p,mod,p.lite):solid;
   let mono=raw(carved);
   const pieces=painted.length?[{idx:q.idx,...raw(cut(solid,painted.map(r=>r.m)).simplify(.00008))},...painted.map(b=>({idx:b.idx,...raw(b.m.simplify(.00008))}))]:[{idx:q.idx,...mono}];
   parts.push({name:q.name,zone:q.zone,orient:q.orient,idx:q.idx,mono,pieces,volume:carved.volume()});
-  blocks.push({name:q.name,b:solid})
+  if(q.zone!=='locks')blocks.push({name:q.name,b:solid})
  }
  if(!p.calibration){
   // Conservative volume for any image, with the rim at the chosen fixed thickness.

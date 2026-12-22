@@ -2,7 +2,7 @@
 // Run the full USB design matrix plus the gallery and colour suites.
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-for (const name of ['gallery.cjs', 'preview.cjs', 'colour.mjs', '../app/arttest.mjs', '../app/checks.mjs']) {
+for (const name of ['gallery.cjs', 'preview.cjs', 'colour.mjs', 'routes.mjs', '../app/arttest.mjs', '../app/checks.mjs']) {
   const script = fileURLToPath(new URL(name, import.meta.url));
   execFileSync(process.execPath, [script, ...(name.endsWith('checks.mjs') ? ['--all'] : [])], {stdio:'inherit'});
 }

@@ -1,3 +1,10 @@
+# Release 14 · LED layouts and minimal stands
+
+- Fit continuous serpentine, oval and spiral routes to flat carriers. Cut & Join offers numbered sections, wire links and optional connector seats. Assembly diagrams, parts lists and estimates follow the route.
+- Choose strip and wire retention independently. Download a fit sample and print separate caps for locking bridges and covers.
+- Start new designs with a low Minimal stand and matched graphite finishes on a pearl background. Earlier stands and custom colours remain available.
+- Exercise the new routes, pricing and exported mesh edges in the automated checks.
+
 # Release 13.1 · Integrated design tabs and estimates
 
 - Keep the same header and collection controls in Lamps, Photo art and Simple DIY. Open saved projects from any tab.

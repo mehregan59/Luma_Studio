@@ -12,6 +12,8 @@ Edit [settings.json](settings.json) on the published branch. A fresh page load r
 | `puckAtCost` | €8 | USB LED puck |
 | `cordAtCost` | €10 | E14 or E27 cord set |
 | `teaAtCost` | €2 | Each flameless LED tea light that fits the stand |
+| `wireLinkAtCost` | On request | Each two-wire link between cut sections |
+| `connectorAtCost` | On request | Each solderless end, two per link when selected |
 | Daylight | €0 | No light kit |
 
 ## Printing and assembly

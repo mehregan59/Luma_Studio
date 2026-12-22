@@ -4,6 +4,8 @@
   "shopUrl": "",
   "leadTime": "",
   "stripAtCost": 12,
+  "wireLinkAtCost": null,
+  "connectorAtCost": null,
   "puckAtCost": 8,
   "cordAtCost": 10,
   "teaAtCost": 2,

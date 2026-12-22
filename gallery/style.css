@@ -221,10 +221,10 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 #diyFamilies .tile{display:grid;grid-template-columns:46% 1fr;align-items:end;text-align:left;column-gap:13px;padding:0}
 #diyFamilies .art{grid-row:1/3;aspect-ratio:1/1.08;background:radial-gradient(ellipse at 50% 54%,#76634d,#283331);margin:0;border-radius:0}
 #diyFamilies small{align-self:start;padding-bottom:5px}
-#diyFamilies .art:before{inset:13% 22% 19%;border:4px solid #163f3d;background:var(--art-sheet) 100% 100% / 300% 300%;border-radius:5px;box-shadow:0 6px 12px #1119,0 0 20px #ffdb902b;filter:sepia(.4)}
+#diyFamilies .art:before{inset:13% 22% 19%;border:4px solid #293446;background:var(--art-sheet) 100% 100% / 300% 300%;border-radius:5px;box-shadow:0 6px 12px #1119,0 0 20px #ffdb902b;filter:sepia(.4)}
 #diyFamilies [data-family="1"] .art:before{border-radius:100%;inset:14% 12% 16%;background-position:0 50%}
 #diyFamilies [data-family="2"] .art:before{border-radius:50% / 11%;border-width:3px 0 5px;background-position:50% 0;box-shadow:inset 10px 0 13px #27140068,inset -10px 0 13px #27140068,0 6px 12px #1115}
-#diyFamilies .art:after{content:'';position:absolute;inset:auto 26% 14%;height:5%;border-radius:2px;background:#1a3b36;border-bottom:1px solid #bd9858}
+#diyFamilies .art:after{content:'';position:absolute;inset:auto 26% 14%;height:5%;border-radius:2px;background:#293446;border-bottom:1px solid #202936}
 #priceButton{background:#ffedc9;color:#644218;border:1px solid #f1d8a6;gap:6px;min-height:38px;white-space:nowrap}
 #priceButton:hover{background:#ffe3a8}
 #priceButton [data-price]:before{content:none}
@@ -256,3 +256,20 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 @media(max-width:450px){header .brand b{font-size:15px}header{gap:4px}header nav button,header nav .primary{min-width:28px;padding:4px}}
 @media(max-width:385px){header .brand svg{display:none}#priceButton{padding-inline:5px}}
 @media(max-width:340px){nav #priceButton .icon{display:none}}
+
+/* A neutral surround keeps warm and cool filament comparisons legible. */
+#glow,#glow.off,.tile.lamp .art,#diyFamilies .art,.tile .art,.gift .art{
+ background:radial-gradient(ellipse at 48% 40%,#fff 0%,#f2f4f7 58%,#dce2eb);
+ filter:none
+}
+#stage:has(#sectionView[hidden]):after{background:none}
+#stage:has(#sectionView[hidden]) #viewerFoot{color:#293446}
+#stage:has(#sectionView[hidden]) .kicker{color:#546780}
+#model{filter:brightness(var(--brightness,1)) drop-shadow(0 11px 9px #1e324223)}
+#viewerBar .switch,.tools button,#full{background:#293446e8}
+.match{display:flex;align-items:center;gap:9px;font-size:.88rem;margin:14px 0}
+.match input{width:17px;height:17px;accent-color:#293446}
+.routeChoices .segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.routeChoices .segments button:first-child:nth-last-child(5){grid-column:span 2}
+.routeChoices button{font-size:.84rem}
+.palette{grid-template-columns:repeat(4,minmax(0,1fr))}

@@ -30,7 +30,7 @@ if(id){
   assert.equal(slots,style===1||style===2?4:2);
   if(slots>1)assert.equal(config.filament_start_gcode.length,slots);
   assert.equal((settings.match(/key="bridge_angle" value="45"/g)||[]).length,style>=3?2:0);
-  assert.equal((settings.match(/key="enable_support" value="1"/g)||[]).length,Number(orbit||shape===2||id==='052')+Number(id==='251'||id==='252'));
+  assert.equal((settings.match(/key="enable_support" value="1"/g)||[]).length,Number(shape===2));
   assert.equal(settings.includes('key="support_type" value="normal(auto)"'),shape===2);
   writeFileSync(path,file);
 }else{

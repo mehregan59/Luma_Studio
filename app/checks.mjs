@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {Earcut} from 'three/src/extras/Earcut.js';
+import {sampleArchive} from './artback.mjs';
 import M from 'manifold-3d';
 import {unzipSync,strFromU8} from 'fflate';
 import {defaults,layout} from './spec.mjs';
@@ -66,7 +66,8 @@ function triangles(bytes){
  for(const v of edges.values())assert.ok(v[0]===2&&!v[1],'non-manifold edge');
  return vertices
 }
-const f=vm.runInNewContext(['route','shape','frames','studio','hardware'].map(n=>read('../gallery/'+n+'.js')).join('\n')+'\n;({start,withLight,fitIssue,artSize,framePartSTL,hardware,standPresets,bendBack,clipPlate})',{Earcut});
+const f=vm.runInNewContext(['route','shape','frames','studio','hardware'].map(n=>read('../gallery/'+n+'.js')).join('\n')+'\n;({start,withLight,fitIssue,artSize,framePartSTL,hardware,standPresets,bendBack,carrierOutline,routeFor})');
+const testMod=await M();testMod.setup();
 let gallery=0,plates=0;
 for(let i=8;i<=14;i++)for(const type of [0,1]){
  const opt=f.withLight(f.start(i),type);
@@ -81,16 +82,16 @@ for(let i=8;i<=14;i++)for(const type of [0,1]){
  }
  gallery++;
 }
-for(const i of [3,4,5,6])for(const pedestal of [0,1,2,3,4,5,6]){
+for(const i of [3,4,5,6])for(const pedestal of [0,1,2,3,4,5,6,7]){
  const opt={...f.start(i),pedestal},pts=triangles(new Uint8Array(f.framePartSTL(opt,'stand')));
  assert.ok(pts.some(v=>Math.abs(v[0]-3.6)<.001&&v[1]>5));
 }
 for(const size of [80,160,250,350])for(let i=0;i<15;i++){
  const opt=f.withLight({...f.start(i),w:size,h:size},0),hw=f.hardware(opt);
  assert.ok(hw.total<=2000);
- if(!f.fitIssue(opt)&&hw.path==='Centre-out spiral'&&hw.clipPairs){triangles(new Uint8Array(f.clipPlate(opt)));plates++}
+ if(!f.fitIssue(opt)&&hw.path==='Centre-out spiral'&&hw.clipPairs){const parts=unzipSync(sampleArchive(testMod,{s:opt,route:f.routeFor(opt),outline:f.carrierOutline(opt)}));triangles(parts['LED_plate.stl']);plates++}
 }
-assert.match(page,/globalThis.Earcut=Earcut/);
+assert.match(page,/Installation.svg/);
 assert.match(page,/plateTest/);
 assert.ok(layout({...defaults,bend:65}).cutError);
 for(const [flatW,flatH,cut] of [[4,1,10],[7,2,16.67],[10,14,25]]){
@@ -191,7 +192,7 @@ for(const fastener of [0,1])for(const shape of [0,1,2])for(const size of [0,80,3
    assert.ok(variant.parts[shape===2?1:0].volume>no.parts[shape===2?1:0].volume)
   }
  }
- for(let stand=0;stand<(all?11:1);stand++){
+ for(let stand=0;stand<(all?12:1);stand++){
   const data=construct(mod,{...p,stand,lite:true,auditWire:true});
   assert.deepEqual(data.issues,[]);cases++;pairs+=data.checks;
   if(stand>=8&&size===0)triangles(stl(data.parts.find(part=>part.zone==='foot')));

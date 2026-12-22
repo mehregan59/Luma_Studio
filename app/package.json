@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bash build.sh",
-    "test": "node ../tests/gallery.cjs && node ../tests/preview.cjs && node ../tests/colour.mjs && node arttest.mjs && node checks.mjs",
+    "test": "node ../tests/gallery.cjs && node ../tests/preview.cjs && node ../tests/colour.mjs && node ../tests/routes.mjs && node arttest.mjs && node checks.mjs",
     "test:all": "node ../tests/mounts.mjs"
   },
   "dependencies": {
@@ -15,5 +15,5 @@
   "devDependencies": {
     "esbuild": "0.28.2"
   },
-  "version": "13.1.0"
+  "version": "14.0.0"
 }

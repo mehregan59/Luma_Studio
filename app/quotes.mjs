@@ -21,7 +21,7 @@ export function readSettings(value){
     !tiers.every((t,i)=>t&&Number.isInteger(t.upToMm)&&t.upToMm>(i?tiers[i-1].upToMm:79)&&
       t.upToMm<=350&&amount(t.printAndAssembly)&&amount(t.colourExtra)))return null;
   const config={mode,tiers,stripAtCost,contactEmail:'',shopUrl:'',leadTime:''};
-  for(const key of ['puckAtCost','cordAtCost','teaAtCost']){
+  for(const key of ['puckAtCost','cordAtCost','teaAtCost','wireLinkAtCost','connectorAtCost']){
     config[key]=value[key]??null;
     if(config[key]!==null&&!amount(config[key]))return null;
   }
@@ -62,6 +62,11 @@ export function priceParts(config,spec){
   if(power===0){
     const qty=Math.max(1,Math.ceil(total/2000));
     hardware(qty+' × USB strip kit',config.stripAtCost,qty,'2 m per kit with dimmer · '+Math.round(total)+' mm used');
+    const n=spec.route?.joins?.length||0;
+    if(n){
+      hardware(n+' × two-wire link',config.wireLinkAtCost??null,n,'Cut & Join');
+      if(spec.route.join)hardware(2*n+' × connector end',config.connectorAtCost??null,n*2,'Check compatibility')
+    }
   }else if(power===1)hardware('USB LED puck',config.puckAtCost,1,'Ø60 × 8 mm');
   else if(power===2)hardware('E'+holder+' cord set',config.cordAtCost,1,'Bulb and installation excluded');
   else if(power===4)hardware(teaCount+' × LED tea light'+(teaCount===1?'':'s'),config.teaAtCost,teaCount,
@@ -74,7 +79,7 @@ export function priceParts(config,spec){
 
 export function estimate(config,p,d,fitIssue=false){
   return priceParts(config,{
-    w:d.w,h:d.h,power:p.kit?1:0,total:d.total,colour:p.colour,
+    w:d.w,h:d.h,power:p.kit?1:0,total:d.total,route:d.route,colour:p.colour,
     stand:(d.tube?plinths:feet)[p.stand],frame:'Diffuser and '+(p.fastener?'M3 hardware':'snap-in back'),
     problem:d.cutError||(fitIssue?'The fit or LED layout needs a check before pricing.':'')
   });
@@ -97,9 +102,9 @@ export function describe(p,d,bodySize){
     'Picture – '+title+', '+picture,
     'Housing without stand – '+bodySize+' mm',
     'Finish – '+finish.join(' · ')+' ('+colours.join(', ')+')',
-    'Stand – '+stand+(p.stand>=8?' · spread '+p.baseWidth+'%'+(d.tube?'':' · depth '+p.baseDepth+' mm')+(p.stand>=9?' · rise '+p.baseRise+' mm · lean '+p.lean+'% · stem '+p.stem+' mm'+(p.stand===9?' · spread of branches '+p.branch+'%':''):''):''),
+    'Stand – '+stand+(!p.matchBase?' · '+palette(p)[p.standInk]:'')+(p.stand>=8&&p.stand<=10?' · spread '+p.baseWidth+'%'+(d.tube?'':' · depth '+p.baseDepth+' mm')+(p.stand>=9?' · rise '+p.baseRise+' mm · lean '+p.lean+'% · stem '+p.stem+' mm'+(p.stand===9?' · spread of branches '+p.branch+'%':''):''):''),
     'Back – '+(p.fastener?'M3 screws':'Snap-in'),
-    ...(!p.kit?[p.mounts?'Strip clips – '+d.route.clips.length+' pairs, '+p.clipStep+' mm spacing, '+p.clipLift+' mm clearance, '+p.grip+' mm grip':'Strip – adhesive only']:[]),
+    ...(!p.kit?[globalThis.Wind.label(d.route),globalThis.Wind.details(d.route),p.mounts?globalThis.Wind.mountNames[p.mounts]+' – '+d.route.clips.length+' mounts, '+p.clipStep+' mm spacing, '+p.clipLift+' mm clearance, '+p.grip+' mm grip':'Strip – adhesive only']:[]),
     p.kit?'USB puck Ø60 × 8 mm':'5 V USB '+(d.tube?'wrap':'side-bending')+' strip with inline dimmer, '+d.tape+' × '+d.thick+' mm, '+p.cut+' mm cut interval, '+d.total+' mm total',
     'Relief – '+p.lo+'–'+p.hi+' mm, '+p.pitch+' mm sampling, '+p.nozzle+' mm nozzle'
   ];
@@ -122,5 +127,5 @@ export function draftLink(config,design,body){
 export function designFile(p){
   // Only copy public parameters supported by this version of the designer.
   const settings=Object.fromEntries(Object.keys(defaults).map(key=>[key,p[key]]));
-  return JSON.stringify({luma:1,version:13,purpose:'quote',settings},null,2);
+  return JSON.stringify({luma:1,version:14,purpose:'quote',settings},null,2);
 }

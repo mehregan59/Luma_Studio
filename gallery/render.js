@@ -19,6 +19,12 @@ function makeRenderer(canvas,viewport){
   const trace=s.power===0?routeFor(s):null;
   const cy=s.power===1&&panel(s)?lightCircle(s)[1]:0;
   const issue=fitIssue(s);if(issue)lit=false;
+  if(trace?.runs&&!trace.error&&!trace.map){
+    const a=trace.map=new Float32Array(41*41);
+    for(let j=0;j<=40;j++)for(let i=0;i<=40;i++)a[j*41+i]=Wind.flux(trace,(i/40-.5)*W,(j/40-.5)*H,144);
+    const peak=Math.max(...a);
+    for(let i=0;i<a.length;i++)a[i]=.53+.56*a[i]/peak
+  }
   function projection(x,y,z,red,green,blue){
    if(box)z-=(box.front-box.depth)/2+(box.tea?(box.tea.front+box.tea.back)*.5:0);
    const z1=c*z-q*x,yy=b*y-r*z1;
@@ -56,8 +62,8 @@ function makeRenderer(canvas,viewport){
   }
   const paint=(x,y,z,a,gold=false)=>{
    const glow=.38+.52*Math.max(0,Math.cos(a+rot+.7))+.13*Math.cos(3*a+3*rot);
-   const v=(gold?1.15:.66)*glow;
-   return gold?projection(x,y,z,225*v,177*v,103*v):projection(x,y,z,16+35*v,31+54*v,28+50*v)
+   const [,R,G,B]=materials[gold&&s.finish<6?1:s.finish];
+   return projection(x,y,z,R*glow,G*glow,B*glow)
   };
   function cylinder(ra,y,h,gold=false,square=false,white=false){
    const point=(u,t,delta=0)=>{
@@ -112,7 +118,10 @@ function makeRenderer(canvas,viewport){
     let lightField=1;
     if(s.power===4)lightField=.12+Math.min(.94,teaGlow);
     if(panel(s)&&s.power===1)lightField=.48+.85*Math.exp(-(x*x+(y-cy)**2)/(1.5*((box?.depth||18)+31)**2));
-    if(trace&&!trace.error){
+    if(trace?.map){
+     const u=clamp(40*(x/W+.5),0,39.999),v=clamp(40*(y/H+.5),0,39.999),i=Math.floor(u)+41*Math.floor(v),m=trace.map;
+     lightField=mix(mix(m[i],m[i+1],frac(u)),mix(m[i+41],m[i+42],frac(u)),frac(v))
+    }else if(trace&&!trace.error){
      const dist=trace.tower?y+H/2-10-s.tape/2:Math.hypot(x,y-trace.cy);
      const phase=trace.tower?dist/trace.pitch-a/TAU:(dist-trace.outer)/trace.pitch-(Math.atan2(y-trace.cy,x)+Math.PI/2)/TAU;
      const fall=Math.max(0,dist-(trace.tower?trace.rise:trace.outer),trace.tower?-dist:trace.inner-dist);
@@ -143,7 +152,7 @@ function makeRenderer(canvas,viewport){
       const len=Math.hypot(X,Y,Z)||1;
       const shine=(.49*(Z*c-X*q)+.67*Y-.52*(X*c+Z*q))/len;
       const br=.62+.57*Math.max(0,shine)+.23*Math.max(0,shine)**10;
-      const [,red,green,blue]=materials[accent?1:material];
+      const [,red,green,blue]=materials[accent&&material<6?1:material];
       const p=V=>projection(V[0]+dx,V[1]+dy,V[2]+dz,red*br,green*br,blue*br);
       triangle(p(A),p(B),p(C))
      }
@@ -178,7 +187,7 @@ function makeRenderer(canvas,viewport){
     }
     if(!issue&&s.power<2){
      const depth=box.depth,backZ=bendBack(s);
-     grid(120,72,(u,t)=>{const [x,v]=tilePoint(s,u,t);return projection(x,(v-.5)*H,backZ(x)-depth+.05,38,53,49)});
+     grid(120,72,(u,t)=>{const [x,v]=tilePoint(s,u,t);return projection(x,(v-.5)*H,backZ(x)-depth+.05,...materials[s.finish].slice(1).map(v=>v*.8))});
      cord(0,-box.H/2-3.2,backZ(0)-depth+3.25,backZ(0)+(box.stand?box.slot/2+12:16));
 
     }
@@ -192,7 +201,7 @@ function makeRenderer(canvas,viewport){
    cylinder(white?19:24,H*.5+1,3,true);cylinder(1.7,H*.5+12,2500,false,false,white)
   }else if(s.i===3||s.i===4||s.i===6){
    const v=s.i===3,rad=v?Math.max(base,W*.51):base,height=13;
-   showPart(standMesh(s),0,0,-H*.5,0);
+   showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
    if(s.power===1)cylinder(30,-H*.5,8,false,false,true);
    cord(0,-H*.5-3.3,0,lampBase(s).reach/2+8);
    if(v){cylinder(rad,H*.5-1,5,false,true);cylinder(rad+.2,H*.5+1,1,true,true)}
@@ -207,7 +216,7 @@ function makeRenderer(canvas,viewport){
    for(const at of [0,1])grid(1,75,(u,t)=>{
     let p=surface(at,t);kdepth(p,minTray(s)*u,rot);return p
    });
-   if(s.i===5)showPart(standMesh(s),0,0,-H*.5,0);
+   if(s.i===5)showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
   }
   // External lead and inline dimmer, illustrative only.
   function cord(x,y,z,run){

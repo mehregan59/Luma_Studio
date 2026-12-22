@@ -1,6 +1,7 @@
 // Powered Photo art uses the exact front mesh from the gallery. Work in
 // millimetres, measuring Z from the outside of its removable back.
 import {zipSync,strToU8} from 'fflate';
+import {retainers,coupon} from './retainers.mjs';
 import {stl} from './print.mjs';
 
 function stations(inner,outer){
@@ -34,7 +35,7 @@ function stations(inner,outer){
  return sites
 }
 
-export function pairedArt(mod,{s,tris,inner,outer,cy,clips}){
+export function pairedArt(mod,{s,tris,inner,outer,cy,route}){
  const M=mod.Manifold,C=mod.CrossSection;
  const cube=(a,b,c,x,y,z)=>M.cube([a,b,c]).translate([x,y,z]);
  const slot=(x0,x1,y,z0,z1)=>cube(x1-x0,y,z1-z0,x0,-y/2,z0);
@@ -67,15 +68,13 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,clips}){
    parts.push(at(hook));tools.push(at(socket))
   }
  }
+ let mounts;
  if(s.power===1){
   parts.push(disk(31.55,1.84,5.4,0,cy).subtract(disk(30.35,1.6,5.6,0,cy))
    .subtract(cube(9,6,6,-4.5,cy-34,1)));
- }else if(s.mounts&&clips.length){
-  const layers=globalThis.Wind.tab(s.tape,s.tapeH,s.clipLift,s.grip);
-  layers[0][2]=-.17;
-  const lip=xz([...layers.map(([x,,h])=>[x,2+h]),...layers.reverse().map(([,x,h])=>[x,2+h])].reverse(),3.2);
-  const pair=lip.add(lip.rotate([0,0,180]));
-  for(const [x,y,a] of clips)parts.push(pair.rotate([0,0,a*180/Math.PI]).translate([x,y,0]))
+ }else{
+  mounts=retainers(mod,s,route);
+  parts.push(...mounts.feet)
  }
  front=M.difference([front,...tools]);
  const back=M.difference([M.union(parts),...drills]);
@@ -85,10 +84,17 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,clips}){
   const mesh=m.getMesh();
   return {name,orient:'z',mono:{v:mesh.vertProperties,t:mesh.triVerts}}
  }
- return [solid(front,'Frame'),solid(back,'Rear plate')]
+ const result=[solid(front,'Frame'),solid(back,'Rear plate')];
+ if(mounts){
+  for(const a of [...mounts.shown,...mounts.hardware]){
+   if(a.intersect(back).volume()>.001||a.intersect(front).volume()>.001)throw Error('Connector or locking cap interference. Increase spacing or edge clearance.')
+  }
+  result.push(mounts.rack())
+ }
+ return result
 }
 export function artArchive(mod,p){
- const [frame,back]=pairedArt(mod,p),s=p.s;
+ const [frame,back,caps]=pairedArt(mod,p),s=p.s;
  const guide=[
  'Luma Studio · Photo art · test fit in millimetres',
  'Use these two parts together. The separate open frame has no fastener sockets.',
@@ -96,8 +102,37 @@ export function artArchive(mod,p){
  'Print flat backs down. Review bridges, overhangs and the release windows in your slicer. Keep supports clear of the snap fingers.',
  'Try the fit unpowered. Check insert clearance, tab flexibility and cable space before installation.',
  s.fastener?'Use four M3 heat-set inserts for 4 mm bores (5.6 mm deep). Confirm the insert maker’s dimensions first. Fit M3 × 7 mm pan heads from behind. Check the screw length before tightening.':'Press the four tabs into their windows. To open, gently depress the tabs through the side windows, one side at a time.',
- s.power?'Seat the USB puck on its adhesive in the locating ring with the wire facing down.':'Use the strip adhesive on the flat surface. '+(s.mounts?'Ease the strip edges under the paired clips.':'No strip clips selected.'),
+ s.power?'Seat the USB puck on its adhesive in the locating ring with the wire facing down.':globalThis.Wind.label(p.route)+' · '+globalThis.Wind.note+' '+globalThis.Wind.fitting(s,p.route),
  'Place the picture against the front ledge. Run the wire out through the bottom notch and the stand groove. Keep the dimmer outside. Never pinch the cable.'
  ].join('\n');
- return zipSync({'Frame.stl':stl(frame),'Rear_plate.stl':stl(back),'Assembly.txt':strToU8(guide)})
+ return zipSync({...extras(caps,p),'Frame.stl':stl(frame),'Rear_plate.stl':stl(back),'Assembly.txt':strToU8(guide)})
+}
+
+function meshFile(m){
+ if(m.status()!=='NoError'||m.isEmpty())throw Error('Invalid mount geometry. Check dimensions.');
+ const mesh=m.getMesh();
+ return stl({orient:'z',mono:{v:mesh.vertProperties,t:mesh.triVerts}})
+}
+function extras(caps,{s,route}){
+ const files={};
+ if(caps)files['Lock_caps.stl']=meshFile(caps);
+ if(route?.runs){
+  const k=Math.max(s.w,s.h)*.55;
+  files['Installation.svg']=strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="'+[-k,-k,2*k,2*k].join(' ')+'">'+globalThis.Wind.diagram(route,s.tape)+'</svg>')
+ }
+ return files
+}
+export function sampleArchive(mod,p){
+ const {s,route,outline,small}=p;
+ let body,caps;
+ if(small)[body,caps]=coupon(mod,s,s.routing===4);
+ else{
+  const mounts=retainers(mod,s,route);
+  const plate=new mod.CrossSection([outline],'EvenOdd').offset(-.8,'Round').extrude(2);
+  body=mod.Manifold.union([plate,...mounts.feet]);
+  caps=mounts.rack()
+ }
+ if(body.decompose().length!==1)throw Error('A holder is outside the carrier. Increase the margin.');
+ return zipSync({...extras(caps,small?{}:p),[small?'Clip_test.stl':'LED_plate.stl']:meshFile(body),
+  'Readme.txt':strToU8((small?'Try this small sample with your actual strip, wire and clips. ':globalThis.Wind.label(route)+' · ')+globalThis.Wind.fitting(s,small?null:route)+' Check the clearances before installation.')})
 }

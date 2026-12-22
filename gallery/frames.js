@@ -2,7 +2,7 @@
 // Furniture geometry uses the same coordinate system as the 3D view.
 // X across the print, Y up, Z toward the viewer. Units in mm.
 const materials=[
- ['Juniper',39,85,77],['Bronze',193,140,79],['Ink',53,60,65],['Linen',221,209,182],['Walnut',121,76,53],['Slate',93,122,142]
+ ['Juniper',39,85,77],['Bronze',193,140,79],['Ink',53,60,65],['Linen',221,209,182],['Walnut',121,76,53],['Slate',93,122,142],['Midnight graphite',41,52,70],['Porcelain',247,246,242]
 ];
 function piece(){
  const tris=[];
@@ -83,14 +83,15 @@ const lampBases=[
  ['Arc',44,[1,.96,.93,.91,.9,.89,.87]],
  ['Line',12,[.96,.97,1,1,1,1,1]],
  ['Grove',58,[1,1,.95,.98,1,1,1]],
- ['Trunk',58,[1,1,.95,.98,1,1,1]]
+ ['Trunk',58,[1,1,.95,.98,1,1,1]],
+ ['Minimal',12,[1,1,1,1,1,1,1]]
 ];
 const deskLamp=s=>s.power<2&&[3,4,5,6].includes(s.i);
 function lampBase(s){
  const [name,foot,curve]=lampBases[s.pedestal||0];
  const w=s.i===3||s.i===5?s.w*1.04:Math.max(hardware(s).opening+12,s.w*Math.max(.7,s.r[0]));
- const width=w/curve[6],reach=s.i===5?Math.max(58,s.w*.38):width;
- return {name,foot:s.pedestal>=5?s.treeRise:foot,curve,width,reach,slot:reach-10,W:width,H:s.h,stand:true}
+ const width=w/curve[6],reach=s.i===5&&s.pedestal===7?Math.max(minTray(s)+12,.28*s.h):s.i===5?Math.max(58,s.w*.38):width;
+ return {name,foot:s.pedestal>=5&&s.pedestal<7?s.treeRise:foot,curve,width,reach,slot:reach-10,W:width,H:s.h,stand:true}
 }
 // Build the whole tree on one grid. Two openings run through the
 // branching crown. The unbroken top rows carry the seat and cord channel.
@@ -116,15 +117,25 @@ function treeRow(s,g,j,w,normal){
 function standMesh(s){
  if(s.stand===3)return teaMesh(s);
  const lamp=deskLamp(s),g=lamp?lampBase(s):artSize(s),obj=piece(),v=lamp?g.curve:s.foot,slot=g.slot/2,anchor=slot+5;
- const lift=lamp?g.foot:s.lift;
+ const lift=lamp?g.foot:s.lift,minimal=lamp?s.pedestal===7:s.stand===7;
  const powered=s.power<2,n=30,m=8,tree=treeShape(s);
  let prev;
  for(let j=0;j<=n;j++){
   const t=j/n,u=Math.min(1,t/.8),w=Math.max(9,g.width*furnitureProfile(v,u)/2),d=anchor+(g.reach/2-anchor)*(1-u)**1.5;
   const normal=lamp?[-w,-w*.77,-4.5,-3.6,0,3.6,4.5,w*.77,w]:[-w,-w*.66,-4.5,-3.6,0,3.6,4.5,w*.66,w];
-  const xs=treeRow(s,g,j,w,normal);
+  // Sample the lower silhouette across the cradle. The slot stays straight
+  // through its centre for the cable, even under the tip of a heart.
+  const saddle=minimal&&!lamp&&[11,12,13].includes(s.i);
+  const side=saddle?Array.from({length:24},(_,i)=>4.5+(w-4.5)*(i+1)/24):[];
+  if(saddle&&s.i===12&&w>g.W/4)side[Math.max(0,side.findIndex(x=>x>=g.W/4))]=g.W/4;
+  const xs=saddle?[...side.map(x=>-x).reverse(),-4.5,-3.6,0,3.6,4.5,...side]:treeRow(s,g,j,w,normal);
+  const last=xs.length-1;
   const zs=[-d,-slot-1.6,-slot,-slot+.2,0,slot-.95,slot,slot+1.6,d];
   const a=xs.map((x,i)=>zs.map((z,k)=>{
+   if(minimal&&!lamp){
+    // Round just the two outside corners, preserving the full slot.
+    if((!i||i===last)&&(!k||k===m))z-=Math.sign(z)*2.6
+   }
    const lip=!lamp&&(k<=1||k>=7),channel=powered&&Math.abs(x)<=3.601&&k<=5; 
    if(lamp){
     const rect=s.i===3||s.i===5;
@@ -137,17 +148,17 @@ function standMesh(s){
    }
    // Rise only where the actual lower contour rises, with clearance.
    const rise=s.i===11||s.i===13||s.i===12?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,s.gap+s.bezel)[1]+g.H/2):0;
-   const top=channel?-6.5:rise+(lip?5:0);
+   const top=channel?-6.5:rise+(lip?5:0)-(saddle?.18:0);
    const arch=(lamp?s.pedestal===3:s.stand===2)?Math.max(0,1-(x/(.76*w))**2)*.57*(lift-7):0;
    const y=mix(-lift+arch,-8,Math.min(1,t/.8))+(top+8)*Math.max(0,(t-.8)/.2);
    return [x,y,z]
   }));
-  for(let i=0;i<m;i++)for(let k=0;k<m;k++){
+  for(let i=0;i<last;i++)for(let k=0;k<m;k++){
    const p=[a[i][k],a[i+1][k],a[i+1][k+1],a[i][k+1]];
    if(!j)obj.quad(...p);
    if(j===n)obj.quad(...p.reverse())
   }
-  if(j)for(let i=0;i<m;i++){
+  if(j)for(let i=0;i<last;i++){
    const window=tree===1&&j>11&&j<=22;
    if(!window||i!==2&&i!==5){
     obj.quad(prev[i][0],a[i][0],a[i+1][0],prev[i+1][0]);
@@ -161,41 +172,14 @@ function standMesh(s){
        obj.quad(prev[col+1][i+1],a[col+1][i+1],a[col+1][i],prev[col+1][i])
      }
    }
+  }
+  if(j)for(let i=0;i<m;i++){
    obj.quad(prev[0][i+1],a[0][i+1],a[0][i],prev[0][i]);
-   obj.quad(prev[m][i],a[m][i],a[m][i+1],prev[m][i+1])
+   obj.quad(prev[last][i],a[last][i],a[last][i+1],prev[last][i+1])
   }
   prev=a
  }
  return obj.tris
-}
-// Independent carrier for dry fits. Holes in its upper skin are shared
-// with each tab base so the printed plate is one continuous solid.
-function clipPlate(s){
- const q=routeFor(s);
- if(!panel(s)||s.power!==0||fitIssue(s)||!q.points.length)throw Error('Check the light fit first.');
- const obj=piece(),N=180,R=q.outer+s.tape/2+3.1;
- const ring=Array.from({length:N},(_,i)=>[R*Math.cos(TAU*i/N),R*Math.sin(TAU*i/N),2]);
- const at=ring.slice(),holes=[],centre=[0,0,0];
- function sides(a,b){for(let i=0;i<a.length;i++){const j=(i+1)%a.length;obj.quad(a[i],a[j],b[j],b[i])}}
- const lower=ring.map(([x,y])=>[x,y,0]);
- sides(lower,ring);
- for(let i=0;i<N;i++)obj.face(centre,lower[(i+1)%N],lower[i]);
- for(const [x,y,a] of q.clips)for(const angle of [a,a+Math.PI]){
-   let prev;
-   const c=Math.cos(angle),sn=Math.sin(angle);
-   for(const [u,v,h] of globalThis.Wind.tab(s.tape,s.tapeH,s.clipLift,s.grip)){
-     // Slight taper prevents co-linear edges across the two facing tabs.
-     const loop=[[u,-1.6],[v,-1.5],[v,1.5],[u,1.6]].map(([r,t])=>[x+c*r-sn*t,y-q.cy+sn*r+c*t,2+h]);
-     if(prev)sides(prev,loop);
-     else{holes.push(at.length);at.push(...loop)}
-     prev=loop
-   }
-   obj.quad(...prev)
- }
- const idx=globalThis.Earcut.triangulate(at.flatMap(([x,y])=>[x,y]),holes);
- if(idx.length!==3*(at.length+holes.length*2-2))throw Error('Adjust the strip dimensions and check the clip plate.');
- for(let i=0;i<idx.length;i+=3)obj.face(at[idx[i]],at[idx[i+1]],at[idx[i+2]]);
- return binaryPart(obj.tris,p=>p)
 }
 function framePartSTL(s,kind){
  if(!(isArt(s)&&s.frame||kind==='stand'&&deskLamp(s))||fitIssue(s))throw Error('Check the frame and light first.');
@@ -280,5 +264,5 @@ function teaMesh(s){
 // Use the same tessellation for both the shell and the mating rear plate.
 function pairedInput(s){
  if(s.frame!==1||s.power>1||fitIssue(s))throw Error(fitIssue(s)||'Choose a USB light and a designed frame first.');
- return {s,tris:frameMesh(s),inner:boundaryOf(s,s.gap,192),outer:boundaryOf(s,s.gap+s.bezel,192),cy:lightCircle(s)[1],clips:s.power===0?routeFor(s).clips:[]}
+ return {s,tris:frameMesh(s),inner:boundaryOf(s,s.gap,192),outer:boundaryOf(s,s.gap+s.bezel,192),cy:lightCircle(s)[1],route:s.power===0?routeFor(s):null}
 }

@@ -8,14 +8,15 @@
    const picture=(art?'Photo art':'Lamps')+' · '+(s.colour?'Full colour':'Monochrome');
    const standType=standPresets.find(([,kind,h,w,r,foot])=>kind===s.stand&&h===s.lift&&w===s.spread&&r===s.reach&&foot.every((v,i)=>v===s.foot[i]));
    const stand=art?(!artSize(s).stand?'':s.stand===3?teaDesigns[s.teaStyle][0]:
-     standType?.[0]||['','Pedestal','Arch','','Grove','Trunk','Line'][s.stand]):
+     standType?.[0]||['','Pedestal','Arch','','Grove','Trunk','Line','Minimal'][s.stand]):
      deskLamp(s)?lampBases[s.pedestal][0]:'';
    const frame=art&&s.frame===1?materials[s.finish][0]+(s.power<2?(s.fastener?' · M3 hardware':' · snap-in back'):''):'';
    const finish=art?(frame|| (measured(s)?'Use existing frame':'Bare insert')):gallery[s.i][2];
    const colours=art?[...(frame?[s.finish]:[]),...(stand?[s.baseFinish]:[])].map(i=>'rgb('+materials[i].slice(1).join(',')+')'):[];
    const lines=[picture+' – '+title,finish,stand?'Stand – '+stand:'No stand','Lighting – '+light.name];
+   if(s.power===0)lines.push(Wind.label(routeFor(s)),Wind.details(routeFor(s)));
    return {spec:{w:s.w,h:s.h,stand,frame,shade:!art,colour:s.colour,power:s.power,holder:s.holder,
-      teaCount:light.count,total:light.total,problem},design:{title,picture,stand,finish,colours,lines},json:galleryJSON}
+      teaCount:light.count,total:light.total,route:s.power===0?routeFor(s):null,problem},design:{title,picture,stand,finish,colours,lines},json:galleryJSON}
  }
  const refresh=lumaTools.orderUI(()=>active?{...lastDIY,print:()=>diy.action('printFiles')}:galleryState(),
    (name,blob)=>saveFile(name,blob,blob.type));

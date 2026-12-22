@@ -1,7 +1,7 @@
 'use strict';
 const frameProfiles=[[.12,.34,.25,.95,.8,.36,.15],[.1,.14,.22,.35,.55,.81,1],[.22,.84,.3,.76,.26,.88,.18]];
 const feetProfiles=[[1,.94,.66,.48,.51,.75,.81],[1,.86,.61,.41,.42,.49,.5],[.94,.7,.87,.99,.86,.66,.84]];
-const frameKeys={frame:[0,2],bezel:[6,32],depth:[5,65],gap:[.1,1],lip:[1,4],finish:[0,5],stand:[0,6],teaCount:[0,4],teaStyle:[0,3],teaD:[30,48],teaH:[22,60],teaBase:[8,22],setback:[8,44],lift:[12,95],spread:[38,88],reach:[38,120],baseFinish:[0,5],recessW:[80,352],recessH:[80,352],sightW:[30,350],sightH:[30,350],stockDepth:[1,80],stockW:[81,450],stockH:[81,450],stockT:[2,100],origin:[0,14]};
+const frameKeys={frame:[0,2],bezel:[6,32],depth:[5,65],gap:[.1,1],lip:[1,4],finish:[0,7],stand:[0,7],teaCount:[0,4],teaStyle:[0,3],teaD:[30,48],teaH:[22,60],teaBase:[8,22],setback:[8,44],lift:[12,95],spread:[38,88],reach:[38,120],baseFinish:[0,7],recessW:[80,352],recessH:[80,352],sightW:[30,350],sightH:[30,350],stockDepth:[1,80],stockW:[81,450],stockH:[81,450],stockT:[2,100],origin:[0,14]};
 function readFurniture(v,a,version){
  if(version<3){
   if(isArt(v)){v.frame=0;v.stand=0;v.power=3}
@@ -65,15 +65,21 @@ function treeControls(lamp=false){
  return (lamp?range('treeRise','Base height',40,95,' mm'):'')+range('treeStem','Stem thickness',10,24,' mm')+range('treeLean','Lean',-24,24,'%')+
  (treeShape(s)===1?range('bough','Crown spread',30,95,'%'):'')
 }
-function baseLabel(s){return ['None','Pedestal','Arch','LED tea light','Grove','Trunk','Line'][s.stand]}
+function baseLabel(s){return ['None','Pedestal','Arch','LED tea light','Grove','Trunk','Line','Minimal'][s.stand]}
+function colourLink(){
+ return '<label class="match"><input id="matchBase" type="checkbox" '+(s.matchBase?'checked':'')+'> Match stand to frame</label>'+
+ (!s.matchBase?palette('baseFinish'):'')
+}
 function standControls(){
  const head=title('Design a stand')+segments('stand',[['None',0],['Pedestal',1],['Arch',2]])+
  '<button id="teaStand" aria-pressed="'+(s.stand===3)+'" class="choice">'+icon('bulb')+'<span>LED tea-light stand<small>Four designs · draw your own base</small></span></button>';
  if(s.stand===3)return head+teaPanel();
+ if(s.stand===7)return head+standShelf()+'<h3 class="spaced">Minimal · automatic fit</h3><p>A low rounded plinth follows the frame. Taller frames get more depth. Test balance with the actual light and cable.</p>'+colourLink()+
+ '<div id="frameReadout" class="note"></div>'+artIssue+'<button class="primary wide" data-part="stand">Export stand STL ↓</button>';
  if(!s.stand)return head+'<p>Choose a pedestal or an arched base. Then draw the side profile, set its proportions and pick a finish.</p>'+(!s.frame?'<p class="note">Choosing a stand also adds a frame.</p>':'');
  return head+standShelf()+treeControls()+'<p class="sub">Drag the dots to change the width at each height. The cradle follows the frame thickness.</p>'+
  profilePanel('foot',['Flare','Taper','Wave'])+
- '<div class="row spaced"><h3>Stand finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+palette('baseFinish')+
+ '<div class="row spaced"><h3>Stand finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+colourLink()+
  '<div id="frameReadout" class="note"></div>'+artIssue+
  range('lift','Height below frame',treeShape(s)?40:12,95,' mm')+range('spread',s.stand===2?'Combined width limit':'Width limit',38,88,'%')+range('reach','Extra foot depth',38,120,' mm')+
  '<button class="primary wide" data-part="stand">'+icon('cube')+'Export stand STL</button><p class="sub">The cradle leaves 0.4 mm per side. USB designs include a bottom-to-back groove. Check balance, strength and fit with a physical test.</p>'
@@ -135,7 +141,7 @@ function updateArtUI(){
 function setFrame(n){
  if(n===2&&s.i!==8){
   const v={...start(8)};
-  for(let k of ['picture','zoom','vertical','offset','contrast','high','low','finish','baseFinish','tape','tapeH','cut','bend','length','stand','foot','lift','reach','spread'])v[k]=structuredClone(s[k]);
+  for(let k of ['picture','zoom','vertical','offset','contrast','high','low','finish','baseFinish','matchBase',...Object.keys(Wind.options),'mounts','clipStep','clipLift','grip','tape','tapeH','cut','bend','length','stand','foot','lift','reach','spread'])v[k]=structuredClone(s[k]);
   if(personal)selectedPictures.set(8,personal);else selectedPictures.delete(8);
   if(s.power===4){
    v.power=4;for(const k of ['teaD','teaH','teaBase','teaStyle','teaCount','setback','plan'])v[k]=structuredClone(s[k])
@@ -199,6 +205,7 @@ function furnitureAction(b){
 
 
 const standPresets=[
+ ['Minimal',7,12,88,38,[1,1,1,1,1,1,1]],
  ['Simple',1,14,74,55,[1,1,1,1,.99,.97,.94]],
  ['Blade',2,27,73,71,[1,.87,.8,.71,.67,.67,.71]],
  ['Arch',2,50,78,66,[1,.99,.96,.93,.87,.78,.72]],
@@ -212,7 +219,7 @@ const standPresets=[
 function standShelf(){
  return '<h3 class="spaced">Start with a stand</h3><div class="footShelf">'+standPresets.map(([label,style,lift,spread,reach,foot],i)=>{
   if(style>=4){
-   const path=style===6?'M5 33H79V40H5ZM9 41H75V43H9ZM9 30H75V32H9Z':style===4?'M11 40H74V44H11ZM32 40L40 21 15 8H23L41 17 42 7H46L47 18 62 8H71L47 23 51 40ZM9 4H75V8H9Z':'M10 39H74V43H10ZM9 5H75V9C33 10 54 34 68 38H17C50 26 41 12 9 9Z';
+   const path=style===7?'M7 32Q7 30 10 30H74Q77 30 77 32V39H7Z':style===6?'M5 33H79V40H5ZM9 41H75V43H9ZM9 30H75V32H9Z':style===4?'M11 40H74V44H11ZM32 40L40 21 15 8H23L41 17 42 7H46L47 18 62 8H71L47 23 51 40ZM9 4H75V8H9Z':'M10 39H74V43H10ZM9 5H75V9C33 10 54 34 68 38H17C50 26 41 12 9 9Z';
    return `<button data-base="${i}" aria-pressed="${style===s.stand}"><svg viewBox="0 0 84 46" aria-hidden="true"><path d="${path}" fill="currentColor"/></svg>${label}</button>`
   }
   const left=[],right=[],h=Math.min(35,lift*.76);
@@ -236,7 +243,7 @@ function drawInside(){
  const line=(points,c,b,dash='')=>`<polyline points="${points.map(p=>p.slice(0,2).map(v=>v.toFixed(2)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
  const band=(points,c,b)=>`<polygon points="${points.join(' ')}" fill="${c}" stroke="${b}" stroke-width="${1.35/k}"/>`;
  const led='#ffca70',wire='#6ce2cf';
- let f='',ey=0,txt=bad?'Needs adjustment · see Light':q?q.total+' mm   /   '+q.turns+' turns':s.power===1?'Ø60 × 8 mm':'Open rear';
+ let f='',ey=0,txt=bad?'Needs adjustment · see Light':q?q.total+' mm   /   '+(q.rows?q.rows+(q.horizontal?' rows':' columns'):q.turns+' turns'):s.power===1?'Ø60 × 8 mm':'Open rear';
  if(g.stand){
   let outline=[];
   if(treeShape(s)){
@@ -277,14 +284,8 @@ function drawInside(){
   }
   f+=band(face,'#45695f','#98c3b6')+band(back,'#213938','#6d988a');
   if(!bad&&q){
-   ey=q.cy-q.outer;
-   f+=`<circle cy="${q.cy}" r="${q.outer+s.tape/2+3.1}" fill="#405855" stroke="#688480"/>`;
-   f+=line(q.points,'#8b6038',s.tape+.4)+line(q.points,led,s.tape-.4);
-   for(const [x,y,a] of q.clips)for(const e of [-1,1]){
-    const tick=[s.tape/2-s.grip,s.tape/2+1.73].map(r=>[x+e*r*Math.cos(a),y+e*r*Math.sin(a)]);
-    f+=line(tick,'#e1f4eb',2.2)
-   }
-   const p=q.points[0];f+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.65" fill="#ffefc0"/>`
+   ey=q.lead.at(-1)[1];
+   f+='<g transform="scale(1 -1)">'+Wind.diagram(q,s.tape,k)+'</g>';
   }
  }else{
   const side=[];
@@ -313,7 +314,7 @@ function drawInside(){
  <g fill="#e2ede7" font-size="12" text-anchor="middle" font-weight="600"><text x="200" y="25" letter-spacing="2">${label.toUpperCase()}</text><text x="200" y="43" fill="#ffda97">${txt}</text></g>
  <g transform="translate(200 ${base}) scale(${k} ${-k})">${f}</g>
  <g text-anchor="middle" font-size="12"><text x="200" y="337" fill="#87e0cb">${bad?'Lighting hidden until the light fits':powered?'Bottom exit  ·  '+(g.stand?'groove to rear':'lead down'):'Open to natural light'}</text>
- <text x="200" y="357" fill="#ffdfa7">${bad?'Check dimensions':q?'One piece  ·  '+Math.round(q.total/s.cut)+' marked intervals':g.W.toFixed(1)+' × '+g.H.toFixed(1)+' mm'}</text></g></svg>`
+ <text x="200" y="357" fill="#ffdfa7">${bad?'Check dimensions':q?(q.joins?.length?q.joins.length+' links':'One piece')+'  ·  '+Math.round(q.total/s.cut)+' marked intervals':g.W.toFixed(1)+' × '+g.H.toFixed(1)+' mm'}</text></g></svg>`
 }
 
 const teaWarning='Flameless LED tea lights only. Never put a burning candle, wax tea light or open flame in this printed holder.';
@@ -331,7 +332,7 @@ function teaPanel(){
  return '<p class="note warn teaNotice">'+teaWarning+'</p>'+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
  '<div class="row"><h3>Draw the base</h3><button class="link" id="rearCam">See LED ↗</button></div><div class="sub">Drag any dot sideways. The recess stays fixed. The front slot follows the frame thickness.</div>'+
  '<div id="planEditor"></div><div class="row slim"><small>Top view · front at bottom</small><button class="link" id="resetTea">Reset outline</button></div>'+
- '<div class="row spaced"><h3>Base finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+palette('baseFinish')+
+ '<div class="row spaced"><h3>Base finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+colourLink()+
  '<div id="frameReadout" class="note"></div>'+artIssue+
  '<h3>Measure your LED</h3><p class="sub">The default is an example. Check the diameter of the body and total height including the LED tip.</p>'+
  range('teaD','LED diameter',30,48,' mm',.1)+range('teaH','Total LED height',22,60,' mm',.5)+range('setback','Rear spacing',8,44,' mm')+

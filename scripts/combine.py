@@ -7,10 +7,6 @@ src=root/'gallery'
 def encode(p):
     return base64.b64encode(p.read_bytes()).decode('ascii')
 def script(m):
-    if m[1]=='earcut.js':
-        lib=root/'app/node_modules/three'
-        code=(lib/'src/extras/Earcut.js').read_text().replace('export { Earcut };','globalThis.Earcut=Earcut;')
-        return '<script>/*'+(lib/'LICENSE').read_text()+'*/\n(()=>{'+code+'})();</script>'
     return '<script>\n'+(src/m[1]).read_text().replace('</script','<\\/script')+'\n</script>'
 html=(src/'index.html').read_text()
 style=(src/'style.css').read_text()
