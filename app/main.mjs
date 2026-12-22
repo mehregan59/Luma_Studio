@@ -75,7 +75,18 @@ function msg(text,busy=false){
 function download(name,blob){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),90000)
 }
-const state=()=>({p,d,housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)});
+// Outer size of the assembled parts, including the stand. Null while the model is being built.
+function assembledSize(){
+ if(loading||!data?.parts?.length)return null;
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(const part of data.parts)for(const {v,t} of part.pieces){
+  let n=0;for(const i of t)if(i>=n)n=i+1;
+  const step=v.length/n;
+  for(let i=0;i<n;i++)for(let k=0;k<3;k++){const x=v[i*step+k];if(x<lo[k])lo[k]=x;if(x>hi[k])hi[k]=x}
+ }
+ return hi.map((x,k)=>x-lo[k]);
+}
+const state=()=>({p,d,size:assembledSize(),housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)});
 const refreshEstimate=sync?()=>sync(state()):orderUI(state,download);
 function update(){
  if(p.manualCut)p.cut=rnd(p.customCut);
@@ -170,7 +181,7 @@ function build(){
   function finish(r){
    if(previewTask!==w)return;
    w.terminate();previewTask=null;loading=false;err=r.error||'';data=r.data||null;
-   if(err)msg(err);else draw(true);status()
+   if(err)msg(err);else draw(true);status();refreshEstimate()
   }
   w.onmessage=e=>finish(e.data);w.onerror=e=>finish({error:e.message||'Geometry worker stopped. Open the saved file in a desktop browser.'});w.postMessage({kind:'show',p})
  },95)

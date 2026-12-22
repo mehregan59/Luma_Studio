@@ -34,7 +34,7 @@ function icon(shape){
 export function orderUI(state,download){
   const dialog=$('quote');
   let config=local?readSettings(bundled):null,folded=false;
-  const priceOf=({p,d,problem,spec})=>spec?priceParts(config,spec):estimate(config,p,d,problem);
+  const priceOf=({p,d,problem,spec,size})=>spec?priceParts(config,spec):estimate(config,p,d,problem,size);
   function paint({p,d,housing,design=describe(p,d,housing),print},price){
     $('backPrint').hidden=!print&&!$('printFiles');
     const body=summary(design,price,$('offer').value);
@@ -51,6 +51,8 @@ export function orderUI(state,download){
     $('breakdown').hidden=!!price.reason;
     $('byRequest').hidden=!price.reason;
     $('quoteWhy').textContent=price.reason;
+    $('byRequest').querySelector('h3').textContent=price.blocked||'Individual quote';
+    for(const node of dialog.querySelectorAll('#offerField,.attachments,#contactBox,#requestDetails,.terms'))node.hidden=!!price.blocked;
     if(!price.reason){
       const rows=price.items.map(({label,value,note})=>{
         const row=document.createElement('div'),text=document.createElement('div'),amount=document.createElement('b');
@@ -84,10 +86,10 @@ export function orderUI(state,download){
     if($('printChoice'))$('printChoice').hidden=!config;
     if(!config)return;
     const s=state(),price=priceOf(s);
-    const value=price.reason?'Quote':(price.incomplete?'From ':'')+euros(price.total);
+    const value=price.blocked?price.blocked:price.reason?'Quote':(price.incomplete?'From ':'')+euros(price.total);
     for(const node of document.querySelectorAll('[data-price]'))if(node.textContent!==value)node.textContent=value;
-    $('priceButton')?.setAttribute('aria-label',price.reason?'Request an individual quote':'Estimate price · '+value);
-    for(const node of document.querySelectorAll('[data-action-text]'))node.textContent=price.reason?'Individual quote':'View estimate';
+    $('priceButton')?.setAttribute('aria-label',price.blocked?price.blocked:price.reason?'Request an individual quote':'Estimate price · '+value);
+    for(const node of document.querySelectorAll('[data-action-text]'))node.textContent=price.blocked?'See size limit':price.reason?'Individual quote':'View estimate';
     for(const b of document.querySelectorAll('[data-estimate],#freeFiles'))b.disabled=s.busy;
     if(dialog.open)paint(s,price);
   }

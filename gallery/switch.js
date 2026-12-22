@@ -2,6 +2,24 @@
 (()=>{
  const pane=$('simpleWorkspace');
  let active=false,diy,lastDIY;
+  // Outer size of the finished model in mm, including its stand: [width, height, depth].
+  function orderSize(){
+    const art=isArt(s),framed=art&&s.frame===1,box=art?artSize(s):deskLamp(s)?lampBase(s):null;
+    const range=()=>{const r=[Infinity,-Infinity];return Object.assign(v=>{r[0]=Math.min(r[0],v);r[1]=Math.max(r[1],v)},{r,len:()=>r[1]-r[0]})};
+    let w,h,d;
+    if(framed){w=box.W;h=box.H;d=box.seat}
+    else if(art||panel(s)){
+      const x=range(),y=range(),z=range();
+      for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){const q=tilePoint(s,i/40,j/40);x(q[0]);y(q[1]*s.h);z(q[2])}
+      w=x.len();h=y.len();d=z.len()+(art?s.high:minTray(s));
+    }else{w=d=analyse(s).span;h=s.h}
+    if(box&&box.stand&&(!art||framed)){
+      const x=range(),y=range(),z=range();
+      for(const tri of standMesh(s))for(const q of tri.slice(0,3)){x(q[0]);y(q[1]);z(q[2])}
+      w=Math.max(w,x.len());d=Math.max(d,z.len());h+=Math.max(0,-y.r[0]);
+    }
+    return [w,h,d];
+  }
  function galleryState(){
    const art=isArt(s),light=hardware(s),problem=fitIssue(s);
    const name=gallery[s.i][0],title=name+' · '+s.w+' × '+s.h+' mm';
@@ -15,7 +33,7 @@
    const colours=art?[...(frame?[s.finish]:[]),...(stand?[s.baseFinish]:[])].map(i=>'rgb('+materials[i].slice(1).join(',')+')'):[];
    const lines=[picture+' – '+title,finish,stand?'Stand – '+stand:'No stand','Lighting – '+light.name];
    if(s.power===0)lines.push(Wind.label(routeFor(s)),Wind.details(routeFor(s)));
-   return {spec:{w:s.w,h:s.h,stand,frame,shade:!art,colour:s.colour,power:s.power,holder:s.holder,
+   return {spec:{size:orderSize(),w:s.w,h:s.h,stand,frame,shade:!art,colour:s.colour,power:s.power,holder:s.holder,
       teaCount:light.count,total:light.total,route:s.power===0?routeFor(s):null,problem},design:{title,picture,stand,finish,colours,lines},json:galleryJSON}
  }
  const refresh=lumaTools.orderUI(()=>active?{...lastDIY,print:()=>diy.action('printFiles')}:galleryState(),

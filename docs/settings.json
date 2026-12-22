@@ -14,6 +14,7 @@
   "discountPercent": 15,
   "minimumPrice": 25,
   "roundTo90": false,
+  "maxOrderMm": 230,
   "tiers": [
     { "upToMm": 120, "printAndAssembly": 19.90, "colourExtra": 5.00 },
     { "upToMm": 150, "printAndAssembly": 24.90, "colourExtra": 5.00 },

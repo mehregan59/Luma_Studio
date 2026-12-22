@@ -28,9 +28,10 @@ export function readSettings(value){
   const {framePercent=30,standPercent=15}=value;
   if(!amount(framePercent)||!amount(standPercent)||framePercent+standPercent>100)return null;
   Object.assign(config,{framePercent,standPercent});
-  const {discountPercent=0,minimumPrice=0,roundTo90=false}=value;
+  const {discountPercent=0,minimumPrice=0,roundTo90=false,maxOrderMm=230}=value;
+  if(!amount(maxOrderMm)||!maxOrderMm)return null;
   if(!amount(discountPercent)||discountPercent>100||!amount(minimumPrice)||typeof roundTo90!=='boolean')return null;
-  Object.assign(config,{discountPercent,minimumPrice,roundTo90});
+  Object.assign(config,{discountPercent,minimumPrice,roundTo90,maxOrderMm});
   if(typeof leadTime==='string')config.leadTime=leadTime.trim().slice(0,100);
   if(mode==='quote'){
     if(contactEmail!==''&&!emailOK(contactEmail))return null;
@@ -49,6 +50,11 @@ export function readSettings(value){
 // tier price when all components are included, even on odd-cent tiers.
 export function priceParts(config,spec){
   const {w,h,stand,frame,shade,colour,power,holder,teaCount,total,problem}=spec;
+  // Orders must fit the workshop printer. This never limits DIY downloads.
+  const limit=config.maxOrderMm??230;
+  if(spec.size===null)return {reason:'Checking the size of your design…',blocked:'Checking size',total:null,items:[]};
+  if(spec.size&&Math.max(...spec.size)>limit+.05)return {total:null,items:[],blocked:'Too big to order',
+    reason:'We print orders up to '+limit/10+' cm in any direction. This design is '+spec.size.map(v=>+(v/10).toFixed(1)).join(' × ')+' cm (width × height × depth). Make it smaller to order it. Your own DIY files have no size limit.'};
   const tier=config.tiers.find(t=>Math.max(w,h)<=t.upToMm);
   if(problem||!tier)return {reason:problem||'This size needs an individual quote.',total:null,items:[]};
   const items=[];
@@ -91,9 +97,9 @@ export function priceParts(config,spec){
   return {printing,items,incomplete,total:sum(),reason:''};
 }
 
-export function estimate(config,p,d,fitIssue=false){
+export function estimate(config,p,d,fitIssue=false,size){
   return priceParts(config,{
-    w:d.w,h:d.h,power:p.kit?1:0,total:d.total,route:d.route,colour:p.colour,
+    size,w:d.w,h:d.h,power:p.kit?1:0,total:d.total,route:d.route,colour:p.colour,
     stand:(d.tube?plinths:feet)[p.stand],frame:'Diffuser and '+(p.fastener?'M3 hardware':'snap-in back'),
     problem:d.cutError||(fitIssue?'The fit or LED layout needs a check before pricing.':'')
   });
