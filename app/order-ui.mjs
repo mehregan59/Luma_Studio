@@ -37,7 +37,7 @@ export function orderUI(state,download){
   const priceOf=({p,d,problem,spec,size})=>spec?priceParts(config,spec):estimate(config,p,d,problem,size);
   function paint({p,d,housing,design=describe(p,d,housing),print},price){
     $('backPrint').hidden=!print&&!$('printFiles');
-    const body=summary(design,price,$('offer').value);
+    const plain=summary(design,price,$('offer').value),body=globalThis.I18n?globalThis.I18n.mail(plain):plain;
     $('quoteText').textContent=body;
     $('lampIcon').hidden=!p;
     if(p)$('lampIcon').innerHTML=icon(p.shape);
