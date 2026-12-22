@@ -37,7 +37,7 @@ export function orderUI(state,download){
   const priceOf=({p,d,problem,spec})=>spec?priceParts(config,spec):estimate(config,p,d,problem);
   function paint({p,d,housing,design=describe(p,d,housing),print},price){
     $('backPrint').hidden=!print&&!$('printFiles');
-    const body=summary(design,price);
+    const body=summary(design,price,$('offer').value);
     $('quoteText').textContent=body;
     $('lampIcon').hidden=!p;
     if(p)$('lampIcon').innerHTML=icon(p.shape);
@@ -60,7 +60,7 @@ export function orderUI(state,download){
         row.append(text,amount);return row
       });
       $('breakdown').replaceChildren(...rows,$('grandTotal').parentElement);
-      $('estimateTitle').textContent=price.incomplete?'Known subtotal':'Estimated total';
+      $('estimateTitle').textContent=price.incomplete?'Known subtotal':'Rough estimate';
       $('grandTotal').textContent=euros(price.total);
     }
     $('quoteTime').hidden=!config.leadTime;
@@ -104,6 +104,7 @@ export function orderUI(state,download){
   if($('foldMaker'))$('foldMaker').onclick=()=>{folded=true;refresh();$('miniMaker').focus()};
   if($('freeFiles'))$('freeFiles').onclick=files;
   $('backPrint').onclick=files;
+  $('offer').oninput=refresh;
   $('backEdit').onclick=$('exitQuote').onclick=()=>dialog.close();
   document.addEventListener('click',e=>{if(e.target.closest('[data-estimate]'))open()});
   $('exportSettings').onclick=()=>{

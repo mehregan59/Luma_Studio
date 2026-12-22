@@ -5,7 +5,7 @@ import {looks} from './colour.mjs';
 const amount = n => Number.isFinite(n) && n>=0 && n<=100000 &&
   Math.abs(Math.round(n*100)-n*100)<1e-6;
 const cents = n => Math.round(n*100);
-export const euros = n => '€'+(n/100).toFixed(2);
+export const euros = n => (n<0?'−':'')+'€'+(Math.abs(n)/100).toFixed(2);
 
 function emailOK(s){
   if(typeof s!=='string'||s.length>254||s.includes('..')||/[\s\x00-\x1f]/.test(s))return false;
@@ -28,6 +28,9 @@ export function readSettings(value){
   const {framePercent=30,standPercent=15}=value;
   if(!amount(framePercent)||!amount(standPercent)||framePercent+standPercent>100)return null;
   Object.assign(config,{framePercent,standPercent});
+  const {discountPercent=0,minimumPrice=0,roundTo90=false}=value;
+  if(!amount(discountPercent)||discountPercent>100||!amount(minimumPrice)||typeof roundTo90!=='boolean')return null;
+  Object.assign(config,{discountPercent,minimumPrice,roundTo90});
   if(typeof leadTime==='string')config.leadTime=leadTime.trim().slice(0,100);
   if(mode==='quote'){
     if(contactEmail!==''&&!emailOK(contactEmail))return null;
@@ -74,7 +77,18 @@ export function priceParts(config,spec){
   else if(power===3)item('Daylight',0,'No light kit needed');
   else throw Error('Unknown light option');
   const incomplete=items.some(i=>i.value===null);
-  return {printing,items,incomplete,total:items.reduce((sum,i)=>sum+(i.value??0),0),reason:''};
+  // The discount covers printing and assembly only. Light hardware is charged at cost.
+  const discount=Math.round(printing*(config.discountPercent??0)/100);
+  if(discount)item('Discount',-discount,config.discountPercent+'% off printing and assembly');
+  const sum=()=>items.reduce((v,i)=>v+(i.value??0),0);
+  if(!incomplete){
+    const short=cents(config.minimumPrice??0)-sum();
+    if(short>0)item('Minimum price adjustment',short);
+    // Round up to the next price ending in .90.
+    const up=config.roundTo90?(90-sum()%100+100)%100:0;
+    if(up)item('Rounding',up);
+  }
+  return {printing,items,incomplete,total:sum(),reason:''};
 }
 
 export function estimate(config,p,d,fitIssue=false){
@@ -110,13 +124,14 @@ export function describe(p,d,bodySize){
   ];
   return {title,stand,colours,finish:finish.join(' · '),picture,lines};
 }
-export function summary(design,price){
+export function summary(design,price,offer=''){
   const cost=price.reason?['Individual quote requested. '+price.reason]:[
     ...price.items.map(i=>i.label+' – '+(i.value===null?'Price on request':euros(i.value))+(i.note?' ('+i.note+')':'')),
-    (price.incomplete?'Known subtotal – ':'Estimated total – ')+euros(price.total)+' excluding shipping'
+    (price.incomplete?'Known subtotal – ':'Rough estimate – ')+euros(price.total)+' excluding shipping'
   ];
-  return ['Hello,','Could you confirm the price, delivery cost and lead time for this Luma design?','',
-    ...design.lines,'',...cost,'','For my custom design, please confirm you received both files (design JSON and original photo).'].join('\n');
+  return ['Hello,','Could you check my files and confirm the final cost, delivery cost and lead time for this Luma design?','',
+    ...design.lines,'',...cost,'',
+    ...(Number(offer)>0?['My suggested price – '+euros(cents(Number(offer)))+' excluding shipping','']:[]),'For my custom design, please confirm you received both files (design JSON and original photo).'].join('\n');
 }
 export function draftLink(config,design,body){
   if(!config?.contactEmail||config.mode!=='quote'||!emailOK(config.contactEmail))return '';

@@ -48,6 +48,12 @@ assert.equal(readSettings({...rates,standPercent:75}),null);
 assert.equal(priceParts({...rates,teaAtCost:null},{...spec,power:4,teaCount:2}).incomplete,true);
 
 assert.equal(estimate({...rates,stripAtCost:7},defaults,layout(defaults)).total,3190);
+assert.equal(price({}).total,priceParts({...rates,discountPercent:0},spec).total);
+assert.equal(priceParts({...rates,discountPercent:10},spec).total,2241);
+assert.equal(priceParts({...rates,minimumPrice:30},spec).total,3000);
+assert.equal(priceParts({...rates,roundTo90:true,discountPercent:10},spec).total,2290);
+assert.equal(readSettings({...rates,discountPercent:101}),null);
+assert.equal(readSettings({...rates,roundTo90:'yes'}),null);
 function triangles(bytes){
  const f=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),n=f.getUint32(80,true);
  assert.equal(84+n*50,bytes.length);const edges=new Map(),vertices=[];

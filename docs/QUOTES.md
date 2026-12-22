@@ -16,6 +16,16 @@ Edit [settings.json](settings.json) on the published branch. A fresh page load r
 | `connectorAtCost` | On request | Each solderless end, two per link when selected |
 | Daylight | €0 | No light kit |
 
+## Discount, minimum and rounding
+
+| Setting | Initial value | Effect |
+| --- | ---: | --- |
+| `discountPercent` | 0 | Percentage off printing and assembly. Light hardware is not discounted. |
+| `minimumPrice` | 0 | Raises a lower total to this amount in euros. |
+| `roundTo90` | `false` | Rounds the total **up** to the next price ending in .90. This can cancel part of a discount. |
+
+The studio labels every total as a rough estimate. The final cost follows after the design file and original photo have been checked. A customer may add a suggested price, which is included in the email draft. These settings are public, so keep private costs and limits out of them.
+
 ## Printing and assembly
 
 The longer dimension of the selected picture or shade determines the first matching `upToMm` tier. For a cylinder, use diameter and height. The tier includes the complete printed design with a stand. The provisional 300 and 350 mm tiers extend the existing scale to €54.90 and €64.90. A colour picture adds `colourExtra` after the base calculation.

@@ -124,7 +124,7 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
 .quoteBuild h3{margin-bottom:3px;font-size:17px;color:var(--ink)}#lampIcon{flex:none}.orderStyle{gap:8px;flex-wrap:wrap}#inkChips{gap:3px}
 #inkChips i{border-radius:50%;width:13px;height:13px;border:1px solid #132d3230}
 #breakdown,#byRequest{margin-top:16px}.costRow{margin-top:11px;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}.costRow small{display:block;font-size:12px;margin-top:1px}.costTotal{padding-top:12px;border-top:1px solid var(--edge);font-size:17px;color:var(--green)}#grandTotal{font-size:21px}
-#quote p{font-size:12px}#quote .terms{margin:6px 0 14px}
+#quote p{font-size:12px}#offerField{display:block;font-size:12px;margin:10px 0}#offerField input{display:block;width:100%;margin-top:4px}#quote .terms{margin:6px 0 14px}
 #makeContact{display:block;text-align:center;border-radius:10px;padding:12px 14px;background:var(--green);color:white;text-decoration:none;font-weight:600}
 #makeContact:hover{background:#07564f}#howTo{overflow-wrap:anywhere}#makeContact[hidden]+#howTo{background:#fff5e3;color:#7e511b;border-radius:9px;padding:11px 14px}
 .summaryTools{gap:10px;margin-top:11px}.summaryTools button{flex:1}
@@ -194,10 +194,11 @@ footer{padding:14px 2px;gap:12px}.warn{color:#8e5016;background:#fff5e3}.success
     <div id="breakdown">
       <div class="costRow"><div>3D printing &amp; assembly<small>Frame, lithophane, diffuser and stand</small></div><b id="printingFee"></b></div>
       <div class="costRow"><div>USB lighting<small>Selected light kit</small></div><b id="partsFee"></b></div>
-      <div class="costRow costTotal"><strong id="estimateTitle">Estimated total</strong><strong id="grandTotal"></strong></div>
+      <div class="costRow costTotal"><strong id="estimateTitle">Rough estimate</strong><strong id="grandTotal"></strong></div>
     </div>
     <div id="byRequest" hidden><h3>Individual quote</h3><p id="quoteWhy"></p></div>
-    <p class="terms">Non-binding estimate. Shipping is extra. We’ll confirm the final price and availability before you decide.</p>
+    <p class="terms">This is a rough, non-binding estimate. Send us your files: we check them and then give you the final cost, before you decide. Shipping is extra.</p>
+    <label id="offerField">Have a different budget? Your suggested price in € (optional)<input id="offer" type="number" min="0" step="0.5" inputmode="decimal"></label>
     <p id="quoteTime" hidden></p>
     <div class="attachments">
       <strong id="attachmentTitle">Please attach two files to your email</strong>
