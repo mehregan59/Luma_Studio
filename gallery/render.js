@@ -200,7 +200,7 @@ function makeRenderer(canvas,viewport){
    cylinder(25,H*.5,2,true);
    cylinder(white?15:21,H*.5+1,white?13:18,false,false,white);
    cylinder(white?19:24,H*.5+1,3,true);cylinder(1.7,H*.5+12,2500,false,false,white)
-  }else if(s.i===3||s.i===4||s.i===6){
+  }else if(s.i===3||s.i===4||s.i===6||bedside(s.i)){
    const v=s.i===3,rad=v?Math.max(base,W*.51):base,height=13;
    showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
    if(s.power===1)cylinder(30,-H*.5,8,false,false,true);

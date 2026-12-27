@@ -1,7 +1,7 @@
 'use strict';
 const frameProfiles=[[.12,.34,.25,.95,.8,.36,.15],[.1,.14,.22,.35,.55,.81,1],[.22,.84,.3,.76,.26,.88,.18]];
 const feetProfiles=[[1,.94,.66,.48,.51,.75,.81],[1,.86,.61,.41,.42,.49,.5],[.94,.7,.87,.99,.86,.66,.84]];
-const frameKeys={frame:[0,2],bezel:[6,32],depth:[5,65],gap:[.1,1],lip:[1,4],finish:[0,7],stand:[0,7],teaCount:[0,4],teaStyle:[0,3],teaD:[30,48],teaH:[22,60],teaBase:[8,22],setback:[8,44],lift:[12,95],spread:[38,88],reach:[38,120],baseFinish:[0,7],recessW:[80,352],recessH:[80,352],sightW:[30,350],sightH:[30,350],stockDepth:[1,80],stockW:[81,450],stockH:[81,450],stockT:[2,100],origin:[0,14]};
+const frameKeys={frame:[0,2],bezel:[6,32],depth:[5,65],gap:[.1,1],lip:[1,4],finish:[0,7],stand:[0,7],teaCount:[0,4],teaStyle:[0,3],teaD:[30,48],teaH:[22,60],teaBase:[8,22],setback:[8,44],lift:[12,95],spread:[38,88],reach:[38,120],baseFinish:[0,7],recessW:[80,352],recessH:[80,352],sightW:[30,350],sightH:[30,350],stockDepth:[1,80],stockW:[81,450],stockH:[81,450],stockT:[2,100],origin:[0,gallery.length-1]};
 function readFurniture(v,a,version){
  if(version<3){
   if(isArt(v)){v.frame=0;v.stand=0;v.power=3}
@@ -19,7 +19,7 @@ function readFurniture(v,a,version){
   v[k]=a[k].slice()
  }
  if((v.power===4)!==(v.stand===3))throw Error();
- if((v.i!==6&&v.origin!==v.i)||(v.i===6&&v.origin>7)||(measured(v)&&v.i!==8))throw Error();
+ if((v.i!==6&&v.origin!==v.i)||(v.i===6&&(isArt({i:v.origin})||v.origin>=gallery.length))||(measured(v)&&v.i!==8))throw Error();
  if(isArt(v)&&!v.frame&&(v.power<3||v.stand&&v.i===9))throw Error();
  syncInsert(v)
 }

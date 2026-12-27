@@ -29,19 +29,36 @@ const gallery=[
  ['Heart','Flat','Heart keepsake',180,164,0,0,0,3,1,'Centre two faces under the lobes or frame a favourite detail.'],
  ['Hex','Flat','Hexagon tile',154,134,0,0,0,3,1,'A six-sided photo tile. Use the same dimensions for a matching collection.'],
  ['Oval','Flat','Oval medallion',124,160,0,0,0,3,1,'Make an oval portrait or set equal dimensions for a circle.'],
- ['Freeform','Custom','Custom photo art',150,175,0,0,0,3,1,'Drag the handles to design a mirrored outline. Your photo stays in proportion as you trim the edges.']
+ ['Freeform','Custom','Custom photo art',150,175,0,0,0,3,1,'Drag the handles to design a mirrored outline. Your photo stays in proportion as you trim the edges.'],
+ ['Aura','Bedside','Soft capsule',148,174,0,0,0,1,1,'A softly rounded capsule wraps your photo in a calm bedside glow. Start with a portrait or a quiet landscape.'],
+ ['Pebble','Bedside','Sculpted pebble',174,138,0,0,0,1,1,'A low, sculpted silhouette with a full belly and a gently tapered crown. A wide photo follows the curved surface.'],
+ ['Reed','Bedside','Fluted lantern',128,192,0,18,12,1,1,'A slender lantern with fine turning flutes. Try a botanical photo or a simple high-contrast image.']
 ];
-const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3];
-const isArt=s=>s.i>=8;
+const bedsideProfiles=[
+ [.76,.90,1,.98,.95,.88,.78],
+ [.76,.93,1,.95,.84,.70,.57],
+ [.90,.93,.96,1,.97,.93,.90]
+];
+const bedside=i=>i>=15&&i<=17;
+const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3,5,6,1];
+const isArt=s=>s.i>=8&&s.i<=14;
 const panel=s=>isArt(s)||s.i===2||s.i===5;
-const allowed=i=>i>=8?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1];
+const allowed=i=>isArt({i})?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1];
 function start(i){
  const [, , ,w,h,sides,twist,ribs,power,repeats]=gallery[i];
- return {...globalThis.Wind.options,matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(profiles[i]||profiles[3]).slice(),low:1,high:2.8,
+ return {...globalThis.Wind.options,matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(bedside(i)?bedsideProfiles[i-15]:profiles[i]||profiles[3]).slice(),low:1,high:2.8,
     picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:80,brightness:100,origin:i,
     frame:1,fastener:1,bezel:i===11?22:i===12?16:12,depth:12,gap:.3,lip:2.4,finish:6,mould:[.12,.34,.25,.95,.8,.36,.15],
     stand:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
     recessW:150,recessH:100,sightW:144,sightH:94,stockDepth:10,stockW:174,stockH:124,stockT:16,teaStyle:0,teaCount:0,teaD:38,teaH:35,teaBase:10,setback:12,plan:teaDesigns[0][1].slice()}
+}
+// Remix keeps the photo, light and base choices while moving to the editable shell.
+function customShade(source){
+ const fresh=start(6);fresh.origin=source.i===6?source.origin:source.i;
+ for(const k of ['w','h','r','sides','ribs','twist','power','picture','repeats','contrast','zoom','offset','vertical','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough','pedestal','finish','baseFinish','matchBase','low','high'])if(!panel(source)||!['tape','tapeH'].includes(k))fresh[k]=structuredClone(source[k]);
+ if(fresh.mounts>1)fresh.mounts=1;
+ if(source.i===2||source.i===5)fresh.repeats=source.picture===6?1:3;
+ return fresh
 }
 const roundMM=x=>Math.round(x*100)/100;
 function measured(s){return isArt(s)&&s.frame===2}
@@ -350,7 +367,7 @@ function dimensions(s){
 }
 // Closed annular wall, open at both ends. Coordinates are in millimetres, Z up.
 function testSTL(s,pic){
- if(!isArt(s)&&s.i!==6)throw Error('Use Create shape to make a test shell.');
+ if(!isArt(s)&&s.i!==6&&!bedside(s.i))throw Error('Use Create shape to make a test shell.');
  if(!allowed(s.i).includes(s.power)||![14,27].includes(s.holder)||fitIssue(s))throw Error('Review the lighting fit.');
  const {cols,rows,triangles}=dimensions(s);
  const b=new ArrayBuffer(84+50*triangles),dv=new DataView(b);

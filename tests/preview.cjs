@@ -19,7 +19,7 @@ const render=makeRenderer(canvas);
  s=v;render(s,{w:8,h:8,rgba:new Uint8ClampedArray(256).fill(198)},{tilt:.15,yaw:.25,zoom:1},true,true);drawInside()
 }})
 `,{devicePixelRatio:1,canvas,stage});
-for(let i=0;i<15;i++)for(const p of model.allowed(i)){
+for(let i=0;i<18;i++)for(const p of model.allowed(i)){
  const s=model.withLight(model.start(i),p);
  if(model.fitIssue(s))continue;
  if([3,4,5,6].includes(i))s.pedestal=i-3;

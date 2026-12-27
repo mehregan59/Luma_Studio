@@ -23,7 +23,7 @@ Orbit’s Simple stand requests automatic tree supports in the 3MF. Inspect supp
 | Workspace | Output and limitations |
 | --- | --- |
 | Simple DIY | Halo rectangle, Orbit circle and Luna cylinder. Download frame, stand, diffuser and image parts as STL or 3MF, plus fit tests and a build guide. Inspect sliced layers, support and bed size before printing. |
-| Lamps | Seven live 3D concepts with new, AI-generated sample scenes. Use **Create shade** or edit a suitable preset to make a custom monochrome shell for a fit test. Desk lamps offer eight grooved base test files under Lighting. The light mount and shade attachment remain concepts. |
+| Lamps | Ten live 3D lamp presets, including Aura, Pebble and Reed bedside lithophanes, with the existing sample scenes. Use **Free bedside design**, **Create shade** or edit a suitable preset to make a custom monochrome shell for a fit test. Bedside presets export monochrome shade test STLs directly. Desk and bedside lamps offer eight grooved base test files under Lighting. The light mount and shade attachment remain concepts. |
 | Photo art | Seven insert shapes with matching rims and ten stand presets. Design a frame or fit a rectangular frame you already own. Select a USB light and open **Frame** for the paired frame and back ZIP. Export the picture and stand separately. The open bezel STL omits the sockets. Keep daylight and LED tea-light frames open. |
 | Flameless LED stands | Four editable designs. Check the diameter, height and count in the stand editor and watch for lighting warnings. Never use an open flame. |
 

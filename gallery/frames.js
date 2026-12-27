@@ -86,7 +86,7 @@ const lampBases=[
  ['Trunk',58,[1,1,.95,.98,1,1,1]],
  ['Minimal',12,[1,1,1,1,1,1,1]]
 ];
-const deskLamp=s=>s.power<2&&[3,4,5,6].includes(s.i);
+const deskLamp=s=>s.power<2&&([3,4,5,6].includes(s.i)||bedside(s.i));
 function lampBase(s){
  const [name,foot,curve]=lampBases[s.pedestal||0];
  const w=s.i===3||s.i===5?s.w*1.04:Math.max(hardware(s).opening+12,s.w*Math.max(.7,s.r[0]));

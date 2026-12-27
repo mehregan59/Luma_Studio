@@ -36,7 +36,7 @@ function paintCards(){
    if(!cards.has(i)){
     const c=document.createElement('canvas'),out=document.createElement('canvas'),state=start(i);
     const frame=sampleTexture(state,null,c,c.getContext('2d'));
-    makeRenderer(out,{width:212,height:176})(state,frame,{yaw:[.14,-.12,.08,-.52,.08,-.22,.04,.05][i],tilt:i===4?.23:.08,zoom:1.15},true,false);
+    makeRenderer(out,{width:212,height:176})(state,frame,{yaw:[.14,-.12,.08,-.52,.08,-.22,.04,.05][i]??-.18,tilt:i===4?.23:.08,zoom:1.15},true,false);
     cards.set(i,out.toDataURL('image/webp',.94))
    }
    node.style.setProperty('--thumb','url("'+cards.get(i)+'")')
@@ -47,7 +47,7 @@ function sampleTexture(s,personal,tex,tc){
  const k=s.picture===7?6:s.picture,pan=k===6;
  const sw=src.naturalWidth/(own||pan?1:3)-(own?0:8),sh=src.naturalHeight/(own?1:3)-(own?0:8);
  const aw=own?-4:k%3*src.naturalWidth/3,ah=own?-4:pan?0:(k<3?1:2)*src.naturalHeight/3;
- const ratio=clamp(s.picture===6&&s.repeats===1&&!panel(s)&&!isArt(s)?3:s.w/s.h*([2.4,2.95,1.08,4,2.55,1,Math.PI,2.25][s.i]||1)/s.repeats,.22,6);
+ const ratio=clamp(s.picture===6&&s.repeats===1&&!panel(s)&&!isArt(s)?3:s.w/s.h*(bedside(s.i)?Math.PI:([2.4,2.95,1.08,4,2.55,1,Math.PI,2.25][s.i]||1))/s.repeats,.22,6);
  const cropW=Math.min(sw,sh*ratio)/s.zoom,cropH=cropW/ratio;
  tex.width=Math.round(1120*Math.min(1,ratio));tex.height=Math.round(1120*Math.min(1,1/ratio));
  tc.fillStyle='#fff';tc.fillRect(0,0,tex.width,tex.height);
@@ -121,11 +121,11 @@ function toggleLive(){
 }
 let lastLamp=0,lastArt=9;
 function menu(){
- const art=isArt(s),list=art?[8,9,10,11,12,13,14]:[0,1,7,2,3,4,5];
+ const art=isArt(s),list=art?[8,9,10,11,12,13,14]:[15,16,17,0,1,7,2,3,4,5];
  $('options').innerHTML=list.map(i=>{
-  let [name,label]=gallery[i],pic=samples[i];
+  let [name,label]=gallery[i],pic=samples[i];if(bedside(i))label='Bedside · '+gallery[i][2];
   return `<button class="tile ${art?'gift g'+i:'lamp'+(i===7?' dune':'')}" data-design="${i}" aria-pressed="${s.i===i}"><span class="art" style="${art?pos(pic,true):''}"></span><span>${name}</span><small>${label}</small></button>`
- }).join('');
+ }).join('')+(!art?'<button id="freeBedside" class="custom bedsideFree">'+icon('pen')+'Free bedside design</button>':'');
  paintCards();
  press($('lamps'),!art);press($('art'),art);press($('create'),s.i===6);
  $('create').innerHTML=icon('pen')+(s.i===6?'Custom shade':'Create shade');
@@ -152,7 +152,7 @@ const title=(t,resetText='')=>'<div class="row"><h2>'+t+'</h2>'+(resetText?'<but
 const sizes=()=>range('w',s.i===6?'Diameter limit':s.i===14?'Width limit':'Width',80,350,' mm')+range('h','Height',80,350,' mm');
 function shapeControls(){
  if(isArt(s))return artShape();
- if(s.i===6)return title('Edit the profile','Reset')+
+ if(s.i===6)return title(bedside(s.origin)?'Free bedside design':'Edit the profile','Reset')+
  '<button id="mount" class="choice" data-switch="2"></button><div class="row"><small>Fixed opening</small><button class="link" data-switch="2">Change lighting ↗</button></div><div id="fitAlert" hidden></div>'+
  '<div class="sub">Drag the handles to shape both sides. The live view adds the fixed rim.</div><div id="profile"></div>'+
  '<div class="row"><small id="diamHint">Bottom to top</small><button class="link" id="straight">Straighten</button></div>'+
@@ -160,6 +160,10 @@ function shapeControls(){
  range('twist','Twist',-100,100,'°')+range('ribs','Flutes',0,16)+sizes()+
  '<div class="note" id="checkForm"></div><h3>Relief thickness</h3>'+range('low','Highlights',.8,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+
  '<button class="primary wide" id="export">'+icon('cube')+'Export test STL</button><p class="sub">Monochrome shell only. The base and light holder are separate design work.</p>';
+ if(bedside(s.i))return title(gallery[s.i][2],'Reset')+'<p>'+gallery[s.i][10]+'</p>'+powerRow(s.power,true)+'<div id="fitAlert" hidden></div><hr><h3>Dimensions</h3>'+sizes()+
+ (s.i===17?range('ribs','Flutes',0,16)+range('twist','Twist',-100,100,'°'):'')+
+ '<h3 class="spaced">Relief thickness</h3>'+range('low','Highlights',.8,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+
+ '<button class="custom wide spaced" data-switch="1">'+icon('photo')+'Choose picture</button><button id="remix" class="custom wide spaced">'+icon('pen')+'Edit as a free bedside design</button><button id="export" class="primary wide spaced">'+icon('cube')+'Export shade test STL</button><p class="sub">Shade and stand are separate test prints. The light holder, retention, stability and heat must be checked before use.</p>';
  let options=[range('sides','Facets',4,12),range('twist','Twist',-100,100,'°'),'','',range('ribs','Petals',5,14),'','',range('ribs','Flutes',4,16)][s.i];
  return title(gallery[s.i][2],'Reset')+'<p>'+gallery[s.i][10]+'</p>'+powerRow(s.power,true)+'<div id="fitAlert" hidden></div><hr><h3>Dimensions</h3>'+sizes()+options+
  '<button id="remix" class="custom wide">'+icon('pen')+'Edit as a custom shade</button><p class="sub">Start from this silhouette and shape a new open-ended shell.</p>'
@@ -305,11 +309,13 @@ document.addEventListener('click',e=>{
    if(s.i!==6&&!isArt(s))for(const k of ['power','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough'])if(!panel(s)||!['tape','tapeH'].includes(k))defaults[6][k]=s[k];
    if(defaults[6].mounts>1)defaults[6].mounts=1;select(6,true);break
   }
+  case 'freeBedside':{
+   const fresh=customShade(bedside(s.i)||s.i===6&&bedside(s.origin)?s:start(15));
+   if((bedside(s.i)||s.i===6&&bedside(s.origin))&&personal)selectedPictures.set(6,personal);else selectedPictures.delete(6);
+   defaults[6]=fresh;select(6,true);break
+  }
   case 'remix':{
-   const fresh=start(6);fresh.origin=s.i;
-   for(const k of ['w','h','r','sides','ribs','twist','power','picture','repeats','contrast','zoom','offset','vertical','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough'])if(!panel(s)||!['tape','tapeH'].includes(k))fresh[k]=structuredClone(s[k]);
-   if(fresh.mounts>1)fresh.mounts=1;
-   if(s.i===2||s.i===5)fresh.repeats=s.picture===6?1:3;
+   const fresh=customShade(s);
    if(personal)selectedPictures.set(6,personal);else selectedPictures.delete(6);defaults[6]=fresh;select(6,true);break
   }
   case 'straight':s.r.fill(1);controls(false);view(true);break;
@@ -342,7 +348,7 @@ document.addEventListener('click',e=>{
   }
   case 'cancel':$('exportDialog').close();break;
   case 'build':{
-   if(working||(!isArt(s)&&s.i!==6)||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent='Preparing STL…';
+   if(working||(!isArt(s)&&s.i!==6&&!bedside(s.i))||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent='Preparing STL…';
    setTimeout(()=>{
     try{
      saveFile('Luma_'+gallery[s.i][0]+'_'+(isArt(s)?'Insert':s.power===2?'Pendant_42mm':s.power===1?'USB':'USB_Strip')+'_Test.stl',testSTL(s,image),'model/stl');$('exportDialog').close();notify('Check the test STL in your slicer.')
@@ -375,7 +381,7 @@ $('project').onchange=async e=>{
   if(f.size>100000)throw Error();
   if(![1,2,3,4,5,6,7,8].includes(file.lumaGallery)||!Number.isInteger(a.i)||a.i<0||a.i>=(file.lumaGallery===1?7:gallery.length))throw Error();
   const v=start(a.i),legacy=file.lumaGallery===1;
-  if(file.lumaGallery<3&&a.power>2&&!(a.i>=8&&a.power===3))throw Error();
+  if(file.lumaGallery<3&&a.power>2&&!(isArt(a)&&a.power===3))throw Error();
   if(legacy){
     if(!Number.isInteger(a.picture)||a.picture<0||a.picture>6||![0,1,2].includes(a.power))throw Error();
     a.picture=a.picture===6?7:samples[a.i];

@@ -1,5 +1,6 @@
-# Unreleased · frameless pictures and LED tea lights
+# Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Lamps:** Aura (soft capsule), Pebble (sculpted pebble) and Reed (fluted lantern) add direct lithophane shade test STLs and a Free bedside design option. Choose your own photo, reshape the profile, and select separate stand fit tests. Saved designs preserve the new identity and photo crop. Existing Photo art indices remain unchanged.
 - **Photo art:** a frameless (Bare) picture now accepts every stand, not just the LED tea-light stand. It sits in a closer, 9 mm deep slot. Bend still needs its frame to stand.
 - **Photo art:** a frameless picture offers only daylight or flameless LED tea lights. USB strip and puck are shown as unavailable with an **Add a frame** shortcut. Choosing the tea light no longer adds a frame.
 - **Simple DIY:** new **LED tea light** lighting choice for Halo, Orbit and Luna. It is frameless: only the picture and a tea-light stand (or ring base for Luna) are printed, with one to four recesses. Build notes, parts list, guide and estimate follow the choice.
