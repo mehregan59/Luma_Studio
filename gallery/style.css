@@ -106,13 +106,8 @@ body.expanded{overflow:hidden}body.expanded .display{position:fixed;inset:0;z-in
 details{font-size:.87rem;background:var(--sea);border-radius:10px;padding:12px;margin:8px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}.gestures{display:grid;grid-template-columns:55px 1fr;gap:8px;color:var(--muted);margin:14px 0}.gestures b{font-weight:600;color:var(--ink)}
 #mount{background:var(--sea);color:var(--teal);padding:10px;margin-bottom:1px}
 #model,#glow{filter:brightness(var(--brightness,1))}
-@media(min-width:1051px){
- #options .tile.dune{grid-column:1/-1;display:grid;grid-template-columns:44% 1fr;align-items:end;padding:0;text-align:left;column-gap:13px}
- #options .tile.dune .art{grid-row:1/3;aspect-ratio:1.44;margin:0;border-radius:0}
- #options .tile.dune small{align-self:start}
-}
 @media(min-width:751px) and (max-width:1050px){
- .library{grid-template-columns:154px minmax(0,1fr);padding:12px}.library #options:has(.dune){grid-template-columns:repeat(7,1fr);gap:6px}
+ .library{grid-template-columns:154px minmax(0,1fr);padding:12px}
  .library .custom{width:100%;min-height:38px}.library .segments button{font-size:.81rem;padding:3px}
  .library{gap:10px}
 }
@@ -325,4 +320,4 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 /* Card explanations: quiet third line, hidden wherever card captions are hidden. */
 .tile small.why{font-size:.72rem;line-height:1.32;padding:3px 7px 0;color:var(--muted);overflow-wrap:anywhere}
 .tile[aria-pressed=true] small.why{color:#2c5d51}
-@media(min-width:1051px){#options .tile.dune{align-items:start}#options .tile.dune .art{grid-row:1/4;align-self:stretch;aspect-ratio:auto;min-height:100%}#options .tile.dune span:not(.art){padding-top:7px}#options .tile.dune small.why{grid-column:2;padding:0 8px 8px 0}}
+

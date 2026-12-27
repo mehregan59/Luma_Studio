@@ -1,5 +1,7 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Lamp list:** uniform-width cards remove the gap before Dune. Order is ceiling (Kite, Twist, Dune), bedside (Aura, Pebble, Reed, Bloom), then other lamps (Tide, Folio, Portal).
+
 - **Tour:** clear backdrop with no blur; each callout positions beside its highlighted area and follows scrolling, resizing and translated text. Compact screens use the preview/control toolbar as the target.
 - **USB Photo art frames:** Frame and Lighting now lead to a matching M3 screw frame + LED back ZIP. The socket-free open-frame download is reserved for daylight and LED tea lights. Four M3 insert seats and matching rear screw holes are generated together for every Photo art shape; saved USB-lit designs switch to screw connections. Simple DIY also requires its five M3 screws on LED-lit frames; snap geometry stays available for other fit samples.
 
