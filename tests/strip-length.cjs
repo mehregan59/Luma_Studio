@@ -31,3 +31,10 @@ for(const routing of [0,1,2,3])for(const change of [{length:50,turnCount:3},{w:8
 }
 assert.ok(Wind.plan({...p,height:50,turnCount:30}).error);
 console.log('PASS 144 selected spiral/oval/serpentine counts, tower wraps and impossible-count warnings');
+
+assert.deepEqual(Wind.stripLimits,{tape:[4,20,.1],tapeH:[.5,16,.1],flatW:[4,20,.1],flatH:[.5,16,.1],ledH:[.5,16,.1]});
+for(const [tape,thick] of [[5,12],[12,12],[20,16]]){
+ const q=Wind.plan({...p,tape,thick});assert.equal(q.error,'');assert.ok(q.total>0&&q.total<=p.length);
+ assert.ok(q.rise<=p.height-tape);assert.ok(q.pitch>=tape+5-.01);
+}
+console.log('PASS 5 × 12 mm and wider/taller strip dimensions use the same route limits');

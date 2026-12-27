@@ -43,6 +43,10 @@ function routeControls(){
  (s.join?size('plugW','Connector width')+size('plugL','Connector length')+size('plugH','Connector height'):'')+
  '<h3>Wire retention</h3>'+segments('wireHold',Wind.wireNames.map((x,i)=>[x,i]))+size('wireD','One insulated wire Ø'):'')
 }
+function stripRange(k,title){
+ const [min,max,step]=Wind.stripLimits[k];
+ return range(k,title,min,max,' mm',step)
+}
 function lightControls(){
  const hw=hardware(s);
  const frameLink=isArt(s)&&s.frame===1&&s.power<2?'<button class="custom wide spaced" data-switch="3">Screw frame + LED back ↗</button><p class="sub">Four M3 screws connect the matching frame and LED back plate. Download both together in Frame.</p>':'';
@@ -64,7 +68,7 @@ function lightControls(){
  '<p>5 V · Keep the lead and inline dimmer outside the lamp. '+globalThis.Wind.caution+'</p>'+
  range('brightness','Brightness',10,100,'%',10)+
  '<button id="fullPower" class="link">Full brightness</button><p class="sub">The view simulates ten levels. Use the inline dimmer on the strip to set the actual brightness.</p>'+
- '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+range('tape','Strip width',4,panel(s)?10:16,' mm',.5)+range('tapeH','Mounted height',.5,panel(s)?14:4,' mm',.1)+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,10000,' mm',5)+range('bend','Min. bend radius',12,100,' mm',.5)+
+ '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+stripRange('tape','Strip width')+stripRange('tapeH','Mounted height')+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,10000,' mm',5)+range('bend','Min. bend radius',12,100,' mm',.5)+
  (panel(s)?routeControls():'')+turnControls()+
  '<h3 class="spaced">Strip mounting</h3><div class="routeChoices">'+segments('mounts',panel(s)?[1,2,3,0].map(i=>[Wind.mountNames[i],i]):[['Clips + adhesive',1],['Adhesive only',0]])+'</div>'+
  (panel(s)&&(s.mounts||s.routing===4)?range('slack','Print clearance',.2,.6,' mm',.01):'')+

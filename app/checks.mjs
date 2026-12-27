@@ -120,7 +120,13 @@ for(const [flatW,flatH,cut] of [[4,1,10],[7,2,16.67],[10,14,25]]){
  const data=construct(mod,p);assert.deepEqual(data.issues,[]);
  triangles(stl(data.parts.find(part=>part.zone==='rear')))
 }
-assert.ok(plates>0);console.log('PASS',plates,'closed gallery clip plates');
+for(const [tape,ledH] of [[5,12],[20,16]]){
+ const p={...defaults,shape:2,diam:250,tall:300,tape,ledH,turnCount:2,length:5000,auditWire:true},d=layout(p);
+ assert.equal(d.cutError,'');assert.equal(d.route.turns,2);
+ const data=construct(testMod,{...p,lite:true});assert.deepEqual(data.issues,[]);
+ triangles(stl(data.parts.find(part=>part.zone==='light')));
+}
+assert.ok(plates>0);console.log('PASS',plates,'closed gallery clip plates and adjustable Luna strip towers');
 // Test both real rear meshes and the object-level overrides read by Bambu.
 // The cover is not always first, e.g. when exporting individual plates.
 async function checkProject(parts,p){

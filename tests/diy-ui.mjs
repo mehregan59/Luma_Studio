@@ -28,3 +28,15 @@ for(const kit of [0,1,2]){
  const bare=ledFrameSettings({...defaults,frame:false,kit});
  assert.equal(bare.frame,false);assert.equal(bare.kit,2);
 }
+
+for(const [shape,changes] of [
+ [0,{flatW:5,flatH:12}],
+ [1,{flatW:12,flatH:16}],
+ [2,{diam:250,tall:300,tape:5,ledH:12,turnCount:2,length:5000}]
+]){
+ const d=layout({...defaults,shape,...changes});
+ assert.equal(d.cutError,'');assert.equal(d.tape,shape===2?changes.tape:changes.flatW);
+ assert.equal(d.thick,shape===2?changes.ledH:changes.flatH);
+ if(shape===2)assert.equal(d.route.turns,2);
+}
+console.log('PASS Simple DIY narrow 5 mm, wide 12 mm and 12–16 mm mounted-height strip layouts');
