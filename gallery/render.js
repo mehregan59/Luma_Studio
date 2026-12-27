@@ -15,7 +15,7 @@ function makeRenderer(canvas,viewport){
   const W=s.w,H=s.h,tilt=cam.tilt,rot=cam.yaw,c=Math.cos(rot),q=Math.sin(rot),b=Math.cos(tilt),r=Math.sin(tilt);
   const lamp=hardware(s),base=s.power===0?Math.max(31,W*.37):Math.max(39,W*.33);
   const framed=isArt(s)&&(s.frame||s.stand)&&!frameIssue(s),box=framed?artSize(s):null;
-  const scale=(box?Math.min(w*.8/(Math.hypot(box.W,box.stand?box.reach:box.seat)),h*.68/(box.H+box.foot+box.seat*.18)):Math.min(w*.83/(Math.max(!isArt(s)&&!panel(s)&&!lamp.top?base*2:0,W)*(s.i===3?1.35:1.04)+8),h*.67/(H+(isArt(s)?0:lamp.top?18:deskLamp(s)?lampBase(s).foot*1.5:24)+W*.12)))*cam.zoom;
+  const scale=(box?Math.min(w*.8/(Math.hypot(box.W,box.stand?box.reach+box.bow:box.seat)),h*.68/(box.H+box.foot+box.seat*.18)):Math.min(w*.83/(Math.max(!isArt(s)&&!panel(s)&&!lamp.top?base*2:0,W)*(s.i===3?1.35:1.04)+8),h*.67/(H+(isArt(s)?0:lamp.top?18:deskLamp(s)?lampBase(s).foot*1.5:24)+W*.12)))*cam.zoom;
   const mx=w*.5,my=h*.49-(box?box.foot*.5*scale:0);
   const trace=s.power===0?routeFor(s):null;
   const cy=s.power===1&&panel(s)?lightCircle(s)[1]:0;
@@ -170,10 +170,10 @@ function makeRenderer(canvas,viewport){
     if(s.frame)showPart(frameMesh(s,fast?.18:.75),s.finish);
     if(box.stand){
      const foot=standMesh(s);
-     showPart(foot,s.baseFinish,0,-box.H/2,(box.front-box.depth)/2)
+     showPart(foot,s.baseFinish,0,-box.H/2,box.mid)
     }
     if(box.tea){
-     const y=-box.H/2-4,center=(box.front-box.depth)/2+box.tea.center;
+     const y=-box.H/2-4,center=box.mid+box.tea.center;
      const radius=s.teaD/2,height=s.teaH*.68;
      for(const cx of box.tea.centres){
      function puck(u,t,rise,rad,bright=false){

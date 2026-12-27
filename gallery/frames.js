@@ -114,7 +114,79 @@ function treeRow(s,g,j,w,normal){
  const finish=clamp((j-21)/3,0,1);
  return cols.map((x,i)=>mix(x+drift,normal[i],finish))
 }
+// Split triangles along planes of constant X. An edge is cut only when both
+// ends lie in the region, and both neighbours cut it at the same points, so
+// a closed mesh stays closed.
+function sliceMesh(tris,step,region){
+ const out=[],eps=.01;
+ const meet=(p,q,c)=>{
+  if(p[0]>q[0]||p[0]===q[0]&&(p[1]>q[1]||p[1]===q[1]&&p[2]>q[2]))[p,q]=[q,p];
+  const t=(c-p[0])/(q[0]-p[0]);return [c,p[1]+t*(q[1]-p[1]),p[2]+t*(q[2]-p[2])]
+ };
+ const span=xs=>[Math.ceil((Math.min(...xs)+eps)/step),Math.floor((Math.max(...xs)-eps)/step)];
+ const fan=(poly,accent)=>{for(let i=1;i+1<poly.length;i++)out.push([poly[0],poly[i],poly[i+1],accent])};
+ for(const tri of tris){
+  let poly=tri.slice(0,3);
+  const inside=poly.map(region),count=inside.filter(Boolean).length;
+  if(count<2){out.push(tri);continue}
+  if(count===2){
+   // Cut the one shared edge and fan the pieces from the far corner.
+   const far=inside.indexOf(false),a=poly[(far+1)%3],b=poly[(far+2)%3],[from,to]=span([a[0],b[0]]),cuts=[];
+   for(let k=from;k<=to;k++)cuts.push(meet(a,b,k*step));
+   if(a[0]>b[0])cuts.reverse();
+   const edge=[a,...cuts,b];
+   for(let i=0;i+1<edge.length;i++)out.push([poly[far],edge[i],edge[i+1],tri[3]]);
+   continue
+  }
+  const [from,to]=span(poly.map(p=>p[0]));
+  for(let k=from;k<=to;k++){
+   const c=k*step,side=poly.map(p=>Math.abs(p[0]-c)<eps?0:Math.sign(p[0]-c)),left=[],right=[];
+   for(let i=0;i<poly.length;i++){
+    const j=(i+1)%poly.length;
+    if(side[i]<=0)left.push(poly[i]);
+    if(side[i]>=0)right.push(poly[i]);
+    if(side[i]*side[j]<0){const p=meet(poly[i],poly[j],c);left.push(p);right.push(p)}
+   }
+   if(left.length>2&&right.length>2){fan(left,tri[3]);poly=right}
+  }
+  fan(poly,tri[3])
+ }
+ return out
+}
+// Shape the stand to the model it carries. An open Bend gets a slot along
+// its arc. Heart, Hex and Oval get a cradle that follows their lower outline.
+const standMemo={key:'',tris:null};
 function standMesh(s){
+ if(!isArt(s))return plainStand(s);
+ const g=artSize(s),tea=s.stand===3,saddle=!tea&&s.stand===7;
+ const bow=g.bow>0,cradle=[11,12,13].includes(s.i)&&!saddle;
+ if(!bow&&!cradle)return plainStand(s);
+ const key=JSON.stringify(s);
+ if(standMemo.key===key)return standMemo.tris;
+ const arc=x=>tilePoint(s,clamp(x/s.w+.5,0,1),0)[2];
+ const rise=x=>Math.max(0,Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2));
+ const p=g.tea,seen=new Map();
+ const move=q=>{
+  let v=seen.get(q);
+  if(v)return v;
+  let [x,y,z]=q;
+  if(bow)z+=arc(x)*(tea?clamp((z+p.lip+s.setback)/s.setback,0,1):1);
+  else if(tea){if(y>-1e-6&&Math.abs(z)<p.lip+1e-6&&(y>1e-6||Math.abs(z)<p.slot+1e-6))y+=rise(x)}
+  // The cable channel floor, 6.5 mm down, keeps its depth.
+  else y+=rise(x)*clamp((y+6.5)/6.5,0,1);
+  seen.set(q,v=[x,y,z]);return v
+ };
+ // Put one cut exactly on each end of the arc and on the lower corners of the Hex.
+ // Facets get finer on a tight arc so the slot stays within 0.1 mm of it.
+ const bendHalf=s.arc*Math.PI/360,fine=clamp(Math.sqrt(.32*s.w/Math.sin(bendHalf)*Math.cos(bendHalf)**3),1,5);
+ const step=bow?s.w/2/Math.ceil(s.w/2/fine):s.i===12?g.W/4/Math.max(1,Math.round(g.W/8)):2;
+ // Only the part that changes shape needs the finer facets.
+ const region=bow?tea?q=>q[2]>-p.lip-s.setback-1e-6:()=>true:tea?q=>Math.abs(q[2])<p.lip+1e-6:q=>q[1]>-6.5-1e-6;
+ const tris=sliceMesh(plainStand(s,cradle),step,region).map(t=>[move(t[0]),move(t[1]),move(t[2]),t[3]]);
+ standMemo.key=key;standMemo.tris=tris;
+ return tris
+}
+function plainStand(s,level=false){
  if(s.stand===3)return teaMesh(s);
  const lamp=deskLamp(s),g=lamp?lampBase(s):artSize(s),obj=piece(),v=lamp?g.curve:s.foot,slot=g.slot/2,anchor=slot+5;
  const lift=lamp?g.foot:s.lift,minimal=lamp?s.pedestal===7:s.stand===7;
@@ -147,7 +219,7 @@ function standMesh(s){
     z*=ratio
    }
    // Rise only where the actual lower contour rises, with clearance.
-   const rise=s.i===11||s.i===13||s.i===12?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2):0;
+   const rise=!level&&(s.i===11||s.i===13||s.i===12)?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2):0;
    const top=channel?-6.5:rise+(lip?g.lip:0)-(saddle?.18:0);
    const arch=(lamp?s.pedestal===3:s.stand===2)?Math.max(0,1-(x/(.76*w))**2)*.57*(lift-7):0;
    const y=mix(-lift+arch,-8,Math.min(1,t/.8))+(top+8)*Math.max(0,(t-.8)/.2);

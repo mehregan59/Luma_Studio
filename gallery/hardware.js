@@ -70,7 +70,7 @@ function lightControls(){
 // One-tap repair for the most common fit warnings in Photo art.
 function fitFix(){
  if(!isArt(s)||!fitIssue(s))return null;
- if(!s.frame&&(s.power<2||s.i===9&&s.stand))return ['Add a frame',()=>setFrame(1)];
+ if(!s.frame&&s.power<2)return ['Add a frame',()=>setFrame(1)];
  if((s.power===4)!==(s.stand===3))return s.power===4?['Use the LED tea-light stand',()=>{s.stand=3}]:['Use the Minimal stand',()=>{s.stand=7}];
  if(s.frame===1&&s.power<2&&artSize(s).depth+1e-6<minTray(s))return ['Deepen the frame to '+Math.ceil(minTray(s))+' mm',()=>{s.depth=Math.ceil(minTray(s))}];
  if(s.power===4&&teaSizing(s).maxCount>=1&&!frameIssue(s))return ['Use a taller LED',()=>{s.teaH=60}];

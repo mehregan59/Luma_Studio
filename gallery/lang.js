@@ -1223,4 +1223,6 @@ Screw frame + LED back ↗|Cadre à vis + dos LED ↗|Schraubrahmen + LED-Rückp
 Four M3 screws connect the matching frame and LED back plate. Download both together in Frame.|Quatre vis M3 relient le cadre et la plaque LED correspondante. Téléchargez les deux dans Cadre.|Vier M3-Schrauben verbinden den passenden Rahmen mit der LED-Rückplatte. Beide unter Rahmen laden.
 
 M3 screws · required for LED-lit frames|Vis M3 · obligatoires pour les cadres éclairés par LED|M3-Schrauben · erforderlich für LED-beleuchtete Rahmen
+The stand follows this shape: the slot curves with the picture.|Le support suit cette forme : la fente épouse la courbe de l’image.|Der Ständer folgt dieser Form: Der Schlitz verläuft entlang der Bildkrümmung.
+The stand follows this shape: the cradle rises under its lower outline.|Le support suit cette forme : le berceau remonte sous son contour inférieur.|Der Ständer folgt dieser Form: Die Auflage steigt unter der unteren Kontur an.
 `;

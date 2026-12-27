@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bash build.sh",
-    "test": "node ../tests/tour.cjs && node ../tests/gallery.cjs && node ../tests/bedside.cjs && node ../tests/preview.cjs && node ../tests/colour.mjs && node ../tests/routes.mjs && node ../tests/tea.mjs && node arttest.mjs && node checks.mjs",
+    "test": "node ../tests/tour.cjs && node ../tests/gallery.cjs && node ../tests/stands.cjs && node ../tests/bedside.cjs && node ../tests/preview.cjs && node ../tests/colour.mjs && node ../tests/routes.mjs && node ../tests/tea.mjs && node arttest.mjs && node checks.mjs",
     "test:all": "node ../tests/mounts.mjs"
   },
   "dependencies": {

@@ -46,6 +46,8 @@ for(let i=8;i<15;i++)for(let style=0;style<4;style++){
   const p=artSize(s).tea;
   const buf=framePartSTL(s,'stand'),dv=new DataView(buf);
   assert.equal(buf.byteLength,84+dv.getUint32(80,true)*50);
+  // Stands shaped to a Bend, Heart, Hex or Oval carry extra vertices along straight cuts.
+  const shaped=[9,11,12,13].includes(i);
   const hits=p.centres.map(()=>new Set());
   for(let off=84;off<buf.byteLength;off+=50)for(let k=off+12;k<off+48;k+=12){
     const x=dv.getFloat32(k,true),y=dv.getFloat32(k+4,true),z=dv.getFloat32(k+8,true);
@@ -54,15 +56,15 @@ for(let i=8;i<15;i++)for(let style=0;style<4;style++){
     const j=p.centres.findIndex(cx=>Math.abs(x-cx)<=p.r+.001);
     assert.ok(j>=0);
     const radius=Math.hypot(x-p.centres[j],y+p.center);
-    assert.ok(radius<.001||Math.abs(radius-p.r)<.001);
-    hits[j].add(x+','+y);
+    assert.ok(radius<.001||Math.abs(radius-p.r)<.001||shaped&&radius<p.r);
+    if(radius<.001||Math.abs(radius-p.r)<.001)hits[j].add(x+','+y);
   }
-  for(const ring of hits)assert.equal(ring.size,129);
+  for(const ring of hits)assert.ok(shaped?ring.size>=129:ring.size===129);
   meshes++;
 }
 // A frameless picture stands in every stand. Its only artificial light is the LED tea light.
 let bare=0;
-for(const i of [8,10,11,12,13,14]){
+for(const i of [8,9,10,11,12,13,14]){
   const open={...start(i),frame:0,power:3,stand:0};
   assert.equal(fitIssue(open),'');
   for(const p of [0,1])assert.match(model.choiceIssue(open,p),/need a frame/);
@@ -87,8 +89,13 @@ for(const i of [8,10,11,12,13,14]){
     bare++;
   }
 }
-assert.match(fitIssue({...start(9),frame:0,power:3,stand:7}),/curved insert/);
-assert.equal(withLight({...start(9),frame:0,power:3},4).frame,1);
+// Choosing a light or a stand never brings a removed frame back.
+for(let i=8;i<=14;i++){
+  const open={...start(i),frame:0,power:3,stand:0};
+  for(const p of [3,4])assert.equal(withLight(open,p).frame,0,'Frame returned on '+model.gallery[i][0]);
+  assert.equal(withLight(withLight(open,4),3).frame,0);
+  assert.equal(fitIssue(withLight(open,4)),'');
+}
 console.log('PASS '+bare+' frameless stands.');
 console.log('PASS gallery navigation, fit rules, '+cases+' LED sizing cases and '+meshes+' stand meshes.');
 

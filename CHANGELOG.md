@@ -1,5 +1,7 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Stands follow the picture:** the slot of every stand, including the LED tea-light stand, now curves with an open or frameless Bend instead of staying straight, so a frameless Bend stands in every stand. Heart, Hex and Oval cradles follow the lower outline in every stand; the earlier coarse cradle cut into Hex and Oval pictures on Pedestal, Arch, Line, Grove and Trunk. Choosing a stand or the LED tea light no longer adds a frame back to a frameless picture. `tests/stands.cjs` places all 98 picture, frame and stand combinations plus 72 Bend sizes and angles and checks for overlap, support and slot fit; it runs in the GitHub check.
+
 - **Lamp list:** uniform-width cards remove the gap before Dune. Order is ceiling (Kite, Twist, Dune), bedside (Aura, Pebble, Reed, Bloom), then other lamps (Tide, Folio, Portal).
 
 - **Tour:** clear backdrop with no blur; each callout positions beside its highlighted area and follows scrolling, resizing and translated text. Compact screens use the preview/control toolbar as the target.

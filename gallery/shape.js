@@ -158,11 +158,17 @@ function artSize(s){
  const depth=bare?0:stock?s.stockDepth-s.high:s.depth;
  const front=bare?s.high:stock?s.stockT-depth:curve+s.high+2.35+4*Math.max(...s.mould);
  const seat=depth+front,stand=!!s.stand;
+ // An open Bend keeps one thickness along its arc, so its stand slot follows the arc.
+ const bow=s.i===9&&s.power>=2?curve:0,hold=seat-(bare?0:bow);
+ // The rear facets of a curved frame span its border width and sag behind
+ // the arc. Give the rear wall that much extra room on a tight arc.
+ const half=s.arc*Math.PI/360,ease=bow&&!bare?Math.min(8,s.bezel**2*Math.sin(half)/(4*s.w*Math.cos(half)**3)):0;
+ const mid=(front-(bare?0:bow)-depth-ease)/2;
  const slim=stand&&s.stand===7;
  // A bare insert stands in a closer, deeper slot than a framed one.
- const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+(bare&&s.stand!==3?.5:.8),lip=bare&&s.stand!==3?9:5;
+ const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=hold+(bare&&s.stand!==3?.5:.8)+ease,lip=bare&&s.stand!==3?9:5;
  const reach=slim?Math.max(slot+(bare?26:10),H*.28):slot+s.reach,foot=stand?s.lift:0;
- const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand,lip,bare};
+ const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand,lip,bare,bow,mid};
  if(stand&&s.stand===3){
   const tea=teaPlan(s,geom);
   Object.assign(geom,{tea,reach:tea.depth,width:tea.maxWidth,foot:s.teaBase})
@@ -252,7 +258,6 @@ function fitIssue(s){
  if(!allowed(s.i).includes(s.power))return 'This light is incompatible with the selected shape.';
  if(frameIssue(s))return frameIssue(s);
  if(isArt(s)&&((s.power===4)!==(s.stand===3)))return 'Choose a compatible stand and light.';
- if(isArt(s)&&!s.frame&&s.stand&&s.i===9)return 'A curved insert cannot stand without its frame. Add a frame.';
  if(s.power===4){
   if(teaSizing(s).maxCount<1)return 'The visible width is too small for this LED recess. Use a smaller LED or a wider frame.';
   const g=artSize(s);
@@ -284,7 +289,7 @@ function withLight(s,power){
  const config={...s,power};
  if(isArt(s)&&power<2)config.fastener=1;
  if(isArt(s)&&power===4){
-  config.stand=3;if(!config.frame&&s.i===9)config.frame=1;
+  config.stand=3;
   return config
  }
  if(isArt(s)&&config.stand===3)config.stand=7;
