@@ -6,13 +6,44 @@ globalThis.Wind=(()=>{
    const term=r=>.5*(r*Math.hypot(r,k)+k*k*Math.asinh(r/k));
    return (term(b)-term(a))/k
  };
- function plan({radius,core,height,tape,thick,length=2000,cut=25,bend=20,cy=0,clear=5.25,mounts=1,clipStep=40}){
+ function selectedPlan(p){
+  const {radius,core,height,tape,cut,bend,cy=0,mounts=1,clipStep=40,clear=5.25,turnCount,sx=1,sy=1}=p;
+  const tower=core!=null,T=turnCount,inner=tower?core:bend+tape/2+1;
+  const low=tape+(mounts?(tower?5:clear):3),high=tower?(height-tape)/T:(radius-inner)/T;
+  const bad=error=>({points:[],runs:[],joins:[],clips:[],total:0,capacity:0,turns:0,pitch:0,outer:0,tower,error});
+  if(!Number.isInteger(T)||T<1||T>30)return bad('Choose a whole turn count from 1 to 30.');
+  if(core!=null&&core<bend||high<low)return bad('Selected turns do not fit the size and minimum bend radius. Enlarge the design or reduce the turn count.');
+  const n=Math.max(256,256*T),path=pitch=>Array.from({length:n+1},(_,i)=>{
+   const t=i/n,a=-Math.PI/2+tau*T*(tower?t:t-1),r=tower?inner:inner+T*pitch*t;
+   return [sx*r*Math.cos(a),cy+sy*r*Math.sin(a),tower?T*pitch*t:0,a,tower?a:a-Math.atan2(pitch/tau,r)]
+  });
+  const distance=pts=>pts.slice(1).reduce((v,b,i)=>v+Math.hypot(...b.slice(0,3).map((x,k)=>x-pts[i][k])),0);
+  const available=Math.min(10000,p.length),minLength=distance(path(low)),maxLength=distance(path(high));
+  const total=precision(Math.floor((Math.min(available,maxLength)+1e-7)/cut)*cut);
+  if(!Number.isFinite(total)||total<minLength-.0001)return bad('Selected turns need at least '+Math.ceil(minLength/cut)*cut+' mm at the marked cut interval. Increase available strip or reduce the turn count.');
+  let lo=low,hi=high;
+  for(let i=0;i<38;i++){const mid=(lo+hi)/2;if(distance(path(mid))<total)lo=mid;else hi=mid}
+  const pitch=(lo+hi)/2,points=path(pitch),clips=[],inset=Math.min(13,total/6);
+  if(mounts){
+   const count=Math.max(2,Math.ceil(total/clipStep));let j=1,walk=0;
+   for(let i=0;i<count;i++){
+    const target=inset+i*(total-2*inset)/(count-1);
+    while(j<points.length-1&&walk+Math.hypot(...points[j].slice(0,3).map((x,k)=>x-points[j-1][k]))<target){walk+=Math.hypot(...points[j].slice(0,3).map((x,k)=>x-points[j-1][k]));j++}
+    const a=points[j-1],b=points[j],d=Math.hypot(...b.slice(0,3).map((x,k)=>x-a[k])),t=(target-walk)/d;
+    clips.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[4]+t*(b[4]-a[4]),a[2]+t*(b[2]-a[2])])
+   }
+  }
+  return {points,clips,tower,total,capacity:Math.floor(maxLength),turns:T,pitch:precision(pitch),inner,outer:tower?inner:inner+T*pitch,cy,rise:tower?T*pitch:0,error:'',sparse:pitch>30,name:tower?'Continuous helix':sx!==1||sy!==1?'Oval':'Centre-out spiral'}
+ }
+ function plan(input){
+  if(input.turnCount)return selectedPlan(input);
+  const {radius,core,height,tape,thick,length=2000,cut=25,bend=20,cy=0,clear=5.25,mounts=1,clipStep=40}=input;
   const tower=core!=null,inner=bend+tape/2+1,step=tape+(mounts?clear:3),limit=Math.max(0,radius||0);
   const r=tower?core:inner,space=Math.max(0,height-tape);
   const minimum=tape+(mounts?5:3);
   const capacity=Math.max(0,Math.floor(tower?(core<bend||!space?0:space*Math.hypot(tau*r,minimum)/minimum):
     limit<=inner?0:integral(inner,limit,step/tau)));
-  const ticks=Math.round(100*cut); const total=ticks>0?Math.floor(Math.min(2000,length,capacity)*100/ticks)*ticks/100:0;
+  const ticks=Math.round(100*cut); const total=ticks>0?Math.floor(Math.min(10000,length,capacity)*100/ticks)*ticks/100:0;
   let error=total===0||total>capacity?'Space for '+capacity+' mm. '+(total?'A '+total+' mm strip will not fit. ':'')+'Increase size or check the marked interval.':'';
   if(!tower&&limit<=inner)error='Insufficient space for the selected bend radius. Enlarge the design or choose a different light.';
   if(tower&&core<bend)error='Core radius '+precision(core)+' mm is below the selected '+bend+' mm minimum. Increase the diameter or change the light.';
@@ -72,9 +103,9 @@ globalThis.Wind=(()=>{
   return [...points.map(p=>side(p,high)),...points.slice().reverse().map(p=>side(p,low))]
  }
  // All flat carriers use these dimensions and this same path in preview and export.
- const options={routing:0,axis:0,spacing:42,margin:4,join:0,wireHold:1,wireD:1.6,
+ const options={turnCount:0,routing:0,axis:0,spacing:42,margin:4,join:0,wireHold:1,wireD:1.6,
    plugW:10,plugL:12,plugH:12,slack:.32};
- const limits={routing:[0,4],axis:[0,2],spacing:[15,90,1],margin:[2,30,1],join:[0,1],wireHold:[0,2],
+ const limits={turnCount:[0,30,1],routing:[0,4],axis:[0,2],spacing:[15,90,1],margin:[2,30,1],join:[0,1],wireHold:[0,2],
    wireD:[1,3,.1],plugW:[6,20,.5],plugL:[5,28,.5],plugH:[3,16,.5],slack:[.2,.6,.01]};
  const layouts=['Auto','Spiral','Oval','Serpentine','Cut & Join'];
  const mountNames=['Adhesive only','Snap-in clips','Locking bridges','Side retainers'];
@@ -157,8 +188,10 @@ globalThis.Wind=(()=>{
     return [lo,hi]
    }
    const point=(x,y,a=0)=>horizontal?[y,-x,0,a-Math.PI/2,a-Math.PI/2]:[x,y,0,a,a];
-   const available=Math.min(2000,length);
-   for(let n=Math.floor(room/dist)+1;n>=2;n--){
+   const available=Math.min(10000,length);
+   const chosen=!cutMode&&p.turnCount?p.turnCount+1:0,maxRows=Math.floor(room/dist)+1;
+   if(chosen>maxRows)return;
+   for(let n=chosen||maxRows;n>=(chosen||2);n--){
     const pitch=Math.min(room/(n-1),dist*1.17),R=pitch/2;
     const cols=Array.from({length:n},(_,i)=>{
       const x=(n-1-2*i)*R,[lo,hi]=space(x,x);
@@ -166,7 +199,7 @@ globalThis.Wind=(()=>{
     });
     let capacity=0,runs=[],joins=[],lead,failed=false;
     if(!cutMode){
-     const path=[];
+     const path=[];let lastBend=0;
      for(let i=0;i<n;i++){
       const c=cols[i],next=cols[i+1],sign=i%2?-1:1;
       const y0=i?path.at(-1):point(c.x,c.lo);
@@ -182,11 +215,12 @@ globalThis.Wind=(()=>{
        const a=Math.PI*j/96;
        path.push(point(c.x-R+R*Math.cos(a),end+sign*R*Math.sin(a),sign*a+(sign===1?0:Math.PI)))
       }
+     if(next)lastBend=lengthOf(path);
      }
      if(failed)continue;
      capacity=lengthOf(path);
      const mm=precision(Math.floor((Math.min(available,capacity)+1e-7)/cut)*cut);
-     if(mm<Math.max(20,capacity*.56)||n>2&&available<capacity*.92)continue;
+     if(chosen?mm<lastBend+4:mm<Math.max(20,capacity*.56)||n>2&&available<capacity*.92)continue;
      runs=[{points:trim(path,mm),mm}]
     }else{
      if(join&&p.plugH>p.clearHeight-.5)return;
@@ -248,6 +282,7 @@ globalThis.Wind=(()=>{
  }
  function flat(input){
   const p={...options,...input},b=p.bend,cy=p.cy||0;
+  if(!Number.isInteger(p.turnCount)||p.turnCount<0||p.turnCount>30)return {points:[],runs:[],joins:[],clips:[],total:0,capacity:0,outer:0,error:'Choose a whole turn count from 0 (Auto) to 30.'};
   if(p.core!=null)return plan(p);
   const penalty=p.margin-4+(p.mounts===2?2:0);
   const limit=p.radius-penalty;
@@ -264,14 +299,14 @@ globalThis.Wind=(()=>{
     const inset=5+penalty+p.tape/2;
     for(const [x,y] of p.outline)radius=Math.min(radius,Math.hypot(x/sx,(y-cy)/sy)-inset)
    }
-   const q=plan({...p,bend,radius,clear:p.mounts===2?9:5.25});
+   const q=plan({...p,bend,radius,clear:p.mounts===2?9:5.25,...(p.turnCount?{sx,sy}:{})});
    if(q.error)return;
-   if(oval){
+   if(oval&&!p.turnCount){
     // Affine scaling preserves separation. Inflate the inner radius to
     // account for the higher curvature at the ends of the long axis.
     const path=q.points.map(([x,y])=>[sx*x,sy*(y-cy)+cy,0,0,0]);
     const L=lengthOf(path),baseLength=lengthOf(q.points);
-    q.total=precision(Math.floor(Math.min(p.length,2000,L)/p.cut)*p.cut);
+    q.total=precision(Math.floor(Math.min(p.length,10000,L)/p.cut)*p.cut);
     if(!q.total||q.total<L*.5)return;
     q.points=trim(path.reverse(),q.total);
     for(let i=0;i<q.points.length;i++){
@@ -282,7 +317,11 @@ globalThis.Wind=(()=>{
     q.outer=Math.max(...q.points.map(v=>Math.hypot(v[0],v[1]-cy)));q.name='Oval';
     q.turns=precision(q.turns*q.total/L);return q
    }
-   q.points.reverse();for(const t of q.points)t[4]+=Math.PI;return q
+   q.points.reverse();for(const t of q.points)t[4]+=Math.PI;
+   if(p.turnCount)for(let i=0;i<q.points.length;i++){
+    const a=q.points[Math.max(0,i-1)],b=q.points[Math.min(q.points.length-1,i+1)];q.points[i][4]=Math.atan2(a[0]-b[0],b[1]-a[1])
+   }
+   return q
   }
   const prefer=p.kind==='round'?1:p.kind==='oval'?2:3;
   const order=p.routing?[p.routing]:[...new Set([prefer,3,1])];
@@ -296,6 +335,7 @@ globalThis.Wind=(()=>{
    }
   }
   return {points:[],runs:[],joins:[],clips:[],capacity:0,outer:0,total:0,error:
+    p.turnCount&&p.routing!==4?'Selected turns do not fit the size, available strip, cut interval and bend radius. Enlarge the design or reduce the turn count.':
     p.routing===4?'No room for two sections and the selected connections. Check the connector height, marked interval, direction and margins.':
     'No continuous route fits these settings. Check the bend radius and length, enlarge the frame or select Cut & Join if your strip permits reconnection.'}
  }

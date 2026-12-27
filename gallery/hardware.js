@@ -26,6 +26,12 @@ function diagram(){
  return '<svg class="fig" viewBox="0 0 280 80" fill="#164a41" font-size="15" aria-label="Hardware concept" role="img">'+[cable,puck,ring][s.power]+'</svg>'
 }
 const safetyNote='Unpowered prototype only. Have a qualified professional check the suspension, socket, bulb clearance, heat and electrical safety before use. The printed shell must never support the fixture.';
+function turnControls(){
+ if(panel(s)&&s.routing===4)return '';
+ return '<h3 class="spaced">Turn count</h3>'+segments('turnCount',[['Auto count',0],['Choose count',s.turnCount||3]])+
+ (s.turnCount?range('turnCount','Selected turns',1,30,'',1):'')+
+ '<p class="sub">Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.</p>';
+}
 function routeControls(){
  const modes=Wind.layouts.map((n,i)=>[n,i]);
  const size=(k,title)=>range(k,title,...Wind.limits[k].slice(0,2),' mm',Wind.limits[k][2]);
@@ -58,8 +64,8 @@ function lightControls(){
  '<p>5 V · Keep the lead and inline dimmer outside the lamp. '+globalThis.Wind.caution+'</p>'+
  range('brightness','Brightness',10,100,'%',10)+
  '<button id="fullPower" class="link">Full brightness</button><p class="sub">The view simulates ten levels. Use the inline dimmer on the strip to set the actual brightness.</p>'+
- '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+range('tape','Strip width',4,panel(s)?10:16,' mm',.5)+range('tapeH','Mounted height',.5,panel(s)?14:4,' mm',.1)+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,2000,' mm',5)+range('bend','Min. bend radius',12,100,' mm',.5)+
- (panel(s)?routeControls():'')+
+ '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+range('tape','Strip width',4,panel(s)?10:16,' mm',.5)+range('tapeH','Mounted height',.5,panel(s)?14:4,' mm',.1)+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,10000,' mm',5)+range('bend','Min. bend radius',12,100,' mm',.5)+
+ (panel(s)?routeControls():'')+turnControls()+
  '<h3 class="spaced">Strip mounting</h3><div class="routeChoices">'+segments('mounts',panel(s)?[1,2,3,0].map(i=>[Wind.mountNames[i],i]):[['Clips + adhesive',1],['Adhesive only',0]])+'</div>'+
  (panel(s)&&(s.mounts||s.routing===4)?range('slack','Print clearance',.2,.6,' mm',.01):'')+
  (s.mounts?range('clipStep','Clip spacing',24,90,' mm')+range('clipLift','Height above strip',.15,1.2,' mm',.01)+range('grip','Edge grip',.1,.65,' mm',.01)+'<p class="sub">Reduce spacing for more clips. Height adds clearance above the measured strip. Grip is the overlap on each edge.</p>':'<p class="sub">Leaves the mounting surface clear. Test adhesion before use.</p>')+

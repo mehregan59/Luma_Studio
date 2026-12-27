@@ -1,4 +1,10 @@
 globalThis.LUMA_LANG=String.raw`
+Turn count|Nombre de tours|Anzahl der Windungen
+Auto count|Nombre automatique|Automatische Anzahl
+Choose count|Choisir le nombre|Anzahl wählen
+Selected turns|Tours choisis|Gewählte Windungen
+Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.|Les spirales comptent des tours complets. Le serpentin compte les virages aller-retour. Le nombre choisi doit tenir dans le modèle et la longueur disponible.|Spiral- und Turmverläufe zählen volle Windungen. Serpentinen zählen die Wendebögen. Die gewählte Anzahl muss zum Streifen und Entwurf passen.
+
 Frameless|Sans cadre|Rahmenlos
 Frame and stand colour|Couleur du cadre et du support|Rahmen- und Ständerfarbe
 Frame + stand|Cadre + support|Rahmen + Ständer

@@ -30,3 +30,11 @@ for(let i=0;i<18;i++)for(const p of model.allowed(i)){
 }
 console.log('PASS',painted,'gallery light previews and interior diagrams');
 
+
+for(const i of [2,5,8,9,10,11,12,13,14]){
+ const s=model.withLight({...model.start(i),turnCount:30},0);
+ assert.ok(model.fitIssue(s));stage.innerHTML='';model.check(s);
+ assert.match(stage.innerHTML,/Lighting hidden until the light fits/);
+ assert.doesNotMatch(stage.innerHTML,/NaN|undefined|Infinity/);
+}
+console.log('PASS impossible selected-count inside previews show adjustment warnings without crashing');

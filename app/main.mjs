@@ -66,7 +66,7 @@ const copy=o=>JSON.parse(JSON.stringify(o)),settings=()=>copy(defaults);
 let waitingForPhoto=false;
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
 try{display=viewer($)}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
-const bounds={...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],flatW:[4,10,.1],flatH:[1,14,.1],bend:[12,100,.5],length:[50,2000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[1,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02],ledH:[1,2.5,.1]};
+const bounds={...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],flatW:[4,10,.1],flatH:[1,14,.1],bend:[12,100,.5],length:[50,10000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[1,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02],ledH:[1,2.5,.1]};
 const choices={standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],tape:[8,10],cut:[10,25,50]};
 const photoKeys=['brightness','contrast','gamma','invert','mirror','rotation','dx','dy','zoom'];
 const presets=[['Graphite','#293446','#f7f6f2','#8391a7','#ffffff'],['Porcelain','#f7f6f2','#293446','#8391a7','#ffffff'],['Jade','#14343a','#e8b974','#448c82','#fbf7eb'],['Clay','#583d40','#f5b889','#be6751','#fffaf1'],['Linen','#e1d6c1','#203b45','#b56b38','#ffffff'],['Night','#1c2036','#80dbc7','#465190','#fafaff'],['Plum','#392337','#edbc86','#985173','#fff7f2'],['Ink','#242728','#a9b5b8','#585d5e','#f8f6ec']];
@@ -461,6 +461,12 @@ function mounting(){
  note('Smaller spacing adds more pairs. Clip height follows the strip plus the clearance above it. Grip is how far the lip reaches over each edge. Check the fit sample.'):
  note('Leaves a smooth surface for the adhesive. Check the bond before closing.'))
 }
+function turnControls(){
+ if(!d.tube&&p.routing===4)return '';
+ return heading('Turn count')+seg('turnCount',[0,p.turnCount||3],i=>i?'Choose count':'Auto count')+
+ (p.turnCount?num('turnCount','Selected turns',''):'')+
+ note('Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.');
+}
 function ledControls(){return d.tea?teaControls():heading('USB lighting','See inside ↗','inside')+kitPicker()+
  note('8.5 mm rear cover · Place the lead in the bottom notch, then follow the groove to the back of the stand. The teal guide represents a 3 mm cable.')+
  (p.kit?'<div class="box"><b>USB LED · Ø60 × 8 mm</b><p>Fixed 60.7 mm locating seat. Check the actual light, cord attachment and temperature. A single puck may give uneven light on a large picture.</p><a class="link" href="https://www.amazon.de/dp/B0FKBWM7K1" target="_blank" rel="noopener noreferrer">LED 001 style on Amazon.de ↗</a></div>'+range('dimmer','Preview brightness')+num('fit','Fit per side')+select('gap',choices.gap,'Light gap',i=>i+' mm'):
@@ -468,11 +474,12 @@ function ledControls(){return d.tea?teaControls():heading('USB lighting','See in
  range('dimmer','Preview level · 1–10')+note('The slider simulates the light. Use the inline dimmer on the actual strip.')+
  reelAlert()+(d.tube?pair(num('ledH','Tape thickness'),num('fit','Fit per side'))+select('tape',choices.tape,'Strip width',i=>i+' mm'):pair(num('flatW','Strip width'),num('flatH','Mounted height'))+num('fit','Fit per side'))+
  intervals()+select('gap',choices.gap,'Minimum light gap',i=>i+' mm')+
- pair(num('length','Available strip'),num('bend','Min. bend radius'))+layoutControls()+mounting()+down('test','Print a small fit test')+
+ pair(num('length','Available strip'),num('bend','Min. bend radius'))+layoutControls()+turnControls()+mounting()+down('test','Print a small fit test')+
  '<div class="box">'+row(d.route.joins?.length?'Total cut length':'One continuous piece',d.cutError?'Check fit':d.total+' mm')+row('Full intervals',Math.round(d.total/p.cut))+row('Mounts',d.route.clips.length)+row('Turns',d.route.turns)+row('Pitch',d.route.pitch+' mm')+row('Unused',rnd(p.length-d.total)+' mm')+(d.tube?'':row('Actual clearance to diffuser',rnd(d.dz-2.1-d.thick)+' mm'))+'</div>'+
  note(globalThis.Wind.caution+' '+globalThis.Wind.note)+
  note(d.tube?'Feed the loose tape end through the base slot first. Wind upwards from the USB end.':globalThis.Wind.fitting(p,d.route)))}
 function change(k,v){
+ if(k==='turnCount')v=Math.round(v);
  if((k==='w'||k==='h')&&p.lock){
   let a=k==='w'?'h':'w',ratio=p[a]/p[k],u=clamp(v*ratio,bounds[a][0],bounds[a][1]);
   p[a]=Math.round(10*u)/10;v=Math.round(u/ratio*10)/10
@@ -612,7 +619,7 @@ async function load(file,photo,original){
    let v=settings();
    
    for(let [k,u] of Object.entries(a.settings)){
-    if(Object.hasOwn(bounds,k)&&Number.isFinite(u))v[k]=clamp(k==='dimmer'?Math.round(u):u,bounds[k][0],bounds[k][1]);
+    if(Object.hasOwn(bounds,k)&&Number.isFinite(u))v[k]=clamp(k==='dimmer'||k==='turnCount'?Math.round(u):u,bounds[k][0],bounds[k][1]);
     if(Object.hasOwn(choices,k)&&choices[k].includes(u))v[k]=u;
     if(k==='pitch'&&typeof u==='number'&&u<.06)v[k]=.06;
     if(typeof defaults[k]==='boolean'&&typeof u==='boolean')v[k]=u;

@@ -320,7 +320,7 @@ function drawInside(){
  }
  if(!bad&&powered)f+=line([[0,ey],[0,-g.H/2-3.3],[7,-g.H/2-3.3]],wire,3);
  f+='</g>';
- const label=q?q.name:s.power===1?'USB puck':'Daylight';
+ const label=q?(q.error?'Needs adjustment':q.name):s.power===1?'USB puck':'Daylight';
  $('sectionView').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="${label} · inside view">
  <g fill="#e2ede7" font-size="12" text-anchor="middle" font-weight="600"><text x="200" y="25" letter-spacing="2">${label.toUpperCase()}</text><text x="200" y="43" fill="#ffda97">${txt}</text></g>
  <g transform="translate(200 ${base}) scale(${k} ${-k})">${f}</g>

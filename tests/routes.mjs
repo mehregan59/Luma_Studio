@@ -63,6 +63,13 @@ for(const routing of [0,1,2,3,4])for(const axis of [1,2])for(const mounts of [0,
  }
  count++
 }
+for(const shape of [0,1,2])for(const turnCount of [2,3])for(const routing of [1,3]){
+ const p={...defaults,shape,turnCount,routing,w:250,h:250,d:250,tall:250,length:5000,flatH:1.5,flatW:8};
+ const d=layout(p);assert.equal(d.cutError,'');assert.equal(d.route.turns,turnCount);
+ const {parts,issues}=construct(mod,{...p,lite:true});assert.deepEqual(issues,[]);
+ for(const part of parts.filter(r=>['rear','locks','foot'].includes(r.zone)))solid(stl(part));
+ count++
+}
 assert.ok(layout({...defaults,routing:3,bend:90}).cutError);
 assert.ok(layout({...defaults,routing:4,length:50,cut:90}).cutError);
 for(const i of [2,5,8,9,10,11,12,13,14]){
