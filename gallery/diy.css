@@ -1,8 +1,8 @@
 :host,main,.layout{display:contents}
-:host{--ink:#172e2c;--muted:#60706e;--green:#16554a;font:16px/1.45 'Segoe UI',Inter,Arial,sans-serif;color:var(--ink)}
+:host{--ink:#172e2c;--muted:#60706e;--green:#16554a;--teal:#16554a;--line:#dce4df;--sea:#edf5f1;font:16px/1.45 'Segoe UI',Inter,Arial,sans-serif;color:var(--ink)}
 :host([hidden]),header,footer,#maker,#printChoice{display:none!important}
 .stage,.panel{height:100%;min-height:0;min-width:0;border-radius:21px}
-.panel .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 12px}
+.panel .tabbar{display:flex;flex-wrap:nowrap;gap:0;padding:0 6px}
 .panel .tabbar button{font-size:.88rem;min-height:48px;padding:10px 4px}
 .panel .scroll{padding:clamp(18px,1.6vw,32px);min-height:0;overflow:auto}
 nav#views{flex-wrap:wrap;justify-content:center;gap:4px;padding:9px}
@@ -23,3 +23,11 @@ nav#views button{padding:7px;flex-shrink:0}
 
 button{min-height:42px;border-radius:10px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cf932a;outline-offset:1px}
 .primary{background:#143d38}.primary:hover{background:#206456}.upload{background:#e5f1e9;border:1px solid #cfe1d7}.segment button{min-height:37px}.tabbar button{border-radius:0}
+
+.segment{padding:4px;background:var(--sea);border-radius:12px;gap:3px;margin:12px 0 8px}.segment button{flex:1;border:0;border-radius:8px;font-size:.86rem;padding:6px}.segment button.active{background:white;box-shadow:0 2px 6px #0e392217;color:var(--green)}
+
+.panel .field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;font-size:.92rem;margin:16px 0}.panel .field>span{grid-column:1;grid-row:1}.panel .field>output{grid-column:2;grid-row:1;font-size:.88rem;font-weight:600;color:var(--green)}.panel .field>input[type=range]{grid-column:1/-1;grid-row:2;width:100%;margin:0;min-height:23px;accent-color:var(--green)}.panel .field>select{grid-column:1/-1;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px}.panel .field input[type=range]{flex:none}.panel .between h3{font-size:1rem;line-height:1.25;letter-spacing:-.2px}.panel .scroll>.between:first-child h3{font-size:1.2rem;letter-spacing:-.5px}
+
+.panel .upload{background:#143d38;color:white;border:0}.panel .upload:hover{background:#206456}
+
+.panel .field>span{width:auto}.panel .field>select{width:100%;margin:0}.panel .field:has(>select){display:block}.panel .field:has(>select)>select{margin-top:6px}

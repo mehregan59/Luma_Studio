@@ -19,7 +19,7 @@ const icons={frame:'M3 3h18v18H3zM7 7h10v10H7zM3 3l4 4m10 10 4 4M3 21l4-4M17 7l4
 const icon=name=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)));
 const pos=(n,photo=false)=>'--x:'+([.4,50,99.6][n%3])+'%;--y:'+(photo?(n<3?50:99.2):(n<3?.35:90.5))+'%';
-const defaults=gallery.map((_,i)=>start(i));let s=defaults[0],tab=0,live=false,lit=true,personal=null,needsPhoto=false;
+const defaults=gallery.map((_,i)=>({...start(i),...LumaSettings.colourDefaults}));let s=defaults[0],tab=0,live=false,lit=true,personal=null,needsPhoto=false;
 const cam={yaw:0,tilt:.1,zoom:1};
 const render=makeRenderer($('model'));
 const sheet=new Image(),tex=document.createElement('canvas'),tc=tex.getContext('2d',{willReadFrequently:true});
@@ -131,7 +131,7 @@ function menu(){
  $('create').innerHTML=icon('pen')+(s.i===6?'Custom shade':'Create shade');
  $('create').hidden=art;
  $('createArt').hidden=!art;
- $('frameTab').hidden=$('standTab').hidden=!art;
+ $('frameTab').hidden=$('standTab').hidden=false;
  $('lighting').hidden=false;
  $('lighting').parentElement.classList.toggle('artTabs',art);
  if(innerWidth<=750){
@@ -186,14 +186,36 @@ function pictureControls(){
  (personal&&s.picture!==7?'<button class="link" data-pic="7">Use my photo</button>':'')+
  '<h3>Photo crop</h3><canvas id="crop"></canvas>'+range('zoom','Zoom',1,3,'×',.05)+range('offset','Horizontal',-100,100,'%')+range('vertical','Vertical',-100,100,'%')+
  (isArt(s)||s.i===2||s.i===5||s.i===3?'':range('repeats','Images around shade',1,6))+
- range('contrast','Contrast',.5,1.7,'×',.05)+(s.i===5?segments('colour',[['Monochrome',false],['Colour',true]]):'')+
+ range('contrast','Contrast',.5,1.7,'×',.05)+pictureType()+
  '<p class="sub">The glow approximates light transmission. Colour printing is intended for flat inserts.</p>'
 }
+
+function pictureType(){
+ const available=LumaSettings.supportsColour(s);
+ const selection='<h3 class="spaced">Choose picture type</h3><div class="segments"><button data-choice="colour" data-val="false" aria-pressed="'+!s.colour+'">Monochrome</button><button data-choice="colour" data-val="true" aria-pressed="'+!!s.colour+'" '+(available?'':'disabled title="Colour needs a flat print"')+'>Full colour</button></div>';
+ if(!available)return selection+'<p class="note">Colour needs a flat print. Choose a flat Photo art shape or Portal. Curved shades and Bend stay monochrome.</p>';
+ return selection+(s.colour?LumaSettings.colourControls(s,{
+  heading:t=>title(t)+'<button class="link" data-reset-colour>Reset</button>',segments,range:(k,t)=>{const [min,max,step]=LumaSettings.colourBounds[k];return range(k,t,min,max,'',step)},
+  checkbox:(k,t)=>'<label class="match"><input type="checkbox" data-colour-check="'+k+'" '+(s[k]?'checked':'')+'> '+t+'</label>',
+  note:t=>'<p class="note">'+t+'</p>',spacing:'<label class="field">Image spacing<select data-colour-select="pitch" aria-label="Image spacing">'+[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42].map(v=>'<option value="'+v+'" '+(s.pitch===v?'selected':'')+'>'+v.toFixed(2)+' mm</option>').join('')+'</select></label>'
+ })+'<h3>Relief thickness</h3>'+range('low','Highlights',1,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+'<button class="primary wide spaced" data-colour-export>CMY + white picture 3MF</button>':'');
+}
+let printAssembly=false;
+function printControls(){
+ const sections='<div class="printSections" role="group" aria-label="Print sections"><button data-print-section="files" aria-pressed="'+!printAssembly+'">Print files</button><button data-print-section="assembly" aria-pressed="'+printAssembly+'">Assembly</button></div>';
+ if(printAssembly)return sections+title('Assembly notes')+'<p>Print the picture, frame and stand separately. Test fit and stability before installing the light.</p><p class="note">For LED-lit Photo art, use the matching M3 screw frame and LED back plate. Keep the rear open for daylight and LED tea lights.</p><button class="custom wide spaced" data-switch="3">Frame settings</button><button class="custom wide spaced" data-switch="4">Stand settings</button><button class="custom wide spaced" data-switch="2">Lighting settings</button>';
+ const printable=isArt(s)||s.i===6||bedside(s.i);
+ return sections+title('Print files')+(s.colour&&LumaSettings.supportsColour(s)?'<button class="primary wide spaced" data-colour-export>CMY + white picture 3MF</button><p class="note">Print flat. White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.</p>':'')+
+ (printable?'<button class="'+(s.colour?'custom':'primary')+' wide spaced" id="export">'+icon('cube')+'Picture test STL</button>':s.i===5?'<p class="note">Portal offers a flat colour picture 3MF. Its decorative frame is a preview concept, not a printable assembly.</p>':'<p class="note">Use Edit as a custom shade for a monochrome shell test STL.</p><button class="custom wide spaced" id="remix">Edit as a custom shade</button>')+
+ '<button class="custom wide spaced" data-switch="3">Frame files and settings</button><button class="custom wide spaced" data-switch="4">Stand files and settings</button><button class="custom wide spaced" data-switch="2">Lighting fit tests</button><p class="sub">Test with the actual filament and light. Physical fit, electrical and thermal safety require hands-on checks.</p>';
+}
+function modelFrameControls(){return isArt(s)?frameControls():title('Frame')+'<p class="note">This lamp has no separate printable frame. Its silhouette is edited under Shape.</p><button class="custom wide spaced" data-switch="0">Shape settings</button>'}
+function modelStandControls(){return isArt(s)?standControls():deskLamp(s)?title('Stand')+'<div class="baseList">'+segments('pedestal',[7,0,1,2,3,4,5,6].map(i=>[lampBases[i][0],i]))+'</div><h3 class="spaced">Trim colour</h3>'+palette('finish')+colourLink()+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="primary wide spaced">Stand fit test · STL ↓</button>':title('Stand')+'<p class="note">A separate stand is not available for this hanging or wall-mounted design.</p>'}
 
 function controls(resetScroll=true){
  let panel=$('controls'),top=panel.scrollTop;
  for(let b of document.querySelectorAll('[data-tab]'))press(b,+b.dataset.tab===tab);
- panel.innerHTML=[shapeControls,pictureControls,lightControls,frameControls,standControls][tab]();
+ panel.innerHTML=[shapeControls,pictureControls,lightControls,modelFrameControls,modelStandControls,printControls][tab]();
  if(s.power===4){
    const advice='<div id="lightAdvice" role="status"></div>';
    const anchor=panel.querySelector('.teaNotice')||panel.querySelector('h2')?.closest('.row');
@@ -268,8 +290,10 @@ $('controls').addEventListener('input',e=>{
   if(!t.validity.valid||!t.value){t.classList.add('bad');$('fitAlert').hidden=false;$('fitAlert').textContent='Enter '+t.min+'–'+t.max+' mm.';if($('export'))$('export').disabled=true;return}
   t.classList.remove('bad');s[t.dataset.size]=+t.value;syncInsert(s);texture();dimensionsUI();toggleLive();return
  }
+ if(t.dataset.colourSelect){s[t.dataset.colourSelect]=+t.value;view(true);return}
+ if(t.dataset.colourCheck){s[t.dataset.colourCheck]=t.checked;view(true);return}
  if(!k)return;
- s[k]=+t.value;if((k==="tape"||k==="tapeH")&&isArt(s)&&s.power===0&&!measured(s))s.depth=Math.max(s.depth,Math.ceil(minTray(s)));$('out_'+k).textContent=t.value+t.dataset.unit;
+ s[k]=+t.value;if(s.colour&&k==='low')s.high=Math.max(s.high,s.low+.4);if(s.colour&&k==='high')s.high=Math.max(s.high,s.low+.4);if((k==="tape"||k==="tapeH")&&isArt(s)&&s.power===0&&!measured(s))s.depth=Math.max(s.depth,Math.ceil(minTray(s)));$('out_'+k).textContent=t.value+t.dataset.unit;
  if(k==='brightness'){section=false;lit=true;view(true,true);return}
  if(['w','h','zoom','offset','vertical','contrast','repeats'].includes(k))texture();
  dimensionsUI();toggleLive();
@@ -282,6 +306,10 @@ $('controls').addEventListener('focusout',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(d.resetColour!==undefined){Object.assign(s,LumaSettings.colourDefaults);controls(false);view(true);return}
+ if(d.colourExport!==undefined){prepareColour(b);return}
+ if(d.printSection){printAssembly=d.printSection==='assembly';controls();return}
+ if(d.choice==='colour'&&d.val==='true'&&!LumaSettings.supportsColour(s))return;
  if(b.id==='toggleDesigns'){toggleDesignShelf();return}
  if(b.id==='rearKit'){downloadRear(b);return}
  if(isArt(s)&&furnitureAction(b))return;
@@ -307,7 +335,7 @@ document.addEventListener('click',e=>{
   if(d.choice==='finish'&&s.matchBase)s.baseFinish=+d.val;
   if(d.choice==='routing')section=true;
   if(d.choice==='stand'&&s.stand===7&&+d.val===1)Object.assign(s,{foot:[1,.94,.66,.48,.51,.75,.81],lift:27,spread:62,reach:66});
-  s[d.choice]=d.choice==='colour'?d.val==='true':+d.val;controls(d.choice==='power');view(true);return
+  s[d.choice]=d.choice==='colour'?d.val==='true':+d.val;if(d.choice==='colour'&&s.colour){s.low=Math.max(1,s.low);s.high=Math.max(s.high,s.low+.4)}controls(d.choice==='power');view(true);return
  }
  if(d.pic!==undefined){choosePicture(+d.pic);return}
  switch(b.id){
@@ -431,7 +459,7 @@ $('project').onchange=async e=>{
   if(!allowed(v.i).includes(v.power)||![14,27].includes(v.holder)||[1,2,3].includes(v.sides))throw Error();
   if(isArt(v)||panel(v)){v.sides=0;v.repeats=1;v.twist=0;v.ribs=0}
   if(!Array.isArray(a.r)||a.r.length!==7||a.r.some(x=>!Number.isFinite(x)||x<.22||x>1))throw Error();
-  v.r=a.r.slice();v.colour=a.i===5&&a.colour===true;
+  v.r=a.r.slice();LumaSettings.readColour(a,v);if(v.colour){v.low=Math.max(1,v.low);v.high=Math.max(v.high,v.low+.4)}
   readFurniture(v,a,file.lumaGallery);if(treeShape(v)&&isArt(v)&&v.lift<40)throw Error();if(file.lumaGallery<6&&isArt(v)&&v.power<2&&!measured(v))v.depth=Math.max(v.depth,Math.ceil(minTray(v)));
   let replacement=false;
   if(fitIssue(v)&&v.power===0&&[4].includes(v.origin)){v.power=1;replacement=true}
@@ -487,4 +515,35 @@ async function downloadRear(b,kind='pairedArt'){
   worker.onerror=()=>{done();notify('Unable to build these parts. Check your profile and try again.')};
   worker.postMessage({kind,p})
  }catch(err){done();notify(err.message)}
+}
+
+// Generate first, then expose a real download button: no delayed mobile user activation.
+let colourBusy=false;
+function colourOutline(state){
+ const points=[],N=128;
+ const at=(u,t)=>{
+  if(state.i===5){const k=Math.min(state.w*.5,state.h*.59),hi=state.h-k+k*Math.sqrt(Math.max(0,1-(2*u-1)**2));return [(u-.5)*state.w,t*hi-state.h/2]}
+  const [x,v]=tilePoint(state,u,t);return [x,(v-.5)*state.h];
+ };
+ for(let edge=0;edge<4;edge++)for(let j=0;j<N;j++){const t=j/N;points.push(at(edge===0?t:edge===1?1:edge===2?1-t:0,edge===0?0:edge===1?t:edge===2?1:1-t))}
+ return points.filter((q,i)=>!i||Math.hypot(q[0]-points[i-1][0],q[1]-points[i-1][1])>1e-6);
+}
+function prepareColour(button){
+ if(colourBusy)return;
+ if(needsPhoto||!image){notify('First restore the original photo or select a sample.');return}
+ if(fitIssue(s)){notify(fitIssue(s));return}
+ if(!s.colour||!LumaSettings.supportsColour(s)){notify('Colour needs a flat print. Choose a flat Photo art shape or Portal.');return}
+ colourBusy=true;const state=structuredClone(s),pic={w:image.w,h:image.h,rgba:image.rgba.slice()},outline=colourOutline(state);
+ for(let i=0;i<pic.rgba.length;i+=4)pic.rgba.set(LumaSettings.adjustedRgb(Array.from(pic.rgba.subarray(i,i+3)),state.contrast),i);
+ const original=button.textContent,url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),worker=new Worker(url);
+ button.disabled=true;button.textContent='Preparing colour 3MF…';
+ const finish=()=>{colourBusy=false;worker.terminate();URL.revokeObjectURL(url);button.disabled=false;button.textContent=original};
+ worker.onerror=()=>{finish();notify('Unable to prepare colour print. Review the picture and try again.')};
+ worker.onmessage=({data})=>{
+  if(data.status){button.textContent=data.status+' · '+data.progress+'%';return}
+  finish();if(data.error){notify(data.error);return}
+  const dialog=$('colourDownload'),ready=$('colourReady');
+  ready.onclick=()=>{saveFile(data.name,data.file,'model/3mf');dialog.close()};dialog.showModal();
+ };
+ worker.postMessage({kind:'galleryColour',p:{s:state,outline,name:gallery[state.i][0]},img:pic,lang:globalThis.I18n?.lang},[pic.rgba.buffer]);
 }

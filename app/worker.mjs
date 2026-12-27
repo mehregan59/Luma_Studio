@@ -1,3 +1,4 @@
+import {galleryColourArchive} from './gallery-colour.mjs';
 import '../gallery/lang.js';
 import '../gallery/i18n.js';
 import {artArchive,sampleArchive} from './artback.mjs';
@@ -24,7 +25,7 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto,lang}})=>{
    stage('Preparing design file',83);
    postMessage({file:new Blob([payload],{type:'application/json'}),name:families[p.shape]+'_Design.json'});return
   }
-  if(p.colour&&(p.shape===2||p.vertical))throw Error('Use a flat plate for CMY + white.');
+  if(kind!=='galleryColour'&&p.colour&&(p.shape===2||p.vertical))throw Error('Use a flat plate for CMY + white.');
   if(kind==='inspect'){
    const detail=fullPreview(p,img);postMessage(detail,[detail.rgba.buffer,detail.doses.buffer]);return
   }
@@ -38,6 +39,11 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto,lang}})=>{
   }
   if(kind!=='show')stage('Starting geometry engine',13);
   const mod=await M({locateFile:()=> 'inline.wasm',wasmBinary:Uint8Array.from(atob('WASMSTRING'),c=>c.charCodeAt(0))});mod.setup();
+  if(kind==='galleryColour'){
+   stage('Separating gallery colour layers',31);
+   const file=galleryColourArchive(mod,p.s,p.outline,img,tell);
+   postMessage({file,name:'Luma_'+p.name+'_CMYW.3mf'});return
+  }
   if(['3mf','frame','stl'].includes(kind)&&layout(p).cutError)throw Error(layout(p).cutError);
   if(kind==='mountSample'){const file=new Blob([sampleArchive(mod,p)],{type:'application/zip'});postMessage({file,name:p.small?'Luma_Clip_Sample.zip':'Luma_LED_Plate.zip'});return}
   if(kind==='pairedArt'){

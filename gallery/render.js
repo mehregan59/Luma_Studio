@@ -130,7 +130,7 @@ function makeRenderer(canvas,viewport){
     }
     const l=transmission*light*lightField*(isArt(s)?1.09:wrap?1.54:1.04);
     if(s.colour){
-     A=240*l+(col[idx]-255*lum)*.84;B=230*l+(col[idx+1]-255*lum)*.84;C=206*l+(col[idx+2]-255*lum)*.84
+     [A,B,C]=globalThis.lumaTools?.colourSample?globalThis.lumaTools.colourSample(s,...LumaSettings.adjustedRgb([col[idx],col[idx+1],col[idx+2]],s.contrast),l):[240*l,230*l,206*l]
     }else{
      const warm=s.power===3?.15:s.power===0?.68:1;
      A=280*l;B=269*l*(1-.18*warm);C=252*l*(1-.45*warm)+Math.pow(value,2)*18

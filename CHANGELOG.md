@@ -1,5 +1,7 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Unified settings and colour lithophanes:** shared Shape, Picture, Frame, Stand, Lighting and Print icon navigation; Simple DIY assembly and print files are combined under Print. Flat Photo art and Portal gain shared CMY controls, preview, saved settings and outline-preserving four-material 3MF downloads. Curved designs retain monochrome with explicit guidance.
+
 - **Adjustable LED strip dimensions:** Simple DIY, Lamps and Photo art now share 4–20 mm width and 0.5–16 mm mounted-height controls. Luna replaces its fixed 8/10 mm selector with measured width and height inputs, including 5 × 12 mm. Routing, clips, fit warnings, saved designs and exports use the selected dimensions; existing defaults are unchanged.
 
 - **LED routing:** available reel length up to 10 m; selectable 1–30 spiral/oval/tower wraps or serpentine bends, with Auto count retained. Exact counts respect cut marks and mounting clearance; impossible choices show fit warnings. Old saved files default to automatic turn counts.

@@ -1,0 +1,29 @@
+'use strict';
+// One vocabulary and control renderer for the gallery and isolated Simple DIY UI.
+(()=>{
+ const sections=[['shape','Shape'],['photo','Picture'],['frame','Frame'],['stand','Stand'],['bulb','Lighting'],['download','Print']];
+ const paths={shape:'M4 7l8-5 8 5-8 5zM4 12l8 5 8-5M4 17l8 5 8-5',photo:'M3 4h18v16H3zM3 17l5-5 5 5 3-3 5 5M15 8a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',frame:'M3 3h18v18H3zM7 7h10v10H7zM3 3l4 4m10 10 4 4M3 21l4-4M17 7l4-4',stand:'M5 4h14v9H5zM10 13l-2 6m6-6 2 6M4 20h16',bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9zM10 21h4',download:'M4 15v6h16v-6M12 3v12m-5-5 5 5 5-5'};
+ const icon=name=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+ const colourDefaults={look:0,ink:1,cyan:1,magenta:1,yellow:1,blend:.78,strongDots:false,cluster:false,pitch:.2,nozzle:.2};
+ const colourBounds={look:[0,2,1],ink:[.45,1.8,.05],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],blend:[0,1,.02],pitch:[.06,.42,.02],nozzle:[.2,.4,.2]};
+ const supportsColour=s=>s.i===5||(s.i>=8&&s.i<=14&&s.i!==9);
+ function readColour(a,v){
+  for(const [k,[min,max,step]] of Object.entries(colourBounds)){
+   const x=Object.hasOwn(a,k)?a[k]:colourDefaults[k];
+   if(!Number.isFinite(x)||x<min||x>max||k==='look'&&!Number.isInteger(x)||k==='nozzle'&&![.2,.4].includes(x))throw Error('Invalid colour settings.');
+   v[k]=x;
+  }
+  for(const k of ['strongDots','cluster']){if(Object.hasOwn(a,k)&&typeof a[k]!=='boolean')throw Error('Invalid colour settings.');v[k]=a[k]??false}
+  v.colour=supportsColour(v)&&a.colour===true;
+ }
+ function colourControls(s,{heading,segments,range,checkbox,note,proof,spacing}){
+  return heading('Backlit colour')+segments('look',[['Classic',0],['Balanced',1],['Rich',2]])+
+   note(['Original colour separation.','Moderate colour boost for natural skin tones.','Stronger colour for pale prints. Check a small sample under your lamp.'][s.look])+range('ink','Colour dose')+
+   '<details><summary>Filament balance</summary>'+range('cyan','Cyan')+range('magenta','Magenta')+range('yellow','Yellow')+
+   note('Start at 1.00. Change one channel by 0.05 at a time. If the print looks too red, raise cyan. For green, raise magenta. For blue, raise yellow. Check light and neutral areas.')+checkbox('strongDots','Use wider colour patches')+'</details>'+
+   range('blend','Colour dither')+segments('nozzle',[['0.2 mm nozzle',.2],['0.4 mm nozzle',.4]])+(spacing||range('pitch','Image spacing'))+
+   (proof||'')+note('Two white base layers, colour in layers 3–9, then white relief. Compare with light behind the flat side. Use the same backlight and brightness for each test.');
+ }
+ const adjustedRgb=(rgb,contrast)=>rgb.map(v=>Math.round(Math.max(0,Math.min(1,(v/255-.5)*contrast+.5))*255));
+ globalThis.LumaSettings={adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,readColour,colourControls};
+})();

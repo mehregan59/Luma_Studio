@@ -1,4 +1,32 @@
 globalThis.LUMA_LANG=String.raw`
+Image spacing|Espacement de l’image|Bildabstand
+CMY + white picture 3MF|Image CMY + blanc 3MF|CMY + Weiß Bild-3MF
+Print sections|Sections d’impression|Druckbereiche
+Print files|Fichiers d’impression|Druckdateien
+Assembly|Montage|Zusammenbau
+Colour print ready|Impression couleur prête|Farbdruck bereit
+Close colour download|Fermer le téléchargement couleur|Farbdownload schließen
+Download colour 3MF|Télécharger le 3MF couleur|Farb-3MF herunterladen
+Picture test STL|STL de test de l’image|Bild-Test-STL
+Frame files and settings|Fichiers et réglages du cadre|Rahmendateien und Einstellungen
+Stand files and settings|Fichiers et réglages du support|Ständerdateien und Einstellungen
+Lighting fit tests|Tests d’ajustement de l’éclairage|Beleuchtungs-Passtests
+Frame settings|Réglages du cadre|Rahmeneinstellungen
+Stand settings|Réglages du support|Ständereinstellungen
+Lighting settings|Réglages de l’éclairage|Beleuchtungseinstellungen
+Shape settings|Réglages de la forme|Formeinstellungen
+Colour needs a flat print|La couleur nécessite une impression à plat|Farbe erfordert einen flachen Druck
+Colour needs a flat print. Choose a flat Photo art shape or Portal. Curved shades and Bend stay monochrome.|La couleur nécessite une impression à plat. Choisissez une forme plate d’Art photo ou Portal. Les abat-jour courbes et Courbe restent monochromes.|Farbe erfordert einen flachen Druck. Wählen Sie eine flache Fotokunst-Form oder Portal. Gekrümmte Schirme und Bend bleiben einfarbig.
+This lamp has no separate printable frame. Its silhouette is edited under Shape.|Cette lampe n’a pas de cadre imprimable séparé. Modifiez sa silhouette dans Forme.|Diese Lampe hat keinen separat druckbaren Rahmen. Ihre Silhouette wird unter Form bearbeitet.
+A separate stand is not available for this hanging or wall-mounted design.|Ce modèle suspendu ou mural ne propose pas de support séparé.|Für diesen Hänge- oder Wandentwurf ist kein separater Ständer verfügbar.
+Print the picture, frame and stand separately. Test fit and stability before installing the light.|Imprimez l’image, le cadre et le support séparément. Testez l’ajustement et la stabilité avant d’installer la lumière.|Bild, Rahmen und Ständer separat drucken. Passung und Stabilität vor Einbau des Lichts prüfen.
+For LED-lit Photo art, use the matching M3 screw frame and LED back plate. Keep the rear open for daylight and LED tea lights.|Pour Art photo éclairé par LED, utilisez le cadre vissé M3 et la plaque arrière LED correspondants. Laissez le dos ouvert pour la lumière du jour et les bougies LED.|Für LED-beleuchtete Fotokunst den passenden M3-Schraubrahmen und die LED-Rückplatte verwenden. Bei Tageslicht und LED-Teelichtern die Rückseite offen lassen.
+Print flat. White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.|Imprimez à plat. Blanc, cyan, magenta et jaune utilisent quatre emplacements de filament. Ouvrez le 3MF comme projet et gardez les pièces ensemble. Vérifiez les couches et la tour de purge à l’échelle 100 %. Le STL conserve uniquement le relief monochrome.|Flach drucken. Weiß, Cyan, Magenta und Gelb verwenden vier Filamentplätze. 3MF als Projekt öffnen und alle Teile zusammenhalten. Schichten und Platz für den Spülturm bei 100 % Maßstab prüfen. STL enthält nur das einfarbige Relief.
+Open as a project. White, cyan, magenta and yellow use four slots. Keep all parts together and check sliced layers and the purge tower before printing.|Ouvrez comme projet. Blanc, cyan, magenta et jaune utilisent quatre emplacements. Gardez les pièces ensemble et vérifiez les couches et la tour de purge avant d’imprimer.|Als Projekt öffnen. Weiß, Cyan, Magenta und Gelb verwenden vier Plätze. Alle Teile zusammenhalten und Schichten sowie Spülturm vor dem Druck prüfen.
+Portal offers a flat colour picture 3MF. Its decorative frame is a preview concept, not a printable assembly.|Portal propose une image couleur plate en 3MF. Son cadre décoratif est un concept de prévisualisation, pas un ensemble imprimable.|Portal bietet ein flaches Farbbild als 3MF. Sein dekorativer Rahmen ist ein Vorschaukonzept, keine druckbare Baugruppe.
+Use Edit as a custom shade for a monochrome shell test STL.|Utilisez Modifier comme abat-jour personnalisé pour un STL de test monochrome.|Für ein einfarbiges Schirm-Test-STL „Als individuellen Schirm bearbeiten“ verwenden.
+Test with the actual filament and light. Physical fit, electrical and thermal safety require hands-on checks.|Testez avec le filament et la lumière réels. L’ajustement et la sécurité électrique et thermique nécessitent des contrôles pratiques.|Mit tatsächlichem Filament und Licht testen. Physische Passung sowie elektrische und thermische Sicherheit erfordern praktische Prüfungen.
+
 Turn count|Nombre de tours|Anzahl der Windungen
 Auto count|Nombre automatique|Automatische Anzahl
 Choose count|Choisir le nombre|Anzahl wählen

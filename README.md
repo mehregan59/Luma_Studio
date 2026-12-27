@@ -80,3 +80,11 @@ npm run test:all --prefix app
 ```
 
 Edit the Simple DIY source in `app/` and the gallery source in `gallery/`. The build regenerates the embedded designer, both complete HTML copies, the sample guide and the cable test. See [checks](docs/VALIDATION.md), [hosting](PUBLISHING.md) and [third-party notices](THIRD_PARTY_NOTICES.txt).
+
+## Unified settings and colour pictures
+
+Lamps, Photo art and Simple DIY use the same icon navigation: Shape, Picture, Frame, Stand, Lighting and Print. Simple DIY retains its complete assembly checklist inside Print → Assembly. The settings row scrolls horizontally on phones instead of wrapping. Frame and stand controls explain when a model does not offer those parts.
+
+Picture offers the shared Classic / Balanced / Rich CMY separation, colour dose, filament balance, wider patches, dither, nozzle and image spacing. Full colour is available for the flat Photo art shapes Tile, Arch, Heart, Hex, Oval and Freeform, and the flat Portal lamp picture. Bend, curved/wrapped lamp shades and Luna remain monochrome because this colour process requires a flat print. Colour does not convert a curved shade into a flat one.
+
+Use Print → CMY + white picture 3MF. After preparation, press Download colour 3MF. The gallery clips the white relief to the selected outline and keeps only complete pigment patches inside it. White, cyan, magenta and yellow use four filament slots, the same 0.2 mm foundation and seven 0.1 mm pigment steps as Simple DIY. Save/Open retains the colour settings; older gallery files retain their previous choices and receive defaults for new fields. Gallery files still require the original photo to be reopened. STL remains monochrome. Check the 3MF as a project at 100% scale, the filament assignments, sliced colour layers and purge tower. Actual colour, mechanical fit and electrical/thermal safety need physical tests. Portal’s frame remains a visual concept, not a printable assembly.
