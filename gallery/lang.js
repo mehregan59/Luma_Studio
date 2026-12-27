@@ -1164,4 +1164,7 @@ A softly rounded capsule wraps your photo in a calm bedside glow. Start with a p
 A low, sculpted silhouette with a full belly and a gently tapered crown. A wide photo follows the curved surface.|Une silhouette basse et sculptée, au ventre généreux et au sommet doucement effilé. Une photo large suit la surface courbe.|Eine niedrige, skulptierte Silhouette mit vollem Bauch und sanft zulaufender Krone. Ein breites Foto folgt der gewölbten Oberfläche.
 A slender lantern with fine turning flutes. Try a botanical photo or a simple high-contrast image.|Une lanterne élancée aux fines cannelures tournantes. Essayez une photo botanique ou une image simple très contrastée.|Eine schlanke Laterne mit feinen gedrehten Rillen. Probieren Sie ein botanisches Foto oder ein einfaches kontrastreiches Bild.
 Shade and stand are separate test prints. The light holder, retention, stability and heat must be checked before use.|L’abat-jour et le support sont des impressions de test séparées. Vérifiez le porte-lampe, la fixation, la stabilité et la chaleur avant utilisation.|Schirm und Ständer sind separate Testdrucke. Leuchtenhalter, Befestigung, Standfestigkeit und Wärme müssen vor Gebrauch geprüft werden.
+Hide designs|Masquer les modèles|Entwürfe ausblenden
+Show designs|Afficher les modèles|Entwürfe anzeigen
+Design library|Bibliothèque de modèles|Entwurfsbibliothek
 `;

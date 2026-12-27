@@ -278,6 +278,34 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 .routeChoices .segments button:first-child:nth-last-child(5){grid-column:span 2}
 .routeChoices button{font-size:.84rem}
 .palette{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Keep collection switching visible while the design shelf is folded away. */
+#designShelf{display:contents}
+#toggleDesigns{white-space:normal;color:var(--teal)}
+@media(min-width:900px) and (max-width:1050px){
+ main{grid-template-columns:200px minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);height:clamp(685px,calc(100dvh - 136px),1180px)}
+ .library{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;padding:14px;gap:14px}
+ .library>.row{align-items:stretch}
+ .library #options,.library #options:has(.dune),.library #options:has(.g14){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #diyFamilies{display:grid;gap:10px}
+ #diyFamilies .tile{max-width:none}
+}
+@media(min-width:751px){
+ body.designsHidden main{grid-template-columns:minmax(0,1fr) clamp(300px,30vw,445px);grid-template-rows:auto minmax(0,1fr);height:clamp(685px,calc(100dvh - 136px),1180px)}
+ body.designsHidden .library{grid-column:1/-1;display:block;padding:8px 12px;overflow:visible}
+ body.designsHidden .library>.row{flex-direction:row;align-items:center;gap:12px}
+ body.designsHidden .library .segments{width:285px;flex-shrink:0}
+ body.designsHidden .library .custom{width:auto;min-height:37px}
+}
+@media(min-width:751px) and (max-width:899px){
+ #toggleDesigns{width:100%}
+}
+@media(max-width:750px){
+ .library>.row{flex-wrap:wrap}
+ .library .segments{flex-basis:100%}
+ .library #toggleDesigns{margin-left:auto;min-height:35px}
+ body.designsHidden .library{margin-bottom:0}
+}
 </style>
 <style>
 #maker,.makerMessage,.makerActions,.makerBadge,.quoteBuild,.orderStyle,.costRow,.quoteEnd,#inkChips,.summaryTools{display:flex;align-items:center}
@@ -333,14 +361,16 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Estimate</span><strong data-price aria-live="polite"></strong></button><button data-parts aria-label="Parts and links" title="Parts and links" data-icon="puck"><span>Parts</span></button><button id="info" aria-label="Guide" title="Guide" data-icon="guide"><span>Guide</span></button><button id="open" aria-label="Open design" title="Open design" data-icon="open"><span>Open</span></button><button class="primary" id="save" aria-label="Save design" title="Save design settings" data-icon="save"><span>Save design</span></button></nav>
 </header>
 <main>
- <aside class="library">
-   <div class="row"><div class="segments" aria-label="Collections"><button id="lamps">Lamps</button><button id="art">Photo art</button><button id="diyTab" data-diy>Simple DIY</button></div><button id="createArt" class="custom" data-icon="photo" hidden>Add picture</button><button class="custom" data-icon="pen" id="create">Create shape</button><button id="diyPrint" class="custom" hidden>Print files ↓</button></div>
+ <aside class="library" aria-label="Design library">
+   <div class="row"><div class="segments" aria-label="Collections"><button id="lamps">Lamps</button><button id="art">Photo art</button><button id="diyTab" data-diy>Simple DIY</button></div><button id="createArt" class="custom" data-icon="photo" hidden>Add picture</button><button class="custom" data-icon="pen" id="create">Create shape</button><button id="diyPrint" class="custom" hidden>Print files ↓</button><button id="toggleDesigns" class="custom" aria-controls="designShelf" aria-expanded="true">Hide designs</button></div>
+   <div id="designShelf">
    <div id="options" aria-label="Designs"></div>
    <div id="diyFamilies" hidden aria-label="Simple DIY designs">
     <button class="tile" data-family="0"><span class="art"></span><span>Halo</span><small>Rectangle</small></button>
     <button class="tile" data-family="1"><span class="art"></span><span>Orbit</span><small>Circle</small></button>
     <button class="tile" data-family="2"><span class="art"></span><span>Luna</span><small>Cylinder</small></button>
     <button class="link" id="diyReset">Reset design</button>
+   </div>
    </div>
  </aside>
  <section class="display" aria-label="Selected design">
@@ -2391,6 +2421,15 @@ function menu(){
   if(btn)$('options').scrollLeft=btn.offsetLeft-$('options').offsetLeft-190
  }
 }
+// Hiding the shelf never changes the selected design or rebuilds its controls.
+function toggleDesignShelf(){
+ const hidden=!$('designShelf').hidden;
+ $('designShelf').hidden=hidden;
+ document.body.classList.toggle('designsHidden',hidden);
+ $('toggleDesigns').textContent=hidden?'Show designs':'Hide designs';
+ $('toggleDesigns').setAttribute('aria-expanded',String(!hidden));
+ requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
+}
 function select(n,mode=false){
  section=false;s=defaults[n];syncInsert(s);tab=0;lit=true;personal=selectedPictures.get(n)||null;needsPhoto=s.picture===7&&!personal;
  if(isArt(s))lastArt=n;else lastLamp=n;
@@ -2525,6 +2564,7 @@ $('controls').addEventListener('focusout',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(b.id==='toggleDesigns'){toggleDesignShelf();return}
  if(b.id==='rearKit'){downloadRear(b);return}
  if(isArt(s)&&furnitureAction(b))return;
  if(b.id==='lampBase'&&deskLamp(s)){
@@ -8381,6 +8421,9 @@ A softly rounded capsule wraps your photo in a calm bedside glow. Start with a p
 A low, sculpted silhouette with a full belly and a gently tapered crown. A wide photo follows the curved surface.|Une silhouette basse et sculptée, au ventre généreux et au sommet doucement effilé. Une photo large suit la surface courbe.|Eine niedrige, skulptierte Silhouette mit vollem Bauch und sanft zulaufender Krone. Ein breites Foto folgt der gewölbten Oberfläche.
 A slender lantern with fine turning flutes. Try a botanical photo or a simple high-contrast image.|Une lanterne élancée aux fines cannelures tournantes. Essayez une photo botanique ou une image simple très contrastée.|Eine schlanke Laterne mit feinen gedrehten Rillen. Probieren Sie ein botanisches Foto oder ein einfaches kontrastreiches Bild.
 Shade and stand are separate test prints. The light holder, retention, stability and heat must be checked before use.|L’abat-jour et le support sont des impressions de test séparées. Vérifiez le porte-lampe, la fixation, la stabilité et la chaleur avant utilisation.|Schirm und Ständer sind separate Testdrucke. Leuchtenhalter, Befestigung, Standfestigkeit und Wärme müssen vor Gebrauch geprüft werden.
+Hide designs|Masquer les modèles|Entwürfe ausblenden
+Show designs|Afficher les modèles|Entwürfe anzeigen
+Design library|Bibliothèque de modèles|Entwurfsbibliothek
 `;
 
 </script><script>

@@ -274,3 +274,31 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 .routeChoices .segments button:first-child:nth-last-child(5){grid-column:span 2}
 .routeChoices button{font-size:.84rem}
 .palette{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Keep collection switching visible while the design shelf is folded away. */
+#designShelf{display:contents}
+#toggleDesigns{white-space:normal;color:var(--teal)}
+@media(min-width:900px) and (max-width:1050px){
+ main{grid-template-columns:200px minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);height:clamp(685px,calc(100dvh - 136px),1180px)}
+ .library{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;padding:14px;gap:14px}
+ .library>.row{align-items:stretch}
+ .library #options,.library #options:has(.dune),.library #options:has(.g14){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #diyFamilies{display:grid;gap:10px}
+ #diyFamilies .tile{max-width:none}
+}
+@media(min-width:751px){
+ body.designsHidden main{grid-template-columns:minmax(0,1fr) clamp(300px,30vw,445px);grid-template-rows:auto minmax(0,1fr);height:clamp(685px,calc(100dvh - 136px),1180px)}
+ body.designsHidden .library{grid-column:1/-1;display:block;padding:8px 12px;overflow:visible}
+ body.designsHidden .library>.row{flex-direction:row;align-items:center;gap:12px}
+ body.designsHidden .library .segments{width:285px;flex-shrink:0}
+ body.designsHidden .library .custom{width:auto;min-height:37px}
+}
+@media(min-width:751px) and (max-width:899px){
+ #toggleDesigns{width:100%}
+}
+@media(max-width:750px){
+ .library>.row{flex-wrap:wrap}
+ .library .segments{flex-basis:100%}
+ .library #toggleDesigns{margin-left:auto;min-height:35px}
+ body.designsHidden .library{margin-bottom:0}
+}

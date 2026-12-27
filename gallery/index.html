@@ -11,14 +11,16 @@
    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Estimate</span><strong data-price aria-live="polite"></strong></button><button data-parts aria-label="Parts and links" title="Parts and links" data-icon="puck"><span>Parts</span></button><button id="info" aria-label="Guide" title="Guide" data-icon="guide"><span>Guide</span></button><button id="open" aria-label="Open design" title="Open design" data-icon="open"><span>Open</span></button><button class="primary" id="save" aria-label="Save design" title="Save design settings" data-icon="save"><span>Save design</span></button></nav>
 </header>
 <main>
- <aside class="library">
-   <div class="row"><div class="segments" aria-label="Collections"><button id="lamps">Lamps</button><button id="art">Photo art</button><button id="diyTab" data-diy>Simple DIY</button></div><button id="createArt" class="custom" data-icon="photo" hidden>Add picture</button><button class="custom" data-icon="pen" id="create">Create shape</button><button id="diyPrint" class="custom" hidden>Print files ↓</button></div>
+ <aside class="library" aria-label="Design library">
+   <div class="row"><div class="segments" aria-label="Collections"><button id="lamps">Lamps</button><button id="art">Photo art</button><button id="diyTab" data-diy>Simple DIY</button></div><button id="createArt" class="custom" data-icon="photo" hidden>Add picture</button><button class="custom" data-icon="pen" id="create">Create shape</button><button id="diyPrint" class="custom" hidden>Print files ↓</button><button id="toggleDesigns" class="custom" aria-controls="designShelf" aria-expanded="true">Hide designs</button></div>
+   <div id="designShelf">
    <div id="options" aria-label="Designs"></div>
    <div id="diyFamilies" hidden aria-label="Simple DIY designs">
     <button class="tile" data-family="0"><span class="art"></span><span>Halo</span><small>Rectangle</small></button>
     <button class="tile" data-family="1"><span class="art"></span><span>Orbit</span><small>Circle</small></button>
     <button class="tile" data-family="2"><span class="art"></span><span>Luna</span><small>Cylinder</small></button>
     <button class="link" id="diyReset">Reset design</button>
+   </div>
    </div>
  </aside>
  <section class="display" aria-label="Selected design">

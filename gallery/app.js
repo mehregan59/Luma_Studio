@@ -139,6 +139,15 @@ function menu(){
   if(btn)$('options').scrollLeft=btn.offsetLeft-$('options').offsetLeft-190
  }
 }
+// Hiding the shelf never changes the selected design or rebuilds its controls.
+function toggleDesignShelf(){
+ const hidden=!$('designShelf').hidden;
+ $('designShelf').hidden=hidden;
+ document.body.classList.toggle('designsHidden',hidden);
+ $('toggleDesigns').textContent=hidden?'Show designs':'Hide designs';
+ $('toggleDesigns').setAttribute('aria-expanded',String(!hidden));
+ requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
+}
 function select(n,mode=false){
  section=false;s=defaults[n];syncInsert(s);tab=0;lit=true;personal=selectedPictures.get(n)||null;needsPhoto=s.picture===7&&!personal;
  if(isArt(s))lastArt=n;else lastLamp=n;
@@ -273,6 +282,7 @@ $('controls').addEventListener('focusout',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(b.id==='toggleDesigns'){toggleDesignShelf();return}
  if(b.id==='rearKit'){downloadRear(b);return}
  if(isArt(s)&&furnitureAction(b))return;
  if(b.id==='lampBase'&&deskLamp(s)){
