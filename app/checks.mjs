@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {sampleArchive} from './artback.mjs';
 import M from 'manifold-3d';
 import {unzipSync,strFromU8} from 'fflate';
-import {defaults,layout} from './spec.mjs';
+import {defaults,layout,ledFrameSettings} from './spec.mjs';
 import {construct} from './geometry.mjs';
 import {kit,project,guide,stl} from './print.mjs';
 import {steps,manual} from './manual.mjs';
@@ -12,6 +12,8 @@ import {csv} from './electrical.mjs';
 import {describe,estimate,priceParts,readSettings,summary,designFile} from './quotes.mjs';
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
 const cost=readSettings(JSON.parse(read('../docs/settings.json')));
+for(const shape of [0,1,2])for(const kit of [0,1]){const p=ledFrameSettings({...defaults,shape,kit,fastener:0});assert.equal(p.fastener,1);assert.equal(layout(p).posts.length,5)}
+assert.equal(ledFrameSettings({...defaults,frame:false,kit:2,fastener:0}).fastener,0,'Frameless tea lights need no screw frame');
 assert.equal(defaults.fastener,1,'New Simple DIY frames should start with the five M3 rear screws');
 for(const shape of [0,1,2])assert.equal(layout({...defaults,shape}).posts.length,5);
 

@@ -470,21 +470,40 @@ export function construct(mod,p){
  if(p.kit===2&&!p.calibration){
   // Frameless: the picture stands in a deep slot. Flameless LED tea lights sit in recesses behind it.
   terms.length=0;refs.length=0;
-  const {r,centres}=layout(p).tea,lights=[];
+  const {r,centres}=layout(p).tea,lights=[],framed=p.frame===true;
+  const T=Math.max(p.edge,p.hi);
+  if(framed){
+   if(tube){
+    const outer=R+13,post=outer-3.8;
+    const positions=[0,120,240].map(a=>polar(post,a));
+    let cage=tubeR(Math.max(R+.35,ri+p.hi+.4),outer,zi,zi+4);
+    for(const [x,y] of positions)cage=U(cage,disk(3.2,zi+3.9,zt+.1,x,y,48));
+    cage=cut(cage,positions.map(([x,y])=>disk(2,zt-5.6,zt+.3,x,y,40)));
+    const cap=cut(tubeR(ri+1.2,outer,zt+.25,zt+3.45),positions.map(([x,y])=>disk(1.7,zt,zt+4,x,y,40)));
+    put('Open M3 frame',cage,'light');put('M3 retaining ring',cap,'rim',0,[],'flip');
+   }else{
+    const z0=D-2.8,z1=D+T+2.8,mid=D+T/2;
+    const positions=circle?[45,135,225,315].map(a=>polar(A-6,a)):[[-A+6,-B+6],[A-6,-B+6],[-A+6,B-6],[A-6,B-6]];
+    const front=cut(outline(0,mid+.15,z1),plate(.4,mid-.5,D+T+.25),plate(-1.2,D+T+.25,z1+.5),positions.map(([x,y])=>disk(1.7,mid,z1+.5,x,y,40)));
+    const back=cut(U(outline(0,z0,mid-.15),positions.map(([x,y])=>disk(3.2,z0-3.2,z0+.1,x,y,48))),plate(-1.2,z0-.5,D-.25),plate(.4,D-.25,mid+.5),positions.map(([x,y])=>disk(2,mid-5.75,mid+.5,x,y,40)));
+    put('Open M3 frame',back,'light');put('M3 retaining frame',front,'rim',0,[],'flip');
+   }
+  }
   if(tube){
-   let foot=U(disk(R+5,zi-10,zi,0,0,192),tubeR(R+.25,R+5,zi-.1,zi+7),tubeR(ri-3.25,ri-.25,zi-.1,zi+7));
+   let foot=U(disk((framed?R+13:R)+5,zi-10,zi,0,0,192),tubeR(R+.25,R+5,zi-.1,zi+7),tubeR(ri-3.25,ri-.25,zi-.1,zi+7));
    // Relief thicker than the edge stands proud of the rim above the flat border: relieve the outer wall there.
    if(p.hi>p.edge&&p.band<7.2)foot=cut(foot,tubeR(R,ri+p.hi+.25,zi+p.band-.4,zi+8));
+   if(framed)foot=cut(foot,tubeR(R+.1,R+13.3,zi-.1,zi+8));
    foot=cut(foot,centres.map(x=>disk(r,zi-4,zi+8,x,0,96)));
    for(const x of centres)lights.push(disk(r-.4,zi-3.95,zi+16,x,0,48));
    put(teaParts[1],foot,'foot')
   }else{
-   const T=Math.max(p.edge,p.hi),zA=D-.2,zB=D+T+.2,seat=circle?-R:-h/2,low=seat-10,top=seat+(circle?16:9);
+   const zA=framed?D-6.2:D-.2,zB=framed?D+T+3:D+T+.2,seat=framed?-B:circle?-R:-h/2,low=seat-10,top=seat+(circle?16:9);
    const cz=zA-5-p.teaGap-r,back=cz-r-6,front=zB+16,half=Math.max(centres.at(-1)+r+6,circle?.62*R:.9*R);
    const flat=(a,b,y0,y1,rad,zc)=>move(rr(a,b,rad,-y1,-y0).rotate([90,0,0]),0,0,zc);
-   const reach=circle?Math.min(half-6,Math.sqrt(R*R-(R-16)**2)+4):half-6;
+   const reach=circle?Math.min(half-6,Math.sqrt((framed?B:R)**2-((framed?B:R)-16)**2)+4):half-6;
    let foot=U(flat(half,(front-back)/2,low,seat,8,(front+back)/2),slab(-reach,reach,low+1,top,zA-5,zB+5));
-   foot=cut(foot,plate(.2,zA,zB,.42),centres.map(x=>move(disk(r,-seat-1,-seat+4,0,0,96).rotate([90,0,0]),x,0,cz)));
+   foot=cut(foot,framed?outline(.2,zA,zB):plate(.2,zA,zB,.42),centres.map(x=>move(disk(r,-seat-1,-seat+4,0,0,96).rotate([90,0,0]),x,0,cz)));
    for(const x of centres)lights.push(move(disk(r-.4,-seat-12,-seat+3.95,0,0,48).rotate([90,0,0]),x,0,cz));
    put(teaParts[0],foot,'foot',0,[],'base')
   }

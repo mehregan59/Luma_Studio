@@ -100,7 +100,7 @@ export function priceParts(config,spec){
 export function estimate(config,p,d,fitIssue=false,size){
   return priceParts(config,{
     size,w:d.w,h:d.h,power:d.tea?4:p.kit?1:0,teaCount:d.tea?.count,total:d.total,route:d.route,colour:p.colour,
-    stand:d.tea?'LED tea-light':(d.tube?plinths:feet)[p.stand],frame:d.tea?'':'Diffuser and '+(p.fastener?'M3 hardware':'snap-in back'),
+    stand:d.tea?'LED tea-light':(d.tube?plinths:feet)[p.stand],frame:d.tea?(p.frame?'Open M3 frame':''):'Diffuser and '+(p.fastener?'M3 hardware':'snap-in back'),
     problem:d.cutError||(fitIssue?'The fit or LED layout needs a check before pricing.':'')
   });
 }
@@ -110,7 +110,7 @@ export function describe(p,d,bodySize){
   const title=families[p.shape]+' · '+size+' mm';
   const picture=p.colour?'Full colour · '+looks[p.look]:'Monochrome';
   const stand=d.tea?'LED tea-light':(d.tube?plinths:feet)[p.stand];
-  const colours=palette(p).slice(0,p.style===1?p.pin:p.style===2?p.tide:1);
+  const colours=d.tea?[...new Set([...(p.frame?[palette(p)[0]]:[]),palette(p)[p.matchBase?0:p.standInk]])]:palette(p).slice(0,p.style===1?p.pin:p.style===2?p.tide:1);
   const finish=[styles[p.style]];
   if(p.style>=3){
     finish.push(grains[p.style-3][p.grain]);
@@ -128,8 +128,8 @@ export function describe(p,d,bodySize){
     p.kit?'USB puck Ø60 × 8 mm':'5 V USB '+(d.tube?'wrap':'side-bending')+' strip with inline dimmer, '+d.tape+' × '+d.thick+' mm, '+p.cut+' mm cut interval, '+d.total+' mm total',
     'Relief – '+p.lo+'–'+p.hi+' mm, '+p.pitch+' mm sampling, '+p.nozzle+' mm nozzle'
   ];
-  if(d.tea)lines.splice(1,lines.length-2,'Frameless picture in an LED tea-light stand','Stand colour – '+palette(p)[p.matchBase?0:p.standInk],d.route.name+', Ø'+p.teaD+' mm, '+p.teaGap+' mm behind the picture');
-  return {title,stand,colours,finish:d.tea?'Frameless':finish.join(' · '),picture,lines};
+  if(d.tea)lines.splice(1,lines.length-2,p.frame?'Open M3 frame in an LED tea-light stand':'Frameless picture in an LED tea-light stand','Stand colour – '+palette(p)[p.matchBase?0:p.standInk],d.route.name+', Ø'+p.teaD+' mm, '+(d.tube?'lights inside the ring':p.teaGap+' mm behind the picture'));
+  return {title,stand,colours,finish:d.tea?(p.frame?'Open M3 frame':'Frameless'):finish.join(' · '),picture,lines};
 }
 export function summary(design,price,offer=''){
   const cost=price.reason?['Individual quote requested. '+price.reason]:[

@@ -20,7 +20,7 @@ function readFurniture(v,a,version){
  }
  if((v.power===4)!==(v.stand===3))throw Error();
  if((v.i!==6&&v.origin!==v.i)||(v.i===6&&(isArt({i:v.origin})||v.origin>=gallery.length))||(measured(v)&&v.i!==8))throw Error();
- if(isArt(v)&&!v.frame&&(v.power<3||v.stand&&v.i===9))throw Error();
+ if(isArt(v)&&!v.frame&&v.power<3)throw Error();
  syncInsert(v)
 }
 const artIssue='<div id="fitAlert" hidden></div>';
@@ -56,10 +56,11 @@ function frameControls(){
  '<div class="row spaced"><h3>Frame finish</h3><small>'+materials[s.finish][0]+'</small></div>'+palette('finish')+
  '<div id="frameReadout" class="note"></div>'+artIssue+
  range('bezel','Border width',6,32,' mm',.5)+range('depth','Depth behind insert',5,65,' mm',.5)+range('lip','Picture overlap',1,4,' mm',.1)+range('gap','Gap per edge',.1,1,' mm',.05)+
- (s.power<2?'<h3 class="spaced">Back attachment</h3>'+segments('fastener',[['Snap-in',0],['M3 screws',1]])+
- '<p class="sub">'+(s.fastener?'Four insert seats · M3 × 7 mm screws':'Four spring tabs · press the side windows to release')+'. Use a wider border on sloped sides. Try 22 mm on Heart.</p>'+
- '<button class="primary wide spaced" id="rearKit">Download frame + back ZIP</button><p class="sub">Matching test parts for the selected light. Print the picture and stand separately. Check clearances before installation.</p>':'')+
- '<button class="custom wide" data-switch="4">Design stand ↗</button><button class="primary wide spaced" data-part="frame">'+icon('cube')+'Export open frame STL</button><p class="sub">Standalone bezel and insert ledge without a rear plate or fastener sockets.</p>'
+ (s.power<2?'<h3 class="spaced">Back attachment</h3>'+'<p class="note">M3 screw connection · frame and LED back plate</p>'+
+ '<p class="sub">'+'Four insert seats · M3 × 7 mm screws'+'. Use a wider border on sloped sides. Try 22 mm on Heart.</p>'+
+ '<button class="primary wide spaced" id="rearKit">Download screw frame + LED back ZIP</button><p class="sub">Matching test parts for the selected light. Print the picture and stand separately. Check clearances before installation.</p>':'')+
+ '<button class="custom wide" data-switch="4">Design stand ↗</button>'+
+ (s.power<2?'<p class="sub">Use the matching screw frame and LED back plate together. The picture and stand are separate downloads.</p>':'<button class="primary wide spaced" data-part="frame">'+icon('cube')+'Export open frame STL</button><p class="sub">Standalone bezel and insert ledge without a rear plate or fastener sockets.</p>')
 }
 function treeControls(lamp=false){
  if(!treeShape(s))return '';
@@ -72,9 +73,14 @@ function colourLink(){
  (!s.matchBase?palette('baseFinish'):''):palette('baseFinish')
 }
 const bareStand='No frame · the picture sits directly in a 9 mm deep slot. Test that it stands firmly before use.';
+const fittedStand='The stand follows this shape: ';
+function standFit(){
+ const g=artSize(s);
+ return g.bow?'<p class="note">'+fittedStand+'the slot curves with the picture.</p>':[11,12,13].includes(s.i)?'<p class="note">'+fittedStand+'the cradle rises under its lower outline.</p>':''
+}
 function standControls(){
  const head=title('Design a stand')+segments('stand',[['None',0],['Pedestal',1],['Arch',2]])+
- '<button id="teaStand" aria-pressed="'+(s.stand===3)+'" class="choice">'+icon('bulb')+'<span>LED tea-light stand<small>Four designs · draw your own base</small></span></button>';
+ '<button id="teaStand" aria-pressed="'+(s.stand===3)+'" class="choice">'+icon('bulb')+'<span>LED tea-light stand<small>Four designs · draw your own base</small></span></button>'+(s.stand?standFit():'');
  if(s.stand===3)return head+teaPanel();
  if(s.stand===7)return head+standShelf()+'<h3 class="spaced">Minimal · automatic fit</h3><p>A low rounded plinth follows the frame. Taller frames get more depth. Test balance with the actual light and cable.</p>'+colourLink()+
  (s.frame?'':'<p class="note">'+bareStand+'</p>')+'<div id="frameReadout" class="note"></div>'+artIssue+'<button class="primary wide" data-part="stand">Export stand STL ↓</button>';
@@ -133,7 +139,7 @@ function updateArtUI(){
    press(btn,+btn.dataset.val===(c.clipped?c.count:s.teaCount))
   }
  }
- if($('planEditor')?.redraw)$('planEditor').redraw();
+ if($('planEditor')?.redraw&&box.tea)$('planEditor').redraw();
  if(f){
   f.textContent=tab===4&&box.tea?'Base '+roundMM(box.width)+' × '+roundMM(box.reach)+' mm · Ø'+roundMM(s.teaD+.8)+' mm × '+box.tea.count+(box.tea.count>1?' recesses · '+roundMM(box.tea.guide.spacing)+' mm centre spacing · ':' recess · ')+roundMM(box.slot)+' mm frame slot.':tab===4?baseLabel(s)+' · '+roundMM(box.width*Math.max(...s.foot))+' mm wide · '+roundMM(box.reach)+' mm deep · '+roundMM(box.slot)+' mm slot.':
   !s.frame?'Insert '+s.w+' × '+s.h+' mm · '+(box.stand?roundMM(box.slot)+' mm stand slot.':'no stand.'):
@@ -155,7 +161,6 @@ function setFrame(n){
  s.frame=n;
  // Every stand can hold the bare insert. USB lights need the frame, so fall back to daylight.
  if(!n&&s.power<2)s.power=3;
- if(!n&&s.i===9&&s.power!==4)s.stand=0;
  if(n===2){syncInsert(s);if(fitIssue(s)&&s.power!==4)s.power=3}
  if(n===1){s.depth=Math.max(s.depth,Math.ceil(minTray(s)));s.w=clamp(Math.round(s.w),80,350);s.h=clamp(Math.round(s.h),80,350)}
  section=false;if(s.power!==4)tab=3;controls();view(true)
@@ -173,7 +178,7 @@ function furnitureAction(b){
  const d=b.dataset;
  if(d.base!==undefined){
   const [,stand,lift,spread,reach,foot]=standPresets[+d.base];
-  if(s.power===4)s.power=3;if(!s.frame&&s.i===9)s.frame=1;
+  if(s.power===4)s.power=3;
   Object.assign(s,{stand,lift,spread,reach,foot:foot.slice()});controls(false);view(true);return true
  }
  if(b.id==='teaStand'){
@@ -188,8 +193,8 @@ function furnitureAction(b){
  if(d.choice==='stand'&&s.power===4){s.power=3;reset()}
  if(d.curve){s[d.curve]=(d.curve==='foot'?feetProfiles:frameProfiles)[+d.val].slice();controls(false);view(true);return true}
  if(d.choice==='frame'||b.id==='existing'){setFrame(b.id==='existing'?2:+d.val);return true}
- if(d.choice==='stand'&&+d.val&&!s.frame&&s.i===9)s.frame=1;
  if(b.id==='matchImage'){matchRatio();return true}
+ if(d.part==='frame'&&s.power<2){downloadRear(b);return true}
  if(d.part&&b.id!=='build'){
   const box=artSize(s),foot=d.part==='stand';
   if(fitIssue(s)){notify('Resolve the fit warning first.');return true}
@@ -315,7 +320,7 @@ function drawInside(){
  }
  if(!bad&&powered)f+=line([[0,ey],[0,-g.H/2-3.3],[7,-g.H/2-3.3]],wire,3);
  f+='</g>';
- const label=q?q.name:s.power===1?'USB puck':'Daylight';
+ const label=q?(q.error?'Needs adjustment':q.name):s.power===1?'USB puck':'Daylight';
  $('sectionView').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="${label} · inside view">
  <g fill="#e2ede7" font-size="12" text-anchor="middle" font-weight="600"><text x="200" y="25" letter-spacing="2">${label.toUpperCase()}</text><text x="200" y="43" fill="#ffda97">${txt}</text></g>
  <g transform="translate(200 ${base}) scale(${k} ${-k})">${f}</g>

@@ -1,5 +1,16 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **LED routing:** available reel length up to 10 m; selectable 1–30 spiral/oval/tower wraps or serpentine bends, with Auto count retained. Exact counts respect cut marks and mounting clearance; impossible choices show fit warnings. Old saved files default to automatic turn counts.
+
+- **Simple DIY controls:** Shape, Picture, Finish, Stand, Lighting, Build and Print use consistent buttons and spacing. Stand has its own settings tab. Tea-light models hide absent back/cable views, unused frame texture controls and USB stand support advice; Lighting shows the actual light holder. Luna guides and estimates describe lights inside the ring, not an adjustable rear gap. Frame / Frameless is independent of lighting: tea lights keep the selected frame. Open tea-light frames use matching M3 screw retainers and inserts (four for Halo/Orbit, three for Luna), with a contoured stand. Frameless disables USB lights instead of restoring a frame. Older saved tea-light designs without a frame setting remain frameless.
+
+- **Stands follow the picture:** the slot of every stand, including the LED tea-light stand, now curves with an open or frameless Bend instead of staying straight, so a frameless Bend stands in every stand. Heart, Hex and Oval cradles follow the lower outline in every stand; the earlier coarse cradle cut into Hex and Oval pictures on Pedestal, Arch, Line, Grove and Trunk. Choosing a stand or the LED tea light no longer adds a frame back to a frameless picture. `tests/stands.cjs` places all 98 picture, frame and stand combinations plus 72 Bend sizes and angles and checks for overlap, support and slot fit; it runs in the GitHub check.
+
+- **Lamp list:** uniform-width cards remove the gap before Dune. Order is ceiling (Kite, Twist, Dune), bedside (Aura, Pebble, Reed, Bloom), then other lamps (Tide, Folio, Portal).
+
+- **Tour:** clear backdrop with no blur; each callout positions beside its highlighted area and follows scrolling, resizing and translated text. Compact screens use the preview/control toolbar as the target.
+- **USB Photo art frames:** Frame and Lighting now lead to a matching M3 screw frame + LED back ZIP. The socket-free open-frame download is reserved for daylight and LED tea lights. Four M3 insert seats and matching rear screw holes are generated together for every Photo art shape; saved USB-lit designs switch to screw connections. Simple DIY also requires its five M3 screws on LED-lit frames; snap geometry stays available for other fit samples.
+
 - **Lamp cards:** each lamp preset shows a one-line explanation with its real size, shape, relief wall range and default light. The texts were written with AI from the preset data and are checked against it in `tests/bedside.cjs`; French and German included.
 - **Fix · Simple DIY Luna with LED tea lights:** a darkest relief thicker than the picture edge (up to the 4 mm maximum) no longer overlaps the ring base. The outer wall is relieved above the flat border. `tests/tea.mjs` covers 81 maximum-relief cases and now runs in the GitHub check together with `tests/tour.cjs`.
 

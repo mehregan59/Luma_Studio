@@ -1,4 +1,36 @@
 globalThis.LUMA_LANG=String.raw`
+Turn count|Nombre de tours|Anzahl der Windungen
+Auto count|Nombre automatique|Automatische Anzahl
+Choose count|Choisir le nombre|Anzahl wählen
+Selected turns|Tours choisis|Gewählte Windungen
+Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.|Les spirales comptent des tours complets. Le serpentin compte les virages aller-retour. Le nombre choisi doit tenir dans le modèle et la longueur disponible.|Spiral- und Turmverläufe zählen volle Windungen. Serpentinen zählen die Wendebögen. Die gewählte Anzahl muss zum Streifen und Entwurf passen.
+
+Frameless|Sans cadre|Rahmenlos
+Frame and stand colour|Couleur du cadre et du support|Rahmen- und Ständerfarbe
+Frame + stand|Cadre + support|Rahmen + Ständer
+Open · M3 screws|Ouvert · vis M3|Offen · M3-Schrauben
+Open frame · LED tea light|Cadre ouvert · bougie LED|Offener Rahmen · LED-Teelicht
+Open-frame picture|Image avec cadre ouvert|Bild mit offenem Rahmen
+Frameless uses LED tea lights. USB lights require a frame.|Sans cadre, utilisez des bougies LED. Les lumières USB nécessitent un cadre.|Ohne Rahmen werden LED-Teelichter verwendet. USB-Lichter benötigen einen Rahmen.
+The selected frame stays in place when you change lighting.|Le cadre choisi est conservé lorsque vous changez l’éclairage.|Der gewählte Rahmen bleibt beim Wechsel der Beleuchtung erhalten.
+USB lights require a frame|Les lumières USB nécessitent un cadre|USB-Lichter benötigen einen Rahmen
+The open frame holds the picture with M3 screws. No USB cover or cable. The tea-light stand fits the frame.|Le cadre ouvert maintient l’image avec des vis M3. Sans capot USB ni câble. Le support pour bougie LED s’adapte au cadre.|Der offene Rahmen hält das Bild mit M3-Schrauben. Keine USB-Abdeckung oder Kabel. Der Teelichtständer passt zum Rahmen.
+The stand seat follows the selected open frame.|Le logement du support suit le cadre ouvert choisi.|Der Ständersitz folgt dem ausgewählten offenen Rahmen.
+The open frame sits in its matching tea-light stand.|Le cadre ouvert repose dans son support adapté pour bougie LED.|Der offene Rahmen sitzt im passenden Teelichtständer.
+The open frame and stand follow the picture size. Reprint matching parts after changing the edge.|Le cadre ouvert et le support suivent la taille de l’image. Réimprimez les pièces correspondantes après toute modification du bord.|Offener Rahmen und Ständer folgen der Bildgröße. Nach einer Randänderung passende Teile neu drucken.
+Print the frame and stand, fit the inserts and test screw engagement. Check stability before use.|Imprimez le cadre et le support, posez les inserts et vérifiez les vis. Contrôlez la stabilité avant utilisation.|Rahmen und Ständer drucken, Einsätze montieren und Schraubeneingriff prüfen. Vor Gebrauch Stabilität prüfen.
+Frame + stand + picture 3MF|Cadre + support + image 3MF|Rahmen + Ständer + Bild 3MF
+Frame + stand 3MF|Cadre + support 3MF|Rahmen + Ständer 3MF
+Edit stand ↗|Modifier le support ↗|Ständer bearbeiten ↗
+Edit stand finish ↗|Modifier la finition du support ↗|Ständeroberfläche bearbeiten ↗
+Stand colour|Couleur du support|Ständerfarbe
+LED tea-light ring base|Base annulaire pour bougie LED|Ringfuß für LED-Teelicht
+The ring seat follows the picture diameter.|Le logement annulaire suit le diamètre de l’image.|Der Ringsitz folgt dem Bilddurchmesser.
+The slot follows the picture width and edge thickness.|La rainure suit la largeur de l’image et l’épaisseur de son bord.|Die Nut folgt der Bildbreite und Randstärke.
+The tea-light holder replaces the USB stand. Size it under Shape and place the lights under Lighting.|Le porte-bougie remplace le support USB. Réglez sa taille dans Forme et les lumières dans Éclairage.|Der Teelichthalter ersetzt den USB-Ständer. Größe unter Form und Lichter unter Beleuchtung einstellen.
+The tea-light stand uses a plain filament colour. Frame textures and rear-cover settings do not apply.|Le support pour bougie LED utilise une couleur unie de filament. Les textures du cadre et les réglages du capot arrière ne s’appliquent pas.|Der Teelichtständer verwendet eine einfarbige Filamentfarbe. Rahmentexturen und Rückwand-Einstellungen gelten hier nicht.
+Use translucent white for the picture.|Utilisez du blanc translucide pour l’image.|Für das Bild durchscheinendes Weiß verwenden.
+The stand seat follows the picture edge thickness. Reprint the stand after changing it.|Le logement du support suit l’épaisseur du bord de l’image. Réimprimez le support après toute modification.|Der Ständersitz folgt der Bildrandstärke. Nach einer Änderung den Ständer neu drucken.
 Estimate|Estimation|Kostenschätzung
 Rough estimate|Estimation approximative|Grobe Schätzung
 Rough estimate – {}|Estimation approximative – {}|Grobe Schätzung – {}
@@ -1215,4 +1247,14 @@ The Guide button has more detail.|Le bouton Guide donne plus de détails.|Die Sc
 144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm|144×164 mm 4 faces planes, paroi 1–2,8 mm, ruban LED USB 1550 mm|144×164 mm 4 flache Seiten, Wand 1–2,8 mm, LED-Streifen USB 1550 mm
 194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|194×126 mm évasé, feston à 8 pétales, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|194×126 mm ausladend, 8-blättriger Wellenrand, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
 142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm|142×186 mm panneau plat, sommet arqué, paroi 1–2,8 mm, ruban LED USB 425 mm|142×186 mm flache Platte, oben gewölbt, Wand 1–2,8 mm, LED-Streifen USB 425 mm
+
+M3 screw connection · frame and LED back plate|Connexion par vis M3 · cadre et plaque LED arrière|M3-Schraubverbindung · Rahmen und LED-Rückplatte
+Download screw frame + LED back ZIP|Télécharger cadre à vis + dos LED ZIP|Schraubrahmen + LED-Rückplatte als ZIP laden
+Use the matching screw frame and LED back plate together. The picture and stand are separate downloads.|Utilisez ensemble le cadre à vis et la plaque LED correspondante. L’image et le support se téléchargent séparément.|Passenden Schraubrahmen und LED-Rückplatte zusammen verwenden. Bild und Standfuß separat laden.
+Screw frame + LED back ↗|Cadre à vis + dos LED ↗|Schraubrahmen + LED-Rückplatte ↗
+Four M3 screws connect the matching frame and LED back plate. Download both together in Frame.|Quatre vis M3 relient le cadre et la plaque LED correspondante. Téléchargez les deux dans Cadre.|Vier M3-Schrauben verbinden den passenden Rahmen mit der LED-Rückplatte. Beide unter Rahmen laden.
+
+M3 screws · required for LED-lit frames|Vis M3 · obligatoires pour les cadres éclairés par LED|M3-Schrauben · erforderlich für LED-beleuchtete Rahmen
+The stand follows this shape: the slot curves with the picture.|Le support suit cette forme : la fente épouse la courbe de l’image.|Der Ständer folgt dieser Form: Der Schlitz verläuft entlang der Bildkrümmung.
+The stand follows this shape: the cradle rises under its lower outline.|Le support suit cette forme : le berceau remonte sous son contour inférieur.|Der Ständer folgt dieser Form: Die Auflage steigt unter der unteren Kontur an.
 `;

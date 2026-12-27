@@ -121,10 +121,10 @@ function toggleLive(){
 }
 let lastLamp=0,lastArt=9;
 function menu(){
- const art=isArt(s),list=art?[8,9,10,11,12,13,14]:[15,16,17,0,1,7,2,3,4,5];
+ const art=isArt(s),list=art?[8,9,10,11,12,13,14]:[0,1,7,15,16,17,4,2,3,5];
  $('options').innerHTML=list.map(i=>{
   let [name,label]=gallery[i],pic=samples[i];if(bedside(i))label='Bedside · '+gallery[i][2];
-  return `<button class="tile ${art?'gift g'+i:'lamp'+(i===7?' dune':'')}" data-design="${i}"${!art&&cardNotes[i]?' title="'+cardNotes[i]+'"':''} aria-pressed="${s.i===i}"><span class="art" style="${art?pos(pic,true):''}"></span><span>${name}</span><small>${label}</small>${!art&&cardNotes[i]?'<small class="why">'+cardNotes[i]+'</small>':''}</button>`
+  return `<button class="tile ${art?'gift g'+i:'lamp'}" data-design="${i}"${!art&&cardNotes[i]?' title="'+cardNotes[i]+'"':''} aria-pressed="${s.i===i}"><span class="art" style="${art?pos(pic,true):''}"></span><span>${name}</span><small>${label}</small>${!art&&cardNotes[i]?'<small class="why">'+cardNotes[i]+'</small>':''}</button>`
  }).join('')+(!art?'<button id="freeBedside" class="custom bedsideFree">'+icon('pen')+'Free bedside design</button>':'');
  paintCards();
  press($('lamps'),!art);press($('art'),art);press($('create'),s.i===6);
@@ -316,7 +316,7 @@ document.addEventListener('click',e=>{
   case 'createArt':handleTab(1);break;
   case 'fullPower':section=false;s.brightness=100;lit=true;controls(false);view(true);break;
   case 'create':{
-   if(s.i!==6&&!isArt(s))for(const k of ['power','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough'])if(!panel(s)||!['tape','tapeH'].includes(k))defaults[6][k]=s[k];
+   if(s.i!==6&&!isArt(s))for(const k of ['turnCount','power','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough'])if(!panel(s)||!['tape','tapeH'].includes(k))defaults[6][k]=s[k];
    if(defaults[6].mounts>1)defaults[6].mounts=1;select(6,true);break
   }
   case 'freeBedside':{
@@ -403,7 +403,7 @@ $('project').onchange=async e=>{
   if(isArt(v)){
    if(file.lumaGallery<7)a.fastener=0;
    if(![0,1].includes(a.fastener))throw Error();
-   v.fastener=a.fastener
+   v.fastener=v.power<2?1:a.fastener
   }
   if(![0,1,2,3].includes(a.mounts))throw Error();
   if(!panel(v)&&a.mounts>1)a.mounts=1;
@@ -413,6 +413,8 @@ $('project').onchange=async e=>{
    if(![0,1].includes(a.matchBase))throw Error();
    v.matchBase=a.matchBase;
    for(const [k,[lo,hi,step]] of Object.entries(Wind.limits)){
+    if(k==='turnCount'&&!Object.hasOwn(a,k)){v[k]=0;continue}
+    if(k==='turnCount'&&!Number.isInteger(a[k]))throw Error();
     if(!Number.isFinite(a[k])||a[k]<lo||a[k]>hi||(!step&&!Number.isInteger(a[k])))throw Error();
     v[k]=a[k]
    }
@@ -420,7 +422,7 @@ $('project').onchange=async e=>{
   if(file.lumaGallery<6&&panel(v)){a.tape=v.tape;a.tapeH=v.tapeH}
   if(file.lumaGallery<5){a.bend=20;a.length=2000;a.pedestal=0}
   if(!Number.isInteger(a.pedestal)||a.pedestal<0||a.pedestal>7)throw Error();v.pedestal=a.pedestal;
-  const bounds={treeRise:[40,95],treeLean:[-24,24],treeStem:[10,24],bough:[30,95],mounts:[0,3],clipStep:[24,90],clipLift:[.15,1.2],grip:[.1,.65],w:[80,350],h:[80,350],sides:[0,12],power:[0,4],twist:[-100,100],ribs:[0,16],low:[.8,1.5],high:[1.8,3.8],repeats:[1,6],zoom:[1,3],offset:[-100,100],vertical:[-100,100],contrast:[.5,1.7],picture:[0,7],holder:[14,27],tape:[4,panel(v)?10:16],tapeH:[.5,panel(v)?14:4],cut:[.01,350],length:[50,2000],bend:[12,100],arc:[20,135],brightness:[10,100]};
+  const bounds={treeRise:[40,95],treeLean:[-24,24],treeStem:[10,24],bough:[30,95],mounts:[0,3],clipStep:[24,90],clipLift:[.15,1.2],grip:[.1,.65],w:[80,350],h:[80,350],sides:[0,12],power:[0,4],twist:[-100,100],ribs:[0,16],low:[.8,1.5],high:[1.8,3.8],repeats:[1,6],zoom:[1,3],offset:[-100,100],vertical:[-100,100],contrast:[.5,1.7],picture:[0,7],holder:[14,27],tape:[4,panel(v)?10:16],tapeH:[.5,panel(v)?14:4],cut:[.01,350],length:[50,10000],bend:[12,100],arc:[20,135],brightness:[10,100]};
   for(let [k,[min,max]] of Object.entries(bounds)){
    if(!Number.isFinite(a[k])||a[k]<min||a[k]>max)throw Error();v[k]=a[k]
   }
@@ -472,7 +474,7 @@ async function downloadRear(b,kind='pairedArt'){
  try{
   const small=b.id==='coupon';
   if(!small&&fitIssue(s))throw Error(fitIssue(s));
-  const p=kind==='pairedArt'?pairedInput(structuredClone(s)):{s,small,outline:carrierOutline(s),route:routeFor(s)};
+  const p=kind==='pairedArt'?pairedInput({...structuredClone(s),fastener:1}):{s,small,outline:carrierOutline(s),route:routeFor(s)};
   b.disabled=true;b.textContent='Preparing parts…';
   url=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
   worker=new Worker(url);
