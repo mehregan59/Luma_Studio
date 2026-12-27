@@ -124,7 +124,7 @@ Bloom and shades derived from its narrow neck exclude strip towers. For custom s
 Save and reopen|Enregistrer et rouvrir|Speichern und wieder öffnen
 Save design downloads a gallery JSON with your settings. Your photo is excluded. Open the JSON here and select the original again to restore the crop. Open gallery files here and Simple DIY files inside Simple DIY.|Enregistrer télécharge un fichier JSON avec vos réglages. Votre photo n’est pas incluse. Ouvrez ce JSON ici et resélectionnez l’original pour retrouver le cadrage. Ouvrez les fichiers de la galerie ici et ceux de DIY simple dans DIY simple.|Beim Speichern wird eine JSON-Datei mit Ihren Einstellungen geladen. Ihr Foto ist nicht enthalten. Öffnen Sie die Datei hier und wählen Sie das Original erneut, um den Ausschnitt wiederherzustellen. Galeriedateien öffnen Sie hier, DIY-Dateien unter „Einfach selbermachen“.
 Printing|Impression|Drucken
-The seven preset lamps are visual concepts. Desk lights offer separate stand fit tests in Lighting. Use Create shade or Photo art for monochrome test STLs. Separate frame and stand test STLs are available in their respective tabs. Lighting offers a clip sample and a separate plate test for flat layouts. In Photo art, choose Design and a USB light, then open Frame for the matching snap-in or screw-back ZIP. The standalone open frame has no attachment sockets. Keep the rear open for daylight and LED tea lights. Test each mount before use. The USB lead exits at the bottom and follows the stand groove to the rear. Keep any inline dimmer outside. Lighting layouts are illustrative. No powered assemblies are supplied. Check its dimensions, thickness, slopes, bed fit and supports in the slicer. Keep prototypes unpowered until mounting, electrical and thermal checks are complete.|Les sept lampes prédéfinies sont des concepts visuels. Les lampes de bureau ont des tests d’ajustement de support dans Éclairage. Utilisez Créer un abat-jour ou Art photo pour des STL de test monochromes. Les STL de test du cadre et du support sont dans leurs onglets. Éclairage propose un échantillon de clip et une plaque d’essai. Dans Art photo, choisissez Créer et une lumière USB, puis ouvrez Cadre pour le ZIP clipsé ou vissé. Le cadre ouvert seul n’a pas de logements de fixation. Laissez l’arrière ouvert pour la lumière du jour et les bougies LED. Testez chaque fixation. Le câble USB sort en bas et suit la rainure du support vers l’arrière. Gardez le variateur à l’extérieur. Les schémas d’éclairage sont illustratifs. Aucun ensemble sous tension n’est fourni. Vérifiez dimensions, épaisseur, pentes, plateau et supports dans le slicer. Ne mettez pas de prototype sous tension avant les contrôles mécaniques, électriques et thermiques.|Die sieben Lampenvorlagen sind optische Konzepte. Für Tischlampen gibt es unter „Beleuchtung“ eigene Passtests für den Ständer. Einfarbige Test-STLs erhalten Sie über „Schirm erstellen“ oder „Fotokunst“. Test-STLs für Rahmen und Ständer liegen in den jeweiligen Tabs. „Beleuchtung“ bietet ein Clipmuster und einen Plattentest. Wählen Sie in „Fotokunst“ einen eigenen Rahmen und ein USB-Licht und laden Sie dann unter „Rahmen“ das ZIP zum Einrasten oder Verschrauben. Der offene Rahmen allein hat keine Befestigungen. Lassen Sie die Rückseite bei Tageslicht und LED-Teelichtern offen. Testen Sie jede Halterung. Das USB-Kabel tritt unten aus und läuft durch die Nut des Ständers nach hinten. Ein Kabeldimmer bleibt außen. Lichtdarstellungen sind nur Illustrationen. Es werden keine betriebsfertigen Elektrobaugruppen geliefert. Prüfen Sie Maße, Dicke, Schrägen, Druckbett und Stützen im Slicer. Prototypen erst nach Prüfung von Montage, Elektrik und Wärme unter Strom setzen.
+The original lamp presets are visual concepts. Aura, Pebble and Reed add bedside lithophane shade test STLs and a Free bedside design starting point. Their stands are separate fit tests; light holders and retention are not supplied. Desk lights offer separate stand fit tests in Lighting. Use Create shade or Photo art for monochrome test STLs. Separate frame and stand test STLs are available in their respective tabs. Lighting offers a clip sample and a separate plate test for flat layouts. In Photo art, choose Design and a USB light, then open Frame for the matching snap-in or screw-back ZIP. The standalone open frame has no attachment sockets. Keep the rear open for daylight and LED tea lights. Test each mount before use. The USB lead exits at the bottom and follows the stand groove to the rear. Keep any inline dimmer outside. Lighting layouts are illustrative. No powered assemblies are supplied. Check its dimensions, thickness, slopes, bed fit and supports in the slicer. Keep prototypes unpowered until mounting, electrical and thermal checks are complete.|Les lampes originales sont des concepts visuels. Aura, Pebble et Reed proposent des STL de test d’abat-jour lithophane de chevet et une création libre. Leurs supports sont des tests séparés ; les porte-lampes et la fixation ne sont pas fournis. Les lampes de bureau ont des tests d’ajustement de support dans Éclairage. Utilisez Créer un abat-jour ou Art photo pour des STL de test monochromes. Les STL de test du cadre et du support sont dans leurs onglets. Éclairage propose un échantillon de clip et une plaque d’essai. Dans Art photo, choisissez Créer et une lumière USB, puis ouvrez Cadre pour le ZIP clipsé ou vissé. Le cadre ouvert seul n’a pas de logements de fixation. Laissez l’arrière ouvert pour la lumière du jour et les bougies LED. Testez chaque fixation. Le câble USB sort en bas et suit la rainure du support vers l’arrière. Gardez le variateur à l’extérieur. Les schémas d’éclairage sont illustratifs. Aucun ensemble sous tension n’est fourni. Vérifiez dimensions, épaisseur, pentes, plateau et supports dans le slicer. Ne mettez pas de prototype sous tension avant les contrôles mécaniques, électriques et thermiques.|Die ursprünglichen Lampenvorlagen sind optische Konzepte. Aura, Pebble und Reed bieten Lithophan-Nachttischschirme als Test-STL und einen freien Entwurf. Ständer sind separate Passtests; Leuchtenhalter und Befestigung werden nicht geliefert. Für Tischlampen gibt es unter „Beleuchtung“ eigene Passtests für den Ständer. Einfarbige Test-STLs erhalten Sie über „Schirm erstellen“ oder „Fotokunst“. Test-STLs für Rahmen und Ständer liegen in den jeweiligen Tabs. „Beleuchtung“ bietet ein Clipmuster und einen Plattentest. Wählen Sie in „Fotokunst“ einen eigenen Rahmen und ein USB-Licht und laden Sie dann unter „Rahmen“ das ZIP zum Einrasten oder Verschrauben. Der offene Rahmen allein hat keine Befestigungen. Lassen Sie die Rückseite bei Tageslicht und LED-Teelichtern offen. Testen Sie jede Halterung. Das USB-Kabel tritt unten aus und läuft durch die Nut des Ständers nach hinten. Ein Kabeldimmer bleibt außen. Lichtdarstellungen sind nur Illustrationen. Es werden keine betriebsfertigen Elektrobaugruppen geliefert. Prüfen Sie Maße, Dicke, Schrägen, Druckbett und Stützen im Slicer. Prototypen erst nach Prüfung von Montage, Elektrik und Wärme unter Strom setzen.
 Parts & links|Pièces et liens|Teile und Links
 Close parts|Fermer les pièces|Teile schließen
 Choose a light under Lighting to see how it fits your design. Check the dimensions of the exact variant before buying.|Choisissez une lumière dans Éclairage pour voir comment elle s’intègre. Vérifiez les dimensions de la variante exacte avant d’acheter.|Wählen Sie unter „Beleuchtung“ ein Licht, um die Passung zu sehen. Prüfen Sie vor dem Kauf die Maße der genauen Variante.
@@ -1079,4 +1079,140 @@ Insufficient length for a useful spiral. Increase the frame or strip length, or 
 No room for two sections and the selected connections. Check the connector height, marked interval, direction and margins.|Pas de place pour deux sections et les connexions choisies. Vérifiez hauteur du connecteur, intervalle, sens et marges.|Kein Platz für zwei Abschnitte mit den gewählten Verbindungen. Steckerhöhe, Schnittabstand, Richtung und Ränder prüfen.
 No continuous route fits these settings. Check the bend radius and length, enlarge the frame or select Cut & Join if your strip permits reconnection.|Aucun parcours continu ne convient. Vérifiez rayon et longueur, agrandissez le cadre ou choisissez Couper et raccorder si votre ruban le permet.|Kein durchgehender Weg passt. Biegeradius und Länge prüfen, Rahmen vergrößern oder „Schneiden und verbinden“ wählen, falls Ihr Streifen das erlaubt.
 Check bend direction and radius. Position the powered end near the bottom cable exit. Test with the real strip before closing.|Vérifiez le sens et le rayon de pliage. Placez le côté alimenté près de la sortie du câble. Testez avec le vrai ruban avant de fermer.|Biegerichtung und Radius prüfen. Das Einspeiseende nahe am Kabelausgang unten platzieren. Vor dem Schließen mit dem echten Streifen testen.
+USB lights need a frame.|Les lumières USB nécessitent un cadre.|USB-Lichter brauchen einen Rahmen.
+A frameless picture uses daylight or an LED tea light.|Une image sans cadre utilise la lumière du jour ou une bougie LED.|Ein rahmenloses Bild nutzt Tageslicht oder ein LED-Teelicht.
+No frame.|Sans cadre.|Kein Rahmen.
+The picture can sit directly in a stand, in daylight or in front of LED tea lights.|L’image peut se poser directement dans un support, à la lumière du jour ou devant des bougies LED.|Das Bild kann direkt in einem Ständer stehen, im Tageslicht oder vor LED-Teelichtern.
+Choose light ↗|Choisir la lumière ↗|Licht wählen ↗
+No frame · the picture sits directly in a 9 mm deep slot. Test that it stands firmly before use.|Sans cadre · l’image se pose directement dans une fente de 9 mm de profondeur. Vérifiez qu’elle tient fermement avant utilisation.|Kein Rahmen · das Bild steht direkt in einem 9 mm tiefen Schlitz. Prüfen Sie vor dem Gebrauch, ob es sicher steht.
+Height below picture|Hauteur sous l’image|Höhe unter dem Bild
+Insert {} × {} mm · {} mm stand slot.|Plaque {} × {} mm · fente du support {} mm.|Einsatz {} × {} mm · Ständerschlitz {} mm.
+Insert {} × {} mm · no stand.|Plaque {} × {} mm · sans support.|Einsatz {} × {} mm · kein Ständer.
+LED tea lights are the only artificial light for a frameless picture.|Les bougies LED sont la seule lumière artificielle pour une image sans cadre.|LED-Teelichter sind das einzige künstliche Licht für ein rahmenloses Bild.
+Frameless picture · choose daylight or LED tea lights.|Image sans cadre · choisissez la lumière du jour ou des bougies LED.|Rahmenloses Bild · wählen Sie Tageslicht oder LED-Teelichter.
+Add a frame for USB lights ↗|Ajouter un cadre pour les lumières USB ↗|Rahmen für USB-Lichter hinzufügen ↗
+The frameless picture sits in the stand slot.|L’image sans cadre se pose dans la fente du support.|Das rahmenlose Bild steht im Ständerschlitz.
+Use daylight behind the bare picture.|Utilisez la lumière du jour derrière l’image seule.|Nutzen Sie Tageslicht hinter dem Bild ohne Rahmen.
+frameless|sans cadre|rahmenlos
+Frameless|Sans cadre|Rahmenlos
+Frameless picture|Image sans cadre|Rahmenloses Bild
+None · frameless|Aucun · sans cadre|Keiner · rahmenlos
+Increase the size or reduce the LED diameter for an LED tea light.|Augmentez la taille ou réduisez le diamètre de la LED pour une bougie LED.|Vergrößern Sie das Bild oder verringern Sie den LED-Durchmesser für ein LED-Teelicht.
+No frame, cover or cable.|Sans cadre, capot ni câble.|Kein Rahmen, keine Abdeckung, kein Kabel.
+The picture stands directly in a ring seat in front of the lights.|L’image se pose directement dans un siège annulaire devant les lumières.|Das Bild steht direkt in einem Ringsitz vor den Lichtern.
+The picture stands directly in a 9 mm slot in front of the lights.|L’image se pose directement dans une fente de 9 mm devant les lumières.|Das Bild steht direkt in einem 9-mm-Schlitz vor den Lichtern.
+Choose a USB light to get the framed lamp back.|Choisissez une lumière USB pour retrouver la lampe avec cadre.|Wählen Sie ein USB-Licht, um die gerahmte Lampe zurückzubekommen.
+{} LED tea light · {} fits by width.|{} bougie LED · {} tient en largeur.|{} LED-Teelicht · {} passt in die Breite.
+{} LED tea light · {} fit by width.|{} bougie LED · {} tiennent en largeur.|{} LED-Teelicht · {} passen in die Breite.
+{} LED tea lights · {} fit by width.|{} bougies LED · {} tiennent en largeur.|{} LED-Teelichter · {} passen in die Breite.
+{} LED tea lights · {} fits by width.|{} bougies LED · {} tient en largeur.|{} LED-Teelichter · {} passt in die Breite.
+Reduced to fit this width.|Réduit pour tenir dans cette largeur.|Reduziert, damit es in diese Breite passt.
+Auto plans one light per 100 mm, up to four.|Auto prévoit une lumière par 100 mm, jusqu’à quatre.|Auto plant ein Licht pro 100 mm, bis zu vier.
+Measure the body of your light.|Mesurez le corps de votre lumière.|Messen Sie den Körper Ihres Lichts.
+Expect a soft glow that is brighter near the base.|Attendez-vous à une lueur douce, plus vive près de la base.|Rechnen Sie mit einem sanften Schein, der nahe der Basis heller ist.
+Expect a soft glow that is brighter near the base and dim at the far edges of a picture this large.|Attendez-vous à une lueur douce, plus vive près de la base et faible aux bords éloignés d’une image de cette taille.|Rechnen Sie mit einem sanften Schein, der nahe der Basis heller und an den fernen Rändern eines so großen Bildes schwach ist.
+Test that the picture stands firmly.|Vérifiez que l’image tient fermement.|Prüfen Sie, ob das Bild sicher steht.
+LED tea-light base|Base pour bougie LED|LED-Teelicht-Basis
+LED tea-light|Bougie LED|LED-Teelicht
+The sleeve sits in a ring seat around the lights.|Le manchon repose dans un siège annulaire autour des lumières.|Die Hülse sitzt in einem Ringsitz um die Lichter.
+The picture stands in a 9 mm slot in front of the lights.|L’image se tient dans une fente de 9 mm devant les lumières.|Das Bild steht in einem 9-mm-Schlitz vor den Lichtern.
+Stand 3MF|Support 3MF|Ständer 3MF
+Stand + picture 3MF|Support + image 3MF|Ständer + Bild 3MF
+Print the stand and try the picture in its slot.|Imprimez le support et essayez l’image dans sa fente.|Drucken Sie den Ständer und probieren Sie das Bild im Schlitz.
+Lower the picture into the stand and seat each light in its recess.|Posez l’image dans le support et placez chaque lumière dans son logement.|Setzen Sie das Bild in den Ständer und jedes Licht in seine Mulde.
+Includes the stand, lights and picture envelope.|Comprend le support, les lumières et l’enveloppe de l’image.|Umfasst Ständer, Lichter und Bildhülle.
+Test the slot and stability on a print.|Testez la fente et la stabilité sur une impression.|Testen Sie Schlitz und Standfestigkeit an einem Druck.
+Measure the body diameter of your flameless LED tea light and enter it under Light.|Mesurez le diamètre du corps de votre bougie LED sans flamme et saisissez-le sous Lumière.|Messen Sie den Körperdurchmesser Ihres flammenlosen LED-Teelichts und tragen Sie ihn unter Licht ein.
+Print the picture|Imprimer l’image|Bild drucken
+Keep the edges clean.|Gardez les bords propres.|Halten Sie die Kanten sauber.
+Print the stand|Imprimer le support|Ständer drucken
+Print the base flat with the ring seat facing up.|Imprimez la base à plat, le siège annulaire vers le haut.|Drucken Sie die Basis flach mit dem Ringsitz nach oben.
+Print the stand flat with the slot facing up.|Imprimez le support à plat, la fente vers le haut.|Drucken Sie den Ständer flach mit dem Schlitz nach oben.
+Check the slot|Vérifier la fente|Schlitz prüfen
+The sleeve should slide into the ring seat without force.|Le manchon doit glisser dans le siège annulaire sans forcer.|Die Hülse sollte ohne Kraft in den Ringsitz gleiten.
+The picture should slide into the 9 mm slot without force and stand upright.|L’image doit glisser dans la fente de 9 mm sans forcer et tenir droite.|Das Bild sollte ohne Kraft in den 9-mm-Schlitz gleiten und aufrecht stehen.
+Place the lights|Placer les lumières|Lichter einsetzen
+Seat each light in its 4 mm recess.|Placez chaque lumière dans son logement de 4 mm.|Setzen Sie jedes Licht in seine 4-mm-Mulde.
+Lower the sleeve into the ring seat with the relief outside.|Posez le manchon dans le siège annulaire, le relief vers l’extérieur.|Setzen Sie die Hülse mit dem Relief nach außen in den Ringsitz.
+Lower the picture into the slot with the relief facing the display side.|Posez l’image dans la fente, le relief côté visible.|Setzen Sie das Bild mit dem Relief zur Sichtseite in den Schlitz.
+Check stability|Vérifier la stabilité|Standfestigkeit prüfen
+Keep it away from edges and out of reach of children and pets.|Tenez-la loin des bords et hors de portée des enfants et des animaux.|Halten Sie es von Kanten fern und außer Reichweite von Kindern und Haustieren.
+Flameless only|Sans flamme uniquement|Nur flammenlos
+Check the glow|Vérifier la lueur|Schein prüfen
+Test with your actual lights in a dim room.|Testez avec vos vraies lumières dans une pièce sombre.|Testen Sie mit Ihren echten Lichtern in einem abgedunkelten Raum.
+Recheck stability whenever you change the lights or the picture.|Revérifiez la stabilité chaque fois que vous changez les lumières ou l’image.|Prüfen Sie die Standfestigkeit erneut, wenn Sie Lichter oder Bild wechseln.
+Flameless LED tea light|Bougie LED sans flamme|Flammenloses LED-Teelicht
+LED diameter|Diamètre de la LED|LED-Durchmesser
+Rear spacing|Espace arrière|Abstand hinten
+Preview brightness|Luminosité de l’aperçu|Vorschauhelligkeit
+Add a frame ↗|Ajouter un cadre ↗|Rahmen hinzufügen ↗
+Use the LED tea-light stand ↗|Utiliser le support pour bougie LED ↗|LED-Teelicht-Ständer verwenden ↗
+Use the Minimal stand ↗|Utiliser le support Minimal ↗|Ständer Minimal verwenden ↗
+Deepen the frame to {} mm ↗|Approfondir le cadre à {} mm ↗|Rahmen auf {} mm vertiefen ↗
+Use a taller LED ↗|Utiliser une LED plus haute ↗|Höhere LED verwenden ↗
+Switch to daylight ↗|Passer à la lumière du jour ↗|Auf Tageslicht wechseln ↗
+Soft capsule|Capsule douce|Sanfte Kapsel
+Sculpted pebble|Galet sculpté|Skulptierter Kiesel
+Fluted lantern|Lanterne cannelée|Geriffelte Laterne
+Bedside · Soft capsule|Chevet · Capsule douce|Nachttisch · Sanfte Kapsel
+Bedside · Sculpted pebble|Chevet · Galet sculpté|Nachttisch · Skulptierter Kiesel
+Bedside · Fluted lantern|Chevet · Lanterne cannelée|Nachttisch · Geriffelte Laterne
+Free bedside design|Création libre de chevet|Freier Nachttischentwurf
+Edit as a free bedside design|Créer librement une lampe de chevet|Als freien Nachttischentwurf bearbeiten
+Export shade test STL|Exporter le test STL de l’abat-jour|Schirm-Test-STL exportieren
+A softly rounded capsule wraps your photo in a calm bedside glow. Start with a portrait or a quiet landscape.|Une capsule doucement arrondie enveloppe votre photo dans une lumière calme de chevet. Commencez par un portrait ou un paysage paisible.|Eine sanft gerundete Kapsel hüllt Ihr Foto in ruhiges Nachttischlicht. Beginnen Sie mit einem Porträt oder einer stillen Landschaft.
+A low, sculpted silhouette with a full belly and a gently tapered crown. A wide photo follows the curved surface.|Une silhouette basse et sculptée, au ventre généreux et au sommet doucement effilé. Une photo large suit la surface courbe.|Eine niedrige, skulptierte Silhouette mit vollem Bauch und sanft zulaufender Krone. Ein breites Foto folgt der gewölbten Oberfläche.
+A slender lantern with fine turning flutes. Try a botanical photo or a simple high-contrast image.|Une lanterne élancée aux fines cannelures tournantes. Essayez une photo botanique ou une image simple très contrastée.|Eine schlanke Laterne mit feinen gedrehten Rillen. Probieren Sie ein botanisches Foto oder ein einfaches kontrastreiches Bild.
+Shade and stand are separate test prints. The light holder, retention, stability and heat must be checked before use.|L’abat-jour et le support sont des impressions de test séparées. Vérifiez le porte-lampe, la fixation, la stabilité et la chaleur avant utilisation.|Schirm und Ständer sind separate Testdrucke. Leuchtenhalter, Befestigung, Standfestigkeit und Wärme müssen vor Gebrauch geprüft werden.
+Hide designs|Masquer les modèles|Entwürfe ausblenden
+Show designs|Afficher les modèles|Entwürfe anzeigen
+Design library|Bibliothèque de modèles|Entwurfsbibliothek
+Tour|Visite guidée|Rundgang
+Close tour|Fermer la visite|Rundgang schließen
+Skip tour|Passer la visite|Rundgang überspringen
+Back|Retour|Zurück
+Next|Suivant|Weiter
+Start designing|Commencer à créer|Gestaltung starten
+Step {} of {}|Étape {} sur {}|Schritt {} von {}
+Welcome to Luma Studio|Bienvenue dans Luma Studio|Willkommen bei Luma Studio
+Make a lamp, a photo lithophane or a Simple DIY project.|Créez une lampe, une lithophanie photo ou un projet DIY simple.|Gestalten Sie eine Lampe, eine Foto-Lithophanie oder ein einfaches DIY-Projekt.
+This short tour shows where to start.|Cette courte visite vous montre par où commencer.|Dieser kurze Rundgang zeigt Ihnen den Einstieg.
+You can skip at any time and reopen this tour from the Tour button.|Vous pouvez passer la visite à tout moment et la relancer avec le bouton Visite guidée.|Sie können jederzeit überspringen und den Rundgang über die Schaltfläche Rundgang erneut öffnen.
+Choose your workspace|Choisissez votre espace|Wählen Sie Ihren Arbeitsbereich
+Lamps has ready-made shapes, bedside lithophanes and free design.|Lampes propose des formes prédéfinies, des lithophanies de chevet et une création libre.|Lampen bietet fertige Formen, Nachttisch-Lithophanien und freie Gestaltung.
+Photo art has pictures, frames and stands.|Art photo propose des images, des cadres et des supports.|Fotokunst bietet Bilder, Rahmen und Ständer.
+Simple DIY has Halo, Orbit and Luna with print files.|DIY simple propose Halo, Orbit et Luna avec des fichiers d’impression.|Einfach selbermachen bietet Halo, Orbit und Luna mit Druckdateien.
+Switch collections whenever you need.|Changez de collection quand vous le souhaitez.|Wechseln Sie bei Bedarf die Sammlung.
+Your edits stay until you close or reload the page.|Vos modifications restent jusqu’à la fermeture ou au rechargement de la page.|Ihre Änderungen bleiben erhalten, bis Sie die Seite schließen oder neu laden.
+Pick a design, then make room|Choisissez un modèle, puis libérez de l’espace|Wählen Sie einen Entwurf und schaffen Sie Platz
+Choose a design from the list.|Choisissez un modèle dans la liste.|Wählen Sie einen Entwurf aus der Liste.
+Use Hide designs to give the preview more space, and Show designs to bring the list back.|Utilisez Masquer les modèles pour agrandir l’aperçu et Afficher les modèles pour retrouver la liste.|Mit Entwürfe ausblenden vergrößern Sie die Vorschau; Entwürfe anzeigen bringt die Liste zurück.
+Hiding the list keeps your selected design and edits.|Masquer la liste conserve le modèle sélectionné et vos modifications.|Beim Ausblenden bleiben der gewählte Entwurf und Ihre Änderungen erhalten.
+Explore the preview|Explorez l’aperçu|Entdecken Sie die Vorschau
+In Live 3D, drag to rotate and pinch or scroll to zoom.|Dans la vue 3D, faites glisser pour tourner et pincez ou utilisez la molette pour zoomer.|In Live 3D ziehen Sie zum Drehen und zoomen mit zwei Fingern oder dem Mausrad.
+Use Light on or Light off to compare the appearance.|Utilisez Lumière allumée ou Lumière éteinte pour comparer l’apparence.|Vergleichen Sie das Aussehen mit Licht an oder Licht aus.
+The glow is only a simulation, not a guarantee of real brightness or heat safety.|La lueur est une simulation, sans garantie de luminosité réelle ni de sécurité thermique.|Das Leuchten ist nur eine Simulation und keine Garantie für reale Helligkeit oder thermische Sicherheit.
+Make it yours|Personnalisez votre création|Gestalten Sie nach Ihren Wünschen
+Use the controls to adjust the shape, picture and lighting.|Utilisez les commandes pour ajuster la forme, l’image et l’éclairage.|Passen Sie Form, Bild und Beleuchtung mit den Bedienelementen an.
+Photo art also offers frame and stand choices.|Art photo propose aussi des cadres et des supports.|Fotokunst bietet außerdem Rahmen und Ständer.
+In Simple DIY, follow the controls for your selected family.|Dans DIY simple, suivez les commandes de la famille sélectionnée.|Nutzen Sie in Einfach selbermachen die Bedienelemente der ausgewählten Familie.
+For a frameless picture, choose daylight or a flameless LED tea light.|Pour une image sans cadre, choisissez la lumière du jour ou une bougie LED sans flamme.|Wählen Sie für ein rahmenloses Bild Tageslicht oder ein flammenloses LED-Teelicht.
+Never use a real candle.|N’utilisez jamais de vraie bougie.|Verwenden Sie niemals eine echte Kerze.
+Save and check before printing|Enregistrez et vérifiez avant d’imprimer|Vor dem Drucken speichern und prüfen
+Save design downloads your settings.|Enregistrer télécharge vos réglages.|Entwurf speichern lädt Ihre Einstellungen herunter.
+Open restores a saved design; keep the original picture separately.|Ouvrir restaure un modèle enregistré ; gardez l’image originale séparément.|Öffnen stellt einen gespeicherten Entwurf wieder her; bewahren Sie das Originalbild separat auf.
+Use the print or test-file controls available for your design.|Utilisez les commandes d’impression ou de test disponibles pour votre modèle.|Nutzen Sie die verfügbaren Druck- oder Testdatei-Schaltflächen Ihres Entwurfs.
+Print a fit test first.|Imprimez d’abord un test d’ajustement.|Drucken Sie zuerst einen Passformtest.
+Check stability, mounting and heat before powering a lamp.|Vérifiez la stabilité, la fixation et la chaleur avant d’alimenter une lampe.|Prüfen Sie Stabilität, Befestigung und Wärme, bevor Sie eine Lampe einschalten.
+The Guide button has more detail.|Le bouton Guide donne plus de détails.|Die Schaltfläche Anleitung bietet weitere Details.
+148×174 mm rounded capsule, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|148×174 mm capsule arrondie, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|148×174 mm gerundete Kapsel, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+174×138 mm bulging, tapered top, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|174×138 mm bombé, sommet rétréci, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|174×138 mm bauchig, oben verjüngt, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+128×192 mm 12 flutes, 18° twist, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|128×192 mm 12 cannelures, torsion 18°, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|128×192 mm 12 Rillen, 18° verdreht, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+218×140 mm 6-face diamond, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm|218×140 mm losange à 6 faces, paroi 1–2,8 mm, suspension E14/E27 Ø42 mm|218×140 mm Diamantform mit 6 Flächen, Wand 1–2,8 mm, Pendelleuchte E14/E27 Ø42 mm
+124×224 mm 4 sides, 62° twist, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm|124×224 mm 4 faces, torsion 62°, paroi 1–2,8 mm, suspension E14/E27 Ø42 mm|124×224 mm 4 Seiten, 62° verdreht, Wand 1–2,8 mm, Pendelleuchte E14/E27 Ø42 mm
+244×132 mm 16 flutes, top taper, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm|244×132 mm 16 cannelures, haut rétréci, paroi 1–2,8 mm, suspension E14/E27 Ø42 mm|244×132 mm 16 Rillen, oben verjüngt, Wand 1–2,8 mm, Pendelleuchte E14/E27 Ø42 mm
+240×125 mm bowed panel, wavy top/base, relief wall 1–2.8 mm, USB LED strip 500 mm|240×125 mm panneau courbe, haut/bas ondulés, paroi 1–2,8 mm, ruban LED USB 500 mm|240×125 mm gewölbte Platte, oben/unten wellig, Wand 1–2,8 mm, LED-Streifen USB 500 mm
+144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm|144×164 mm 4 faces planes, paroi 1–2,8 mm, ruban LED USB 1550 mm|144×164 mm 4 flache Seiten, Wand 1–2,8 mm, LED-Streifen USB 1550 mm
+194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|194×126 mm évasé, feston à 8 pétales, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|194×126 mm ausladend, 8-blättriger Wellenrand, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm|142×186 mm panneau plat, sommet arqué, paroi 1–2,8 mm, ruban LED USB 425 mm|142×186 mm flache Platte, oben gewölbt, Wand 1–2,8 mm, LED-Streifen USB 425 mm
 `;

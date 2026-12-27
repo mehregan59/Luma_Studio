@@ -99,11 +99,11 @@ for(let i=8;i<=14;i++)for(const type of [0,1]){
  }
  gallery++;
 }
-for(const i of [3,4,5,6])for(const pedestal of [0,1,2,3,4,5,6,7]){
+for(const i of [3,4,5,6,15,16,17])for(const pedestal of [0,1,2,3,4,5,6,7]){
  const opt={...f.start(i),pedestal},pts=triangles(new Uint8Array(f.framePartSTL(opt,'stand')));
  assert.ok(pts.some(v=>Math.abs(v[0]-3.6)<.001&&v[1]>5));
 }
-for(const size of [80,160,250,350])for(let i=0;i<15;i++){
+for(const size of [80,160,250,350])for(let i=0;i<18;i++){
  const opt=f.withLight({...f.start(i),w:size,h:size},0),hw=f.hardware(opt);
  assert.ok(hw.total<=2000);
  if(!f.fitIssue(opt)&&hw.path==='Centre-out spiral'&&hw.clipPairs){const parts=unzipSync(sampleArchive(testMod,{s:opt,route:f.routeFor(opt),outline:f.carrierOutline(opt)}));triangles(parts['LED_plate.stl']);plates++}

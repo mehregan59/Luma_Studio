@@ -29,19 +29,50 @@ const gallery=[
  ['Heart','Flat','Heart keepsake',180,164,0,0,0,3,1,'Centre two faces under the lobes or frame a favourite detail.'],
  ['Hex','Flat','Hexagon tile',154,134,0,0,0,3,1,'A six-sided photo tile. Use the same dimensions for a matching collection.'],
  ['Oval','Flat','Oval medallion',124,160,0,0,0,3,1,'Make an oval portrait or set equal dimensions for a circle.'],
- ['Freeform','Custom','Custom photo art',150,175,0,0,0,3,1,'Drag the handles to design a mirrored outline. Your photo stays in proportion as you trim the edges.']
+ ['Freeform','Custom','Custom photo art',150,175,0,0,0,3,1,'Drag the handles to design a mirrored outline. Your photo stays in proportion as you trim the edges.'],
+ ['Aura','Bedside','Soft capsule',148,174,0,0,0,1,1,'A softly rounded capsule wraps your photo in a calm bedside glow. Start with a portrait or a quiet landscape.'],
+ ['Pebble','Bedside','Sculpted pebble',174,138,0,0,0,1,1,'A low, sculpted silhouette with a full belly and a gently tapered crown. A wide photo follows the curved surface.'],
+ ['Reed','Bedside','Fluted lantern',128,192,0,18,12,1,1,'A slender lantern with fine turning flutes. Try a botanical photo or a simple high-contrast image.']
 ];
-const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3];
-const isArt=s=>s.i>=8;
+const bedsideProfiles=[
+ [.76,.90,1,.98,.95,.88,.78],
+ [.76,.93,1,.95,.84,.70,.57],
+ [.90,.93,.96,1,.97,.93,.90]
+];
+// One-line card explanations, written with AI from each preset's dimensions, profile, relief wall and default light.
+// tests/bedside.cjs checks them against the preset data. Regenerate when a preset's defaults change.
+const cardNotes={
+ 15:'148×174 mm rounded capsule, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 16:'174×138 mm bulging, tapered top, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 17:'128×192 mm 12 flutes, 18° twist, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 0:'218×140 mm 6-face diamond, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
+ 1:'124×224 mm 4 sides, 62° twist, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
+ 7:'244×132 mm 16 flutes, top taper, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
+ 2:'240×125 mm bowed panel, wavy top/base, relief wall 1–2.8 mm, USB LED strip 500 mm',
+ 3:'144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm',
+ 4:'194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 5:'142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm'
+};
+const bedside=i=>i>=15&&i<=17;
+const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3,5,6,1];
+const isArt=s=>s.i>=8&&s.i<=14;
 const panel=s=>isArt(s)||s.i===2||s.i===5;
-const allowed=i=>i>=8?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1];
+const allowed=i=>isArt({i})?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1];
 function start(i){
  const [, , ,w,h,sides,twist,ribs,power,repeats]=gallery[i];
- return {...globalThis.Wind.options,matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(profiles[i]||profiles[3]).slice(),low:1,high:2.8,
+ return {...globalThis.Wind.options,matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(bedside(i)?bedsideProfiles[i-15]:profiles[i]||profiles[3]).slice(),low:1,high:2.8,
     picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:80,brightness:100,origin:i,
     frame:1,fastener:1,bezel:i===11?22:i===12?16:12,depth:12,gap:.3,lip:2.4,finish:6,mould:[.12,.34,.25,.95,.8,.36,.15],
     stand:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
     recessW:150,recessH:100,sightW:144,sightH:94,stockDepth:10,stockW:174,stockH:124,stockT:16,teaStyle:0,teaCount:0,teaD:38,teaH:35,teaBase:10,setback:12,plan:teaDesigns[0][1].slice()}
+}
+// Remix keeps the photo, light and base choices while moving to the editable shell.
+function customShade(source){
+ const fresh=start(6);fresh.origin=source.i===6?source.origin:source.i;
+ for(const k of ['w','h','r','sides','ribs','twist','power','picture','repeats','contrast','zoom','offset','vertical','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough','pedestal','finish','baseFinish','matchBase','low','high'])if(!panel(source)||!['tape','tapeH'].includes(k))fresh[k]=structuredClone(source[k]);
+ if(fresh.mounts>1)fresh.mounts=1;
+ if(source.i===2||source.i===5)fresh.repeats=source.picture===6?1:3;
+ return fresh
 }
 const roundMM=x=>Math.round(x*100)/100;
 function measured(s){return isArt(s)&&s.frame===2}
@@ -126,11 +157,12 @@ function artSize(s){
  const curve=s.i===9?s.w*.5*Math.tan(s.arc*Math.PI/720):0;
  const depth=bare?0:stock?s.stockDepth-s.high:s.depth;
  const front=bare?s.high:stock?s.stockT-depth:curve+s.high+2.35+4*Math.max(...s.mould);
- const seat=depth+front,stand=s.stand&&(!bare||s.stand===3);
+ const seat=depth+front,stand=!!s.stand;
  const slim=stand&&s.stand===7;
- const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+.8;
- const reach=slim?Math.max(slot+10,H*.28):slot+s.reach,foot=stand?s.lift:0;
- const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand};
+ // A bare insert stands in a closer, deeper slot than a framed one.
+ const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+(bare&&s.stand!==3?.5:.8),lip=bare&&s.stand!==3?9:5;
+ const reach=slim?Math.max(slot+(bare?26:10),H*.28):slot+s.reach,foot=stand?s.lift:0;
+ const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand,lip,bare};
  if(stand&&s.stand===3){
   const tea=teaPlan(s,geom);
   Object.assign(geom,{tea,reach:tea.depth,width:tea.maxWidth,foot:s.teaBase})
@@ -220,16 +252,16 @@ function fitIssue(s){
  if(!allowed(s.i).includes(s.power))return 'This light is incompatible with the selected shape.';
  if(frameIssue(s))return frameIssue(s);
  if(isArt(s)&&((s.power===4)!==(s.stand===3)))return 'Choose a compatible stand and light.';
+ if(isArt(s)&&!s.frame&&s.stand&&s.i===9)return 'A curved insert cannot stand without its frame. Add a frame.';
  if(s.power===4){
   if(teaSizing(s).maxCount<1)return 'The visible width is too small for this LED recess. Use a smaller LED or a wider frame.';
-  if(!s.frame&&s.i===9)return 'A curved insert cannot stand without its frame. Add a frame.';
   const g=artSize(s);
   if(s.teaH-4<(g.H-(measured(s)?s.sightH:s.h-2*s.lip))/2+4)return 'The LED sits below the window. Choose a taller LED or a narrower bottom border.';
   return ''
  }
  if(s.power===3||s.power===2)return '';
  if(isArt(s)){
-  if(!s.frame)return 'A backlight needs a supporting frame.';
+  if(!s.frame)return frameless;
   const available=artSize(s).depth;
   if(available+1e-6<minTray(s))return 'This light needs '+roundMM(minTray(s))+' mm behind the insert. Only '+roundMM(available)+' mm is available.';
  }
@@ -247,21 +279,23 @@ function fitIssue(s){
  }
  return ''
 }
+const frameless='USB lights need a frame. A frameless picture uses daylight or an LED tea light.';
 function withLight(s,power){
  const config={...s,power};
  if(isArt(s)&&power===4){
-  config.stand=3;if(!config.frame)config.frame=1;
+  config.stand=3;if(!config.frame&&s.i===9)config.frame=1;
   return config
  }
  if(isArt(s)&&config.stand===3)config.stand=7;
- if(isArt(s)&&power!==3&&!measured(s)){
-  config.frame=1;config.depth=Math.max(s.depth,Math.ceil(minTray(s,power)))
+ if(isArt(s)&&power!==3&&s.frame===1){
+  config.depth=Math.max(s.depth,Math.ceil(minTray(s,power)))
  }
  return config
 }
 function choiceIssue(s,p){
  if(!allowed(s.i).includes(p))return 'Unavailable for this shape.';
  if(p===3||p===2)return '';
+ if(isArt(s)&&!s.frame&&p<2)return frameless;
  const next=withLight(s,p);
  // A user must be able to select the strip in order to edit the route.
  // Keep hard size and fixture exclusions, and block exports on a bad fit.
@@ -347,7 +381,7 @@ function dimensions(s){
 }
 // Closed annular wall, open at both ends. Coordinates are in millimetres, Z up.
 function testSTL(s,pic){
- if(!isArt(s)&&s.i!==6)throw Error('Use Create shape to make a test shell.');
+ if(!isArt(s)&&s.i!==6&&!bedside(s.i))throw Error('Use Create shape to make a test shell.');
  if(!allowed(s.i).includes(s.power)||![14,27].includes(s.holder)||fitIssue(s))throw Error('Review the lighting fit.');
  const {cols,rows,triangles}=dimensions(s);
  const b=new ArrayBuffer(84+50*triangles),dv=new DataView(b);

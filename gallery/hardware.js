@@ -16,7 +16,7 @@ const powers=[['USB strip','5 V · dimmable · trim at marks','strip'],['USB puc
 function powerRow(i,jump=false){
  const [a,b,c]=powers[i],blocked=jump?'':choiceIssue(s,i);
  const next=withLight(s,i);
- const action=isArt(s)&&i<2&&!measured(s)&&(next.frame!==s.frame||next.depth!==s.depth)?' · Adds '+next.depth+' mm rear space':'';
+ const action=isArt(s)&&i<2&&s.frame===1&&next.depth!==s.depth?' · Adds '+next.depth+' mm rear space':'';
  return `<button class="choice ${blocked?'incompatible':''}" ${jump?'data-switch="2"':'data-choice="power" data-val="'+i+'"'} ${blocked?'disabled':''} aria-pressed="${s.power===i}">${icon(c)}<span>${a}${blocked?' · unavailable':''}<small>${jump?hardware(s).name+' · Change':blocked||b+action}</small></span></button>`
 }
 function diagram(){
@@ -41,9 +41,10 @@ function lightControls(){
  const hw=hardware(s);
  const heading=title(s.i===6?'Choose a light':s.power===2?'Hanging lamp':'Lighting')+
  (allowed(s.i).length>1?allowed(s.i).map(i=>powerRow(i)).join(''):'')+
+ (isArt(s)&&!s.frame?'<p class="note">Frameless picture · choose daylight or LED tea lights.</p><button class="link" data-choice="frame" data-val="1">Add a frame for USB lights ↗</button>':'')+
  (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+'<div class="baseList">'+segments('pedestal',[7,0,1,2,3,4,5,6].map(i=>[lampBases[i][0],i]))+'</div><h3 class="spaced">Trim colour</h3>'+palette('finish')+colourLink()+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'');
- if(s.power===4)return heading+'<p class="note warn">'+teaWarning+'</p><p>Use an open frame. Each proposed seat is Ø'+hw.opening+' mm, 4 mm deep.</p>'+teaSelector()+'<button id="teaStand" class="custom wide spaced">Design LED stand ↗</button><div id="fitAlert" hidden></div>';
- if(s.power===3)return heading+'<p class="note">Use daylight through an open back. Select an available light to see its layout. A new printed frame can deepen automatically. A measured frame stays fixed.</p><button class="link" data-switch="3">Edit frame ↗</button>';
+ if(s.power===4)return heading+'<p class="note warn">'+teaWarning+'</p><p>'+(s.frame?'Use an open frame.':'The frameless picture sits in the stand slot.')+' Each proposed seat is Ø'+hw.opening+' mm, 4 mm deep.</p>'+teaSelector()+'<button id="teaStand" class="custom wide spaced">Design LED stand ↗</button><div id="fitAlert" hidden></div>';
+ if(s.power===3)return heading+'<p class="note">'+(isArt(s)&&!s.frame?'Use daylight behind the bare picture.':'Use daylight through an open back. Select an available light to see its layout. A new printed frame can deepen automatically. A measured frame stays fixed.')+'</p><button class="link" data-switch="3">Edit frame ↗</button>'+(isArt(s)?'<button class="link" data-switch="4">Design stand ↗</button>':'');
  if(s.power===2)return heading+segments('holder',[['E14 · white',14],['E27 · black',27]])+diagram()+
  '<h3>One shade opening</h3><p>Kite, Twist, Dune and hanging custom shades share a fixed 42 mm top opening.</p>'+
  (s.holder===14?'<p>The switched ChiliTec cord takes a 28 mm opening. A separate compatible 42 to 28 mm reducer is required. Check that the reducer seats securely with this holder.</p>':'<p>The Behogan ring must be measured before purchase or printing. The listing’s 100 mm dimension does not confirm the shade opening.</p>')+
@@ -65,6 +66,16 @@ function lightControls(){
  (panel(s)?'<button id="coupon" class="custom wide">Small clip test · ZIP ↓</button><button id="plateTest" class="custom wide spaced">LED plate test · ZIP ↓</button><p class="sub">Print the sample before the full plate. Caps are supplied flat side down. Powered Photo art designs include the mounting features in the frame + back ZIP.</p>':'')+
  '<p>Measure your reel before printing. Verify bend radius and cut interval. Unplug before fitting and trim the tail at an approved mark. Keep the USB end. Never kink the strip or overlap turns. Check light spread and heat.</p><button class="link" data-parts>All parts &amp; links ↗</button>';
 }
+// One-tap repair for the most common fit warnings in Photo art.
+function fitFix(){
+ if(!isArt(s)||!fitIssue(s))return null;
+ if(!s.frame&&(s.power<2||s.i===9&&s.stand))return ['Add a frame',()=>setFrame(1)];
+ if((s.power===4)!==(s.stand===3))return s.power===4?['Use the LED tea-light stand',()=>{s.stand=3}]:['Use the Minimal stand',()=>{s.stand=7}];
+ if(s.frame===1&&s.power<2&&artSize(s).depth+1e-6<minTray(s))return ['Deepen the frame to '+Math.ceil(minTray(s))+' mm',()=>{s.depth=Math.ceil(minTray(s))}];
+ if(s.power===4&&teaSizing(s).maxCount>=1&&!frameIssue(s))return ['Use a taller LED',()=>{s.teaH=60}];
+ if(s.power<2&&!frameIssue(s))return ['Switch to daylight',()=>Object.assign(s,withLight(s,3))];
+ return null
+}
 function updateHardware(){
  const stage=$('stage'),wire=lit&&live&&s.power===0&&!fitIssue(s);
  stage.style.setProperty('--brightness',wire?.25+.0075*s.brightness:1);
@@ -79,7 +90,9 @@ function updateHardware(){
  }
  const f=$('fitAlert');
  if(f){
-  f.textContent=fitIssue(s);f.className='note warn';f.hidden=!f.textContent
+  const fix=fitFix();
+  f.textContent=fitIssue(s);f.className='note warn';f.hidden=!f.textContent;
+  if(fix&&!f.hidden)f.insertAdjacentHTML('beforeend',' <button class="link" id="fitFix">'+fix[0]+' ↗</button>')
  }
 }
 

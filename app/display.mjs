@@ -104,8 +104,8 @@ export function viewer($){
     if([0,2,3,4,5,9].includes(view))append(r,'guide',r.name,{color:r.c,emissive:r.c,emissiveIntensity:.31});
     continue
    }
-   if(view===6||view===3||view===4){
-    append(r,led?'strip':'kit',r.name,{color:r.c,...(led&&lit?{emissive:0xffae46,emissiveIntensity:.054*p.dimmer}:{})})
+   if(view===6||view===3||view===4||r.name==='LED tea light'&&view!==7&&view!==8){
+    append(r,led?'strip':'kit',r.name,r.name==='LED tea light'?{color:0xf3ead6,...(lit?{emissive:0xffae46,emissiveIntensity:.035*p.dimmer}:{})}:{color:r.c,...(led&&lit?{emissive:0xffae46,emissiveIntensity:.054*p.dimmer}:{})})
    }
   }
   if(view===6)for(let o of root.children){

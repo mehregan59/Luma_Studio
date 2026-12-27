@@ -15,6 +15,7 @@ h2,h3,h4,p,h1{margin:0}h2{font-size:1.2rem;letter-spacing:-.5px;line-height:1.25
 p{font-size:.92rem;line-height:1.55;margin-top:8px}
 .library{padding:clamp(14px,1.35vw,28px);gap:20px;overflow:auto;scrollbar-width:thin}
 .library>.row{flex-direction:column;align-items:stretch;gap:16px}.library .custom{min-height:45px}
+.bedsideFree{grid-column:1/-1;white-space:normal}
 #options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
 .tile{display:block;height:auto;white-space:normal;padding:0 0 7px;line-height:1.6;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#fff;position:relative}
 .tile .art,.sample,.heroImg{display:block;width:100%;position:relative;overflow:hidden}
@@ -78,7 +79,7 @@ body.expanded{overflow:hidden}body.expanded .display{position:fixed;inset:0;z-in
  .library{display:block;background:transparent;border:none;border-radius:0;padding:0;overflow:visible}
  .library>.row{flex-direction:row;align-items:center;gap:10px}.library>.row h2{font-size:1rem}
  .library .custom{min-height:35px;padding:6px 12px}.library #options{display:flex;overflow-x:auto;gap:9px;padding:5px 3px 3px;scrollbar-width:none;margin:3px -3px -3px;scroll-snap-type:x proximity}
- .tile{min-width:70px;flex:1;scroll-snap-align:start}.tile .art{aspect-ratio:1.25}.tile{padding-bottom:2px}
+ .bedsideFree{min-width:150px;flex-shrink:0}.tile{min-width:70px;flex:1;scroll-snap-align:start}.tile .art{aspect-ratio:1.25}.tile{padding-bottom:2px}
  #stage{height:clamp(275px,46svh,490px);flex:none}.expanded #stage{height:auto;flex:1}
  .display{position:sticky;top:0;z-index:3;box-shadow:0 5px 16px #173a3010}.display,.settings{border-radius:16px}
  #viewerBar,#viewerFoot{left:13px;right:13px}#viewerBar{top:12px}#viewerFoot{bottom:13px}.switch button{padding:4px 10px;min-height:31px;font-size:.79rem}
@@ -106,9 +107,9 @@ details{font-size:.87rem;background:var(--sea);border-radius:10px;padding:12px;m
 #mount{background:var(--sea);color:var(--teal);padding:10px;margin-bottom:1px}
 #model,#glow{filter:brightness(var(--brightness,1))}
 @media(min-width:1051px){
- #options:has(.dune) .tile:last-child{grid-column:1/-1;display:grid;grid-template-columns:44% 1fr;align-items:end;padding:0;text-align:left;column-gap:13px}
- #options:has(.dune) .tile:last-child .art{grid-row:1/3;aspect-ratio:1.44;margin:0;border-radius:0}
- #options:has(.dune) .tile:last-child small{align-self:start}
+ #options .tile.dune{grid-column:1/-1;display:grid;grid-template-columns:44% 1fr;align-items:end;padding:0;text-align:left;column-gap:13px}
+ #options .tile.dune .art{grid-row:1/3;aspect-ratio:1.44;margin:0;border-radius:0}
+ #options .tile.dune small{align-self:start}
 }
 @media(min-width:751px) and (max-width:1050px){
  .library{grid-template-columns:154px minmax(0,1fr);padding:12px}.library #options:has(.dune){grid-template-columns:repeat(7,1fr);gap:6px}
@@ -273,3 +274,49 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 .routeChoices .segments button:first-child:nth-last-child(5){grid-column:span 2}
 .routeChoices button{font-size:.84rem}
 .palette{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Keep collection switching visible while the design shelf is folded away. */
+#designShelf{display:contents}
+#toggleDesigns{white-space:normal;color:var(--teal)}
+@media(min-width:900px) and (max-width:1050px){
+ main{grid-template-columns:200px minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);height:clamp(685px,calc(100dvh - 136px),1180px)}
+ .library{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;padding:14px;gap:14px}
+ .library>.row{align-items:stretch}
+ .library #options,.library #options:has(.dune),.library #options:has(.g14){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #diyFamilies{display:grid;gap:10px}
+ #diyFamilies .tile{max-width:none}
+}
+@media(min-width:751px){
+ body.designsHidden main{grid-template-columns:minmax(0,1fr) clamp(300px,30vw,445px);grid-template-rows:auto minmax(0,1fr);height:clamp(685px,calc(100dvh - 136px),1180px)}
+ body.designsHidden .library{grid-column:1/-1;display:block;padding:8px 12px;overflow:visible}
+ body.designsHidden .library>.row{flex-direction:row;align-items:center;gap:12px}
+ body.designsHidden .library .segments{width:285px;flex-shrink:0}
+ body.designsHidden .library .custom{width:auto;min-height:37px}
+}
+@media(min-width:751px) and (max-width:899px){
+ #toggleDesigns{width:100%}
+}
+@media(max-width:750px){
+ .library>.row{flex-wrap:wrap}
+ .library .segments{flex-basis:100%}
+ .library #toggleDesigns{margin-left:auto;min-height:35px}
+ body.designsHidden .library{margin-bottom:0}
+}
+
+/* Opening tour: a native modal keeps keyboard focus in the guide. */
+#tour{position:fixed;inset:auto 20px 24px auto;margin:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:21px;background:white;color:var(--ink);padding:24px;box-shadow:0 20px 70px #102e2740}
+#tour::backdrop{background:#102e274d}
+#tour .tourBrand{font-size:.82rem;letter-spacing:.08em;color:var(--teal);font-weight:700}
+#tourClose{font-size:1.6rem;padding:0;width:42px;flex-shrink:0}
+#tour .tourProgress{font-size:.8rem;color:var(--muted);margin:8px 0 14px}
+#tour h2{font:normal 1.8rem/1.2 Georgia,serif;letter-spacing:-.025em}
+#tour p{font-size:.95rem;line-height:1.6}
+#tour .tourTip{background:var(--sea);border-radius:12px;padding:12px;margin:16px 0;color:var(--teal);font-size:.85rem}
+.tourActions,.tourActions>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tourFocus{outline:4px solid #e5b35c!important;outline-offset:-4px}
+@media(max-width:700px){#tour{inset:auto 16px 16px;padding:18px;max-height:70dvh}.tourActions{flex-wrap:wrap}.tourActions>div{margin-left:auto}#tour h2{font-size:1.5rem}}
+
+/* Card explanations: quiet third line, hidden wherever card captions are hidden. */
+.tile small.why{font-size:.72rem;line-height:1.32;padding:3px 7px 0;color:var(--muted);overflow-wrap:anywhere}
+.tile[aria-pressed=true] small.why{color:#2c5d51}
+@media(min-width:1051px){#options .tile.dune{align-items:start}#options .tile.dune .art{grid-row:1/4;align-self:stretch;aspect-ratio:auto;min-height:100%}#options .tile.dune span:not(.art){padding-top:7px}#options .tile.dune small.why{grid-column:2;padding:0 8px 8px 0}}

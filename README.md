@@ -1,10 +1,15 @@
 # Luma Studio 14 · LED layouts and minimal stands
 
-[Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. Select the price tag in the header to see an itemised estimate for the active design.
+[Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. On wider screens the design list sits beside the preview. After choosing a design, use **Hide designs** for more space and **Show designs** to reopen the list. Collection switching stays available in either view. Select the price tag in the header to see an itemised estimate for the active design.
+
+## Opening tour
+
+A short tour opens whenever you open or reload the studio. Use **Next**, **Back**, **Skip tour** or Escape; **Tour** in the header starts it again. It explains collections, the design list, preview, controls, saving and print checks without changing your design. English, French and German are supported, including offline.
 
 ## Choosing the hardware
 
 - New **Simple DIY** frames start with five M3 rear screws and inserts. Choose snap-in in **Build** if you prefer it. Powered **Photo art → Frame** starts with four M3 screws and inserts, with snap-in available in **Frame**. Follow the specific guide in your ZIP. The separate open bezel omits the receiver geometry.
+- A frameless picture can stand on its own. In **Photo art → Frame → Bare**, every stand holds the picture directly in a 9 mm slot, lit by daylight or flameless LED tea lights. USB lights need a frame. In **Simple DIY**, choose **LED tea light** under lighting for a frameless picture on a tea-light stand. Never use an open flame.
 - **Minimal** is the new low stand for compatible frames and desk lights. Its footprint adapts to the frame. New projects use midnight graphite on a pale background. Match the stand to the frame or give it its own colour.
 - For flat LED carriers, choose snap-in clips, locking bridges, alternating side retainers or adhesive alone. Reduce clip spacing to increase the count. Adjust clearance and grip, then print the small sample with the intended material before the full plate. Print separate caps flat face down. Check how much light the bridges cover.
 - **Line** is a slim rectangular pedestal. **Grove** opens into branches, and **Trunk** has a curved stem. Adjust the tree proportions and lean before printing.
@@ -22,7 +27,7 @@ Orbit’s Simple stand requests automatic tree supports in the 3MF. Inspect supp
 | Workspace | Output and limitations |
 | --- | --- |
 | Simple DIY | Halo rectangle, Orbit circle and Luna cylinder. Download frame, stand, diffuser and image parts as STL or 3MF, plus fit tests and a build guide. Inspect sliced layers, support and bed size before printing. |
-| Lamps | Seven live 3D concepts with new, AI-generated sample scenes. Use **Create shade** or edit a suitable preset to make a custom monochrome shell for a fit test. Desk lamps offer eight grooved base test files under Lighting. The light mount and shade attachment remain concepts. |
+| Lamps | Ten live 3D lamp presets, including Aura, Pebble and Reed bedside lithophanes, with the existing sample scenes. Use **Free bedside design**, **Create shade** or edit a suitable preset to make a custom monochrome shell for a fit test. Bedside presets export monochrome shade test STLs directly. Desk and bedside lamps offer eight grooved base test files under Lighting. The light mount and shade attachment remain concepts. |
 | Photo art | Seven insert shapes with matching rims and ten stand presets. Design a frame or fit a rectangular frame you already own. Select a USB light and open **Frame** for the paired frame and back ZIP. Export the picture and stand separately. The open bezel STL omits the sockets. Keep daylight and LED tea-light frames open. |
 | Flameless LED stands | Four editable designs. Check the diameter, height and count in the stand editor and watch for lighting warnings. Never use an open flame. |
 
