@@ -1,5 +1,8 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Lamp cards:** each lamp preset shows a one-line explanation with its real size, shape, relief wall range and default light. The texts were written with AI from the preset data and are checked against it in `tests/bedside.cjs`; French and German included.
+- **Fix · Simple DIY Luna with LED tea lights:** a darkest relief thicker than the picture edge (up to the 4 mm maximum) no longer overlaps the ring base. The outer wall is relieved above the flat border. `tests/tea.mjs` covers 81 maximum-relief cases and now runs in the GitHub check together with `tests/tour.cjs`.
+
 - **Opening tour:** a six-step, skippable tour opens with the studio, with Back/Next, Escape dismissal and a replay button. Highlights the workspace without altering selections or edits. English, French and German; desktop and phone layouts.
 
 - **Workspace:** restore the side design list from 900 px and add Hide designs / Show designs. Hiding the shelf gives the preview more space while keeping collection switching, the selected design and edits intact.

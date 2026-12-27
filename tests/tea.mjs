@@ -18,5 +18,15 @@ for(const shape of [0,1,2])for(const teaCount of [0,1,4])for(const size of [80,1
  assert.match(guide(p),/Flameless/);assert.match(manual(p,guide(p),[]),/Flameless/);
  n++
 }
+// Regression: the darkest relief may be thicker than the picture edge. At the 4 mm maximum the picture
+// must still clear every stand, including Luna's ring base, for the thinnest edge and every flat border.
+let thick=0;
+for(const shape of [0,1,2])for(const edge of [1.15,3.2,3.8])for(const band of [2,5,12])for(const size of [80,184,350]){
+ const p={...defaults,kit:2,shape,hi:4,edge,band,w:size,h:size,d:size,diam:size,tall:size};
+ const q=construct(mod,p);
+ assert.deepEqual(q.issues,[],'max relief '+shape+'/'+edge+'/'+band+'/'+size+' '+q.issues.join());
+ assert.equal(q.parts.length,1);
+ thick++
+}
 assert.equal(layout({...defaults,kit:1}).tea,null);
-console.log('PASS '+n+' frameless LED tea-light stands in Simple DIY');
+console.log('PASS '+n+' frameless LED tea-light stands in Simple DIY; '+thick+' maximum-relief clearance cases');

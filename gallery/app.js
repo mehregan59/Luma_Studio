@@ -124,7 +124,7 @@ function menu(){
  const art=isArt(s),list=art?[8,9,10,11,12,13,14]:[15,16,17,0,1,7,2,3,4,5];
  $('options').innerHTML=list.map(i=>{
   let [name,label]=gallery[i],pic=samples[i];if(bedside(i))label='Bedside · '+gallery[i][2];
-  return `<button class="tile ${art?'gift g'+i:'lamp'+(i===7?' dune':'')}" data-design="${i}" aria-pressed="${s.i===i}"><span class="art" style="${art?pos(pic,true):''}"></span><span>${name}</span><small>${label}</small></button>`
+  return `<button class="tile ${art?'gift g'+i:'lamp'+(i===7?' dune':'')}" data-design="${i}"${!art&&cardNotes[i]?' title="'+cardNotes[i]+'"':''} aria-pressed="${s.i===i}"><span class="art" style="${art?pos(pic,true):''}"></span><span>${name}</span><small>${label}</small>${!art&&cardNotes[i]?'<small class="why">'+cardNotes[i]+'</small>':''}</button>`
  }).join('')+(!art?'<button id="freeBedside" class="custom bedsideFree">'+icon('pen')+'Free bedside design</button>':'');
  paintCards();
  press($('lamps'),!art);press($('art'),art);press($('create'),s.i===6);

@@ -473,6 +473,8 @@ export function construct(mod,p){
   const {r,centres}=layout(p).tea,lights=[];
   if(tube){
    let foot=U(disk(R+5,zi-10,zi,0,0,192),tubeR(R+.25,R+5,zi-.1,zi+7),tubeR(ri-3.25,ri-.25,zi-.1,zi+7));
+   // Relief thicker than the edge stands proud of the rim above the flat border: relieve the outer wall there.
+   if(p.hi>p.edge&&p.band<7.2)foot=cut(foot,tubeR(R,ri+p.hi+.25,zi+p.band-.4,zi+8));
    foot=cut(foot,centres.map(x=>disk(r,zi-4,zi+8,x,0,96)));
    for(const x of centres)lights.push(disk(r-.4,zi-3.95,zi+16,x,0,48));
    put(teaParts[1],foot,'foot')

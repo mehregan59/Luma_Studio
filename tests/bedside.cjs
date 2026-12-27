@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..');
 const code=['route','shape','frames','studio'].map(n=>fs.readFileSync(path.join(root,'gallery',n+'.js'),'utf8')).join('\n');
-const m=vm.runInNewContext(code+'\n;({start,isArt,panel,allowed,deskLamp,fitIssue,customShade,readFurniture,testSTL,framePartSTL,dimensions,tone,wall,gallery})',{structuredClone});
+const m=vm.runInNewContext(code+'\n;({start,isArt,panel,allowed,deskLamp,fitIssue,customShade,readFurniture,testSTL,framePartSTL,dimensions,tone,wall,gallery,cardNotes,hardware})',{structuredClone});
 const photo=level=>({w:8,h:8,rgba:new Uint8ClampedArray(256).fill(level)});
 assert.deepEqual([8,9,10,11,12,13,14].map(i=>m.gallery[i][0]),['Tile','Bend','Arch','Heart','Hex','Oval','Freeform']);
 const outlines=new Set();
@@ -42,3 +42,21 @@ for(const [i,name] of [[15,'Aura'],[16,'Pebble'],[17,'Reed']]){
  console.log('PASS '+name+' lithophane, eight stands, editable remix and saved design');
 }
 assert.equal(outlines.size,3,'Three distinct bedside silhouettes');
+// Card explanations stay grounded in the preset: real size, relief wall range, default light, both translations.
+{
+ const lang=fs.readFileSync(path.join(root,'gallery','lang.js'),'utf8'),lamps=[15,16,17,0,1,7,2,3,4,5];
+ assert.deepEqual(Object.keys(m.cardNotes).map(Number).sort((a,b)=>a-b),lamps.slice().sort((a,b)=>a-b));
+ for(const i of lamps){
+  const s=m.start(i),note=m.cardNotes[i],hw=m.hardware(s);
+  assert.ok(note.length<=90,m.gallery[i][0]+' card note is too long');
+  assert.ok(note.startsWith(s.w+'×'+s.h+' mm '),m.gallery[i][0]+' card note must give the preset size');
+  assert.ok(note.includes('relief wall '+s.low+'–'+s.high+' mm'),m.gallery[i][0]+' card note must give the relief wall');
+  assert.ok(note.includes(s.power===1?'USB puck opening Ø'+hw.opening+' mm':s.power===2?'Ø'+hw.opening+' mm':'USB LED strip '+hw.total+' mm'),m.gallery[i][0]+' card note must match the default light');
+  if(s.ribs)assert.ok(note.includes(String(s.ribs)));
+  if(s.twist)assert.ok(note.includes(s.twist+'°'));
+  if(s.sides)assert.ok(note.includes(String(s.sides)));
+  const row=lang.split('\n').find(l=>l.startsWith(note+'|'));
+  assert.ok(row&&row.split('|').length===3&&row.split('|').every(Boolean),m.gallery[i][0]+' card note needs French and German');
+ }
+ console.log('PASS 10 lamp card explanations match preset size, relief wall and light');
+}

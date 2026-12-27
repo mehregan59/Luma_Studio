@@ -39,6 +39,20 @@ const bedsideProfiles=[
  [.76,.93,1,.95,.84,.70,.57],
  [.90,.93,.96,1,.97,.93,.90]
 ];
+// One-line card explanations, written with AI from each preset's dimensions, profile, relief wall and default light.
+// tests/bedside.cjs checks them against the preset data. Regenerate when a preset's defaults change.
+const cardNotes={
+ 15:'148×174 mm rounded capsule, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 16:'174×138 mm bulging, tapered top, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 17:'128×192 mm 12 flutes, 18° twist, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 0:'218×140 mm 6-face diamond, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
+ 1:'124×224 mm 4 sides, 62° twist, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
+ 7:'244×132 mm 16 flutes, top taper, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
+ 2:'240×125 mm bowed panel, wavy top/base, relief wall 1–2.8 mm, USB LED strip 500 mm',
+ 3:'144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm',
+ 4:'194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
+ 5:'142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm'
+};
 const bedside=i=>i>=15&&i<=17;
 const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3,5,6,1];
 const isArt=s=>s.i>=8&&s.i<=14;

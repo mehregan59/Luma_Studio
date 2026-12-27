@@ -315,3 +315,8 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 .tourActions,.tourActions>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tourFocus{outline:4px solid #e5b35c!important;outline-offset:-4px}
 @media(max-width:700px){#tour{inset:auto 16px 16px;padding:18px;max-height:70dvh}.tourActions{flex-wrap:wrap}.tourActions>div{margin-left:auto}#tour h2{font-size:1.5rem}}
+
+/* Card explanations: quiet third line, hidden wherever card captions are hidden. */
+.tile small.why{font-size:.72rem;line-height:1.32;padding:3px 7px 0;color:var(--muted);overflow-wrap:anywhere}
+.tile[aria-pressed=true] small.why{color:#2c5d51}
+@media(min-width:1051px){#options .tile.dune{align-items:start}#options .tile.dune .art{grid-row:1/4;align-self:stretch;aspect-ratio:auto;min-height:100%}#options .tile.dune span:not(.art){padding-top:7px}#options .tile.dune small.why{grid-column:2;padding:0 8px 8px 0}}

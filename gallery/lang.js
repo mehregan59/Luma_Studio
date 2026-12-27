@@ -1205,4 +1205,14 @@ Use the print or test-file controls available for your design.|Utilisez les comm
 Print a fit test first.|Imprimez d’abord un test d’ajustement.|Drucken Sie zuerst einen Passformtest.
 Check stability, mounting and heat before powering a lamp.|Vérifiez la stabilité, la fixation et la chaleur avant d’alimenter une lampe.|Prüfen Sie Stabilität, Befestigung und Wärme, bevor Sie eine Lampe einschalten.
 The Guide button has more detail.|Le bouton Guide donne plus de détails.|Die Schaltfläche Anleitung bietet weitere Details.
+148×174 mm rounded capsule, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|148×174 mm capsule arrondie, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|148×174 mm gerundete Kapsel, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+174×138 mm bulging, tapered top, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|174×138 mm bombé, sommet rétréci, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|174×138 mm bauchig, oben verjüngt, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+128×192 mm 12 flutes, 18° twist, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|128×192 mm 12 cannelures, torsion 18°, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|128×192 mm 12 Rillen, 18° verdreht, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+218×140 mm 6-face diamond, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm|218×140 mm losange à 6 faces, paroi 1–2,8 mm, suspension E14/E27 Ø42 mm|218×140 mm Diamantform mit 6 Flächen, Wand 1–2,8 mm, Pendelleuchte E14/E27 Ø42 mm
+124×224 mm 4 sides, 62° twist, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm|124×224 mm 4 faces, torsion 62°, paroi 1–2,8 mm, suspension E14/E27 Ø42 mm|124×224 mm 4 Seiten, 62° verdreht, Wand 1–2,8 mm, Pendelleuchte E14/E27 Ø42 mm
+244×132 mm 16 flutes, top taper, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm|244×132 mm 16 cannelures, haut rétréci, paroi 1–2,8 mm, suspension E14/E27 Ø42 mm|244×132 mm 16 Rillen, oben verjüngt, Wand 1–2,8 mm, Pendelleuchte E14/E27 Ø42 mm
+240×125 mm bowed panel, wavy top/base, relief wall 1–2.8 mm, USB LED strip 500 mm|240×125 mm panneau courbe, haut/bas ondulés, paroi 1–2,8 mm, ruban LED USB 500 mm|240×125 mm gewölbte Platte, oben/unten wellig, Wand 1–2,8 mm, LED-Streifen USB 500 mm
+144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm|144×164 mm 4 faces planes, paroi 1–2,8 mm, ruban LED USB 1550 mm|144×164 mm 4 flache Seiten, Wand 1–2,8 mm, LED-Streifen USB 1550 mm
+194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|194×126 mm évasé, feston à 8 pétales, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|194×126 mm ausladend, 8-blättriger Wellenrand, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
+142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm|142×186 mm panneau plat, sommet arqué, paroi 1–2,8 mm, ruban LED USB 425 mm|142×186 mm flache Platte, oben gewölbt, Wand 1–2,8 mm, LED-Streifen USB 425 mm
 `;
