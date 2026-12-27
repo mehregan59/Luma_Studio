@@ -1,0 +1,11 @@
+/* Shared icon navigation and controls, also installed in the isolated DIY root. */
+.tabrow,.panel .tabbar{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line,var(--edge));padding:0 6px;gap:0}
+.tabrow button,.panel .tabbar button{display:flex;flex:1 0 52px;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:52px;min-height:64px;padding:11px 1px 9px;font-size:.76rem;font-weight:600;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);background:transparent}
+.tabrow button .icon,.panel .tabbar button .icon{width:19px;height:19px;flex-shrink:0}
+.tabrow button[aria-pressed=true],.panel .tabbar button[aria-pressed=true]{border-bottom-color:var(--teal,var(--green));color:var(--teal,var(--green));background:transparent}
+.printSections{display:flex;gap:3px;padding:4px;border-radius:12px;background:var(--sea,#edf2ef);margin-bottom:18px}
+.printSections button{flex:1;min-height:37px;border-radius:8px;font-size:.86rem;padding:6px}
+.printSections button[aria-pressed=true]{background:var(--card,#fff);color:var(--teal,var(--green));box-shadow:0 2px 6px #0e392217}
+@media(max-width:750px){.tabrow button,.panel .tabbar button{flex:1 0 57px;min-height:60px;font-size:.78rem}.tabrow button .icon,.panel .tabbar button .icon{width:18px;height:18px}}
+
+#controls select{display:block;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px;background:var(--card,#fff)}

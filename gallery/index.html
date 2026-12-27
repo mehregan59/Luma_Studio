@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#153d39"><title>Luma Studio · Lamps &amp; lithophanes</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="settings.css">
 </head>
 <body>
 <header>
@@ -45,7 +45,7 @@
   <div class="under"><div><span id="status"></span><span id="hint"></span></div><span id="dims"></span></div>
  </section>
  <aside class="settings">
-   <div class="tabrow" role="group" aria-label="Controls"><button data-tab="0" data-icon="shape">Shape</button><button data-tab="1" data-icon="photo">Picture</button><button id="frameTab" data-tab="3" data-icon="frame" hidden>Frame</button><button id="standTab" data-tab="4" data-icon="stand" hidden>Stand</button><button id="lighting" data-tab="2" data-icon="bulb">Lighting</button></div>
+   <div class="tabrow" role="group" aria-label="Controls"><button data-tab="0" data-icon="shape">Shape</button><button data-tab="1" data-icon="photo">Picture</button><button id="frameTab" data-tab="3" data-icon="frame">Frame</button><button id="standTab" data-tab="4" data-icon="stand">Stand</button><button id="lighting" data-tab="2" data-icon="bulb">Lighting</button><button data-tab="5" data-icon="download">Print</button></div>
    <div id="controls"></div>
  </aside>
  <div id="simpleWorkspace" hidden></div>
@@ -72,8 +72,9 @@
 <h3>Lighting references &amp; Amazon.de</h3><div id="partLinks"></div>
 <p class="sub">The reducer link opens a search. A specific reducer and the Behogan ring fit still need verification.</p>
 <p class="sub">Use printed parts for unpowered tests only. Have a qualified professional verify the suspension, electrical safety and heat clearances.</p></dialog>
+<dialog id="colourDownload" aria-labelledby="colourTitle"><div class="row"><h2 id="colourTitle">Colour print ready</h2><form method="dialog"><button aria-label="Close colour download">×</button></form></div><p>Open as a project. White, cyan, magenta and yellow use four slots. Keep all parts together and check sliced layers and the purge tower before printing.</p><button id="colourReady" class="primary wide">Download colour 3MF</button></dialog>
 <dialog id="exportDialog"><div class="row"><h2 id="fileTitle">Custom shade test</h2><button data-icon="x" aria-label="Close" id="cancel"></button></div><p id="fileInfo"></p><p id="fileNotes"></p><div id="report"></div><button id="build" class="primary wide" data-icon="download">Download test STL</button></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="route.js"></script><script src="shape.js"></script><script src="frames.js"></script><script src="studio.js"></script><script src="render.js"></script><script src="hardware.js"></script><script src="picture-sheet.js"></script><script src="app.js"></script>
+<script src="settings.js"></script><script src="route.js"></script><script src="shape.js"></script><script src="frames.js"></script><script src="studio.js"></script><script src="render.js"></script><script src="hardware.js"></script><script src="picture-sheet.js"></script><script src="app.js"></script>
 <script src="switch.js"></script><script src="lang.js"></script><script src="i18n.js"></script><script src="tour.js"></script>
 </body></html>

@@ -42,6 +42,11 @@ export function separate(p,img,preview=false,crop=null){
   const ry=p.shape===1?(Math.max(Math.abs(j-n/2),Math.abs(endY-n/2))*2/n)**2:0;
   for(let i=0,endX;i<m;i=endX){
    endX=i+2*dx>m?m:i+dx;
+   if(p.colourOutline){
+    const corners=[[i,j],[endX,j],[i,endY],[endX,endY]].map(([x,y])=>[u*(x/m-.5),v*(y/n-.5)]);
+    const inside=([x,y])=>{let yes=false;const a=p.colourOutline;for(let k=0,l=a.length-1;k<a.length;l=k++){const [ax,ay]=a[k],[bx,by]=a[l];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)yes=!yes}return yes};
+    if(!corners.every(inside))continue;
+   }
    if(p.shape===1&&(Math.max(Math.abs(i-m/2),Math.abs(endX-m/2))*2/m)**2+ry>1)continue;
    let r=0,g=0,b=0;
    for(let y=j;y<=endY;y++){

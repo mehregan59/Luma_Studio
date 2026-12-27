@@ -11,6 +11,7 @@ def script(m):
 html=(src/'index.html').read_text()
 style=(src/'style.css').read_text()
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+style+'</style>')
+html=html.replace('<link rel="stylesheet" href="settings.css">','<style>'+(src/'settings.css').read_text()+'</style>')
 # Share the print engine with Photo art. Mount only the DIY controls in an
 # isolated DOM so its legacy control ids never mask the gallery controls.
 diy=(root/'app/Luma_Studio.html').read_text()
@@ -19,7 +20,7 @@ body,rest=diy.split('<body>',1)[1].split('<dialog id="quote"',1)
 quote='<dialog id="quote"'+rest.split('</dialog>',1)[0]+'</dialog>'
 pricing=css.split('/* The estimate',1)[1].split('*/',1)[1].split('/* Each builder',1)[0]
 engine='<script>'+diy.rsplit('<script>',1)[1].split('</script>',1)[0]+'</script>'
-css=css.replace(':root',':host')+(src/'diy.css').read_text()
+css=css.replace(':root',':host')+(src/'diy.css').read_text()+(src/'settings.css').read_text()
 template='<template id="diy-source"><style>'+css+'</style>'+body+'</template>'
 html=html.replace('</head>','<style>'+pricing+'</style></head>')
 html=html.replace('<script src="switch.js">',quote+template+engine+'<script src="switch.js">')

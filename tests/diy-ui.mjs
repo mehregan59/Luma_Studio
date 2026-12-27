@@ -11,7 +11,7 @@ for(const tube of [false,true]){
  assert.ok(previewViews(false,tube).some(([,name])=>name==='Cable exit'));
  assert.ok(previewViews(false,tube).some(([,name])=>name==='Inside'));
 }
-assert.deepEqual(settingTabs.map(([,name])=>name),['Shape','Picture','Finish','Stand','Lighting','Build','Print']);
+assert.deepEqual(settingTabs.map(([,name])=>name),['Shape','Picture','Frame','Stand','Lighting','Print']);
 console.log('PASS Simple DIY model-specific navigation: tea lights have no absent cover or cable views; USB views retained');
 
 for(const shape of [0,1,2]){
