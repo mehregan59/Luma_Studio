@@ -1,4 +1,13 @@
 globalThis.LUMA_LANG=String.raw`
+Next: {}|Suivant : {}|Weiter: {}
+Previous: {}|Précédent : {}|Zurück: {}
+Steps|Étapes|Schritte
+Continue where you left off?|Reprendre là où vous vous étiez arrêté ?|Dort weitermachen, wo Sie aufgehört haben?
+Start new|Nouveau design|Neu beginnen
+Continue|Continuer|Weiter
+Saved design|Design enregistré|Gespeichertes Design
+Dark mode|Mode sombre|Dunkler Modus
+Light mode|Mode clair|Heller Modus
 Image spacing|Espacement de l’image|Bildabstand
 CMY + white picture 3MF|Image CMY + blanc 3MF|CMY + Weiß Bild-3MF
 Print sections|Sections d’impression|Druckbereiche

@@ -215,7 +215,8 @@ function modelStandControls(){return isArt(s)?standControls():deskLamp(s)?title(
 function controls(resetScroll=true){
  let panel=$('controls'),top=panel.scrollTop;
  for(let b of document.querySelectorAll('[data-tab]'))press(b,+b.dataset.tab===tab);
- panel.innerHTML=[shapeControls,pictureControls,lightControls,modelFrameControls,modelStandControls,printControls][tab]();
+ panel.innerHTML=[shapeControls,pictureControls,lightControls,modelFrameControls,modelStandControls,printControls][tab]()+
+  LumaSettings.stepNav(Array.from(document.querySelectorAll('.tabrow [data-tab]')).filter(b=>!b.hidden).map(b=>[+b.dataset.tab,b.textContent.trim()]),tab);
  if(s.power===4){
    const advice='<div id="lightAdvice" role="status"></div>';
    const anchor=panel.querySelector('.teaNotice')||panel.querySelector('h2')?.closest('.row');
@@ -404,7 +405,7 @@ async function loadPicture(f){
  let img=new Image(),url=URL.createObjectURL(f);img.src=url;
  try{
   await img.decode();if(img.width<10||img.height<10)throw Error();
-  personal=img;selectedPictures.set(s.i,img);choosePicture(7,needsPhoto)
+  personal=img;selectedPictures.set(s.i,img);choosePicture(7,needsPhoto);globalThis.LumaDraft?.photo(f)
  }catch{notify('Could not read the image. Choose a larger JPG, PNG or WebP.')}
  finally{URL.revokeObjectURL(url)}
 };

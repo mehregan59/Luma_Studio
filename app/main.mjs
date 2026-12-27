@@ -1,3 +1,4 @@
+import {designFile} from './quotes.mjs';
 import {orderUI} from './order-ui.mjs';
 import {settingTabs,previewViews,validPreview} from './diy-ui.mjs';
 import {looks} from './colour.mjs';
@@ -385,7 +386,7 @@ function screen(reset=false){
    text=reminder+text;
  }
  if(tab===2)text=heading('Frame')+seg('frame',[true,false],v=>v?'Frame':'Frameless')+note(p.frame===false?'Frameless uses LED tea lights. USB lights require a frame.':'The selected frame stays in place when you change lighting.')+'<hr>'+text;
- panel.innerHTML=text;
+ panel.innerHTML=text+globalThis.LumaSettings.stepNav(settingTabs,tab);
  for(const t of panel.querySelectorAll('details'))if(expand.includes(t.querySelector('summary')?.textContent))t.open=true;panel.scrollTop=scroll;showSource();if(tab===1)sample(true);if(data||loading||err)status()
 }
 function showSource(){
@@ -732,7 +733,7 @@ for(let b of root.querySelectorAll('header .action'))b.insertAdjacentHTML('after
 update();screen();build();
 
 
- return {load,action:id=>$(id).click(),family:i=>change('shape',i),state};
+ return {load,action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>custom};
 }
-if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI,colourSample:galleryColourSample};
+if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI,designFile,colourSample:galleryColourSample};
 else mount(document);

@@ -68,6 +68,14 @@ Simple DIY opens its own older project JSON and uses the current cable cover. Re
 
 The estimate includes selected lighting and the printed parts in the design. You can change the provisional euro amounts in GitHub. The optional quote workflow provides a draft for the customer to send with a settings JSON and the original photo. Nothing is sent automatically. [Settings](docs/settings.json) and [quote details](docs/QUOTES.md) control availability and prices. See [colour notes](docs/COLOUR.md) for slicer checks.
 
+## Appearance, steps and kept designs
+
+Use the sun/moon button in the header for light or dark mode. Without a choice the studio follows the device setting. Each settings section ends with **Previous** and **Next** buttons that follow the tab order.
+
+The studio keeps the design you are working on in this browser, together with an uploaded photo, and offers **Continue where you left off?** when you return. **Start new** removes it. This is a convenience copy for one browser: use **Save design** for a file you can keep or move. Nothing leaves the device.
+
+Colours live in the stylesheets as `var(--c-<hex>,<light colour>)`. `python3 scripts/theme.py` (part of `scripts/refresh.sh`) converts new plain colours and regenerates the dark values in `gallery/theme.css`; hand-tuned dark rules go in `gallery/theme-extra.css`. Browser checks: serve `docs/` and run `python3 tests/phase1.py http://localhost:8000`.
+
 ## Rebuild
 
 The supplied HTML is ready to use. To change it, install Node.js 24 and Python 3, then run these commands from the repository root.
