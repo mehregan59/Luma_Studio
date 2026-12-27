@@ -2,7 +2,9 @@
 
 [Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. On wider screens the design list sits beside the preview. Lamp cards have equal width and appear in ceiling, bedside, then other-lamp order. After choosing a design, use **Hide designs** for more space and **Show designs** to reopen the list. Collection switching stays available in either view. Select the price tag in the header to see an itemised estimate for the active design.
 
-## Strip length and turns
+## Strip dimensions, length and turns
+
+**Lighting → Strip width** accepts 4–20 mm and **Mounted height** accepts 0.5–16 mm in Simple DIY, Lamps and Photo art. This includes narrow 5 mm strips, strips wider than 8 mm and 12 mm mounted profiles. The controls set the actual preview, mounting clips, fit warnings, saved designs and print files; larger dimensions can require a larger design or fewer turns. Existing designs keep their saved dimensions.
 
 **Lighting → Available strip** accepts 50–10,000 mm. Select **Choose count**, then **Selected turns** (1–30); **Auto count** preserves automatic planning. Spiral, oval and tower layouts count full wraps; Serpentine counts back-and-forth bends. Cut & Join keeps its separate section planning. The preview, mounts and exports use the same route. Counts that cannot fit the size, bend radius, cut interval or available strip produce a warning instead of silently reducing the count. Longer reel length is not approval of the strip, supply or dimmer current rating; verify the actual electrical and thermal limits.
 

@@ -107,6 +107,8 @@ globalThis.Wind=(()=>{
    plugW:10,plugL:12,plugH:12,slack:.32};
  const limits={turnCount:[0,30,1],routing:[0,4],axis:[0,2],spacing:[15,90,1],margin:[2,30,1],join:[0,1],wireHold:[0,2],
    wireD:[1,3,.1],plugW:[6,20,.5],plugL:[5,28,.5],plugH:[3,16,.5],slack:[.2,.6,.01]};
+ // Measured strip cross-sections. Width is along the carrier; mounted height is its thickness above it.
+ const stripLimits={tape:[4,20,.1],tapeH:[.5,16,.1],flatW:[4,20,.1],flatH:[.5,16,.1],ledH:[.5,16,.1]};
  const layouts=['Auto','Spiral','Oval','Serpentine','Cut & Join'];
  const mountNames=['Adhesive only','Snap-in clips','Locking bridges','Side retainers'];
  const wireNames=['No wire clips','Press-in clips','Locking covers'];
@@ -410,5 +412,5 @@ globalThis.Wind=(()=>{
    const g=width/2+.38,z=.1+height+lift;
    return [[g,0],[g,z],[g-.38-grip,z+.38+grip],[g-.38-grip,z+.63+grip],[g+.08,z+1.80]].map(([x,h])=>[x,g+1.35,h])
  }
- return {flux,options,limits,layouts,mountNames,wireNames,details,diagram,alt,flat,plan,stripPoly,label,note,hardware,supplies,guide,caution,tab,fitting}
+ return {flux,options,limits,stripLimits,layouts,mountNames,wireNames,details,diagram,alt,flat,plan,stripPoly,label,note,hardware,supplies,guide,caution,tab,fitting}
 })();

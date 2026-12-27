@@ -1,5 +1,7 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Adjustable LED strip dimensions:** Simple DIY, Lamps and Photo art now share 4–20 mm width and 0.5–16 mm mounted-height controls. Luna replaces its fixed 8/10 mm selector with measured width and height inputs, including 5 × 12 mm. Routing, clips, fit warnings, saved designs and exports use the selected dimensions; existing defaults are unchanged.
+
 - **LED routing:** available reel length up to 10 m; selectable 1–30 spiral/oval/tower wraps or serpentine bends, with Auto count retained. Exact counts respect cut marks and mounting clearance; impossible choices show fit warnings. Old saved files default to automatic turn counts.
 
 - **Simple DIY controls:** Shape, Picture, Finish, Stand, Lighting, Build and Print use consistent buttons and spacing. Stand has its own settings tab. Tea-light models hide absent back/cable views, unused frame texture controls and USB stand support advice; Lighting shows the actual light holder. Luna guides and estimates describe lights inside the ring, not an adjustable rear gap. Frame / Frameless is independent of lighting: tea lights keep the selected frame. Open tea-light frames use matching M3 screw retainers and inserts (four for Halo/Orbit, three for Luna), with a contoured stand. Frameless disables USB lights instead of restoring a frame. Older saved tea-light designs without a frame setting remain frameless.
