@@ -13,6 +13,28 @@ export function patchSize(p,g){
  const count=(n,mm)=>Math.max(1,Math.ceil((p.strongDots?2:1.4)*p.nozzle*n/mm-1e-6));
  return [count(g.m,g.u),count(g.n,g.v)]
 }
+// Corners alone are insufficient for concave outlines: a notch can enter
+// and leave between them. Reject any outline edge inside the open rectangle.
+export function completePatchInside(outline,x0,y0,x1,y1){
+ const inside=(x,y)=>{let yes=false;for(let k=0,l=outline.length-1;k<outline.length;l=k++){
+  const [ax,ay]=outline[k],[bx,by]=outline[l];
+  if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)yes=!yes;
+ }return yes};
+ if(![[x0,y0],[x1,y0],[x1,y1],[x0,y1]].every(([x,y])=>inside(x,y)))return false;
+ const eps=1e-8,left=x0+eps,right=x1-eps,bottom=y0+eps,top=y1-eps;
+ for(let k=0,l=outline.length-1;k<outline.length;l=k++){
+  const [ax,ay]=outline[l],[bx,by]=outline[k];
+  if(Math.max(ax,bx)<=left||Math.min(ax,bx)>=right||Math.max(ay,by)<=bottom||Math.min(ay,by)>=top)continue;
+  let lo=0,hi=1;
+  for(const [a,b,min,max] of [[ax,bx,left,right],[ay,by,bottom,top]]){
+   const d=b-a;
+   if(d===0){if(a<=min||a>=max){hi=-1;break}}
+   else{const t0=(min-a)/d,t1=(max-a)/d;lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1))}
+  }
+  if(lo<hi)return false;
+ }
+ return true;
+}
 export function separate(p,img,preview=false,crop=null){
  if(p.shape===2||p.vertical)throw Error('Colour pictures must be flat.');
  const g=crop||grid(p,preview),{m,n,u,v}=g,[dx,dy]=patchSize(p,g);
@@ -43,9 +65,7 @@ export function separate(p,img,preview=false,crop=null){
   for(let i=0,endX;i<m;i=endX){
    endX=i+2*dx>m?m:i+dx;
    if(p.colourOutline){
-    const corners=[[i,j],[endX,j],[i,endY],[endX,endY]].map(([x,y])=>[u*(x/m-.5),v*(y/n-.5)]);
-    const inside=([x,y])=>{let yes=false;const a=p.colourOutline;for(let k=0,l=a.length-1;k<a.length;l=k++){const [ax,ay]=a[k],[bx,by]=a[l];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)yes=!yes}return yes};
-    if(!corners.every(inside))continue;
+    if(!completePatchInside(p.colourOutline,u*(i/m-.5),v*(j/n-.5),u*(endX/m-.5),v*(endY/n-.5)))continue;
    }
    if(p.shape===1&&(Math.max(Math.abs(i-m/2),Math.abs(endX-m/2))*2/m)**2+ry>1)continue;
    let r=0,g=0,b=0;
