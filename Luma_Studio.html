@@ -306,6 +306,19 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
  .library #toggleDesigns{margin-left:auto;min-height:35px}
  body.designsHidden .library{margin-bottom:0}
 }
+
+/* Opening tour: a native modal keeps keyboard focus in the guide. */
+#tour{position:fixed;inset:auto 20px 24px auto;margin:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:21px;background:white;color:var(--ink);padding:24px;box-shadow:0 20px 70px #102e2740}
+#tour::backdrop{background:#102e274d}
+#tour .tourBrand{font-size:.82rem;letter-spacing:.08em;color:var(--teal);font-weight:700}
+#tourClose{font-size:1.6rem;padding:0;width:42px;flex-shrink:0}
+#tour .tourProgress{font-size:.8rem;color:var(--muted);margin:8px 0 14px}
+#tour h2{font:normal 1.8rem/1.2 Georgia,serif;letter-spacing:-.025em}
+#tour p{font-size:.95rem;line-height:1.6}
+#tour .tourTip{background:var(--sea);border-radius:12px;padding:12px;margin:16px 0;color:var(--teal);font-size:.85rem}
+.tourActions,.tourActions>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tourFocus{outline:4px solid #e5b35c!important;outline-offset:-4px}
+@media(max-width:700px){#tour{inset:auto 16px 16px;padding:18px;max-height:70dvh}.tourActions{flex-wrap:wrap}.tourActions>div{margin-left:auto}#tour h2{font-size:1.5rem}}
 </style>
 <style>
 #maker,.makerMessage,.makerActions,.makerBadge,.quoteBuild,.orderStyle,.costRow,.quoteEnd,#inkChips,.summaryTools{display:flex;align-items:center}
@@ -358,7 +371,7 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 <header>
  <div class="brand"><svg width="37" height="37" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio</span></b></div>
  <nav aria-label="Design files"><button id="priceButton" data-estimate hidden title="Estimate price" aria-haspopup="dialog" aria-controls="quote">
-   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Estimate</span><strong data-price aria-live="polite"></strong></button><button data-parts aria-label="Parts and links" title="Parts and links" data-icon="puck"><span>Parts</span></button><button id="info" aria-label="Guide" title="Guide" data-icon="guide"><span>Guide</span></button><button id="open" aria-label="Open design" title="Open design" data-icon="open"><span>Open</span></button><button class="primary" id="save" aria-label="Save design" title="Save design settings" data-icon="save"><span>Save design</span></button></nav>
+   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Estimate</span><strong data-price aria-live="polite"></strong></button><button data-parts aria-label="Parts and links" title="Parts and links" data-icon="puck"><span>Parts</span></button><button id="startTour" aria-label="Tour" title="Tour" aria-haspopup="dialog" aria-controls="tour"><b aria-hidden="true">?</b><span>Tour</span></button><button id="info" aria-label="Guide" title="Guide" data-icon="guide"><span>Guide</span></button><button id="open" aria-label="Open design" title="Open design" data-icon="open"><span>Open</span></button><button class="primary" id="save" aria-label="Save design" title="Save design settings" data-icon="save"><span>Save design</span></button></nav>
 </header>
 <main>
  <aside class="library" aria-label="Design library">
@@ -403,6 +416,12 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 <footer><span>Check each fit before printing</span><span>Your pictures stay on your device.</span></footer>
 <input type="file" id="picture" accept="image/png,image/jpeg,image/webp" hidden>
 <input type="file" id="project" multiple accept=".json,application/json,image/jpeg,image/png,image/webp" hidden>
+<dialog id="tour" aria-labelledby="tourTitle" aria-describedby="tourText">
+ <div class="row"><span class="tourBrand">Luma Studio</span><button id="tourClose" aria-label="Close tour">×</button></div>
+ <div id="tourProgress" class="tourProgress" role="status" aria-live="polite"></div>
+ <h2 id="tourTitle"></h2><p id="tourText"></p><p id="tourTip" class="tourTip"></p>
+ <div class="tourActions"><button id="tourSkip">Skip tour</button><div><button id="tourBack">Back</button><button id="tourNext" class="primary">Next</button></div></div>
+</dialog>
 <dialog id="guide"><div class="row"><h2>Explore Luma Studio</h2><button id="close" aria-label="Close guide" data-icon="x"></button></div>
 <h3>Concept &amp; Live 3D</h3><p>Concept shows a fixed design illustration. Live 3D wraps your picture around an approximate model. Drag to turn it, pinch to zoom, or use the arrow and plus or minus keys. The glow is illustrative.</p>
 <h3>Simple DIY</h3><p>Open Simple DIY for Halo, Orbit and Luna, with monochrome and colour lithophanes, printable stands, assembly instructions and STL or 3MF downloads. New Simple DIY frames start with five M3 rear screws. Choose snap-in in Build if preferred. Change the back and the light housing together. Switch collections at any time. Your edits stay in this tab. Choose Estimate for an itemised price.</p><h3>Wired USB strip</h3><p>Use a 5 V USB strip with a dimmer. For continuous paths on flat plates, choose a side-bending light with an adhesive base and forward emission. For towers, choose wrap tape. Check the real strip dimensions, lead and cut intervals. Auto fits a continuous route to the frame. Choose Serpentine for U-turns, Oval for elongated pictures or Spiral for round ones. For separate straight sections, choose Cut &amp; Join. Set the direction and spacing, then check Inside. Use adhesive alone, snap-in clips, locking bridges or side retainers. Print a sample to check grip and clearance. The USB puck is a separate option.</p><h3>Photo art</h3><p>Use a bare insert, design a frame or fit a rectangular frame you already own. Match photo ratio uses the whole image’s proportions. In Fit my frame, the measured back recess minus twice the per-side gap sets the Tile dimensions. Check the visible window and the space behind the relief. The Stand tab offers ten stand presets including Minimal, which adjusts to the frame. Choose a stand in Lighting for a desk lamp. Select Lighting to choose daylight, the USB strip or USB puck. Inside shows the proposed light position and the cable route. Open Picture to try a sample or choose your own image. For a circle, set Oval to equal width and height.</p>
@@ -8424,6 +8443,44 @@ Shade and stand are separate test prints. The light holder, retention, stability
 Hide designs|Masquer les modèles|Entwürfe ausblenden
 Show designs|Afficher les modèles|Entwürfe anzeigen
 Design library|Bibliothèque de modèles|Entwurfsbibliothek
+Tour|Visite guidée|Rundgang
+Close tour|Fermer la visite|Rundgang schließen
+Skip tour|Passer la visite|Rundgang überspringen
+Back|Retour|Zurück
+Next|Suivant|Weiter
+Start designing|Commencer à créer|Gestaltung starten
+Step {} of {}|Étape {} sur {}|Schritt {} von {}
+Welcome to Luma Studio|Bienvenue dans Luma Studio|Willkommen bei Luma Studio
+Make a lamp, a photo lithophane or a Simple DIY project.|Créez une lampe, une lithophanie photo ou un projet DIY simple.|Gestalten Sie eine Lampe, eine Foto-Lithophanie oder ein einfaches DIY-Projekt.
+This short tour shows where to start.|Cette courte visite vous montre par où commencer.|Dieser kurze Rundgang zeigt Ihnen den Einstieg.
+You can skip at any time and reopen this tour from the Tour button.|Vous pouvez passer la visite à tout moment et la relancer avec le bouton Visite guidée.|Sie können jederzeit überspringen und den Rundgang über die Schaltfläche Rundgang erneut öffnen.
+Choose your workspace|Choisissez votre espace|Wählen Sie Ihren Arbeitsbereich
+Lamps has ready-made shapes, bedside lithophanes and free design.|Lampes propose des formes prédéfinies, des lithophanies de chevet et une création libre.|Lampen bietet fertige Formen, Nachttisch-Lithophanien und freie Gestaltung.
+Photo art has pictures, frames and stands.|Art photo propose des images, des cadres et des supports.|Fotokunst bietet Bilder, Rahmen und Ständer.
+Simple DIY has Halo, Orbit and Luna with print files.|DIY simple propose Halo, Orbit et Luna avec des fichiers d’impression.|Einfach selbermachen bietet Halo, Orbit und Luna mit Druckdateien.
+Switch collections whenever you need.|Changez de collection quand vous le souhaitez.|Wechseln Sie bei Bedarf die Sammlung.
+Your edits stay until you close or reload the page.|Vos modifications restent jusqu’à la fermeture ou au rechargement de la page.|Ihre Änderungen bleiben erhalten, bis Sie die Seite schließen oder neu laden.
+Pick a design, then make room|Choisissez un modèle, puis libérez de l’espace|Wählen Sie einen Entwurf und schaffen Sie Platz
+Choose a design from the list.|Choisissez un modèle dans la liste.|Wählen Sie einen Entwurf aus der Liste.
+Use Hide designs to give the preview more space, and Show designs to bring the list back.|Utilisez Masquer les modèles pour agrandir l’aperçu et Afficher les modèles pour retrouver la liste.|Mit Entwürfe ausblenden vergrößern Sie die Vorschau; Entwürfe anzeigen bringt die Liste zurück.
+Hiding the list keeps your selected design and edits.|Masquer la liste conserve le modèle sélectionné et vos modifications.|Beim Ausblenden bleiben der gewählte Entwurf und Ihre Änderungen erhalten.
+Explore the preview|Explorez l’aperçu|Entdecken Sie die Vorschau
+In Live 3D, drag to rotate and pinch or scroll to zoom.|Dans la vue 3D, faites glisser pour tourner et pincez ou utilisez la molette pour zoomer.|In Live 3D ziehen Sie zum Drehen und zoomen mit zwei Fingern oder dem Mausrad.
+Use Light on or Light off to compare the appearance.|Utilisez Lumière allumée ou Lumière éteinte pour comparer l’apparence.|Vergleichen Sie das Aussehen mit Licht an oder Licht aus.
+The glow is only a simulation, not a guarantee of real brightness or heat safety.|La lueur est une simulation, sans garantie de luminosité réelle ni de sécurité thermique.|Das Leuchten ist nur eine Simulation und keine Garantie für reale Helligkeit oder thermische Sicherheit.
+Make it yours|Personnalisez votre création|Gestalten Sie nach Ihren Wünschen
+Use the controls to adjust the shape, picture and lighting.|Utilisez les commandes pour ajuster la forme, l’image et l’éclairage.|Passen Sie Form, Bild und Beleuchtung mit den Bedienelementen an.
+Photo art also offers frame and stand choices.|Art photo propose aussi des cadres et des supports.|Fotokunst bietet außerdem Rahmen und Ständer.
+In Simple DIY, follow the controls for your selected family.|Dans DIY simple, suivez les commandes de la famille sélectionnée.|Nutzen Sie in Einfach selbermachen die Bedienelemente der ausgewählten Familie.
+For a frameless picture, choose daylight or a flameless LED tea light.|Pour une image sans cadre, choisissez la lumière du jour ou une bougie LED sans flamme.|Wählen Sie für ein rahmenloses Bild Tageslicht oder ein flammenloses LED-Teelicht.
+Never use a real candle.|N’utilisez jamais de vraie bougie.|Verwenden Sie niemals eine echte Kerze.
+Save and check before printing|Enregistrez et vérifiez avant d’imprimer|Vor dem Drucken speichern und prüfen
+Save design downloads your settings.|Enregistrer télécharge vos réglages.|Entwurf speichern lädt Ihre Einstellungen herunter.
+Open restores a saved design; keep the original picture separately.|Ouvrir restaure un modèle enregistré ; gardez l’image originale séparément.|Öffnen stellt einen gespeicherten Entwurf wieder her; bewahren Sie das Originalbild separat auf.
+Use the print or test-file controls available for your design.|Utilisez les commandes d’impression ou de test disponibles pour votre modèle.|Nutzen Sie die verfügbaren Druck- oder Testdatei-Schaltflächen Ihres Entwurfs.
+Print a fit test first.|Imprimez d’abord un test d’ajustement.|Drucken Sie zuerst einen Passformtest.
+Check stability, mounting and heat before powering a lamp.|Vérifiez la stabilité, la fixation et la chaleur avant d’alimenter une lampe.|Prüfen Sie Stabilität, Befestigung und Wärme, bevor Sie eine Lampe einschalten.
+The Guide button has more detail.|Le bouton Guide donne plus de détails.|Die Schaltfläche Anleitung bietet weitere Details.
 `;
 
 </script><script>
@@ -8511,6 +8568,41 @@ Design library|Bibliothèque de modèles|Entwurfsbibliothek
   document.documentElement.lang=lang;watch(document.body);
   // The DIY builder mounts its shadow tree later.
   new MutationObserver(()=>{for(const e of document.querySelectorAll('*'))if(e.shadowRoot&&!roots.has(e.shadowRoot))watch(e.shadowRoot)}).observe(document.body,{subtree:true,childList:true,attributes:true});
+})();
+
+</script><script>
+// The tour explains the workspace without changing any design or control.
+(()=>{
+ const byId=id=>document.getElementById(id),dialog=byId('tour');
+ const steps=[
+  {title:'Welcome to Luma Studio',text:'Make a lamp, a photo lithophane or a Simple DIY project. This short tour shows where to start.',tip:'You can skip at any time and reopen this tour from the Tour button.',target:()=>null},
+  {title:'Choose your workspace',text:'Lamps has ready-made shapes, bedside lithophanes and free design. Photo art has pictures, frames and stands. Simple DIY has Halo, Orbit and Luna with print files.',tip:'Switch collections whenever you need. Your edits stay until you close or reload the page.',target:()=>document.querySelector('.library > .row')},
+  {title:'Pick a design, then make room',text:'Choose a design from the list. Use Hide designs to give the preview more space, and Show designs to bring the list back.',tip:'Hiding the list keeps your selected design and edits.',target:()=>byId('designShelf').hidden?byId('toggleDesigns'):byId('options')},
+  {title:'Explore the preview',text:'In Live 3D, drag to rotate and pinch or scroll to zoom. Use Light on or Light off to compare the appearance.',tip:'The glow is only a simulation, not a guarantee of real brightness or heat safety.',target:()=>byId('simpleWorkspace').hidden?byId('stage'):byId('simpleWorkspace')},
+  {title:'Make it yours',text:'Use the controls to adjust the shape, picture and lighting. Photo art also offers frame and stand choices. In Simple DIY, follow the controls for your selected family.',tip:'For a frameless picture, choose daylight or a flameless LED tea light. Never use a real candle.',target:()=>byId('simpleWorkspace').hidden?document.querySelector('.settings'):byId('simpleWorkspace')},
+  {title:'Save and check before printing',text:'Save design downloads your settings. Open restores a saved design; keep the original picture separately. Use the print or test-file controls available for your design.',tip:'Print a fit test first. Check stability, mounting and heat before powering a lamp. The Guide button has more detail.',target:()=>document.querySelector('header nav')}
+ ];
+ let index=0,highlight=null,previous=null;
+ function clear(){highlight?.classList.remove('tourFocus');highlight=null}
+ function render(){
+  clear();const step=steps[index];
+  byId('tourTitle').textContent=step.title;byId('tourText').textContent=step.text;byId('tourTip').textContent=step.tip;
+  byId('tourProgress').textContent=`Step ${index+1} of ${steps.length}`;
+  byId('tourBack').disabled=index===0;byId('tourNext').textContent=index===steps.length-1?'Start designing':'Next';
+  highlight=step.target();
+  if(highlight&&!highlight.getClientRects().length)highlight=byId('toggleDesigns');
+  if(highlight){highlight.classList.add('tourFocus');highlight.scrollIntoView({block:'center',behavior:'instant'})}
+  // Rendering a new step must not leave focus on a newly disabled Back button.
+  byId('tourNext').focus({preventScroll:true});
+ }
+ function start(){if(dialog.open)return;previous=document.activeElement;index=0;dialog.showModal();render()}
+ byId('startTour').addEventListener('click',start);
+ byId('tourNext').addEventListener('click',()=>{if(index===steps.length-1)dialog.close();else{index++;render()}});
+ byId('tourBack').addEventListener('click',()=>{if(index>0){index--;render()}});
+ for(const id of ['tourSkip','tourClose'])byId(id).addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{clear();const target=previous===document.body?byId('startTour'):previous;target?.focus({preventScroll:true})});
+ // No saved flag: the tour is offered on each opening, including the offline file.
+ start();
 })();
 
 </script>

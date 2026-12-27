@@ -2,6 +2,10 @@
 
 [Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. On wider screens the design list sits beside the preview. After choosing a design, use **Hide designs** for more space and **Show designs** to reopen the list. Collection switching stays available in either view. Select the price tag in the header to see an itemised estimate for the active design.
 
+## Opening tour
+
+A short tour opens whenever you open or reload the studio. Use **Next**, **Back**, **Skip tour** or Escape; **Tour** in the header starts it again. It explains collections, the design list, preview, controls, saving and print checks without changing your design. English, French and German are supported, including offline.
+
 ## Choosing the hardware
 
 - New **Simple DIY** frames start with five M3 rear screws and inserts. Choose snap-in in **Build** if you prefer it. Powered **Photo art → Frame** starts with four M3 screws and inserts, with snap-in available in **Frame**. Follow the specific guide in your ZIP. The separate open bezel omits the receiver geometry.

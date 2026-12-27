@@ -1,5 +1,7 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Opening tour:** a six-step, skippable tour opens with the studio, with Back/Next, Escape dismissal and a replay button. Highlights the workspace without altering selections or edits. English, French and German; desktop and phone layouts.
+
 - **Workspace:** restore the side design list from 900 px and add Hide designs / Show designs. Hiding the shelf gives the preview more space while keeping collection switching, the selected design and edits intact.
 
 - **Lamps:** Aura (soft capsule), Pebble (sculpted pebble) and Reed (fluted lantern) add direct lithophane shade test STLs and a Free bedside design option. Choose your own photo, reshape the profile, and select separate stand fit tests. Saved designs preserve the new identity and photo crop. Existing Photo art indices remain unchanged.

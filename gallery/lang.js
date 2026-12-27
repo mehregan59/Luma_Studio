@@ -1167,4 +1167,42 @@ Shade and stand are separate test prints. The light holder, retention, stability
 Hide designs|Masquer les modèles|Entwürfe ausblenden
 Show designs|Afficher les modèles|Entwürfe anzeigen
 Design library|Bibliothèque de modèles|Entwurfsbibliothek
+Tour|Visite guidée|Rundgang
+Close tour|Fermer la visite|Rundgang schließen
+Skip tour|Passer la visite|Rundgang überspringen
+Back|Retour|Zurück
+Next|Suivant|Weiter
+Start designing|Commencer à créer|Gestaltung starten
+Step {} of {}|Étape {} sur {}|Schritt {} von {}
+Welcome to Luma Studio|Bienvenue dans Luma Studio|Willkommen bei Luma Studio
+Make a lamp, a photo lithophane or a Simple DIY project.|Créez une lampe, une lithophanie photo ou un projet DIY simple.|Gestalten Sie eine Lampe, eine Foto-Lithophanie oder ein einfaches DIY-Projekt.
+This short tour shows where to start.|Cette courte visite vous montre par où commencer.|Dieser kurze Rundgang zeigt Ihnen den Einstieg.
+You can skip at any time and reopen this tour from the Tour button.|Vous pouvez passer la visite à tout moment et la relancer avec le bouton Visite guidée.|Sie können jederzeit überspringen und den Rundgang über die Schaltfläche Rundgang erneut öffnen.
+Choose your workspace|Choisissez votre espace|Wählen Sie Ihren Arbeitsbereich
+Lamps has ready-made shapes, bedside lithophanes and free design.|Lampes propose des formes prédéfinies, des lithophanies de chevet et une création libre.|Lampen bietet fertige Formen, Nachttisch-Lithophanien und freie Gestaltung.
+Photo art has pictures, frames and stands.|Art photo propose des images, des cadres et des supports.|Fotokunst bietet Bilder, Rahmen und Ständer.
+Simple DIY has Halo, Orbit and Luna with print files.|DIY simple propose Halo, Orbit et Luna avec des fichiers d’impression.|Einfach selbermachen bietet Halo, Orbit und Luna mit Druckdateien.
+Switch collections whenever you need.|Changez de collection quand vous le souhaitez.|Wechseln Sie bei Bedarf die Sammlung.
+Your edits stay until you close or reload the page.|Vos modifications restent jusqu’à la fermeture ou au rechargement de la page.|Ihre Änderungen bleiben erhalten, bis Sie die Seite schließen oder neu laden.
+Pick a design, then make room|Choisissez un modèle, puis libérez de l’espace|Wählen Sie einen Entwurf und schaffen Sie Platz
+Choose a design from the list.|Choisissez un modèle dans la liste.|Wählen Sie einen Entwurf aus der Liste.
+Use Hide designs to give the preview more space, and Show designs to bring the list back.|Utilisez Masquer les modèles pour agrandir l’aperçu et Afficher les modèles pour retrouver la liste.|Mit Entwürfe ausblenden vergrößern Sie die Vorschau; Entwürfe anzeigen bringt die Liste zurück.
+Hiding the list keeps your selected design and edits.|Masquer la liste conserve le modèle sélectionné et vos modifications.|Beim Ausblenden bleiben der gewählte Entwurf und Ihre Änderungen erhalten.
+Explore the preview|Explorez l’aperçu|Entdecken Sie die Vorschau
+In Live 3D, drag to rotate and pinch or scroll to zoom.|Dans la vue 3D, faites glisser pour tourner et pincez ou utilisez la molette pour zoomer.|In Live 3D ziehen Sie zum Drehen und zoomen mit zwei Fingern oder dem Mausrad.
+Use Light on or Light off to compare the appearance.|Utilisez Lumière allumée ou Lumière éteinte pour comparer l’apparence.|Vergleichen Sie das Aussehen mit Licht an oder Licht aus.
+The glow is only a simulation, not a guarantee of real brightness or heat safety.|La lueur est une simulation, sans garantie de luminosité réelle ni de sécurité thermique.|Das Leuchten ist nur eine Simulation und keine Garantie für reale Helligkeit oder thermische Sicherheit.
+Make it yours|Personnalisez votre création|Gestalten Sie nach Ihren Wünschen
+Use the controls to adjust the shape, picture and lighting.|Utilisez les commandes pour ajuster la forme, l’image et l’éclairage.|Passen Sie Form, Bild und Beleuchtung mit den Bedienelementen an.
+Photo art also offers frame and stand choices.|Art photo propose aussi des cadres et des supports.|Fotokunst bietet außerdem Rahmen und Ständer.
+In Simple DIY, follow the controls for your selected family.|Dans DIY simple, suivez les commandes de la famille sélectionnée.|Nutzen Sie in Einfach selbermachen die Bedienelemente der ausgewählten Familie.
+For a frameless picture, choose daylight or a flameless LED tea light.|Pour une image sans cadre, choisissez la lumière du jour ou une bougie LED sans flamme.|Wählen Sie für ein rahmenloses Bild Tageslicht oder ein flammenloses LED-Teelicht.
+Never use a real candle.|N’utilisez jamais de vraie bougie.|Verwenden Sie niemals eine echte Kerze.
+Save and check before printing|Enregistrez et vérifiez avant d’imprimer|Vor dem Drucken speichern und prüfen
+Save design downloads your settings.|Enregistrer télécharge vos réglages.|Entwurf speichern lädt Ihre Einstellungen herunter.
+Open restores a saved design; keep the original picture separately.|Ouvrir restaure un modèle enregistré ; gardez l’image originale séparément.|Öffnen stellt einen gespeicherten Entwurf wieder her; bewahren Sie das Originalbild separat auf.
+Use the print or test-file controls available for your design.|Utilisez les commandes d’impression ou de test disponibles pour votre modèle.|Nutzen Sie die verfügbaren Druck- oder Testdatei-Schaltflächen Ihres Entwurfs.
+Print a fit test first.|Imprimez d’abord un test d’ajustement.|Drucken Sie zuerst einen Passformtest.
+Check stability, mounting and heat before powering a lamp.|Vérifiez la stabilité, la fixation et la chaleur avant d’alimenter une lampe.|Prüfen Sie Stabilität, Befestigung und Wärme, bevor Sie eine Lampe einschalten.
+The Guide button has more detail.|Le bouton Guide donne plus de détails.|Die Schaltfläche Anleitung bietet weitere Details.
 `;
