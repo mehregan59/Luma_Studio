@@ -403,7 +403,7 @@ $('project').onchange=async e=>{
   if(isArt(v)){
    if(file.lumaGallery<7)a.fastener=0;
    if(![0,1].includes(a.fastener))throw Error();
-   v.fastener=a.fastener
+   v.fastener=v.power<2?1:a.fastener
   }
   if(![0,1,2,3].includes(a.mounts))throw Error();
   if(!panel(v)&&a.mounts>1)a.mounts=1;
@@ -472,7 +472,7 @@ async function downloadRear(b,kind='pairedArt'){
  try{
   const small=b.id==='coupon';
   if(!small&&fitIssue(s))throw Error(fitIssue(s));
-  const p=kind==='pairedArt'?pairedInput(structuredClone(s)):{s,small,outline:carrierOutline(s),route:routeFor(s)};
+  const p=kind==='pairedArt'?pairedInput({...structuredClone(s),fastener:1}):{s,small,outline:carrierOutline(s),route:routeFor(s)};
   b.disabled=true;b.textContent='Preparing parts…';
   url=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
   worker=new Worker(url);

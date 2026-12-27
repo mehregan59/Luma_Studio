@@ -1215,4 +1215,12 @@ The Guide button has more detail.|Le bouton Guide donne plus de détails.|Die Sc
 144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm|144×164 mm 4 faces planes, paroi 1–2,8 mm, ruban LED USB 1550 mm|144×164 mm 4 flache Seiten, Wand 1–2,8 mm, LED-Streifen USB 1550 mm
 194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|194×126 mm évasé, feston à 8 pétales, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|194×126 mm ausladend, 8-blättriger Wellenrand, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
 142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm|142×186 mm panneau plat, sommet arqué, paroi 1–2,8 mm, ruban LED USB 425 mm|142×186 mm flache Platte, oben gewölbt, Wand 1–2,8 mm, LED-Streifen USB 425 mm
+
+M3 screw connection · frame and LED back plate|Connexion par vis M3 · cadre et plaque LED arrière|M3-Schraubverbindung · Rahmen und LED-Rückplatte
+Download screw frame + LED back ZIP|Télécharger cadre à vis + dos LED ZIP|Schraubrahmen + LED-Rückplatte als ZIP laden
+Use the matching screw frame and LED back plate together. The picture and stand are separate downloads.|Utilisez ensemble le cadre à vis et la plaque LED correspondante. L’image et le support se téléchargent séparément.|Passenden Schraubrahmen und LED-Rückplatte zusammen verwenden. Bild und Standfuß separat laden.
+Screw frame + LED back ↗|Cadre à vis + dos LED ↗|Schraubrahmen + LED-Rückplatte ↗
+Four M3 screws connect the matching frame and LED back plate. Download both together in Frame.|Quatre vis M3 relient le cadre et la plaque LED correspondante. Téléchargez les deux dans Cadre.|Vier M3-Schrauben verbinden den passenden Rahmen mit der LED-Rückplatte. Beide unter Rahmen laden.
+
+M3 screws · required for LED-lit frames|Vis M3 · obligatoires pour les cadres éclairés par LED|M3-Schrauben · erforderlich für LED-beleuchtete Rahmen
 `;

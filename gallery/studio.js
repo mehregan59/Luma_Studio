@@ -56,10 +56,11 @@ function frameControls(){
  '<div class="row spaced"><h3>Frame finish</h3><small>'+materials[s.finish][0]+'</small></div>'+palette('finish')+
  '<div id="frameReadout" class="note"></div>'+artIssue+
  range('bezel','Border width',6,32,' mm',.5)+range('depth','Depth behind insert',5,65,' mm',.5)+range('lip','Picture overlap',1,4,' mm',.1)+range('gap','Gap per edge',.1,1,' mm',.05)+
- (s.power<2?'<h3 class="spaced">Back attachment</h3>'+segments('fastener',[['Snap-in',0],['M3 screws',1]])+
- '<p class="sub">'+(s.fastener?'Four insert seats · M3 × 7 mm screws':'Four spring tabs · press the side windows to release')+'. Use a wider border on sloped sides. Try 22 mm on Heart.</p>'+
- '<button class="primary wide spaced" id="rearKit">Download frame + back ZIP</button><p class="sub">Matching test parts for the selected light. Print the picture and stand separately. Check clearances before installation.</p>':'')+
- '<button class="custom wide" data-switch="4">Design stand ↗</button><button class="primary wide spaced" data-part="frame">'+icon('cube')+'Export open frame STL</button><p class="sub">Standalone bezel and insert ledge without a rear plate or fastener sockets.</p>'
+ (s.power<2?'<h3 class="spaced">Back attachment</h3>'+'<p class="note">M3 screw connection · frame and LED back plate</p>'+
+ '<p class="sub">'+'Four insert seats · M3 × 7 mm screws'+'. Use a wider border on sloped sides. Try 22 mm on Heart.</p>'+
+ '<button class="primary wide spaced" id="rearKit">Download screw frame + LED back ZIP</button><p class="sub">Matching test parts for the selected light. Print the picture and stand separately. Check clearances before installation.</p>':'')+
+ '<button class="custom wide" data-switch="4">Design stand ↗</button>'+
+ (s.power<2?'<p class="sub">Use the matching screw frame and LED back plate together. The picture and stand are separate downloads.</p>':'<button class="primary wide spaced" data-part="frame">'+icon('cube')+'Export open frame STL</button><p class="sub">Standalone bezel and insert ledge without a rear plate or fastener sockets.</p>')
 }
 function treeControls(lamp=false){
  if(!treeShape(s))return '';
@@ -190,6 +191,7 @@ function furnitureAction(b){
  if(d.choice==='frame'||b.id==='existing'){setFrame(b.id==='existing'?2:+d.val);return true}
  if(d.choice==='stand'&&+d.val&&!s.frame&&s.i===9)s.frame=1;
  if(b.id==='matchImage'){matchRatio();return true}
+ if(d.part==='frame'&&s.power<2){downloadRear(b);return true}
  if(d.part&&b.id!=='build'){
   const box=artSize(s),foot=d.part==='stand';
   if(fitIssue(s)){notify('Resolve the fit warning first.');return true}

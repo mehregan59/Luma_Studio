@@ -4,7 +4,7 @@ import {quality,safety,bill,csv,product} from './electrical.mjs';
 import {steps,manual} from './manual.mjs';
 import {patchSize,grid as pigmentGrid} from './pigments.mjs';
 import {grid} from './pigments.mjs';
-import {defaults,families,feet,styles,plinths,grains,materials,palette,layout,bedInfo,pi,rnd,teaWarning} from './spec.mjs';
+import {defaults,families,feet,styles,plinths,grains,materials,palette,layout,ledFrameSettings,bedInfo,pi,rnd,teaWarning} from './spec.mjs';
 import {viewer} from './display.mjs';
 import {resolution} from './relief.mjs';
 import {guide,standSupports,towerSupports} from './print.mjs';
@@ -90,6 +90,7 @@ function assembledSize(){
 const state=()=>({p,d,size:assembledSize(),housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)});
 const refreshEstimate=sync?()=>sync(state()):orderUI(state,download);
 function update(){
+ p=ledFrameSettings(p);
  if(p.manualCut)p.cut=rnd(p.customCut);
  if(!p.compact)p.cluster=false;
  if(p.shape===2)p.band=Math.max(5,p.band);
@@ -425,8 +426,8 @@ function baseControls(){
  (p.stand===8?'':range('baseRise','Stand height · mm')+range('stem','Stem thickness · mm')+range('lean','Lean · %')+(p.stand===9?range('branch','Branch spread · %'):''))+'</div>'
 }
 function fastening(){
- return heading('Back attachment')+seg('fastener',[0,1],v=>v?'M3 screws':'Snap-in')+
- note(p.fastener?'Five rear screws and inserts. Reprint both mating parts after changing the attachment.':d.latches.length+' release tabs hold the cover. Print the two rear latch samples to check the fit first.')
+ return heading('Back attachment')+note('M3 screws · required for LED-lit frames')+
+ note('Five rear screws and inserts. Reprint both mating parts after changing the attachment.')
 }
 function layoutControls(){
  if(d.tube)return '';

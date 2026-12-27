@@ -282,6 +282,7 @@ function fitIssue(s){
 const frameless='USB lights need a frame. A frameless picture uses daylight or an LED tea light.';
 function withLight(s,power){
  const config={...s,power};
+ if(isArt(s)&&power<2)config.fastener=1;
  if(isArt(s)&&power===4){
   config.stand=3;if(!config.frame&&s.i===9)config.frame=1;
   return config

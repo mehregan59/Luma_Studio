@@ -39,7 +39,8 @@ function routeControls(){
 }
 function lightControls(){
  const hw=hardware(s);
- const heading=title(s.i===6?'Choose a light':s.power===2?'Hanging lamp':'Lighting')+
+ const frameLink=isArt(s)&&s.frame===1&&s.power<2?'<button class="custom wide spaced" data-switch="3">Screw frame + LED back ↗</button><p class="sub">Four M3 screws connect the matching frame and LED back plate. Download both together in Frame.</p>':'';
+ const heading=frameLink+title(s.i===6?'Choose a light':s.power===2?'Hanging lamp':'Lighting')+
  (allowed(s.i).length>1?allowed(s.i).map(i=>powerRow(i)).join(''):'')+
  (isArt(s)&&!s.frame?'<p class="note">Frameless picture · choose daylight or LED tea lights.</p><button class="link" data-choice="frame" data-val="1">Add a frame for USB lights ↗</button>':'')+
  (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+'<div class="baseList">'+segments('pedestal',[7,0,1,2,3,4,5,6].map(i=>[lampBases[i][0],i]))+'</div><h3 class="spaced">Trim colour</h3>'+palette('finish')+colourLink()+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'');

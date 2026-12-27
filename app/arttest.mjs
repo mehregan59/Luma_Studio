@@ -10,8 +10,10 @@ const mod=await M();mod.setup();
 let cases=0;
 for(let i=8;i<=14;i++)for(const power of [0,1])for(const fastener of [0,1]){
  const s={...withLight(start(i),power),fastener};
+ assert.equal(start(i).fastener,1,'Every new Photo art frame defaults to screws');
  try{
   const files=unzipSync(artArchive(mod,pairedInput(s)));
+  if(fastener){assert.match(new TextDecoder().decode(files['Assembly.txt']),/four M3 heat-set inserts/);assert.match(new TextDecoder().decode(files['Assembly.txt']),/M3 × 7 mm/)}
   for(const name of ['Frame.stl','Rear_plate.stl']){
    const file=files[name],view=new DataView(file.buffer,file.byteOffset,file.length);
    assert.equal(view.getUint32(80,true)*50+84,file.length);

@@ -28,7 +28,7 @@
    const stand=art?(!artSize(s).stand?'':s.stand===3?teaDesigns[s.teaStyle][0]:
      standType?.[0]||['','Pedestal','Arch','','Grove','Trunk','Line','Minimal'][s.stand]):
      deskLamp(s)?lampBases[s.pedestal][0]:'';
-   const frame=art&&s.frame===1?materials[s.finish][0]+(s.power<2?(s.fastener?' · M3 hardware':' · snap-in back'):''):'';
+   const frame=art&&s.frame===1?materials[s.finish][0]+(s.power<2?' · M3 hardware':''):'';
    const finish=art?(frame|| (measured(s)?'Use existing frame':'Bare insert')):gallery[s.i][2];
    const colours=art?[...(frame?[s.finish]:[]),...(stand?[s.baseFinish]:[])].map(i=>'rgb('+materials[i].slice(1).join(',')+')'):[];
    const lines=[picture+' – '+title,finish,stand?'Stand – '+stand:'No stand','Lighting – '+light.name];

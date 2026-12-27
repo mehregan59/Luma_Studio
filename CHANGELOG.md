@@ -1,5 +1,8 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Tour:** clear backdrop with no blur; each callout positions beside its highlighted area and follows scrolling, resizing and translated text. Compact screens use the preview/control toolbar as the target.
+- **USB Photo art frames:** Frame and Lighting now lead to a matching M3 screw frame + LED back ZIP. The socket-free open-frame download is reserved for daylight and LED tea lights. Four M3 insert seats and matching rear screw holes are generated together for every Photo art shape; saved USB-lit designs switch to screw connections. Simple DIY also requires its five M3 screws on LED-lit frames; snap geometry stays available for other fit samples.
+
 - **Lamp cards:** each lamp preset shows a one-line explanation with its real size, shape, relief wall range and default light. The texts were written with AI from the preset data and are checked against it in `tests/bedside.cjs`; French and German included.
 - **Fix · Simple DIY Luna with LED tea lights:** a darkest relief thicker than the picture edge (up to the 4 mm maximum) no longer overlaps the ring base. The outer wall is relieved above the flat border. `tests/tea.mjs` covers 81 maximum-relief cases and now runs in the GitHub check together with `tests/tour.cjs`.
 

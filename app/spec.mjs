@@ -17,6 +17,8 @@ export function teaLight(p,width,room){
  const step=count>1?Math.max(pitch,Math.min(100,width/count,(room-12-pitch)/(count-1))):0;
  return {r,pitch,max,count,clipped:p.teaCount>max,centres:Array.from({length:count},(_,i)=>(2*i+1-count)*step/2)}
 }
+// Keep legacy snap geometry for fit samples, but every LED-lit frame in the editor uses screws.
+export function ledFrameSettings(p){return p.kit===2?p:{...p,fastener:1}}
 export function layout(p){
  let tube=p.shape===2,circle=p.shape===1,round=tube||circle;
  const w=tube?p.diam:circle?p.d:p.w,h=tube?p.tall:circle?w:p.h;
