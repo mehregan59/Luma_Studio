@@ -6,7 +6,7 @@ import {construct} from './geometry.mjs';
 import {stl} from './print.mjs';
 import M from 'manifold-3d';
 const mod=await M();mod.setup();
-const samples=construct(mod,{...defaults,calibration:true}).parts;
+const samples=construct(mod,{...defaults,fastener:0,calibration:true}).parts;
 const sample=name=>samples.find(q=>q.name===name);
 const test=sample('USB lead test'),groove=sample('Stand groove test'),clip=sample('Strip clip test');
 const a1=sample('Rear latch test').mono,b1=sample('Rear release window test').mono;

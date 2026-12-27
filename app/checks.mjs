@@ -12,6 +12,9 @@ import {csv} from './electrical.mjs';
 import {describe,estimate,priceParts,readSettings,summary,designFile} from './quotes.mjs';
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
 const cost=readSettings(JSON.parse(read('../docs/settings.json')));
+assert.equal(defaults.fastener,1,'New Simple DIY frames should start with the five M3 rear screws');
+for(const shape of [0,1,2])assert.equal(layout({...defaults,shape}).posts.length,5);
+
 const clean=t=>assert.doesNotMatch(t,/PAUTIX|B08S3TM81M|spiral wall|spiral backing|\bPCB\b|batter(y|ies)|wireless|usb[- ]c\b|touch (key|pad|module|sensor)|power mark|digispark|rechargeable|charger|TTP223|B08V11Z88Q|TP4056|electronics at cost|USB port/i);
 const page=read('../docs/index.html');
 const diy=read('Luma_Studio.html');

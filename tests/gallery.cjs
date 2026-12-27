@@ -12,6 +12,7 @@ const src = ['route','shape','frames'].map(n=>read('gallery/'+n+'.js')).join('\n
 const model = vm.runInNewContext(src+'\n;({start,withLight,artSize,fitIssue,framePartSTL,teaSizing,teaDesigns,syncInsert,gallery})');
 const {start,withLight,artSize,fitIssue,framePartSTL,teaSizing,teaDesigns,syncInsert}=model;
 assert.equal(model.gallery.length,15);
+for(const i of [8,9,10,11,12,13,14])assert.equal(start(i).fastener,1,'New Photo art frame should start with M3 screws: '+model.gallery[i][0]);
 assert.match(fitIssue({...start(4),power:0}), /Bloom/);
 assert.match(fitIssue({...start(6),origin:4,power:0}), /Bloom/);
 const measured={...start(8),frame:2};
