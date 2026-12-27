@@ -13,7 +13,7 @@ import {describe,estimate,priceParts,readSettings,summary,designFile} from './qu
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
 const cost=readSettings(JSON.parse(read('../docs/settings.json')));
 for(const shape of [0,1,2])for(const kit of [0,1]){const p=ledFrameSettings({...defaults,shape,kit,fastener:0});assert.equal(p.fastener,1);assert.equal(layout(p).posts.length,5)}
-assert.equal(ledFrameSettings({...defaults,kit:2,fastener:0}).fastener,0,'Frameless tea lights need no screw frame');
+assert.equal(ledFrameSettings({...defaults,frame:false,kit:2,fastener:0}).fastener,0,'Frameless tea lights need no screw frame');
 assert.equal(defaults.fastener,1,'New Simple DIY frames should start with the five M3 rear screws');
 for(const shape of [0,1,2])assert.equal(layout({...defaults,shape}).posts.length,5);
 

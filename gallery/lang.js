@@ -1,4 +1,30 @@
 globalThis.LUMA_LANG=String.raw`
+Frameless|Sans cadre|Rahmenlos
+Frame and stand colour|Couleur du cadre et du support|Rahmen- und Ständerfarbe
+Frame + stand|Cadre + support|Rahmen + Ständer
+Open · M3 screws|Ouvert · vis M3|Offen · M3-Schrauben
+Open frame · LED tea light|Cadre ouvert · bougie LED|Offener Rahmen · LED-Teelicht
+Open-frame picture|Image avec cadre ouvert|Bild mit offenem Rahmen
+Frameless uses LED tea lights. USB lights require a frame.|Sans cadre, utilisez des bougies LED. Les lumières USB nécessitent un cadre.|Ohne Rahmen werden LED-Teelichter verwendet. USB-Lichter benötigen einen Rahmen.
+The selected frame stays in place when you change lighting.|Le cadre choisi est conservé lorsque vous changez l’éclairage.|Der gewählte Rahmen bleibt beim Wechsel der Beleuchtung erhalten.
+USB lights require a frame|Les lumières USB nécessitent un cadre|USB-Lichter benötigen einen Rahmen
+The open frame holds the picture with M3 screws. No USB cover or cable. The tea-light stand fits the frame.|Le cadre ouvert maintient l’image avec des vis M3. Sans capot USB ni câble. Le support pour bougie LED s’adapte au cadre.|Der offene Rahmen hält das Bild mit M3-Schrauben. Keine USB-Abdeckung oder Kabel. Der Teelichtständer passt zum Rahmen.
+The stand seat follows the selected open frame.|Le logement du support suit le cadre ouvert choisi.|Der Ständersitz folgt dem ausgewählten offenen Rahmen.
+The open frame sits in its matching tea-light stand.|Le cadre ouvert repose dans son support adapté pour bougie LED.|Der offene Rahmen sitzt im passenden Teelichtständer.
+The open frame and stand follow the picture size. Reprint matching parts after changing the edge.|Le cadre ouvert et le support suivent la taille de l’image. Réimprimez les pièces correspondantes après toute modification du bord.|Offener Rahmen und Ständer folgen der Bildgröße. Nach einer Randänderung passende Teile neu drucken.
+Print the frame and stand, fit the inserts and test screw engagement. Check stability before use.|Imprimez le cadre et le support, posez les inserts et vérifiez les vis. Contrôlez la stabilité avant utilisation.|Rahmen und Ständer drucken, Einsätze montieren und Schraubeneingriff prüfen. Vor Gebrauch Stabilität prüfen.
+Frame + stand + picture 3MF|Cadre + support + image 3MF|Rahmen + Ständer + Bild 3MF
+Frame + stand 3MF|Cadre + support 3MF|Rahmen + Ständer 3MF
+Edit stand ↗|Modifier le support ↗|Ständer bearbeiten ↗
+Edit stand finish ↗|Modifier la finition du support ↗|Ständeroberfläche bearbeiten ↗
+Stand colour|Couleur du support|Ständerfarbe
+LED tea-light ring base|Base annulaire pour bougie LED|Ringfuß für LED-Teelicht
+The ring seat follows the picture diameter.|Le logement annulaire suit le diamètre de l’image.|Der Ringsitz folgt dem Bilddurchmesser.
+The slot follows the picture width and edge thickness.|La rainure suit la largeur de l’image et l’épaisseur de son bord.|Die Nut folgt der Bildbreite und Randstärke.
+The tea-light holder replaces the USB stand. Size it under Shape and place the lights under Lighting.|Le porte-bougie remplace le support USB. Réglez sa taille dans Forme et les lumières dans Éclairage.|Der Teelichthalter ersetzt den USB-Ständer. Größe unter Form und Lichter unter Beleuchtung einstellen.
+The tea-light stand uses a plain filament colour. Frame textures and rear-cover settings do not apply.|Le support pour bougie LED utilise une couleur unie de filament. Les textures du cadre et les réglages du capot arrière ne s’appliquent pas.|Der Teelichtständer verwendet eine einfarbige Filamentfarbe. Rahmentexturen und Rückwand-Einstellungen gelten hier nicht.
+Use translucent white for the picture.|Utilisez du blanc translucide pour l’image.|Für das Bild durchscheinendes Weiß verwenden.
+The stand seat follows the picture edge thickness. Reprint the stand after changing it.|Le logement du support suit l’épaisseur du bord de l’image. Réimprimez le support après toute modification.|Der Ständersitz folgt der Bildrandstärke. Nach einer Änderung den Ständer neu drucken.
 Estimate|Estimation|Kostenschätzung
 Rough estimate|Estimation approximative|Grobe Schätzung
 Rough estimate – {}|Estimation approximative – {}|Grobe Schätzung – {}

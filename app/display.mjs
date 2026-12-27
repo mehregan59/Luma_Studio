@@ -70,7 +70,7 @@ export function viewer($){
     totalEmissiveRadiance += vColor.rgb * (0.54 + 0.46 * cosine) * ${(.15+.085*(p.dimmer||10)).toFixed(3)};`);
    };
   }else{
-   const surf=p.style>=3&&r.idx===0&&!p.monoView;
+   const surf=!d.tea&&p.style>=3&&r.idx===0&&!p.monoView;
    let options={color:c[r.idx]||0x829092,flatShading:zone!=='picture',roughness:surf&&p.style===4?.36:.57,metalness:surf&&p.style===4?.52:.075,...extra};
    if(surf){
     let u=new Float32Array(v.length/3*2);
@@ -92,6 +92,7 @@ export function viewer($){
   root.rotation.x=(d.tube||view===8&&!upright(p))?-Math.PI/2:0;
   scene.environmentIntensity=(view===7&&!lit||view===8)?.19:.46;
   let zones=[null,null,null,['rear','foot','light'],d.tube?['light']:['rear'],null,null,['picture'],['picture'],['foot']][view];
+  if(d.tea&&view===4)zones=['foot'];
   for(let q of data.parts){
    if(q.zone==='locks'||zones&&!zones.includes(q.zone))continue;
    for(let r of q.pieces)append(r,q.zone,q.name)

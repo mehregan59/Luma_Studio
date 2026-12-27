@@ -1,4 +1,5 @@
 import {orderUI} from './order-ui.mjs';
+import {settingTabs,previewViews,validPreview} from './diy-ui.mjs';
 import {looks} from './colour.mjs';
 import {quality,safety,bill,csv,product} from './electrical.mjs';
 import {steps,manual} from './manual.mjs';
@@ -100,6 +101,7 @@ function update(){
  if(p.colour){p.lo=Math.max(p.lo,p.shape===2?1.5:1);p.edge=Math.max(p.edge,p.lo);p.hi=Math.max(p.lo+.4,p.hi)}
  p.hi=Math.max(p.hi,p.lo+.25);
  d=layout(p);
+ mode=validPreview(mode,!!d.tea,d.tube);
 }
 function sample(preview){const parts=sampleTiles(preview);let t;do{t=parts.next()}while(!t.done);return t.value}
 // Select a distinct photographic sample for each aspect ratio.
@@ -213,14 +215,11 @@ async function run(kind){
   w.postMessage({p,img,kind,lang:globalThis.I18n?.lang},img?[img.p.buffer,...(img.rgb?[img.rgb.buffer]:[])]:[])
  }catch(e){if(dlTask===w){stop();msg(e.message)}}
 }
-const views=['Lamp','Front','Back','Inside','Lighting','Cable exit','Exploded','Relief','Print view'],tabs=['Lamp','Photo','Finish','Print','Light','Build'];
 function toolbar(){
  $('return').hidden=mode===0;
- $('light').hidden=![0,1,5,6,7].includes(mode);
- let modeNames=d.tube?['Lamp','Front','Base','Inside','Lighting','Cable exit','Exploded','Relief','Print view']:views;
- modeNames=[...modeNames,'Stand'];
- $('views').innerHTML=modeNames.map((s,i)=>'<button data-mode="'+i+'"'+active(mode===i)+'>'+s+'</button>').join('');
- $('tabs').innerHTML=[0,1,2,4,5,3].map(i=>'<button data-tab="'+i+'"'+active(tab===i)+'>'+tabs[i]+'</button>').join('');
+ $('light').hidden=![0,1,4,6,7].includes(mode);
+ $('views').innerHTML=previewViews(!!d.tea,d.tube).map(([i,name])=>'<button data-mode="'+i+'"'+active(mode===i)+'>'+name+'</button>').join('');
+ $('tabs').innerHTML=settingTabs.map(([i,name])=>'<button data-tab="'+i+'"'+active(tab===i)+'>'+name+'</button>').join('');
  $('eyebrow').textContent='0'+(p.shape+1)+'   /   '+['RECTANGLE','CIRCLE','CYLINDER'][p.shape];
  $('family').textContent=families[p.shape]+'  ·  '+styles[p.style];
  $('light').setAttribute('aria-pressed',String(lit));$('light').lastElementChild.textContent=lit?'Lamp on':'Lamp off';
@@ -237,7 +236,7 @@ function toolbar(){
   ['Picture on the bed',d.tube?'The sleeve stands on its full circular edge. Check a brim in your slicer.':p.colour?'Print flat. Slot 1 is white, followed by cyan, magenta and yellow. Use the picture 3MF for the colour layers.':p.vertical?p.brace?'Gold marks the removable print aids. They print in the same filament as the picture.':'Upright without braces. Add your own support in the slicer.':'The smooth side rests on the bed. The image relief faces up.'],
   [(d.tube?plinths:feet)[p.stand]+(d.tube?' base':' stand'),standNote()+' Drag to rotate. Select Lamp to return.'],
  ][mode];
- if(d.tea&&mode!==7&&mode!==8)text=[mode===9?'LED tea-light '+(d.tube?'base':'stand'):'Frameless picture',(d.tube?'The sleeve sits in a ring seat around the lights.':'The picture stands in a 9 mm slot in front of the lights.')+' '+d.route.name+'. '+teaWarning];
+ if(d.tea&&mode!==7&&mode!==8)text=[mode===9?'LED tea-light '+(d.tube?'base':'stand'):(p.frame?'Open-frame picture':'Frameless picture'),(p.frame?'The open frame sits in its matching tea-light stand.':d.tube?'The sleeve sits in a ring seat around the lights.':'The picture stands in a 9 mm slot in front of the lights.')+' '+d.route.name+'. '+teaWarning];
  $('viewTitle').textContent=text[0];$('caption').textContent=text[1];$('metric').textContent=d.tea?picSize()+' mm':mode===9?'Fits '+size+' mm':(mode>=7?picSize():size)+' mm'
 }
 function bodySize(){return (d.round?'Ø ':'')+[2*d.A,...(d.round?[]:[2*d.B]),d.tube?d.zt+3.75:d.F].map(rnd).join(' × ')}
@@ -324,12 +323,16 @@ function screen(reset=false){
  if(tab===0){
  let svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>'];
  text=(sync?'':heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder'][i]+'</small>')).join('')+'</div><hr>')+
+ heading('Frame')+seg('frame',[true,false],v=>v?'Frame':'Frameless')+
+ (p.frame===false?note('Frameless uses LED tea lights. USB lights require a frame.'):note('The selected frame stays in place when you change lighting.'))+
  heading('Lithophane size',!d.round?(p.lock?'Unlock ratio':'Lock ratio'):'', 'lock')+
  (d.tube?pair(num('diam','Edge diameter'),num('tall','Height')):d.circle?'<div class="two">'+num('d','Diameter')+'<div>'+note('The image crops to a circle.')+'</div></div>':pair(num('w','Width'),num('h','Height')))+
  (d.cutError?'<div class="box warn">'+d.cutError+' <button id="cutEdit" class="link">Edit light ↘</button></div>':'')+note('80–350 mm per picture dimension.'+(d.tea?'':' The bottom cable exit stays the same size.'))+
- '<div class="box">'+(d.tea?row('Frame','None · frameless'):row('Housing, no stand',bodySize()+' mm'))+row('Picture edge',p.edge+' mm')+(d.tube?row('Wrap length',rnd(d.lightWidth)+' mm'):'')+'</div>'+
- bedWarning()+(d.tea?teaControls()+'<hr>':fastening()+heading('USB lighting','See inside ↗','inside')+kitPicker()+note(globalThis.Wind.label(d.route))+reelAlert()+
- '<hr>'+heading('Removable stand',mode===9?'Show lamp ↗':'Inspect stand ↗','isolate')+standPicker()+baseControls()+note(standNote()))+
+ '<div class="box">'+(d.tea?row('Frame',p.frame?'Open · M3 screws':'None · frameless'):row('Housing, no stand',bodySize()+' mm'))+row('Picture edge',p.edge+' mm')+(d.tube?row('Wrap length',rnd(d.lightWidth)+' mm'):'')+'</div>'+
+ bedWarning()+(d.tea?'':fastening())+
+ heading('Lighting','Change lighting ↗','cutEdit')+note(globalThis.Wind.label(d.route))+
+ heading('Stand','Edit stand ↗','standSettings')+note(d.tea?(d.tube?'LED tea-light ring base':'LED tea-light stand'):(d.tube?plinths:feet)[p.stand])+
+ '<hr>'+
  heading('Your lithophane','Edit photo ↗','edit')+'<button class="upload full" id="pick">'+(custom?'Replace photo':'Add your own photo')+'</button>'+
  (d.tea?'':'<details><summary>Light and cable fit</summary>'+ledControls()+'</details>')
  }else if(tab===1){
@@ -341,8 +344,17 @@ function screen(reset=false){
  '<div class="two">'+['mirror','invert'].map((k,i)=>'<button data-key="'+k+'" data-val="'+(!p[k])+'"'+active(p[k])+'>'+['Mirror','Invert tones'][i]+'</button>').join('')+'</div>'+
  heading('Image tones')+(p.colour?range('blend','Colour dither')+note('Increase to soften colour bands. Reduce for smoother solid areas and smaller files.'):'')+range('brightness','Brightness')+range('contrast','Contrast')+range('gamma','Gamma')+
  '<hr>'+heading('Thickness and border')+pair(num('lo','Lightest'),num('hi','Darkest'))+pair(num('edge','Edge thickness'),num('band','Flat border'))+
- note('The seat follows the edge thickness. Regenerate the light housing and bezel after changing it. Keep the same edge size for interchangeable pictures.')+'<hr>'+prep();
+ note(d.tea&&p.frame?'The open frame and stand follow the picture size. Reprint matching parts after changing the edge.':d.tea?'The stand seat follows the picture edge thickness. Reprint the stand after changing it.':'The seat follows the edge thickness. Regenerate the light housing and bezel after changing it. Keep the same edge size for interchangeable pictures.')+'<hr>'+prep();
  text+='<button id="review" class="primary full">Review print files →</button>'
+ }else if(tab===6){
+ text=heading('Stand',mode===9?'Show lamp ↗':'Inspect stand ↗','isolate')+
+ (d.tea?'<div class="box"><b>'+(d.tube?'LED tea-light ring base':'LED tea-light stand')+'</b><p>'+(p.frame?'The stand seat follows the selected open frame.':d.tube?'The ring seat follows the picture diameter.':'The slot follows the picture width and edge thickness.')+'</p></div>'+note('The tea-light holder replaces the USB stand. Size it under Shape and place the lights under Lighting.')+'<button class="secondary full" id="cutEdit">Change lighting ↗</button>':standPicker()+baseControls()+note(standNote()))+
+ '<button class="secondary full" id="standFinish">Edit stand finish ↗</button>';
+ }else if(tab===2&&d.tea){
+ const ink=p.matchBase?0:p.standInk;
+ text=heading(p.frame?'Frame and stand colour':'Stand colour')+'<div class="colors">'+[...new Set([...(p.frame?[0]:[]),ink,3])].map(i=>'<label><input id="col'+i+'" type="color" value="'+p.cols[i]+'">'+(i===3?'Picture':i===0&&p.frame?(ink===0?'Frame + stand':'Frame'):'Stand')+'</label>').join('')+'</div>'+
+ note('The tea-light stand uses a plain filament colour. Frame textures and rear-cover settings do not apply.')+
+ note('Use translucent white for the picture.');
  }else if(tab===2){
  const n=p.style===1?p.pin:p.style===2?p.tide:1,k=['','','','wood','metal','marble'][p.style];
  const cards=[p.cols[0],'linear-gradient(0deg,'+p.cols[0]+' 40%,'+p.cols[1]+' 40% 53%,'+p.cols[0]+' 53%)','radial-gradient(130% 85% at 20% 5%,'+p.cols[0]+' 42%,'+p.cols[1]+' 44% 64%,'+(p.tide>2?p.cols[2]:p.cols[0])+' 66% 80%,'+p.cols[0]+' 82%)','repeating-radial-gradient(ellipse at 18% 83%,#af774c 0 2%,#824622 5%,#aa6a39 7%)','linear-gradient(125deg,#526173,#e4e9ec,#798894,#d1d6dc)','linear-gradient(145deg,#e1dfde,#fff 32%,#9fadb9 34%,#fdfcf9 38% 60%,#a7acaf 64%,#dededd 66%)'];
@@ -362,16 +374,16 @@ function screen(reset=false){
  '<div class="box">'+row('Distinct filaments',new Set(c).size+' of 4')+row('Frame finish',styles[p.style])+'</div>'
  }else if(tab===4){text=ledControls()}else if(tab===5){text=buildPanel()}else{
  text='<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
- qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF')+(p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide')+
+ qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF')+(p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide')+
  (d.tea?'<button class="secondary full" data-dl="picture">Picture STL ↓</button>':pair('<button class="secondary" data-dl="picture">Picture STL ↓</button>','<button class="secondary" data-dl="test">Fit test ↓</button>'))+
- (p.style>=3?note(d.tube?'If slicing is slow, use Finish to smooth the cap or rear face.':p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
+ (!d.tea&&p.style>=3?note(d.tube?'If slicing is slow, use Finish to smooth the cap or rear face.':p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
  (towerSupports(p)?note('The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.'):'')+
  (standSupports(p)?note('The Simple stand uses automatic '+(d.tube?'normal':'tree')+' supports in 3MF. Enable supports on the stand when using STL.'):'')+
  heading('Stand only')+pair('<button class="secondary" data-dl="standmf">Stand 3MF ↓</button>','<button class="secondary" data-dl="stand">Stand STL ↓</button>')+
  note('Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.'+(bedInfo(p).large?' Switch to a suitable printer before slicing. Keep the scale at 100%.':'')+' Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in Bambu Studio. No G-code.')+
  (p.colour?note('Selected colour profile · '+looks[p.look]+'. The STL contains only the relief. For colour, open the picture 3MF as a project and keep all parts together. Check that the purge tower and its brim fit on the bed and clear the picture before printing. Slice plate → Preview → Filament. Check white at 0.10–0.20 mm, then colour where needed at 0.30–0.90 mm, then white relief. The frame downloads separately.'):'')+
- note(d.tea?'Print the stand and try the picture in its slot. Check stability before use.':'Test the USB lead, stand groove and selected fasteners with the fit samples. Check cable slack, stability and temperature before use.')+
- precision(res)+'<hr>'+ledControls()+'<hr>'+heading('Assembly notes')+note(d.tea?'Lower the picture into the stand and seat each light in its recess. '+teaWarning:!p.fastener?'Seat the cable first. Press the cover evenly until the side latches engage. Keep the controller outside.':'Five M3 × 10 rear screws and five inserts. Check screw length and head seating. Keep the controller outside the cover.')+
+ note(d.tea&&p.frame?'Print the frame and stand, fit the inserts and test screw engagement. Check stability before use.':d.tea?'Print the stand and try the picture in its slot. Check stability before use.':'Test the USB lead, stand groove and selected fasteners with the fit samples. Check cable slack, stability and temperature before use.')+
+ precision(res)+'<hr>'+ledControls()+'<hr>'+heading('Assembly notes')+note(d.tea?(p.frame?'Seat the picture in the open frame, fit the M3 inserts and screws, then lower the frame into the stand. Seat each light in its recess. ':'Lower the picture into the stand and seat each light in its recess. ')+teaWarning:!p.fastener?'Seat the cable first. Press the cover evenly until the side latches engage. Keep the controller outside.':'Five M3 × 10 rear screws and five inserts. Check screw length and head seating. Keep the controller outside the cover.')+
  '<button id="notes2" class="link">Save the build notes ↓</button>'
  }
  if(waitingForPhoto&&[0,1,3].includes(tab)){
@@ -402,11 +414,11 @@ function precision(res){
  (tab===1?qualityPanel():'')+note('0.06 mm is the finest image spacing. Layer height is separate.'+(p.colour?' The white relief uses the full grid. Colour samples are grouped so the nozzle can print small patches.':'')+(size>3500000?' Large files can take several minutes to build and slice.':''))+
  (p.nozzle===.2?checkbox('x1','X1 Carbon · PLA Basic reference profile'):'')+((p.nozzle!==.2||!p.x1)?note('X1 Carbon · Generic PLA. Select your printer and filament before slicing.'):'')
 }
-function kitPicker(){return seg('kit',[0,1,2],i=>['USB strip','USB puck','LED tea light'][i])}
+function kitPicker(){return '<div class="segment">'+[0,1,2].map(i=>p.frame===false&&i<2?'<button disabled title="USB lights require a frame">'+['USB strip','USB puck'][i]+'</button>':button('kit',i,['USB strip','USB puck','LED tea light'][i])).join('')+'</div>'}
 // Frameless: only the picture and its tea-light stand are printed.
 function teaControls(){return heading('Lighting')+kitPicker()+
- '<div class="box warn"><b>Frameless · LED tea light</b><p>'+teaWarning+'</p></div>'+
- note('No frame, cover or cable. The picture stands directly in '+(d.tube?'a ring seat':'a 9 mm slot')+' in front of the lights. Choose a USB light to get the framed lamp back.')+
+ '<div class="box warn"><b>'+(p.frame?'Open frame · LED tea light':'Frameless · LED tea light')+'</b><p>'+teaWarning+'</p></div>'+
+ note(p.frame?'The open frame holds the picture with M3 screws. No USB cover or cable. The tea-light stand fits the frame.':'No frame, cover or cable. The picture stands directly in '+(d.tube?'a ring seat':'a 9 mm slot')+' in front of the lights. Add a frame under Shape to use USB lighting.')+
  heading('LED tea lights')+seg('teaCount',[0,1,2,3,4],i=>i?i:'Auto')+
  note(d.cutError||(d.tea.count+' LED tea light'+(d.tea.count===1?'':'s')+' · '+d.tea.max+(d.tea.max===1?' fits':' fit')+' by width.'+(d.tea.clipped?' Reduced to fit this width.':'')+' Auto plans one light per 100 mm, up to four.'))+
  (d.tube?num('teaD','LED diameter'):pair(num('teaD','LED diameter'),num('teaGap','Rear spacing')))+
@@ -465,7 +477,9 @@ function change(k,v){
   let a=k==='w'?'h':'w',ratio=p[a]/p[k],u=clamp(v*ratio,bounds[a][0],bounds[a][1]);
   p[a]=Math.round(10*u)/10;v=Math.round(u/ratio*10)/10
  }
+ if(k==='kit'&&v<2&&p.frame===false)return;
  p[k]=v;
+ if(k==='frame'&&v===false)p.kit=2;
  if(k==='nozzle'&&p.pitch!==.06)p.pitch=p.colour?(v===.2?.10:.20):(v===.2?.12:.2);
  if(k==='colour'){p.nozzle=.2;p.x1=true;p.hi=v?2.5:3.2;p.lo=1;p.edge=p.hi;p.pitch=Math.min(p.pitch,v?.10:.12);p.vertical=!v;p.brace=!v;if(mode!==7)mode=0;lit=true}
  if(k==='style')p.grain=0;
@@ -576,7 +590,7 @@ function go(m,power){
  if(mode===0&&m!==0)before=lit;
  if(m===7)lit=power===true;
  if(m===0&&mode!==0)lit=before;
- mode=m;toolbar();draw(true)
+ mode=validPreview(m,!!d.tea,d.tube);toolbar();draw(true)
 }
 root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.querySelector('dialog[open]')&&mode!==0)go(0)})
 
@@ -606,6 +620,7 @@ async function load(file,photo,original){
    }
    if(!Object.hasOwn(a.settings,'routing'))v.routing=1;
    if(v.shape===2&&v.mounts>1)v.mounts=1;
+   if(!Object.hasOwn(a.settings,'frame'))v.frame=v.kit!==2;
    if(!Object.hasOwn(a.settings,"fastener"))v.fastener=1;
    if(a.maker)throw Error('This older design has an embedded print file. Upload the original photo to make a new picture.');
    const quote=a.purpose==='quote';
@@ -666,7 +681,7 @@ root.addEventListener('click',e=>{
  if(b.key)return change(b.key,b.val==='true'?true:b.val==='false'?false:+b.val);
  if(b.tab!==undefined){
   tab=+b.tab;
-  if(tab===4)go(4);else if(tab===5)go(step<0?6:steps(p)[step][1]);else if(tab===2||tab===1&&mode!==7)go(0);
+  if(tab===6)go(9);else if(tab===4)go(4);else if(tab===5)go(step<0?6:steps(p)[step][1]);else if(tab===2||tab===1&&mode!==7)go(0);
   screen(true);return
  }
  if(b.step!==undefined){step=step===+b.step?-1:+b.step;go(step<0?6:steps(p)[step][1]);screen();return}
@@ -678,7 +693,9 @@ root.addEventListener('click',e=>{
   case 'explode':go(6);break;
   case 'recommend':change('pitch',quality(p).optimum);break;
   case 'isolate':go(mode===9?0:9);screen();break;
-  case 'cutEdit':tab=4;screen();break;
+  case 'cutEdit':tab=4;go(4);screen(true);break;
+  case 'standSettings':tab=6;go(9);screen(true);break;
+  case 'standFinish':tab=2;go(9);screen(true);break;
   case 'reset':waitingForPhoto=false;checks.fill(false);step=-1;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
   case 'inspectBtn':inspect();break;
   case 'closeImage':inspector.close();break;

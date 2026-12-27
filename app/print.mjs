@@ -6,7 +6,7 @@ import {palette,layout,bedInfo,families,styles,feet,plinths,rnd,teaWarning} from
 import {resolution} from './relief.mjs';
 // Apply supports only to the plates with projecting seats or texture islands.
 export function standSupports(p){
- if(p.stand!==0)return '';
+ if(p.kit===2||p.stand!==0)return '';
  if(p.shape===1||(p.shape===0&&p.style===5&&p.grain===2))return 'tree(auto)';
  if(p.shape===2&&p.style===5&&p.grain>0)return 'normal(auto)';
  return ''
@@ -60,13 +60,13 @@ export function guide(p){
 All dimensions are in mm. Prototype design.
 
 Picture   ${l.round?'Ø':''}${l.w}${l.circle?'':' × '+l.h} | ${p.lo}–${p.hi} relief | ${p.edge} edge | ${p.band} border
-Light     ${l.route.name} | Ø${p.teaD} body | ${p.teaGap} behind the picture
+Light     ${l.route.name} | Ø${p.teaD} body | ${l.tube?'lights inside the ring':p.teaGap+' behind the picture'}
 
 1    Print
-Frameless design with two printed parts, the picture and the ${l.tube?'base':'stand'}. Print the ${l.tube?'base':'stand'} flat with the seat facing up. Inspect sliced layers and bed size before printing.
+${p.frame?'Open-frame design with four printed parts: picture, open M3 frame, retaining '+(l.tube?'ring':'frame')+', and tea-light '+(l.tube?'base':'stand')+'.':'Frameless design with two printed parts, the picture and the '+(l.tube?'base':'stand')+'.'} Print the ${l.tube?'base':'stand'} flat with the seat facing up. Inspect sliced layers and bed size before printing.
 
 2    Assemble
-${l.tube?'Lower the sleeve into the ring seat with the relief outside.':'Lower the picture into the 9 mm slot with the relief facing the display side.'} Seat each light in its 4 mm recess. Test that the picture stands firmly.
+${p.frame?'Fit '+(l.tube?3:4)+' M3 heat-set inserts in the 4 mm bores (5.6 mm deep). Check your actual inserts. Seat the picture in the open frame and secure the retaining '+(l.tube?'ring':'frame')+' with matching M3 screws. Check length and engagement; do not clamp or distort the picture. Lower the frame into its stand.':l.tube?'Lower the sleeve into the ring seat with the relief outside.':'Lower the picture into the 9 mm slot with the relief facing the display side.'} Seat each light in its 4 mm recess. Test that the picture stands firmly.
 
 3    Safety
 ${teaWarning}

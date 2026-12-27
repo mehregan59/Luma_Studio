@@ -1,11 +1,11 @@
 import '../gallery/route.js';
-export const defaults={...globalThis.Wind.options,matchBase:true,standInk:1,kit:0,smoothBack:false,smoothCap:false,fastener:1,mounts:1,clipStep:40,clipLift:.32,grip:.38,baseWidth:92,baseDepth:68,baseRise:58,branch:65,stem:15,lean:12,flatW:6,flatH:12,bend:20,length:2000,look:0,cyan:1,magenta:1,yellow:1,strongDots:false,dimmer:10,manualCut:false,customCut:25,compact:true,cluster:false,shape:0,w:108,h:144,d:176,diam:184,tall:152,edge:3.2,band:2,lo:1,hi:3.2,gap:7.5,fit:.3,stand:11,style:0,pin:2,tide:3,wood:0,metal:0,marble:0,cols:['#293446','#f7f6f2','#8391a7','#ffffff'],pitch:.12,nozzle:.2,colour:0,x1:true,ink:1,blend:.78,exposure:1,scatter:.64,grain:0,texture:1,monoView:false,vertical:true,brace:true,zoom:1,dx:0,dy:0,brightness:0,contrast:1,gamma:1,rotation:0,mirror:false,invert:false,lock:false,cut:25,tape:8,ledH:1.5,teaCount:0,teaD:38,teaGap:12};
+export const defaults={...globalThis.Wind.options,frame:true,matchBase:true,standInk:1,kit:0,smoothBack:false,smoothCap:false,fastener:1,mounts:1,clipStep:40,clipLift:.32,grip:.38,baseWidth:92,baseDepth:68,baseRise:58,branch:65,stem:15,lean:12,flatW:6,flatH:12,bend:20,length:2000,look:0,cyan:1,magenta:1,yellow:1,strongDots:false,dimmer:10,manualCut:false,customCut:25,compact:true,cluster:false,shape:0,w:108,h:144,d:176,diam:184,tall:152,edge:3.2,band:2,lo:1,hi:3.2,gap:7.5,fit:.3,stand:11,style:0,pin:2,tide:3,wood:0,metal:0,marble:0,cols:['#293446','#f7f6f2','#8391a7','#ffffff'],pitch:.12,nozzle:.2,colour:0,x1:true,ink:1,blend:.78,exposure:1,scatter:.64,grain:0,texture:1,monoView:false,vertical:true,brace:true,zoom:1,dx:0,dy:0,brightness:0,contrast:1,gamma:1,rotation:0,mirror:false,invert:false,lock:false,cut:25,tape:8,ledH:1.5,teaCount:0,teaD:38,teaGap:12};
 export const families=['Halo','Orbit','Luna'],feet=['Simple','Blade','Arch','Tulip','Cross','Loop','Reed','Eclipse','Line','Grove','Trunk','Minimal'],styles=['Plain','Pinstripe','Tide','Wood','Metal','Marble'];
 export const plinths=['Simple','Blade','Arcade','Tulip','Lattice','Helix','Flute','Orrery','Line','Grove','Trunk','Minimal'];
 export const grains=[['Cathedral','Straight grain','Burls'],['Brushed','Rust pits','Matte'],['Veined','Rough stone','Slate']];
 export const materials=[[['Walnut','#96552f'],['Honey oak','#c6914f'],['Dark ash','#544031']],[['Steel','#a8b2bc'],['Brass','#c59b56'],['Copper','#bc7653']],[['Carrara','#e6e5e0'],['Nero','#282830'],['Verde','#20534a']]];
 export function palette(p){
- const m=p.style>2&&p.monoView?p.cols[0]:p.style>2?materials[p.style-3][[p.wood,p.metal,p.marble][p.style-3]][1]:p.cols[0],k=p.style===1?p.pin:p.style===2?p.tide:1;
+ const m=p.kit===2?p.cols[0]:p.style>2&&p.monoView?p.cols[0]:p.style>2?materials[p.style-3][[p.wood,p.metal,p.marble][p.style-3]][1]:p.cols[0],k=p.style===1?p.pin:p.style===2?p.tide:1;
  return [m,k>1||!p.matchBase&&p.standInk===1?p.cols[1]:m,k>2||!p.matchBase&&p.standInk===2?p.cols[2]:m,p.cols[3]]
 }
 export const pi=Math.PI,rad=a=>a*pi/180,polar=(r,a)=>[r*Math.cos(rad(a)),r*Math.sin(rad(a))],rnd=x=>+x.toFixed(2);
@@ -18,7 +18,10 @@ export function teaLight(p,width,room){
  return {r,pitch,max,count,clipped:p.teaCount>max,centres:Array.from({length:count},(_,i)=>(2*i+1-count)*step/2)}
 }
 // Keep legacy snap geometry for fit samples, but every LED-lit frame in the editor uses screws.
-export function ledFrameSettings(p){return p.kit===2?p:{...p,fastener:1}}
+export function ledFrameSettings(p){
+ if(p.frame===false)return {...p,kit:2};
+ return p.kit===2&&p.frame!==true?p:{...p,fastener:1}
+}
 export function layout(p){
  let tube=p.shape===2,circle=p.shape===1,round=tube||circle;
  const w=tube?p.diam:circle?p.d:p.w,h=tube?p.tall:circle?w:p.h;
@@ -35,7 +38,7 @@ export function layout(p){
  const dz=2.1+(p.kit||tube?8:Math.max(8,thick))+p.gap,D=dz+1,C=D+p.edge+.23,F=C+3.45;
  const zi=26+lift,zt=zi+h,ri=R-p.edge,rd=ri-1.6,rt=rd-1-p.gap-p.ledH;
  const tea=p.kit===2?teaLight(p,tube?2*ri:w,tube?2*(ri-5):w):null;
- const route=tea?{puck:true,tea:true,name:tea.count+' × LED tea light'+(tea.count===1?'':'s')+' · frameless',points:[],total:0,error:tea.max<1?'Increase the size or reduce the LED diameter for an LED tea light.':''}:p.kit?{puck:true,name:'USB puck · Ø60 × 8 mm',points:[],total:0,error:tube&&rd-1<34?'Increase diameter for the puck and its cable.':''}:
+ const route=tea?{puck:true,tea:true,name:tea.count+' × LED tea light'+(tea.count===1?'':'s')+(p.frame===true?' · framed':' · frameless'),points:[],total:0,error:tea.max<1?'Increase the size or reduce the LED diameter for an LED tea light.':''}:p.kit?{puck:true,name:'USB puck · Ø60 × 8 mm',points:[],total:0,error:tube&&rd-1<34?'Increase diameter for the puck and its cable.':''}:
  globalThis.Wind.flat({...p,w,h,kind:circle?'round':'rect',outline:circle?Array.from({length:180},(_,i)=>polar(R,2*i)):null,clearHeight:dz-2,radius:Math.min(w,h)/2-5-tape/2,core:tube?rt+.21:null,height:h-24,tape,thick,mounts:p.mounts,clipStep:p.clipStep,length:p.length,bend:p.bend,cut:p.cut});
  return {tea,latches,tape,thick,lift,route,w,h,A,B,X,R,capA,tube,circle,round,posts,dz,D,C,F,zi,zt,ri,rd,rt,total:route.total,cutError:route.error,lightWidth:tube?2*pi*ri:w,lightHeight:h}
 }
