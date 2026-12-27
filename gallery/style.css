@@ -300,6 +300,8 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 
 /* Opening tour: a native modal keeps keyboard focus in the guide. */
 #tour{position:fixed;inset:auto;margin:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:visible;border:1px solid var(--line);border-radius:21px;background:white;color:var(--ink);padding:24px;box-shadow:0 20px 70px #102e2740}
+#tour{padding:0}
+#tour .tourContent{padding:24px;max-height:calc(100dvh - 34px);overflow:auto;border-radius:inherit;box-sizing:border-box}
 #tour::backdrop{background:transparent;backdrop-filter:none}
 #tour::before{content:"";position:absolute;width:16px;height:16px;background:white;border:1px solid var(--line);transform:rotate(45deg);z-index:-1}
 #tour[data-side="center"]::before,#tour[data-side="docked"]::before{display:none}
@@ -315,7 +317,7 @@ html.simple :is(.display,.settings,#create,#createArt){display:none}
 #tour .tourTip{background:var(--sea);border-radius:12px;padding:12px;margin:16px 0;color:var(--teal);font-size:.85rem}
 .tourActions,.tourActions>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tourFocus{outline:4px solid #e5b35c!important;outline-offset:-4px}
-@media(max-width:700px){#tour{padding:18px;max-height:calc(100dvh - 32px);overflow:auto}.tourActions{flex-wrap:wrap}.tourActions>div{margin-left:auto}#tour h2{font-size:1.5rem}}
+@media(max-width:700px){#tour .tourContent{padding:18px}.tourActions{flex-wrap:wrap}.tourActions>div{margin-left:auto}#tour h2{font-size:1.5rem}}
 
 /* Card explanations: quiet third line, hidden wherever card captions are hidden. */
 .tile small.why{font-size:.72rem;line-height:1.32;padding:3px 7px 0;color:var(--muted);overflow-wrap:anywhere}
