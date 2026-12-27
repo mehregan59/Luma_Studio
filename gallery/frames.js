@@ -147,8 +147,8 @@ function standMesh(s){
     z*=ratio
    }
    // Rise only where the actual lower contour rises, with clearance.
-   const rise=s.i===11||s.i===13||s.i===12?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,s.gap+s.bezel)[1]+g.H/2):0;
-   const top=channel?-6.5:rise+(lip?5:0)-(saddle?.18:0);
+   const rise=s.i===11||s.i===13||s.i===12?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2):0;
+   const top=channel?-6.5:rise+(lip?g.lip:0)-(saddle?.18:0);
    const arch=(lamp?s.pedestal===3:s.stand===2)?Math.max(0,1-(x/(.76*w))**2)*.57*(lift-7):0;
    const y=mix(-lift+arch,-8,Math.min(1,t/.8))+(top+8)*Math.max(0,(t-.8)/.2);
    return [x,y,z]
@@ -182,7 +182,7 @@ function standMesh(s){
  return obj.tris
 }
 function framePartSTL(s,kind){
- if(!(isArt(s)&&s.frame||kind==='stand'&&(deskLamp(s)||isArt(s)&&s.stand===3))||fitIssue(s))throw Error('Check the frame and light first.');
+ if(!(isArt(s)&&(s.frame||kind==='stand'&&s.stand)||kind==='stand'&&deskLamp(s))||fitIssue(s))throw Error('Check the frame and light first.');
  if(kind==='frame'&&measured(s))throw Error('The measured frame is for reference only.');
  if(kind==='stand'&&!s.stand&&!deskLamp(s))throw Error('Choose a stand.');
  const foot=kind==='stand',f=foot?standMesh(s):frameMesh(s),g=deskLamp(s)?lampBase(s):artSize(s);

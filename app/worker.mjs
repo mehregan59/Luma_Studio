@@ -59,7 +59,7 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto,lang}})=>{
   }
   stage('Preparing print files',48);
   const file=big?await projects(parts,p,tell):single?new Blob([stl(parts[0],k=>tell('Writing picture STL',k))]):standmf||frame||kind==='3mf'||pic?project(parts,{...p,separations:pic&&p.colour},tell):kit(parts,{...p,standOnly:stand,calibration:fit,lite:kind==='show'},tell);
-  const name=families[p.shape]+(stand?'_'+(p.shape===2?plinths:feet)[p.stand]:fit?'':frame?'_Frame':p.compact?(p.cluster&&p.colour?'_Fast':'_Compact'):'')+(big?'_Full_Size_3MFs.zip':frame||standmf?'.3mf':stand?'_Stand_STLs.zip':single?'_Lithophane.stl':fit?'_Fit_Test.zip':pic?(p.colour?'_CMYW.3mf':'_Mono.3mf'):kind==='3mf'?(p.colour?'_Frame.3mf':'_Lamp.3mf'):'_STLs.zip');
+  const name=families[p.shape]+(stand?'_'+(p.kit===2?'LED_Tea_Light':(p.shape===2?plinths:feet)[p.stand]):fit?'':frame?'_Frame':p.compact?(p.cluster&&p.colour?'_Fast':'_Compact'):'')+(big?'_Full_Size_3MFs.zip':frame||standmf?'.3mf':stand?'_Stand_STLs.zip':single?'_Lithophane.stl':fit?'_Fit_Test.zip':pic?(p.colour?'_CMYW.3mf':'_Mono.3mf'):kind==='3mf'?(p.colour?'_Frame.3mf':'_Lamp.3mf'):'_STLs.zip');
   stage('Finalizing download',99);postMessage({file,name})
  }catch(e){postMessage({error:e.message||String(e)})}
 }

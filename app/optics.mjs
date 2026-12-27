@@ -6,7 +6,7 @@ export function irradiance(p,d){
  let peak=0;
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
   const y=(j/n-.5)*d.h,x=(i/n-.5)*d.w;
-  let sum=p.kit?1/(1+(d.tube?(y+d.h/2)**2:x*x+y*y)/1600):0;
+  let sum=p.kit===2?1/(1+(.25*x*x+(y+d.h/2)**2)/2500):p.kit?1/(1+(d.tube?(y+d.h/2)**2:x*x+y*y)/1600):0;
   if(d.route.runs)sum=globalThis.Wind.flux(d.route,x,y,den);
   else for(let k=1;k<d.route.points.length;k++){
    let [a,b,z,t]=d.route.points[k],prev=d.route.points[k-1];

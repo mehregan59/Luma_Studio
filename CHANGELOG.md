@@ -1,3 +1,12 @@
+# Unreleased · frameless pictures and LED tea lights
+
+- **Photo art:** a frameless (Bare) picture now accepts every stand, not just the LED tea-light stand. It sits in a closer, 9 mm deep slot. Bend still needs its frame to stand.
+- **Photo art:** a frameless picture offers only daylight or flameless LED tea lights. USB strip and puck are shown as unavailable with an **Add a frame** shortcut. Choosing the tea light no longer adds a frame.
+- **Simple DIY:** new **LED tea light** lighting choice for Halo, Orbit and Luna. It is frameless: only the picture and a tea-light stand (or ring base for Luna) are printed, with one to four recesses. Build notes, parts list, guide and estimate follow the choice.
+- Fit warnings in Photo art offer a one-tap fix where one exists, such as deepening the frame or adding one.
+- The settled Photo art and Lamps preview is drawn above screen resolution for smoother edges, with a finer frame rim.
+- French and German text for the new options. New tests: `tests/tea.mjs` and frameless stand cases in `tests/gallery.cjs`.
+
 # Release 14 · LED layouts and minimal stands
 
 - Fit continuous serpentine, oval and spiral routes to flat carriers. Cut & Join offers numbered sections, wire links and optional connector seats. Assembly diagrams, parts lists and estimates follow the route.

@@ -5,6 +5,7 @@
 ## Choosing the hardware
 
 - New **Simple DIY** frames start with five M3 rear screws and inserts. Choose snap-in in **Build** if you prefer it. Powered **Photo art → Frame** starts with four M3 screws and inserts, with snap-in available in **Frame**. Follow the specific guide in your ZIP. The separate open bezel omits the receiver geometry.
+- A frameless picture can stand on its own. In **Photo art → Frame → Bare**, every stand holds the picture directly in a 9 mm slot, lit by daylight or flameless LED tea lights. USB lights need a frame. In **Simple DIY**, choose **LED tea light** under lighting for a frameless picture on a tea-light stand. Never use an open flame.
 - **Minimal** is the new low stand for compatible frames and desk lights. Its footprint adapts to the frame. New projects use midnight graphite on a pale background. Match the stand to the frame or give it its own colour.
 - For flat LED carriers, choose snap-in clips, locking bridges, alternating side retainers or adhesive alone. Reduce clip spacing to increase the count. Adjust clearance and grip, then print the small sample with the intended material before the full plate. Print separate caps flat face down. Check how much light the bridges cover.
 - **Line** is a slim rectangular pedestal. **Grove** opens into branches, and **Trunk** has a curved stem. Adjust the tree proportions and lean before printing.

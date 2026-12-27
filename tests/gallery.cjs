@@ -9,7 +9,7 @@ assert.match(read('docs/index.html'), /id="diy-source"/);
 assert.match(read("gallery/index.html"), /data-diy/);
 assert.match(read('gallery/picture-sheet.js'), /scenes\.webp/);
 const src = ['route','shape','frames'].map(n=>read('gallery/'+n+'.js')).join('\n');
-const model = vm.runInNewContext(src+'\n;({start,withLight,artSize,fitIssue,framePartSTL,teaSizing,teaDesigns,syncInsert,gallery})');
+const model = vm.runInNewContext(src+'\n;({start,withLight,artSize,fitIssue,choiceIssue,framePartSTL,teaSizing,teaDesigns,syncInsert,gallery})');
 const {start,withLight,artSize,fitIssue,framePartSTL,teaSizing,teaDesigns,syncInsert}=model;
 assert.equal(model.gallery.length,15);
 for(const i of [8,9,10,11,12,13,14])assert.equal(start(i).fastener,1,'New Photo art frame should start with M3 screws: '+model.gallery[i][0]);
@@ -59,5 +59,35 @@ for(let i=8;i<15;i++)for(let style=0;style<4;style++){
   for(const ring of hits)assert.equal(ring.size,129);
   meshes++;
 }
+// A frameless picture stands in every stand. Its only artificial light is the LED tea light.
+let bare=0;
+for(const i of [8,10,11,12,13,14]){
+  const open={...start(i),frame:0,power:3,stand:0};
+  assert.equal(fitIssue(open),'');
+  for(const p of [0,1])assert.match(model.choiceIssue(open,p),/need a frame/);
+  assert.equal(model.choiceIssue(open,4),'');
+  assert.equal(withLight(open,4).frame,0,'The tea light keeps the picture frameless');
+  assert.equal(withLight({...open,stand:3,power:4},3).frame,0);
+  for(const stand of [1,2,4,5,6,7]){
+    const s={...open,stand};
+    assert.equal(fitIssue(s),'');
+    const g=artSize(s);
+    assert.ok(g.stand&&g.lip===9&&Math.abs(g.slot-s.high-.5)<1e-9);
+    const buf=framePartSTL(s,'stand'),dv=new DataView(buf),edges=new Map();
+    let top=0;
+    for(let off=84;off<buf.byteLength;off+=50){
+      const v=[0,1,2].map(k=>[0,1,2].map(j=>dv.getFloat32(off+12+12*k+4*j,true)));
+      for(const q of v){assert.ok(Number.isFinite(q[0]+q[1]+q[2])&&q[2]>=-1e-4);top=Math.max(top,q[2])}
+      for(let k=0;k<3;k++){const a=v[k].join(),b=v[(k+1)%3].join();if(a===b)continue;edges.set(a+'|'+b,(edges.get(a+'|'+b)||0)+1)}
+    }
+    // The cradle walls rise 9 mm above the seat to hold the thin insert upright.
+    assert.ok(top>=s.lift+9-1e-3,'Deep slot on '+model.gallery[i][0]+' stand '+stand);
+    for(const [k,n] of edges){const [a,b]=k.split('|');assert.equal(edges.get(b+'|'+a),n,'Open edge on '+model.gallery[i][0]+' stand '+stand)}
+    bare++;
+  }
+}
+assert.match(fitIssue({...start(9),frame:0,power:3,stand:7}),/curved insert/);
+assert.equal(withLight({...start(9),frame:0,power:3},4).frame,1);
+console.log('PASS '+bare+' frameless stands.');
 console.log('PASS gallery navigation, fit rules, '+cases+' LED sizing cases and '+meshes+' stand meshes.');
 

@@ -1079,4 +1079,76 @@ Insufficient length for a useful spiral. Increase the frame or strip length, or 
 No room for two sections and the selected connections. Check the connector height, marked interval, direction and margins.|Pas de place pour deux sections et les connexions choisies. Vérifiez hauteur du connecteur, intervalle, sens et marges.|Kein Platz für zwei Abschnitte mit den gewählten Verbindungen. Steckerhöhe, Schnittabstand, Richtung und Ränder prüfen.
 No continuous route fits these settings. Check the bend radius and length, enlarge the frame or select Cut & Join if your strip permits reconnection.|Aucun parcours continu ne convient. Vérifiez rayon et longueur, agrandissez le cadre ou choisissez Couper et raccorder si votre ruban le permet.|Kein durchgehender Weg passt. Biegeradius und Länge prüfen, Rahmen vergrößern oder „Schneiden und verbinden“ wählen, falls Ihr Streifen das erlaubt.
 Check bend direction and radius. Position the powered end near the bottom cable exit. Test with the real strip before closing.|Vérifiez le sens et le rayon de pliage. Placez le côté alimenté près de la sortie du câble. Testez avec le vrai ruban avant de fermer.|Biegerichtung und Radius prüfen. Das Einspeiseende nahe am Kabelausgang unten platzieren. Vor dem Schließen mit dem echten Streifen testen.
+USB lights need a frame.|Les lumières USB nécessitent un cadre.|USB-Lichter brauchen einen Rahmen.
+A frameless picture uses daylight or an LED tea light.|Une image sans cadre utilise la lumière du jour ou une bougie LED.|Ein rahmenloses Bild nutzt Tageslicht oder ein LED-Teelicht.
+No frame.|Sans cadre.|Kein Rahmen.
+The picture can sit directly in a stand, in daylight or in front of LED tea lights.|L’image peut se poser directement dans un support, à la lumière du jour ou devant des bougies LED.|Das Bild kann direkt in einem Ständer stehen, im Tageslicht oder vor LED-Teelichtern.
+Choose light ↗|Choisir la lumière ↗|Licht wählen ↗
+No frame · the picture sits directly in a 9 mm deep slot. Test that it stands firmly before use.|Sans cadre · l’image se pose directement dans une fente de 9 mm de profondeur. Vérifiez qu’elle tient fermement avant utilisation.|Kein Rahmen · das Bild steht direkt in einem 9 mm tiefen Schlitz. Prüfen Sie vor dem Gebrauch, ob es sicher steht.
+Height below picture|Hauteur sous l’image|Höhe unter dem Bild
+Insert {} × {} mm · {} mm stand slot.|Plaque {} × {} mm · fente du support {} mm.|Einsatz {} × {} mm · Ständerschlitz {} mm.
+Insert {} × {} mm · no stand.|Plaque {} × {} mm · sans support.|Einsatz {} × {} mm · kein Ständer.
+LED tea lights are the only artificial light for a frameless picture.|Les bougies LED sont la seule lumière artificielle pour une image sans cadre.|LED-Teelichter sind das einzige künstliche Licht für ein rahmenloses Bild.
+Frameless picture · choose daylight or LED tea lights.|Image sans cadre · choisissez la lumière du jour ou des bougies LED.|Rahmenloses Bild · wählen Sie Tageslicht oder LED-Teelichter.
+Add a frame for USB lights ↗|Ajouter un cadre pour les lumières USB ↗|Rahmen für USB-Lichter hinzufügen ↗
+The frameless picture sits in the stand slot.|L’image sans cadre se pose dans la fente du support.|Das rahmenlose Bild steht im Ständerschlitz.
+Use daylight behind the bare picture.|Utilisez la lumière du jour derrière l’image seule.|Nutzen Sie Tageslicht hinter dem Bild ohne Rahmen.
+frameless|sans cadre|rahmenlos
+Frameless|Sans cadre|Rahmenlos
+Frameless picture|Image sans cadre|Rahmenloses Bild
+None · frameless|Aucun · sans cadre|Keiner · rahmenlos
+Increase the size or reduce the LED diameter for an LED tea light.|Augmentez la taille ou réduisez le diamètre de la LED pour une bougie LED.|Vergrößern Sie das Bild oder verringern Sie den LED-Durchmesser für ein LED-Teelicht.
+No frame, cover or cable.|Sans cadre, capot ni câble.|Kein Rahmen, keine Abdeckung, kein Kabel.
+The picture stands directly in a ring seat in front of the lights.|L’image se pose directement dans un siège annulaire devant les lumières.|Das Bild steht direkt in einem Ringsitz vor den Lichtern.
+The picture stands directly in a 9 mm slot in front of the lights.|L’image se pose directement dans une fente de 9 mm devant les lumières.|Das Bild steht direkt in einem 9-mm-Schlitz vor den Lichtern.
+Choose a USB light to get the framed lamp back.|Choisissez une lumière USB pour retrouver la lampe avec cadre.|Wählen Sie ein USB-Licht, um die gerahmte Lampe zurückzubekommen.
+{} LED tea light · {} fits by width.|{} bougie LED · {} tient en largeur.|{} LED-Teelicht · {} passt in die Breite.
+{} LED tea light · {} fit by width.|{} bougie LED · {} tiennent en largeur.|{} LED-Teelicht · {} passen in die Breite.
+{} LED tea lights · {} fit by width.|{} bougies LED · {} tiennent en largeur.|{} LED-Teelichter · {} passen in die Breite.
+{} LED tea lights · {} fits by width.|{} bougies LED · {} tient en largeur.|{} LED-Teelichter · {} passt in die Breite.
+Reduced to fit this width.|Réduit pour tenir dans cette largeur.|Reduziert, damit es in diese Breite passt.
+Auto plans one light per 100 mm, up to four.|Auto prévoit une lumière par 100 mm, jusqu’à quatre.|Auto plant ein Licht pro 100 mm, bis zu vier.
+Measure the body of your light.|Mesurez le corps de votre lumière.|Messen Sie den Körper Ihres Lichts.
+Expect a soft glow that is brighter near the base.|Attendez-vous à une lueur douce, plus vive près de la base.|Rechnen Sie mit einem sanften Schein, der nahe der Basis heller ist.
+Expect a soft glow that is brighter near the base and dim at the far edges of a picture this large.|Attendez-vous à une lueur douce, plus vive près de la base et faible aux bords éloignés d’une image de cette taille.|Rechnen Sie mit einem sanften Schein, der nahe der Basis heller und an den fernen Rändern eines so großen Bildes schwach ist.
+Test that the picture stands firmly.|Vérifiez que l’image tient fermement.|Prüfen Sie, ob das Bild sicher steht.
+LED tea-light base|Base pour bougie LED|LED-Teelicht-Basis
+LED tea-light|Bougie LED|LED-Teelicht
+The sleeve sits in a ring seat around the lights.|Le manchon repose dans un siège annulaire autour des lumières.|Die Hülse sitzt in einem Ringsitz um die Lichter.
+The picture stands in a 9 mm slot in front of the lights.|L’image se tient dans une fente de 9 mm devant les lumières.|Das Bild steht in einem 9-mm-Schlitz vor den Lichtern.
+Stand 3MF|Support 3MF|Ständer 3MF
+Stand + picture 3MF|Support + image 3MF|Ständer + Bild 3MF
+Print the stand and try the picture in its slot.|Imprimez le support et essayez l’image dans sa fente.|Drucken Sie den Ständer und probieren Sie das Bild im Schlitz.
+Lower the picture into the stand and seat each light in its recess.|Posez l’image dans le support et placez chaque lumière dans son logement.|Setzen Sie das Bild in den Ständer und jedes Licht in seine Mulde.
+Includes the stand, lights and picture envelope.|Comprend le support, les lumières et l’enveloppe de l’image.|Umfasst Ständer, Lichter und Bildhülle.
+Test the slot and stability on a print.|Testez la fente et la stabilité sur une impression.|Testen Sie Schlitz und Standfestigkeit an einem Druck.
+Measure the body diameter of your flameless LED tea light and enter it under Light.|Mesurez le diamètre du corps de votre bougie LED sans flamme et saisissez-le sous Lumière.|Messen Sie den Körperdurchmesser Ihres flammenlosen LED-Teelichts und tragen Sie ihn unter Licht ein.
+Print the picture|Imprimer l’image|Bild drucken
+Keep the edges clean.|Gardez les bords propres.|Halten Sie die Kanten sauber.
+Print the stand|Imprimer le support|Ständer drucken
+Print the base flat with the ring seat facing up.|Imprimez la base à plat, le siège annulaire vers le haut.|Drucken Sie die Basis flach mit dem Ringsitz nach oben.
+Print the stand flat with the slot facing up.|Imprimez le support à plat, la fente vers le haut.|Drucken Sie den Ständer flach mit dem Schlitz nach oben.
+Check the slot|Vérifier la fente|Schlitz prüfen
+The sleeve should slide into the ring seat without force.|Le manchon doit glisser dans le siège annulaire sans forcer.|Die Hülse sollte ohne Kraft in den Ringsitz gleiten.
+The picture should slide into the 9 mm slot without force and stand upright.|L’image doit glisser dans la fente de 9 mm sans forcer et tenir droite.|Das Bild sollte ohne Kraft in den 9-mm-Schlitz gleiten und aufrecht stehen.
+Place the lights|Placer les lumières|Lichter einsetzen
+Seat each light in its 4 mm recess.|Placez chaque lumière dans son logement de 4 mm.|Setzen Sie jedes Licht in seine 4-mm-Mulde.
+Lower the sleeve into the ring seat with the relief outside.|Posez le manchon dans le siège annulaire, le relief vers l’extérieur.|Setzen Sie die Hülse mit dem Relief nach außen in den Ringsitz.
+Lower the picture into the slot with the relief facing the display side.|Posez l’image dans la fente, le relief côté visible.|Setzen Sie das Bild mit dem Relief zur Sichtseite in den Schlitz.
+Check stability|Vérifier la stabilité|Standfestigkeit prüfen
+Keep it away from edges and out of reach of children and pets.|Tenez-la loin des bords et hors de portée des enfants et des animaux.|Halten Sie es von Kanten fern und außer Reichweite von Kindern und Haustieren.
+Flameless only|Sans flamme uniquement|Nur flammenlos
+Check the glow|Vérifier la lueur|Schein prüfen
+Test with your actual lights in a dim room.|Testez avec vos vraies lumières dans une pièce sombre.|Testen Sie mit Ihren echten Lichtern in einem abgedunkelten Raum.
+Recheck stability whenever you change the lights or the picture.|Revérifiez la stabilité chaque fois que vous changez les lumières ou l’image.|Prüfen Sie die Standfestigkeit erneut, wenn Sie Lichter oder Bild wechseln.
+Flameless LED tea light|Bougie LED sans flamme|Flammenloses LED-Teelicht
+LED diameter|Diamètre de la LED|LED-Durchmesser
+Rear spacing|Espace arrière|Abstand hinten
+Preview brightness|Luminosité de l’aperçu|Vorschauhelligkeit
+Add a frame ↗|Ajouter un cadre ↗|Rahmen hinzufügen ↗
+Use the LED tea-light stand ↗|Utiliser le support pour bougie LED ↗|LED-Teelicht-Ständer verwenden ↗
+Use the Minimal stand ↗|Utiliser le support Minimal ↗|Ständer Minimal verwenden ↗
+Deepen the frame to {} mm ↗|Approfondir le cadre à {} mm ↗|Rahmen auf {} mm vertiefen ↗
+Use a taller LED ↗|Utiliser une LED plus haute ↗|Höhere LED verwenden ↗
+Switch to daylight ↗|Passer à la lumière du jour ↗|Auf Tageslicht wechseln ↗
 `;

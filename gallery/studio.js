@@ -20,7 +20,7 @@ function readFurniture(v,a,version){
  }
  if((v.power===4)!==(v.stand===3))throw Error();
  if((v.i!==6&&v.origin!==v.i)||(v.i===6&&v.origin>7)||(measured(v)&&v.i!==8))throw Error();
- if(isArt(v)&&!v.frame&&!(v.power===3&&!v.stand||v.power===4&&v.stand===3))throw Error();
+ if(isArt(v)&&!v.frame&&(v.power<3||v.stand&&v.i===9))throw Error();
  syncInsert(v)
 }
 const artIssue='<div id="fitAlert" hidden></div>';
@@ -42,7 +42,8 @@ function profilePanel(key,labels){
 }
 function frameControls(){
  const head=title('Photo frame')+segments('frame',[['Bare',0],['Design',1],['Fit my frame',2]]);
- if(!s.frame)return head+'<p>Use your insert in daylight, or design a frame to add lighting and a stand.</p><button class="custom wide spaced" data-choice="frame" data-val="1">Create a frame</button>';
+ if(!s.frame)return head+'<p>No frame. The picture can sit directly in a stand, in daylight or in front of LED tea lights. USB lights need a frame.</p><div id="frameReadout" class="note"></div>'+artIssue+
+ '<button class="custom wide spaced" data-switch="4">Design stand ↗</button><button class="custom wide spaced" data-switch="2">Choose light ↗</button><button class="custom wide spaced" data-choice="frame" data-val="1">Create a frame</button>';
  if(measured(s))return head+'<p>For a rectangular frame you own, measure the back recess where the photo sits. Use millimetres.</p>'+
  '<div id="frameReadout" class="note"></div>'+artIssue+
  '<h3>Back recess</h3><div class="numgrid">'+numberField('recessW','Recess width')+numberField('recessH','Recess height')+numberField('stockDepth','Usable depth')+numberField('gap','Gap per side')+'</div>'+
@@ -67,21 +68,22 @@ function treeControls(lamp=false){
 }
 function baseLabel(s){return ['None','Pedestal','Arch','LED tea light','Grove','Trunk','Line','Minimal'][s.stand]}
 function colourLink(){
- return '<label class="match"><input id="matchBase" type="checkbox" '+(s.matchBase?'checked':'')+'> Match stand to frame</label>'+
- (!s.matchBase?palette('baseFinish'):'')
+ return s.frame?'<label class="match"><input id="matchBase" type="checkbox" '+(s.matchBase?'checked':'')+'> Match stand to frame</label>'+
+ (!s.matchBase?palette('baseFinish'):''):palette('baseFinish')
 }
+const bareStand='No frame · the picture sits directly in a 9 mm deep slot. Test that it stands firmly before use.';
 function standControls(){
  const head=title('Design a stand')+segments('stand',[['None',0],['Pedestal',1],['Arch',2]])+
  '<button id="teaStand" aria-pressed="'+(s.stand===3)+'" class="choice">'+icon('bulb')+'<span>LED tea-light stand<small>Four designs · draw your own base</small></span></button>';
  if(s.stand===3)return head+teaPanel();
  if(s.stand===7)return head+standShelf()+'<h3 class="spaced">Minimal · automatic fit</h3><p>A low rounded plinth follows the frame. Taller frames get more depth. Test balance with the actual light and cable.</p>'+colourLink()+
- '<div id="frameReadout" class="note"></div>'+artIssue+'<button class="primary wide" data-part="stand">Export stand STL ↓</button>';
- if(!s.stand)return head+'<p>Choose a pedestal or an arched base. Then draw the side profile, set its proportions and pick a finish.</p>'+(!s.frame?'<p class="note">Choosing a stand also adds a frame.</p>':'');
- return head+standShelf()+treeControls()+'<p class="sub">Drag the dots to change the width at each height. The cradle follows the frame thickness.</p>'+
+ (s.frame?'':'<p class="note">'+bareStand+'</p>')+'<div id="frameReadout" class="note"></div>'+artIssue+'<button class="primary wide" data-part="stand">Export stand STL ↓</button>';
+ if(!s.stand)return head+'<p>Choose a pedestal or an arched base. Then draw the side profile, set its proportions and pick a finish.</p>'+(!s.frame?'<p class="note">'+bareStand+'</p>':'')+standShelf();
+ return head+standShelf()+(s.frame?'':'<p class="note">'+bareStand+'</p>')+treeControls()+'<p class="sub">Drag the dots to change the width at each height. The cradle follows the frame thickness.</p>'+
  profilePanel('foot',['Flare','Taper','Wave'])+
  '<div class="row spaced"><h3>Stand finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+colourLink()+
  '<div id="frameReadout" class="note"></div>'+artIssue+
- range('lift','Height below frame',treeShape(s)?40:12,95,' mm')+range('spread',s.stand===2?'Combined width limit':'Width limit',38,88,'%')+range('reach','Extra foot depth',38,120,' mm')+
+ range('lift',s.frame?'Height below frame':'Height below picture',treeShape(s)?40:12,95,' mm')+range('spread',s.stand===2?'Combined width limit':'Width limit',38,88,'%')+range('reach','Extra foot depth',38,120,' mm')+
  '<button class="primary wide" data-part="stand">'+icon('cube')+'Export stand STL</button><p class="sub">The cradle leaves 0.4 mm per side. USB designs include a bottom-to-back groove. Check balance, strength and fit with a physical test.</p>'
 }
 function initCurve(){
@@ -134,6 +136,7 @@ function updateArtUI(){
  if($('planEditor')?.redraw)$('planEditor').redraw();
  if(f){
   f.textContent=tab===4&&box.tea?'Base '+roundMM(box.width)+' × '+roundMM(box.reach)+' mm · Ø'+roundMM(s.teaD+.8)+' mm × '+box.tea.count+(box.tea.count>1?' recesses · '+roundMM(box.tea.guide.spacing)+' mm centre spacing · ':' recess · ')+roundMM(box.slot)+' mm frame slot.':tab===4?baseLabel(s)+' · '+roundMM(box.width*Math.max(...s.foot))+' mm wide · '+roundMM(box.reach)+' mm deep · '+roundMM(box.slot)+' mm slot.':
+  !s.frame?'Insert '+s.w+' × '+s.h+' mm · '+(box.stand?roundMM(box.slot)+' mm stand slot.':'no stand.'):
   measured(s)?'Insert '+s.w+' × '+s.h+' mm · '+roundMM(box.depth)+' mm behind relief.':
   'Outside '+roundMM(box.W)+' × '+roundMM(box.H)+' × '+roundMM(box.seat)+' mm · '+(s.power===3?'daylight':s.power===4?'open back for LED':roundMM(minTray(s))+' mm minimum rear depth.')
  }
@@ -150,8 +153,9 @@ function setFrame(n){
   defaults[8]=s=v;lastArt=8;menu();reset();notify('Fit my frame uses a rectangular Tile. Your original shape is still in the gallery.')
  }
  s.frame=n;
- // A tea-light stand can hold the bare insert, so it stays when the frame is removed.
- if(!n&&s.power!==4){s.stand=0;s.power=3}
+ // Every stand can hold the bare insert. USB lights need the frame, so fall back to daylight.
+ if(!n&&s.power<2)s.power=3;
+ if(!n&&s.i===9&&s.power!==4)s.stand=0;
  if(n===2){syncInsert(s);if(fitIssue(s)&&s.power!==4)s.power=3}
  if(n===1){s.depth=Math.max(s.depth,Math.ceil(minTray(s)));s.w=clamp(Math.round(s.w),80,350);s.h=clamp(Math.round(s.h),80,350)}
  section=false;if(s.power!==4)tab=3;controls();view(true)
@@ -169,13 +173,14 @@ function furnitureAction(b){
  const d=b.dataset;
  if(d.base!==undefined){
   const [,stand,lift,spread,reach,foot]=standPresets[+d.base];
-  if(s.power===4)s.power=3;if(!s.frame)s.frame=1;
+  if(s.power===4)s.power=3;if(!s.frame&&s.i===9)s.frame=1;
   Object.assign(s,{stand,lift,spread,reach,foot:foot.slice()});controls(false);view(true);return true
  }
  if(b.id==='teaStand'){
   Object.assign(s,withLight(s,4));lit=true;tab=4;controls();rearView();return true
  }
  if(b.id==='rearCam'){rearView();return true}
+ if(b.id==='fitFix'){const fix=fitFix();if(fix){fix[1]();controls();view(true)}return true}
  if(d.tea!==undefined||b.id==='resetTea'){
   if(d.tea!==undefined)s.teaStyle=+d.tea;
   s.plan=teaDesigns[s.teaStyle][1].slice();controls(false);view(true);return true
@@ -183,7 +188,7 @@ function furnitureAction(b){
  if(d.choice==='stand'&&s.power===4){s.power=3;reset()}
  if(d.curve){s[d.curve]=(d.curve==='foot'?feetProfiles:frameProfiles)[+d.val].slice();controls(false);view(true);return true}
  if(d.choice==='frame'||b.id==='existing'){setFrame(b.id==='existing'?2:+d.val);return true}
- if(d.choice==='stand'&&+d.val&&!s.frame)s.frame=1;
+ if(d.choice==='stand'&&+d.val&&!s.frame&&s.i===9)s.frame=1;
  if(b.id==='matchImage'){matchRatio();return true}
  if(d.part&&b.id!=='build'){
   const box=artSize(s),foot=d.part==='stand';
@@ -331,7 +336,7 @@ function teaSelector(){
 }
 function teaPanel(){
  return '<p class="note warn teaNotice">'+teaWarning+'</p>'+segments('frame',[['With frame',1],['Stand only',0]])+
- (s.frame?'':'<p class="sub">The picture insert sits directly in the stand slot, without a frame.'+(s.i===11||s.i===13?' This shape has a rounded or pointed base, so test that it stands firmly.':'')+'</p>')+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
+ (s.frame?'':'<p class="sub">The picture insert sits directly in the stand slot, without a frame. LED tea lights are the only artificial light for a frameless picture.'+(s.i===11||s.i===13?' This shape has a rounded or pointed base, so test that it stands firmly.':'')+'</p>')+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
  '<div class="row"><h3>Draw the base</h3><button class="link" id="rearCam">See LED ↗</button></div><div class="sub">Drag any dot sideways. The recess stays fixed. The front slot follows the frame thickness.</div>'+
  '<div id="planEditor"></div><div class="row slim"><small>Top view · front at bottom</small><button class="link" id="resetTea">Reset outline</button></div>'+
  '<div class="row spaced"><h3>Base finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+colourLink()+

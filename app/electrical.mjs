@@ -19,6 +19,7 @@ export const safety='Unplug before assembly. Trim tape only at approved marks. K
 export const product=tower=>tower?'5 V USB wrap tape · inline dimmer':'5 V USB side-bending strip · inline dimmer';
 export function bill(p){
  const d=layout(p);
+ if(d.tea)return [['Printed',1,'Lithophane',p.colour?'CMY + white, flat':d.tube?'Upright sleeve':p.vertical?'Upright':'Flat'],['Printed',1,d.tube?'LED tea-light base':'LED tea-light stand','Frameless · '+(d.tube?'ring seat':'9 mm slot')],['Lighting',d.tea.count,'Flameless LED tea light','Ø'+p.teaD+' mm body · measure before printing · never an open flame']];
  return [['Printed',1,'USB cable cover','7.2 × 6.5 mm bottom exit'],['Printed',1,d.tube?'Light tower':'Light well',d.route.name],['Printed',1,d.tube?'Opal sleeve':'Opal plate','Translucent white'],['Printed',1,d.tube?'Top cap':'Snap bezel',styles[p.style]],['Printed',1,'Lithophane',p.colour?'CMY + white, flat':d.tube?'Upright sleeve':p.vertical?'Upright':'Flat'],['Printed',!d.tube&&p.stand===1?2:1,'Stand pieces',(d.tube?plinths:feet)[p.stand]],
  ...(p.fastener?[[ 'Hardware',5,'M3 × 10 mm round head screws','Check head in 6.5 mm recess'],['Hardware',5,'M3 heat-set inserts','4 mm printed bore, 5.6 mm deep. Check insert spec.']]:[['Printed feature',d.latches.length,'Rear snap tabs','Integral to cover, with side release windows']]),
  ...(!p.kit?[[ 'Mounting',d.route.clips.length,globalThis.Wind.mountNames[p.mounts],p.mounts?p.clipStep+' mm target spacing, '+p.clipLift+' mm headroom, '+p.grip+' mm grip per edge':'Use the strip adhesive on a clean plate']]:[]),

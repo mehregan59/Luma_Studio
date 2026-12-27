@@ -1,6 +1,7 @@
 import {retainers,coupon} from './retainers.mjs';
 import {finish} from './texture.mjs';
 import {layout,rad,polar,pi,rnd,styles,feet,plinths} from './spec.mjs';
+export const teaParts=['LED tea-light stand','LED tea-light base'];
 export function construct(mod,p){
  const M=mod.Manifold;
  const {latches,tape,thick,lift,A,B,w,h,R,round,tube,circle,posts,dz,D,C,F,zi,zt,ri,rd,rt,route,capA}=layout(p);
@@ -466,6 +467,27 @@ export function construct(mod,p){
    put('Rear release window test',move(cut(slab(-5.3,5.8,-8,8,8.5,15),rearSocket()),-47,0,0),'light')
   }
  }
+ if(p.kit===2&&!p.calibration){
+  // Frameless: the picture stands in a deep slot. Flameless LED tea lights sit in recesses behind it.
+  terms.length=0;refs.length=0;
+  const {r,centres}=layout(p).tea,lights=[];
+  if(tube){
+   let foot=U(disk(R+5,zi-10,zi,0,0,192),tubeR(R+.25,R+5,zi-.1,zi+7),tubeR(ri-3.25,ri-.25,zi-.1,zi+7));
+   foot=cut(foot,centres.map(x=>disk(r,zi-4,zi+8,x,0,96)));
+   for(const x of centres)lights.push(disk(r-.4,zi-3.95,zi+16,x,0,48));
+   put(teaParts[1],foot,'foot')
+  }else{
+   const T=Math.max(p.edge,p.hi),zA=D-.2,zB=D+T+.2,seat=circle?-R:-h/2,low=seat-10,top=seat+(circle?16:9);
+   const cz=zA-5-p.teaGap-r,back=cz-r-6,front=zB+16,half=Math.max(centres.at(-1)+r+6,circle?.62*R:.9*R);
+   const flat=(a,b,y0,y1,rad,zc)=>move(rr(a,b,rad,-y1,-y0).rotate([90,0,0]),0,0,zc);
+   const reach=circle?Math.min(half-6,Math.sqrt(R*R-(R-16)**2)+4):half-6;
+   let foot=U(flat(half,(front-back)/2,low,seat,8,(front+back)/2),slab(-reach,reach,low+1,top,zA-5,zB+5));
+   foot=cut(foot,plate(.2,zA,zB,.42),centres.map(x=>move(disk(r,-seat-1,-seat+4,0,0,96).rotate([90,0,0]),x,0,cz)));
+   for(const x of centres)lights.push(move(disk(r-.4,-seat-12,-seat+3.95,0,0,48).rotate([90,0,0]),x,0,cz));
+   put(teaParts[0],foot,'foot',0,[],'base')
+  }
+  addRef('LED tea light',U(lights),0xffbd55)
+ }
  const blocks=[];
  function raw(m){
   if(m.status()!=='NoError'||m.isEmpty())throw Error('Empty or invalid surface. Adjust the dimensions.');
@@ -481,7 +503,7 @@ export function construct(mod,p){
    q.paint=q.paint.map(([i,m])=>[i===p.standInk?0:i,m])
   }
   let painted=q.paint.map(([idx,mask])=>({idx,m:I(solid,mask)})).filter(b=>b.m.volume()>.001);
-  const carved=p.style>=3&&!p.calibration&&q.zone!=='diffuser'&&q.zone!=='locks'?finish(solid,q.zone,p,mod,p.lite):solid;
+  const carved=p.style>=3&&!p.calibration&&p.kit!==2&&q.zone!=='diffuser'&&q.zone!=='locks'?finish(solid,q.zone,p,mod,p.lite):solid;
   let mono=raw(carved);
   const pieces=painted.length?[{idx:q.idx,...raw(cut(solid,painted.map(r=>r.m)).simplify(.00008))},...painted.map(b=>({idx:b.idx,...raw(b.m.simplify(.00008))}))]:[{idx:q.idx,...mono}];
   parts.push({name:q.name,zone:q.zone,orient:q.orient,idx:q.idx,mono,pieces,volume:carved.volume()});

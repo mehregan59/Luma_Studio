@@ -2,7 +2,7 @@ import {colourPlan} from './colour.mjs';
 import {csv,safety,product} from './electrical.mjs';
 import {grid} from './pigments.mjs';
 import {Zip, ZipDeflate, strToU8} from 'fflate';
-import {palette,layout,bedInfo,families,styles,feet,plinths,rnd} from './spec.mjs';
+import {palette,layout,bedInfo,families,styles,feet,plinths,rnd,teaWarning} from './spec.mjs';
 import {resolution} from './relief.mjs';
 // Apply supports only to the plates with projecting seats or texture islands.
 export function standSupports(p){
@@ -56,6 +56,21 @@ export function stl(q,report){
 export function guide(p){
  const l=layout(p),res=resolution(p);let map=new Map();
  if(p.colour){const g=grid(p);res.m=g.m;res.n=g.n;res.step=g.u/g.m}
+ if(l.tea)return `LUMA    /    ${families[p.shape].toUpperCase()}    /    BUILD NOTES
+All dimensions are in mm. Prototype design.
+
+Picture   ${l.round?'Ø':''}${l.w}${l.circle?'':' × '+l.h} | ${p.lo}–${p.hi} relief | ${p.edge} edge | ${p.band} border
+Light     ${l.route.name} | Ø${p.teaD} body | ${p.teaGap} behind the picture
+
+1    Print
+Frameless design with two printed parts, the picture and the ${l.tube?'base':'stand'}. Print the ${l.tube?'base':'stand'} flat with the seat facing up. Inspect sliced layers and bed size before printing.
+
+2    Assemble
+${l.tube?'Lower the sleeve into the ring seat with the relief outside.':'Lower the picture into the 9 mm slot with the relief facing the display side.'} Seat each light in its 4 mm recess. Test that the picture stands firmly.
+
+3    Safety
+${teaWarning}
+`;
  if(p.calibration)return 'Print all fit samples. Test any strip clips with the actual light and adhesive. Check the 7.2 × 6.5 mm notch, the open stand channel, snap fit and the selected rear fasteners. Test your own cable without squeezing it.';
  return `LUMA    /    ${families[p.shape].toUpperCase()}    /    BUILD NOTES
 All dimensions are in mm. Prototype design. Test the fit samples first.

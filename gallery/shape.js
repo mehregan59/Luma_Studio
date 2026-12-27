@@ -126,11 +126,12 @@ function artSize(s){
  const curve=s.i===9?s.w*.5*Math.tan(s.arc*Math.PI/720):0;
  const depth=bare?0:stock?s.stockDepth-s.high:s.depth;
  const front=bare?s.high:stock?s.stockT-depth:curve+s.high+2.35+4*Math.max(...s.mould);
- const seat=depth+front,stand=s.stand&&(!bare||s.stand===3);
+ const seat=depth+front,stand=!!s.stand;
  const slim=stand&&s.stand===7;
- const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+.8;
- const reach=slim?Math.max(slot+10,H*.28):slot+s.reach,foot=stand?s.lift:0;
- const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand};
+ // A bare insert stands in a closer, deeper slot than a framed one.
+ const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=seat+(bare&&s.stand!==3?.5:.8),lip=bare&&s.stand!==3?9:5;
+ const reach=slim?Math.max(slot+(bare?26:10),H*.28):slot+s.reach,foot=stand?s.lift:0;
+ const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand,lip,bare};
  if(stand&&s.stand===3){
   const tea=teaPlan(s,geom);
   Object.assign(geom,{tea,reach:tea.depth,width:tea.maxWidth,foot:s.teaBase})
@@ -220,16 +221,16 @@ function fitIssue(s){
  if(!allowed(s.i).includes(s.power))return 'This light is incompatible with the selected shape.';
  if(frameIssue(s))return frameIssue(s);
  if(isArt(s)&&((s.power===4)!==(s.stand===3)))return 'Choose a compatible stand and light.';
+ if(isArt(s)&&!s.frame&&s.stand&&s.i===9)return 'A curved insert cannot stand without its frame. Add a frame.';
  if(s.power===4){
   if(teaSizing(s).maxCount<1)return 'The visible width is too small for this LED recess. Use a smaller LED or a wider frame.';
-  if(!s.frame&&s.i===9)return 'A curved insert cannot stand without its frame. Add a frame.';
   const g=artSize(s);
   if(s.teaH-4<(g.H-(measured(s)?s.sightH:s.h-2*s.lip))/2+4)return 'The LED sits below the window. Choose a taller LED or a narrower bottom border.';
   return ''
  }
  if(s.power===3||s.power===2)return '';
  if(isArt(s)){
-  if(!s.frame)return 'A backlight needs a supporting frame.';
+  if(!s.frame)return frameless;
   const available=artSize(s).depth;
   if(available+1e-6<minTray(s))return 'This light needs '+roundMM(minTray(s))+' mm behind the insert. Only '+roundMM(available)+' mm is available.';
  }
@@ -247,21 +248,23 @@ function fitIssue(s){
  }
  return ''
 }
+const frameless='USB lights need a frame. A frameless picture uses daylight or an LED tea light.';
 function withLight(s,power){
  const config={...s,power};
  if(isArt(s)&&power===4){
-  config.stand=3;if(!config.frame)config.frame=1;
+  config.stand=3;if(!config.frame&&s.i===9)config.frame=1;
   return config
  }
  if(isArt(s)&&config.stand===3)config.stand=7;
- if(isArt(s)&&power!==3&&!measured(s)){
-  config.frame=1;config.depth=Math.max(s.depth,Math.ceil(minTray(s,power)))
+ if(isArt(s)&&power!==3&&s.frame===1){
+  config.depth=Math.max(s.depth,Math.ceil(minTray(s,power)))
  }
  return config
 }
 function choiceIssue(s,p){
  if(!allowed(s.i).includes(p))return 'Unavailable for this shape.';
  if(p===3||p===2)return '';
+ if(isArt(s)&&!s.frame&&p<2)return frameless;
  const next=withLight(s,p);
  // A user must be able to select the strip in order to edit the route.
  // Keep hard size and fixture exclusions, and block exports on a bad fit.

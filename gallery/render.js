@@ -5,7 +5,8 @@ function makeRenderer(canvas,viewport){
  return function render(s,img,cam,lit,fast){
   const area=viewport||canvas.getBoundingClientRect();
   if(!area.width)return;
-  const density=Math.min(fast?.82:Math.max(devicePixelRatio,1.3),(fast?610:1300)/Math.max(area.width,area.height));
+  // The settled frame is drawn above screen resolution and scaled down, which smooths the edges.
+  const density=Math.min(fast?.82:Math.max(1.5*devicePixelRatio,2),(fast?610:1800)/Math.max(area.width,area.height));
   const w=Math.round(area.width*density),h=Math.round(area.height*density);
   if(w!==canvas.width||h!==canvas.height||!target){
    canvas.width=w;canvas.height=h;target=ctx.createImageData(w,h);screen=target.data;depth=new Float32Array(w*h)
@@ -13,7 +14,7 @@ function makeRenderer(canvas,viewport){
   depth.fill(-Infinity);screen.fill(0);
   const W=s.w,H=s.h,tilt=cam.tilt,rot=cam.yaw,c=Math.cos(rot),q=Math.sin(rot),b=Math.cos(tilt),r=Math.sin(tilt);
   const lamp=hardware(s),base=s.power===0?Math.max(31,W*.37):Math.max(39,W*.33);
-  const framed=isArt(s)&&(s.frame||s.stand===3)&&!frameIssue(s),box=framed?artSize(s):null;
+  const framed=isArt(s)&&(s.frame||s.stand)&&!frameIssue(s),box=framed?artSize(s):null;
   const scale=(box?Math.min(w*.8/(Math.hypot(box.W,box.stand?box.reach:box.seat)),h*.68/(box.H+box.foot+box.seat*.18)):Math.min(w*.83/(Math.max(!isArt(s)&&!panel(s)&&!lamp.top?base*2:0,W)*(s.i===3?1.35:1.04)+8),h*.67/(H+(isArt(s)?0:lamp.top?18:deskLamp(s)?lampBase(s).foot*1.5:24)+W*.12)))*cam.zoom;
   const mx=w*.5,my=h*.49-(box?box.foot*.5*scale:0);
   const trace=s.power===0?routeFor(s):null;
@@ -166,7 +167,7 @@ function makeRenderer(canvas,viewport){
     grid(1,m,(k,t)=>k?surface(end,t):back(end,t))
    }
    if(box){
-    if(s.frame)showPart(frameMesh(s,fast?.18:.5),s.finish);
+    if(s.frame)showPart(frameMesh(s,fast?.18:.75),s.finish);
     if(box.stand){
      const foot=standMesh(s);
      showPart(foot,s.baseFinish,0,-box.H/2,(box.front-box.depth)/2)
