@@ -1,0 +1,19 @@
+// Waiting states shared by the gallery: the opening screen, a progress panel for long exports and a note on the stage.
+(()=>{
+ const el=id=>document.getElementById(id);
+ globalThis.LumaBusy={
+  // percent is optional; without it the bar shows activity without a figure.
+  show(text,percent){
+   const bar=el('busyBar'),known=Number.isFinite(percent);
+   el('busyText').textContent=text;el('busyPct').textContent=known?Math.round(percent)+'%':'';
+   if(known)bar.value=Math.max(0,Math.min(100,percent));else bar.removeAttribute('value');
+   el('busy').hidden=false
+  },
+  hide(){el('busy').hidden=true},
+  button(b,on){if(on)b.setAttribute('aria-busy','true');else b.removeAttribute('aria-busy')},
+  stage(text){const w=el('stageWait');if(text)w.lastElementChild.textContent=text;w.hidden=!text}
+ };
+ // The opening screen leaves once every script on the page has run.
+ const ready=()=>document.documentElement.classList.add('ready');
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+})();

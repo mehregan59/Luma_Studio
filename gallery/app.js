@@ -387,12 +387,12 @@ document.addEventListener('click',e=>{
   }
   case 'cancel':$('exportDialog').close();break;
   case 'build':{
-   if(working||(!isArt(s)&&s.i!==6&&!bedside(s.i))||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent='Preparing STL…';
+   if(working||(!isArt(s)&&s.i!==6&&!bedside(s.i))||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent='Preparing STL…';LumaBusy.button(b,true);LumaBusy.show('Preparing STL…');
    setTimeout(()=>{
     try{
      saveFile('Luma_'+gallery[s.i][0]+'_'+(isArt(s)?'Insert':s.power===2?'Pendant_42mm':s.power===1?'USB':'USB_Strip')+'_Test.stl',testSTL(s,image),'model/stl');$('exportDialog').close();notify('Check the test STL in your slicer.')
     }catch(error){$('report').textContent=error.message}
-    finally{working=false;b.disabled=false;b.innerHTML=icon('download')+'Download test STL'}
+    finally{working=false;b.disabled=false;LumaBusy.button(b,false);LumaBusy.hide();b.innerHTML=icon('download')+'Download test STL'}
    },45);break
   }
  }
@@ -402,12 +402,12 @@ $('picture').onchange=e=>{
 };
 async function loadPicture(f){
  if(!['image/png','image/jpeg','image/webp'].includes(f.type)){notify('Use JPG, PNG or WebP.');return}
- let img=new Image(),url=URL.createObjectURL(f);img.src=url;
+ let img=new Image(),url=URL.createObjectURL(f);img.src=url;LumaBusy.stage('Reading your photo…');
  try{
   await img.decode();if(img.width<10||img.height<10)throw Error();
   personal=img;selectedPictures.set(s.i,img);choosePicture(7,needsPhoto);globalThis.LumaDraft?.photo(f,img)
  }catch{notify('Could not read the image. Choose a larger JPG, PNG or WebP.')}
- finally{URL.revokeObjectURL(url)}
+ finally{URL.revokeObjectURL(url);LumaBusy.stage('')}
 };
 $('project').onchange=async e=>{
  const files=Array.from(e.target.files);e.target.value='';
@@ -499,16 +499,16 @@ select(7);fit()
 async function downloadRear(b,kind='pairedArt'){
  const original=b.textContent;
  let worker,url;
- const done=()=>{worker?.terminate();if(url)URL.revokeObjectURL(url);b.disabled=false;b.textContent=original};
+ const done=()=>{worker?.terminate();if(url)URL.revokeObjectURL(url);b.disabled=false;b.textContent=original;LumaBusy.button(b,false);LumaBusy.hide()};
  try{
   const small=b.id==='coupon';
   if(!small&&fitIssue(s))throw Error(fitIssue(s));
   const p=kind==='pairedArt'?pairedInput({...structuredClone(s),fastener:1}):{s,small,outline:carrierOutline(s),route:routeFor(s)};
-  b.disabled=true;b.textContent='Preparing parts…';
+  b.disabled=true;b.textContent='Preparing parts…';LumaBusy.button(b,true);LumaBusy.show('Preparing parts…');
   url=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
   worker=new Worker(url);
   worker.onmessage=({data})=>{
-   if(data.status){b.textContent=data.status+' · '+data.progress+'%';return}
+   if(data.status){b.textContent=data.status+' · '+data.progress+'%';LumaBusy.show(data.status,data.progress);return}
    done();
    if(data.error)notify(data.error);
    else{saveFile(data.name,data.file,'application/zip');notify('Parts saved. Verify fit before use.')}
@@ -537,11 +537,11 @@ function prepareColour(button){
  colourBusy=true;const state=structuredClone(s),pic={w:image.w,h:image.h,rgba:image.rgba.slice()},outline=colourOutline(state);
  for(let i=0;i<pic.rgba.length;i+=4)pic.rgba.set(LumaSettings.adjustedRgb(Array.from(pic.rgba.subarray(i,i+3)),state.contrast),i);
  const original=button.textContent,url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),worker=new Worker(url);
- button.disabled=true;button.textContent='Preparing colour 3MF…';
- const finish=()=>{colourBusy=false;worker.terminate();URL.revokeObjectURL(url);button.disabled=false;button.textContent=original};
+ button.disabled=true;button.textContent='Preparing colour 3MF…';LumaBusy.button(button,true);LumaBusy.show('Preparing colour 3MF…');
+ const finish=()=>{colourBusy=false;worker.terminate();URL.revokeObjectURL(url);button.disabled=false;button.textContent=original;LumaBusy.button(button,false);LumaBusy.hide()};
  worker.onerror=()=>{finish();notify('Unable to prepare colour print. Review the picture and try again.')};
  worker.onmessage=({data})=>{
-  if(data.status){button.textContent=data.status+' · '+data.progress+'%';return}
+  if(data.status){button.textContent=data.status+' · '+data.progress+'%';LumaBusy.show(data.status,data.progress);return}
   finish();if(data.error){notify(data.error);return}
   const dialog=$('colourDownload'),ready=$('colourReady');
   ready.onclick=()=>{saveFile(data.name,data.file,'model/3mf');dialog.close()};dialog.showModal();

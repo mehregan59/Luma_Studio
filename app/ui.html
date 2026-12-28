@@ -147,6 +147,11 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
 .brand:has(#collectionLink:not([hidden])) small{display:none}
 @media(max-width:1110px){#collectionLink span{display:none}header:has(#collectionLink:not([hidden])){flex-wrap:wrap;min-height:74px;height:auto;padding:8px 0}}
 @media(max-width:540px){#collectionLink{font-size:12px;padding:8px}.brand:has(#collectionLink:not([hidden])){width:100%;justify-content:space-between}.brand:has(#collectionLink:not([hidden])) b{margin-right:auto;font-size:19px}header:has(#collectionLink:not([hidden])){padding:0}}
+/* A note on the stage while the preview is rebuilt; the short delay keeps quick rebuilds from flashing. */
+@keyframes waitSpin{to{transform:rotate(360deg)}}@keyframes waitIn{from{opacity:0}to{opacity:1}}
+#sceneWait{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:#0b1c19c7;color:#fff;font-size:14px;font-weight:600;pointer-events:none;white-space:nowrap;animation:waitIn .2s .3s both}
+#sceneWait[hidden]{display:none}
+#sceneWait i{width:15px;height:15px;border-radius:50%;border:2px solid #fff;border-right-color:transparent;animation:waitSpin .8s linear infinite}
 </style></head>
 <body><main>
 <header>
@@ -169,7 +174,7 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
 <button id="light" class="switch" aria-pressed="true"><i></i><span>Lamp on</span></button></div>
 <div class="hint">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</div>
 <div class="puck"><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Reset camera" title="Reset camera">⟲</button><button id="plus" aria-label="Zoom in">+</button></div>
-<div id="alert" hidden></div></div>
+<div id="alert" hidden></div><div id="sceneWait" role="status" hidden><i></i><span>Building preview…</span></div></div>
 <nav id="views" aria-label="Model views"></nav><div class="caption"><div class="between"><h3 id="viewTitle"></h3><small id="metric"></small></div><p id="caption"></p></div></section>
 <aside class="panel"><div class="tabbar" id="tabs"></div><div class="scroll" id="panel"></div>
 <div class="status wait" id="status"><i></i><span>Building the lamp…</span><button class="link" id="check">Details ↗</button></div></aside>

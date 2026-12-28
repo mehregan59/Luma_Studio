@@ -7,7 +7,7 @@ Run after editing colours: python3 scripts/theme.py
 from pathlib import Path
 import math,re
 root=Path(__file__).resolve().parents[1]
-SHEETS=['gallery/style.css','gallery/settings.css','gallery/diy.css','app/ui.html']
+SHEETS=['gallery/style.css','gallery/settings.css','gallery/refresh.css','gallery/diy.css','app/ui.html']
 # Rules that sit on the photo or 3D stage keep their fixed colours in both themes.
 FIXED=re.compile(r'::backdrop|#stage|#glow|#model|#viewerBar|#viewerFoot|\.switch|\.tools|\.circle|\.kicker|#sectionView|\.tile \.art|\.sample|\.heroImg|#scene|\.stagebar|\.stage\b|\.lampSwitch|\.zoom|canvas')
 SHADOW={'box-shadow','text-shadow','filter'}
