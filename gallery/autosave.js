@@ -62,7 +62,7 @@
   if(simple()){const url=globalThis.lumaDIY?.()?.photo();return url?await fetch(url).then(r=>r.blob()):null}
   return s.picture===7&&personal?sources.get(personal)||null:null
  }
- globalThis.LumaDraft={currentPhoto,photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
+ globalThis.LumaDraft={snapshot,currentPhoto,photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
  const draft=read();
  if(draft){offering=true;$('resumeTitle').textContent=draft.title;banner.hidden=false}
 })();

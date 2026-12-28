@@ -102,3 +102,9 @@ Use Print → CMY + white picture 3MF. After preparation, press Download colour 
 ## Website layout
 
 `docs/index.html` is the landing page, assembled by `scripts/combine.py` from `site/index.html`, `site/site.css` and `site/site.js`; its pictures are in `docs/assets/`. The studio is `docs/studio/index.html`, byte-identical to the offline `Luma_Studio.html`. Landing-page links may preselect a design with `studio/?design=<name>` (a gallery name, or `halo`, `orbit`, `luna`).
+
+## Browser checks
+
+`bash tests/run-browser.sh [path to axe.min.js]` serves `docs/` and runs every browser check (landing page, export centre, order form, share links, kept designs, waiting states, offline use, tour and, with axe-core, the accessibility audit). They are not part of the GitHub check yet: `.github/workflows/check.yml` still needs `cmp Luma_Studio.html docs/studio/index.html` in place of `docs/index.html`, and may then add this script.
+
+Share links carry the design settings in the address (`studio/#d=…`), never the photo. My designs keeps up to 12 designs in the browser's local storage.

@@ -5,11 +5,12 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="settings.css"><link rel="stylesheet" href="refresh.css"><link rel="stylesheet" href="theme.css"><script src="theme.js"></script>
 </head>
 <body>
+<a class="skipLink" href="#controls">Skip to settings</a>
 <div id="boot" role="status"><svg width="52" height="52" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma Studio</b><span class="bootBar"><i></i></span><small>Loading the studio…</small></div>
 <header>
  <a class="brand" id="home" href="../" title="Luma Studio home"><svg width="37" height="37" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio</span></b></a>
  <nav aria-label="Design files"><button id="priceButton" data-estimate hidden title="Estimate price" aria-haspopup="dialog" aria-controls="quote">
-   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Estimate</span><strong data-price aria-live="polite"></strong></button><button data-parts aria-label="Parts and links" title="Parts and links" data-icon="puck"><span>Parts</span></button><button id="startTour" aria-label="Tour" title="Tour" aria-haspopup="dialog" aria-controls="tour"><b aria-hidden="true">?</b><span>Tour</span></button><button id="info" aria-label="Guide" title="Guide" data-icon="guide"><span>Guide</span></button><button id="open" aria-label="Open design" title="Open design" data-icon="open"><span>Open</span></button><button class="primary" id="save" aria-label="Save design" title="Save design settings" data-icon="save"><span>Save design</span></button><button id="themeToggle" aria-label="Dark mode" title="Dark mode" aria-pressed="false"></button></nav>
+   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Estimate</span><strong data-price aria-live="polite"></strong></button><button data-parts aria-label="Parts and links" title="Parts and links" data-icon="puck"><span>Parts</span></button><button id="startTour" aria-label="Tour" title="Tour" aria-haspopup="dialog" aria-controls="tour"><b aria-hidden="true">?</b><span>Tour</span></button><button id="info" aria-label="Guide" title="Guide" data-icon="guide"><span>Guide</span></button><button id="shareBtn" aria-label="Share and my designs" title="Share and my designs" aria-haspopup="dialog" aria-controls="shareDialog" data-icon="share"><span>Share</span></button><button id="open" aria-label="Open design" title="Open design" data-icon="open"><span>Open</span></button><button class="primary" id="save" aria-label="Save design" title="Save design settings" data-icon="save"><span>Save design</span></button><button id="themeToggle" aria-label="Dark mode" title="Dark mode" aria-pressed="false"></button></nav>
 </header>
 <main>
  <aside class="library" aria-label="Design library">
@@ -48,7 +49,7 @@
  </section>
  <aside class="settings">
    <div class="tabrow" role="group" aria-label="Controls"><button data-tab="0" data-icon="shape">Shape</button><button data-tab="1" data-icon="photo">Picture</button><button id="frameTab" data-tab="3" data-icon="frame">Frame</button><button id="standTab" data-tab="4" data-icon="stand">Stand</button><button id="lighting" data-tab="2" data-icon="bulb">Lighting</button><button data-tab="5" data-icon="download">Print</button></div>
-   <div id="controls"></div>
+   <div id="controls" tabindex="-1"></div>
  </aside>
  <div id="simpleWorkspace" hidden></div>
 </main>
@@ -74,11 +75,17 @@
 <h3>Lighting references &amp; Amazon.de</h3><div id="partLinks"></div>
 <p class="sub">The reducer link opens a search. A specific reducer and the Behogan ring fit still need verification.</p>
 <p class="sub">Use printed parts for unpowered tests only. Have a qualified professional verify the suspension, electrical safety and heat clearances.</p></dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle"><div class="row"><h2 id="shareTitle">Share and keep</h2><form method="dialog"><button aria-label="Close share">×</button></form></div>
+<h3>Share this design</h3><p>The link opens this design in the studio. Your photo is not included.</p>
+<button id="copyLink" class="primary wide">Copy share link</button><input id="shareLink" readonly hidden aria-label="Share link">
+<h3>My designs</h3><p class="sub">Kept on this device only, without photos. Up to 12 designs.</p>
+<button id="keepDesign" class="custom wide">Keep this design</button>
+<div id="shareStatus" role="status"></div><ul id="myDesigns"></ul><p id="noDesigns" class="sub">No designs kept yet.</p></dialog>
 <dialog id="colourDownload" aria-labelledby="colourTitle"><div class="row"><h2 id="colourTitle">Colour print ready</h2><form method="dialog"><button aria-label="Close colour download">×</button></form></div><p>Open as a project. White, cyan, magenta and yellow use four slots. Keep all parts together and check sliced layers and the purge tower before printing.</p><button id="colourReady" class="primary wide">Download colour 3MF</button></dialog>
 <dialog id="exportDialog"><div class="row"><h2 id="fileTitle">Custom shade test</h2><button data-icon="x" aria-label="Close" id="cancel"></button></div><p id="fileInfo"></p><p id="fileNotes"></p><div id="report"></div><button id="build" class="primary wide" data-icon="download">Download test STL</button></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="busy" role="status" hidden><div class="row"><span id="busyText"></span><b id="busyPct"></b></div><progress id="busyBar" aria-label="Progress" max="100"></progress></div>
 <div id="resume" role="region" aria-label="Saved design" hidden><div><b>Continue where you left off?</b><small id="resumeTitle"></small></div><button id="resumeNo">Start new</button><button id="resumeYes" class="primary">Continue</button></div>
 <script src="loading.js"></script><script src="settings.js"></script><script src="route.js"></script><script src="shape.js"></script><script src="frames.js"></script><script src="studio.js"></script><script src="render.js"></script><script src="hardware.js"></script><script src="picture-sheet.js"></script><script src="app.js"></script>
-<script src="switch.js"></script><script src="autosave.js"></script><script src="lang.js"></script><script src="i18n.js"></script><script src="tour.js"></script>
+<script src="switch.js"></script><script src="autosave.js"></script><script src="share.js"></script><script src="lang.js"></script><script src="i18n.js"></script><script src="tour.js"></script>
 </body></html>

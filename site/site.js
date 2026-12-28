@@ -59,6 +59,7 @@
  $('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('lumaLang',lang)}catch{}paint()};
  $('theme').onclick=()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('lumaTheme',next)}catch{}paint()};
  paint();
+ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
  fetch('settings.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||v.mode==='off')return;
   if(Number.isFinite(v.maxOrderMm)&&Number.isFinite(v.minimumPrice)){settings=v;paint()}

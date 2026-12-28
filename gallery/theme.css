@@ -4,3 +4,4 @@
 /* Dark-theme rules the colour mapping cannot express. Controls on the picture stage keep light chips with dark text. */
 :root[data-theme=dark] .switch button[aria-pressed=true]{color:#172e2c}
 :root[data-theme=dark] #themeToggle[aria-pressed=true]{color:#ffdaa0}
+:root[data-theme=dark] .tile[aria-pressed=true] small{color:#2c5d51}

@@ -36,4 +36,7 @@ print('Studio built,',len(html.encode('utf-8')),'bytes')
 site=root/'site'
 page=(site/'index.html').read_text().replace('<!--STYLE-->','<style>'+(site/'site.css').read_text()+'</style>').replace('<!--SCRIPT-->','<script>\n'+(site/'site.js').read_text()+'</script>')
 (root/'docs/index.html').write_text(page,encoding='utf-8')
+import hashlib
+version=hashlib.sha256(html.encode('utf-8')+page.encode('utf-8')).hexdigest()[:12]
+(root/'docs/sw.js').write_text((site/'sw.js').read_text().replace('/*VERSION*/',version),encoding='utf-8')
 print('Landing page built,',len(page.encode('utf-8')),'bytes')

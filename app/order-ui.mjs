@@ -136,7 +136,8 @@ export function orderUI(state,download){
     const s=state(),price=priceOf(s);
     const value=price.blocked?price.blocked:price.reason?'Quote':(price.incomplete?'From ':'')+euros(price.total);
     for(const node of document.querySelectorAll('[data-price]'))if(node.textContent!==value)node.textContent=value;
-    $('priceButton')?.setAttribute('aria-label',price.blocked?price.blocked:price.reason?'Request an individual quote':'Estimate price · '+value);
+    // The visible text (Estimate and the amount) is the button's name.
+    $('priceButton')?.removeAttribute('aria-label');
     for(const node of document.querySelectorAll('[data-action-text]'))node.textContent=price.blocked?'See size limit':price.reason?'Individual quote':'View estimate';
     for(const b of document.querySelectorAll('[data-estimate],#freeFiles'))b.disabled=s.busy;
     if(dialog.open)paint(s,price);

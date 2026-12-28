@@ -1,4 +1,25 @@
 globalThis.LUMA_LANG=String.raw`
+Share|Partager|Teilen
+Share and my designs|Partager et mes designs|Teilen und meine Designs
+Share and keep|Partager et conserver|Teilen und behalten
+Close share|Fermer le partage|Teilen schließen
+Share this design|Partager ce design|Dieses Design teilen
+The link opens this design in the studio. Your photo is not included.|Le lien ouvre ce design dans le studio. Votre photo n’est pas incluse.|Der Link öffnet dieses Design im Studio. Ihr Foto ist nicht enthalten.
+Copy share link|Copier le lien de partage|Link zum Teilen kopieren
+Share link|Lien de partage|Link zum Teilen
+My designs|Mes designs|Meine Designs
+Kept on this device only, without photos. Up to 12 designs.|Conservés uniquement sur cet appareil, sans photos. Jusqu’à 12 designs.|Nur auf diesem Gerät gespeichert, ohne Fotos. Bis zu 12 Designs.
+Keep this design|Conserver ce design|Dieses Design behalten
+No designs kept yet.|Aucun design conservé pour l’instant.|Noch keine Designs gespeichert.
+Link copied. Your photo is not included.|Lien copié. Votre photo n’est pas incluse.|Link kopiert. Ihr Foto ist nicht enthalten.
+Copy the link above. Your photo is not included.|Copiez le lien ci-dessus. Votre photo n’est pas incluse.|Kopieren Sie den Link oben. Ihr Foto ist nicht enthalten.
+Kept on this device.|Conservé sur cet appareil.|Auf diesem Gerät gespeichert.
+This browser could not keep the design.|Ce navigateur n’a pas pu conserver le design.|Dieser Browser konnte das Design nicht speichern.
+Shared design opened. Add your own photo under Picture.|Design partagé ouvert. Ajoutez votre photo sous Image.|Geteiltes Design geöffnet. Fügen Sie unter Bild Ihr eigenes Foto hinzu.
+This shared link could not be opened.|Ce lien de partage n’a pas pu être ouvert.|Dieser geteilte Link konnte nicht geöffnet werden.
+Wait for the preview to finish, then try again.|Attendez la fin de l’aperçu, puis réessayez.|Warten Sie, bis die Vorschau fertig ist, und versuchen Sie es erneut.
+Delete|Supprimer|Löschen
+Skip to settings|Aller aux réglages|Zu den Einstellungen springen
 Send your order request|Envoyez votre demande de commande|Senden Sie Ihre Bestellanfrage
 Your name|Votre nom|Ihr Name
 Email address|Adresse e-mail|E-Mail-Adresse
