@@ -68,6 +68,16 @@ Simple DIY opens its own older project JSON and uses the current cable cover. Re
 
 The estimate includes selected lighting and the printed parts in the design. You can change the provisional euro amounts in GitHub. The optional quote workflow provides a draft for the customer to send with a settings JSON and the original photo. Nothing is sent automatically. [Settings](docs/settings.json) and [quote details](docs/QUOTES.md) control availability and prices. See [colour notes](docs/COLOUR.md) for slicer checks.
 
+## Appearance, steps and kept designs
+
+Use the sun/moon button in the header for light or dark mode. Without a choice the studio follows the device setting. Each settings section ends with **Previous** and **Next** buttons that follow the tab order.
+
+The studio keeps the design you are working on in this browser, together with an uploaded photo, and offers **Continue where you left off?** when you return. **Start new** removes it. This is a convenience copy for one browser: use **Save design** for a file you can keep or move. Nothing leaves the device.
+
+Colours live in the stylesheets as `var(--c-<hex>,<light colour>)`. `python3 scripts/theme.py` (part of `scripts/refresh.sh`) converts new plain colours and regenerates the dark values in `gallery/theme.css`; hand-tuned dark rules go in `gallery/theme-extra.css`. Browser checks: serve `docs/` and run `python3 tests/landing.py http://localhost:8000`, `python3 tests/export.py http://localhost:8000/studio/`, `python3 tests/order.py http://localhost:8000/studio/`, `python3 tests/phase1.py http://localhost:8000/studio/` and `python3 tests/phase1b.py http://localhost:8000/studio/`.
+
+Waiting states: the opening screen leaves when the page's scripts have run; long gallery exports show a progress panel through `LumaBusy.show(text, percent)` / `LumaBusy.hide()` in `gallery/loading.js`; photo reading and Simple DIY preview builds show a note on the stage. The refreshed header, card and phone-header styles are in `gallery/refresh.css`.
+
 ## Rebuild
 
 The supplied HTML is ready to use. To change it, install Node.js 24 and Python 3, then run these commands from the repository root.
@@ -88,3 +98,13 @@ Lamps, Photo art and Simple DIY use the same icon navigation: Shape, Picture, Fr
 Picture offers the shared Classic / Balanced / Rich CMY separation, colour dose, filament balance, wider patches, dither, nozzle and image spacing. Full colour is available for the flat Photo art shapes Tile, Arch, Heart, Hex, Oval and Freeform, and the flat Portal lamp picture. Bend, curved/wrapped lamp shades and Luna remain monochrome because this colour process requires a flat print. Colour does not convert a curved shade into a flat one.
 
 Use Print → CMY + white picture 3MF. After preparation, press Download colour 3MF. The gallery clips the white relief to the selected outline and keeps only complete pigment patches inside it. White, cyan, magenta and yellow use four filament slots, the same 0.2 mm foundation and seven 0.1 mm pigment steps as Simple DIY. Save/Open retains the colour settings; older gallery files retain their previous choices and receive defaults for new fields. Gallery files still require the original photo to be reopened. STL remains monochrome. Check the 3MF as a project at 100% scale, the filament assignments, sliced colour layers and purge tower. Actual colour, mechanical fit and electrical/thermal safety need physical tests. Portal’s frame remains a visual concept, not a printable assembly.
+
+## Website layout
+
+`docs/index.html` is the landing page, assembled by `scripts/combine.py` from `site/index.html`, `site/site.css` and `site/site.js`; its pictures are in `docs/assets/`. The studio is `docs/studio/index.html`, byte-identical to the offline `Luma_Studio.html`. Landing-page links may preselect a design with `studio/?design=<name>` (a gallery name, or `halo`, `orbit`, `luna`).
+
+## Browser checks
+
+`bash tests/run-browser.sh [path to axe.min.js]` serves `docs/` and runs every browser check (landing page, export centre, order form, share links, kept designs, waiting states, offline use, tour and, with axe-core, the accessibility audit). They are not part of the GitHub check yet: `.github/workflows/check.yml` still needs `cmp Luma_Studio.html docs/studio/index.html` in place of `docs/index.html`, and may then add this script.
+
+Share links carry the design settings in the address (`studio/#d=…`), never the photo. My designs keeps up to 12 designs in the browser's local storage.

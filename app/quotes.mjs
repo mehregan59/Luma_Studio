@@ -36,6 +36,14 @@ export function readSettings(value){
   if(mode==='quote'){
     if(contactEmail!==''&&!emailOK(contactEmail))return null;
     config.contactEmail=contactEmail;
+    // Optional online form: an https address, or a local one for tests. Anything else switches the form off.
+    config.orderEndpoint='';
+    if(typeof value.orderEndpoint==='string'&&value.orderEndpoint){
+      try{
+        const url=new URL(value.orderEndpoint);
+        if((url.protocol==='https:'||url.protocol==='http:'&&url.hostname==='localhost')&&!url.username&&!url.password)config.orderEndpoint=url.href;
+      }catch{}
+    }
   }else{
     try{
       const url=new URL(shopUrl);

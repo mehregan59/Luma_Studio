@@ -79,7 +79,16 @@
    e.stopPropagation()
  },true);
  globalThis.openDIY=(file,photo)=>{switchMode(true);diy.load(file,false,photo)};
+ globalThis.lumaDIY=()=>diy;
  globalThis.openGallery=()=>{if(active)switchMode(false)};
  switchMode(location.hash==='#simple-diy');
+ // Links from the landing page open a chosen design: ?design=Aura, ?design=heart or ?design=luna.
+ const wanted=(new URLSearchParams(location.search).get('design')||'').toLowerCase();
+ if(wanted){
+   const family=['halo','orbit','luna'].indexOf(wanted),n=gallery.findIndex((g,i)=>i!==6&&g[0].toLowerCase()===wanted);
+   if(family>=0){switchMode(true);diy.family(family)}
+   else if(n>=0)select(n);
+   else if(wanted==='photo-art')$('art').click();
+ }
  window.addEventListener('hashchange',()=>{if(location.hash==='#simple-diy')switchMode(true)});
 })();

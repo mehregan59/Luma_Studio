@@ -1,3 +1,4 @@
+import {designFile} from './quotes.mjs';
 import {orderUI} from './order-ui.mjs';
 import {settingTabs,previewViews,validPreview} from './diy-ui.mjs';
 import {looks} from './colour.mjs';
@@ -174,7 +175,7 @@ function status(){
  refreshEstimate();
  $('save').disabled=!!dlTask;$('panel').inert=!!dlTask;$('tabs').inert=!!dlTask;for(const k of ['reset','load','printFiles','guide','check'])$(k).disabled=!!dlTask;
  let problems=err||data?.issues?.join(' · '),cut=d.cutError;
- $('status').className='status '+(loading?'wait':problems||cut?'error':'');
+ $('status').className='status '+(loading?'wait':problems||cut?'error':'');$('sceneWait').hidden=!loading;
  $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'Review the light fit':data.checks+' fit checks · No overlaps found';
  for(let b of root.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(waitingForPhoto&&['stl','3mf','picture','photo3mf','proof'].includes(b.dataset.dl))||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
  if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. '+(d.tea?'Includes the stand, lights and picture envelope. Test the slot and stability on a print.':'Includes housing, light and cable and picture envelope. Test cable bends, adhesive and snap forces on a print.')
@@ -367,8 +368,8 @@ function screen(reset=false){
  (p.standInk>=n&&p.standInk<3?'<label class="field">Stand colour<input type="color" id="col'+p.standInk+'" value="'+p.cols[p.standInk]+'"></label>':'')+note('Stand uses the selected slot. Shared accents use the same filament.'):'')+
  '<div class="box">'+row('Distinct filaments',new Set(c).size+' of 4')+row('Frame finish',styles[p.style])+'</div>'
  }else if(tab===4){text=ledControls()}else if(tab===3&&printAssembly){text=printSections()+buildPanel()}else{
- text=printSections()+'<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
- qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF')+(p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide')+
+ text=printSections()+globalThis.LumaSettings.exportCentre('project')+'<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
+ qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF',globalThis.LumaSettings.slicer!=='stl')+(p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide',globalThis.LumaSettings.slicer==='stl')+
  (d.tea?'<button class="secondary full" data-dl="picture">Picture STL ↓</button>':pair('<button class="secondary" data-dl="picture">Picture STL ↓</button>','<button class="secondary" data-dl="test">Fit test ↓</button>'))+
  (!d.tea&&p.style>=3?note(d.tube?'If slicing is slow, use Finish to smooth the cap or rear face.':p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
  (towerSupports(p)?note('The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.'):'')+
@@ -385,7 +386,7 @@ function screen(reset=false){
    text=reminder+text;
  }
  if(tab===2)text=heading('Frame')+seg('frame',[true,false],v=>v?'Frame':'Frameless')+note(p.frame===false?'Frameless uses LED tea lights. USB lights require a frame.':'The selected frame stays in place when you change lighting.')+'<hr>'+text;
- panel.innerHTML=text;
+ panel.innerHTML=text+globalThis.LumaSettings.stepNav(settingTabs,tab);
  for(const t of panel.querySelectorAll('details'))if(expand.includes(t.querySelector('summary')?.textContent))t.open=true;panel.scrollTop=scroll;showSource();if(tab===1)sample(true);if(data||loading||err)status()
 }
 function showSource(){
@@ -689,6 +690,7 @@ root.addEventListener('click',e=>{
  if(b.step!==undefined){step=step===+b.step?-1:+b.step;go(step<0?6:steps(p)[step][1]);screen();return}
  if(['getParts','getManual'].includes(t.id))return extra(t.id);
  if(b.mode!==undefined){go(+b.mode===mode?0:+b.mode);if($('isolate'))$('isolate').textContent=mode===9?'Show lamp ↗':'Inspect stand ↗';return}
+ if(b.slicer){globalThis.LumaSettings.setSlicer(b.slicer);screen(true);return}
  if(b.dl)return run(b.dl);
  switch(t.id){
   case 'printDownloads':printAssembly=false;screen(true);break;
@@ -732,7 +734,7 @@ for(let b of root.querySelectorAll('header .action'))b.insertAdjacentHTML('after
 update();screen();build();
 
 
- return {load,action:id=>$(id).click(),family:i=>change('shape',i),state};
+ return {load,action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>custom};
 }
-if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI,colourSample:galleryColourSample};
+if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI,designFile,colourSample:galleryColourSample};
 else mount(document);

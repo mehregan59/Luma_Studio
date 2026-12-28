@@ -1,4 +1,76 @@
 globalThis.LUMA_LANG=String.raw`
+Share|Partager|Teilen
+Share and my designs|Partager et mes designs|Teilen und meine Designs
+Share and keep|Partager et conserver|Teilen und behalten
+Close share|Fermer le partage|Teilen schließen
+Share this design|Partager ce design|Dieses Design teilen
+The link opens this design in the studio. Your photo is not included.|Le lien ouvre ce design dans le studio. Votre photo n’est pas incluse.|Der Link öffnet dieses Design im Studio. Ihr Foto ist nicht enthalten.
+Copy share link|Copier le lien de partage|Link zum Teilen kopieren
+Share link|Lien de partage|Link zum Teilen
+My designs|Mes designs|Meine Designs
+Kept on this device only, without photos. Up to 12 designs.|Conservés uniquement sur cet appareil, sans photos. Jusqu’à 12 designs.|Nur auf diesem Gerät gespeichert, ohne Fotos. Bis zu 12 Designs.
+Keep this design|Conserver ce design|Dieses Design behalten
+No designs kept yet.|Aucun design conservé pour l’instant.|Noch keine Designs gespeichert.
+Link copied. Your photo is not included.|Lien copié. Votre photo n’est pas incluse.|Link kopiert. Ihr Foto ist nicht enthalten.
+Copy the link above. Your photo is not included.|Copiez le lien ci-dessus. Votre photo n’est pas incluse.|Kopieren Sie den Link oben. Ihr Foto ist nicht enthalten.
+Kept on this device.|Conservé sur cet appareil.|Auf diesem Gerät gespeichert.
+This browser could not keep the design.|Ce navigateur n’a pas pu conserver le design.|Dieser Browser konnte das Design nicht speichern.
+Shared design opened. Add your own photo under Picture.|Design partagé ouvert. Ajoutez votre photo sous Image.|Geteiltes Design geöffnet. Fügen Sie unter Bild Ihr eigenes Foto hinzu.
+This shared link could not be opened.|Ce lien de partage n’a pas pu être ouvert.|Dieser geteilte Link konnte nicht geöffnet werden.
+Wait for the preview to finish, then try again.|Attendez la fin de l’aperçu, puis réessayez.|Warten Sie, bis die Vorschau fertig ist, und versuchen Sie es erneut.
+Delete|Supprimer|Löschen
+Skip to settings|Aller aux réglages|Zu den Einstellungen springen
+Send your order request|Envoyez votre demande de commande|Senden Sie Ihre Bestellanfrage
+Your name|Votre nom|Ihr Name
+Email address|Adresse e-mail|E-Mail-Adresse
+Message (optional)|Message (facultatif)|Nachricht (optional)
+Include my photo with the request|Joindre ma photo à la demande|Mein Foto der Anfrage beifügen
+Your details, the design settings and, if ticked, your photo are sent to us and stored to answer your request. Nothing is charged.|Vos coordonnées, les réglages du design et, si la case est cochée, votre photo nous sont envoyés et conservés pour répondre à votre demande. Rien n’est facturé.|Ihre Angaben, die Designeinstellungen und, falls angekreuzt, Ihr Foto werden an uns gesendet und gespeichert, um Ihre Anfrage zu beantworten. Es wird nichts berechnet.
+Send order request|Envoyer la demande de commande|Bestellanfrage senden
+Request sent|Demande envoyée|Anfrage gesendet
+Your reference is|Votre référence est|Ihre Referenz lautet
+. Keep it for your records. We will reply by email with your personal quote.|. Conservez-la. Nous vous répondrons par e-mail avec votre devis personnel.|. Bewahren Sie sie auf. Wir antworten per E-Mail mit Ihrem persönlichen Angebot.
+Or use an email draft ↗|Ou utiliser un brouillon d’e-mail ↗|Oder einen E-Mail-Entwurf verwenden ↗
+The email draft opens in your mail program. Add your files yourself.|Le brouillon s’ouvre dans votre messagerie. Ajoutez vos fichiers vous-même.|Der Entwurf öffnet sich in Ihrem E-Mail-Programm. Fügen Sie Ihre Dateien selbst hinzu.
+Please enter your name.|Veuillez saisir votre nom.|Bitte geben Sie Ihren Namen ein.
+Please enter a valid email address.|Veuillez saisir une adresse e-mail valide.|Bitte geben Sie eine gültige E-Mail-Adresse ein.
+We could not send the request. Please try again, or use the email draft below.|Nous n’avons pas pu envoyer la demande. Réessayez ou utilisez le brouillon d’e-mail ci-dessous.|Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder nutzen Sie den E-Mail-Entwurf unten.
+Export centre|Centre d’export|Export-Zentrale
+Choose your slicer. The steps and the main download follow it.|Choisissez votre trancheur. Les étapes et le téléchargement principal s’y adaptent.|Wählen Sie Ihren Slicer. Die Schritte und der Hauptdownload richten sich danach.
+Slicer|Trancheur|Slicer
+Other slicer|Autre trancheur|Anderer Slicer
+Before you download|Avant de télécharger|Vor dem Herunterladen
+Download the 3MF project and open it with File → Open Project.|Téléchargez le projet 3MF et ouvrez-le avec Fichier → Ouvrir un projet.|Laden Sie das 3MF-Projekt herunter und öffnen Sie es über Datei → Projekt öffnen.
+Select your installed printer and filament. Keep the scale at 100%.|Sélectionnez votre imprimante et votre filament. Conservez l’échelle à 100 %.|Wählen Sie Ihren Drucker und Ihr Filament. Behalten Sie den Maßstab 100 % bei.
+Slice the plate and check the preview layer by layer before printing.|Tranchez le plateau et vérifiez l’aperçu couche par couche avant d’imprimer.|Slicen Sie die Platte und prüfen Sie die Vorschau Schicht für Schicht vor dem Druck.
+Download the same 3MF project and open it in OrcaSlicer with File → Open Project.|Téléchargez le même projet 3MF et ouvrez-le dans OrcaSlicer avec Fichier → Ouvrir un projet.|Laden Sie dasselbe 3MF-Projekt herunter und öffnen Sie es in OrcaSlicer über Datei → Projekt öffnen.
+The project requests Bambu Lab X1 Carbon settings. Select your own printer and filament, then confirm the layer height and the supports.|Le projet demande les réglages de la Bambu Lab X1 Carbon. Sélectionnez votre imprimante et votre filament, puis confirmez la hauteur de couche et les supports.|Das Projekt fordert Einstellungen für den Bambu Lab X1 Carbon an. Wählen Sie Ihren eigenen Drucker und Ihr Filament und bestätigen Sie Schichthöhe und Stützen.
+Download the complete STL kit and import the parts at 100% scale in millimetres.|Téléchargez le kit STL complet et importez les pièces à l’échelle 100 % en millimètres.|Laden Sie das vollständige STL-Kit herunter und importieren Sie die Teile im Maßstab 100 % in Millimetern.
+Use the settings in the build notes. Enable supports where the notes ask for them.|Utilisez les réglages des notes de montage. Activez les supports là où les notes le demandent.|Verwenden Sie die Einstellungen aus den Bauhinweisen. Aktivieren Sie Stützen, wo die Hinweise es verlangen.
+Print the fit test first, then the remaining parts.|Imprimez d’abord le test d’ajustement, puis les autres pièces.|Drucken Sie zuerst die Passprobe, dann die übrigen Teile.
+Download the STL parts and add them to a plate. A colour picture 3MF opens with File → Open Project.|Téléchargez les pièces STL et ajoutez-les à un plateau. Un 3MF d’image couleur s’ouvre avec Fichier → Ouvrir un projet.|Laden Sie die STL-Teile herunter und legen Sie sie auf eine Platte. Ein Farbbild-3MF öffnen Sie über Datei → Projekt öffnen.
+Print the picture with 100% infill and fine layers. Keep the scale at 100%.|Imprimez l’image avec un remplissage de 100 % et des couches fines. Conservez l’échelle à 100 %.|Drucken Sie das Bild mit 100 % Füllung und feinen Schichten. Behalten Sie den Maßstab 100 % bei.
+Download the STL parts and add them to a plate. A colour picture 3MF opens in OrcaSlicer with File → Open Project.|Téléchargez les pièces STL et ajoutez-les à un plateau. Un 3MF d’image couleur s’ouvre dans OrcaSlicer avec Fichier → Ouvrir un projet.|Laden Sie die STL-Teile herunter und legen Sie sie auf eine Platte. Ein Farbbild-3MF öffnen Sie in OrcaSlicer über Datei → Projekt öffnen.
+Select your own printer and filament. Print the picture with 100% infill and fine layers.|Sélectionnez votre imprimante et votre filament. Imprimez l’image avec un remplissage de 100 % et des couches fines.|Wählen Sie Ihren eigenen Drucker und Ihr Filament. Drucken Sie das Bild mit 100 % Füllung und feinen Schichten.
+Download the STL parts and import them at 100% scale in millimetres.|Téléchargez les pièces STL et importez-les à l’échelle 100 % en millimètres.|Laden Sie die STL-Teile herunter und importieren Sie sie im Maßstab 100 % in Millimetern.
+Print the picture with 100% infill and fine layers. Colour pictures need a 3MF project and four filament slots.|Imprimez l’image avec un remplissage de 100 % et des couches fines. Les images couleur nécessitent un projet 3MF et quatre emplacements de filament.|Drucken Sie das Bild mit 100 % Füllung und feinen Schichten. Farbbilder benötigen ein 3MF-Projekt und vier Filament-Slots.
+Checked with OrcaSlicer 2.4.2. No G-code is included.|Vérifié avec OrcaSlicer 2.4.2. Aucun G-code n’est inclus.|Geprüft mit OrcaSlicer 2.4.2. Es ist kein G-Code enthalten.
+A sample picture is in use. Add your own photo under Picture.|Une image d’exemple est utilisée. Ajoutez votre photo sous Image.|Ein Beispielbild wird verwendet. Fügen Sie unter Bild Ihr eigenes Foto hinzu.
+Reopen your original photo under Picture.|Rouvrez votre photo d’origine sous Image.|Öffnen Sie Ihr Originalfoto unter Bild erneut.
+Your photo is in place.|Votre photo est en place.|Ihr Foto ist eingesetzt.
+A fit warning is open. Review it before printing.|Un avertissement d’ajustement est ouvert. Vérifiez-le avant d’imprimer.|Eine Passwarnung ist offen. Prüfen Sie sie vor dem Druck.
+No fit warnings.|Aucun avertissement d’ajustement.|Keine Passwarnungen.
+Size {}|Taille {}|Größe {}
+Luma Studio home|Accueil Luma Studio|Luma Studio Startseite
+Next: {}|Suivant : {}|Weiter: {}
+Previous: {}|Précédent : {}|Zurück: {}
+Steps|Étapes|Schritte
+Continue where you left off?|Reprendre là où vous vous étiez arrêté ?|Dort weitermachen, wo Sie aufgehört haben?
+Start new|Nouveau design|Neu beginnen
+Continue|Continuer|Weiter
+Saved design|Design enregistré|Gespeichertes Design
+Dark mode|Mode sombre|Dunkler Modus
+Light mode|Mode clair|Heller Modus
 Image spacing|Espacement de l’image|Bildabstand
 CMY + white picture 3MF|Image CMY + blanc 3MF|CMY + Weiß Bild-3MF
 Print sections|Sections d’impression|Druckbereiche
@@ -1285,4 +1357,9 @@ Four M3 screws connect the matching frame and LED back plate. Download both toge
 M3 screws · required for LED-lit frames|Vis M3 · obligatoires pour les cadres éclairés par LED|M3-Schrauben · erforderlich für LED-beleuchtete Rahmen
 The stand follows this shape: the slot curves with the picture.|Le support suit cette forme : la fente épouse la courbe de l’image.|Der Ständer folgt dieser Form: Der Schlitz verläuft entlang der Bildkrümmung.
 The stand follows this shape: the cradle rises under its lower outline.|Le support suit cette forme : le berceau remonte sous son contour inférieur.|Der Ständer folgt dieser Form: Die Auflage steigt unter der unteren Kontur an.
+Loading the studio…|Chargement du studio…|Studio wird geladen…
+Reading your photo…|Lecture de votre photo…|Ihr Foto wird gelesen…
+Building preview…|Création de l’aperçu…|Vorschau wird erstellt…
+Preparing colour 3MF…|Préparation du 3MF couleur…|Farb-3MF wird vorbereitet…
+Progress|Progression|Fortschritt
 `;

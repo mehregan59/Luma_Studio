@@ -12,6 +12,8 @@ html=(src/'index.html').read_text()
 style=(src/'style.css').read_text()
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+style+'</style>')
 html=html.replace('<link rel="stylesheet" href="settings.css">','<style>'+(src/'settings.css').read_text()+'</style>')
+html=html.replace('<link rel="stylesheet" href="refresh.css">','<style>'+(src/'refresh.css').read_text()+'</style>')
+html=html.replace('<link rel="stylesheet" href="theme.css">','<style>'+(src/'theme.css').read_text()+'</style>')
 # Share the print engine with Photo art. Mount only the DIY controls in an
 # isolated DOM so its legacy control ids never mask the gallery controls.
 diy=(root/'app/Luma_Studio.html').read_text()
@@ -26,6 +28,15 @@ html=html.replace('</head>','<style>'+pricing+'</style></head>')
 html=html.replace('<script src="switch.js">',quote+template+engine+'<script src="switch.js">')
 html=re.sub(r'<script src="([^"]+\.js)"></script>',script,html)
 html=html.replace("'scenes.webp'","'data:image/webp;base64,"+encode(src/'scenes.webp')+"'")
-for path in ['docs/index.html','Luma_Studio.html']:
+(root/'docs/studio').mkdir(exist_ok=True)
+for path in ['docs/studio/index.html','Luma_Studio.html']:
     (root/path).write_text(html,encoding='utf-8')
 print('Studio built,',len(html.encode('utf-8')),'bytes')
+# The landing page is the front page of the website; the studio lives in docs/studio.
+site=root/'site'
+page=(site/'index.html').read_text().replace('<!--STYLE-->','<style>'+(site/'site.css').read_text()+'</style>').replace('<!--SCRIPT-->','<script>\n'+(site/'site.js').read_text()+'</script>')
+(root/'docs/index.html').write_text(page,encoding='utf-8')
+import hashlib
+version=hashlib.sha256(html.encode('utf-8')+page.encode('utf-8')).hexdigest()[:12]
+(root/'docs/sw.js').write_text((site/'sw.js').read_text().replace('/*VERSION*/',version),encoding='utf-8')
+print('Landing page built,',len(page.encode('utf-8')),'bytes')

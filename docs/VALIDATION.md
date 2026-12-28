@@ -43,3 +43,7 @@ The checks cover the lower cable openings of 14 frame exports, 126 Photo Art sta
 ## Before assembly
 
 No physical print, heat test or Bambu Studio slicing was performed for this revision. Print the fit samples first. Confirm the real light dimensions, cut marks, minimum permitted bend radius, cord diameter and connector clearances. Validate stability, light coverage and heat with the actual materials. Use only flameless LED tea lights.
+
+## OrcaSlicer
+
+`bash tests/orca.sh` writes the default Halo, Orbit and Luna 3MF projects and opens and slices them with the `orca-slicer` program. With OrcaSlicer 2.4.2 (28 December 2026) all three opened and sliced, five plates each. The CMY + white colour sample (`Luma_Colour_Test.3mf`) opened and reported its geometry in OrcaSlicer 2.4.2; headless slicing of that sample stopped with code -102, so colour slicing in OrcaSlicer is not confirmed. Check the purge tower position and the preview by filament in the program. Printed results were not checked.

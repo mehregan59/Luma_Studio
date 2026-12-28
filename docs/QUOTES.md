@@ -46,3 +46,7 @@ For example, the default 108 × 144 mm Halo with a stand costs €24.90 for prin
 The contact is kontakt@revo3dprint.com. Choose `quote` for email drafts, `off` to hide estimates or `shop` with a valid HTTPS `shopUrl` for an external shop. Live estimates stay hidden if the settings cannot be loaded or validated.
 
 The quote export excludes the image. Ask the customer to attach the settings JSON and the original photo in their own mail app. The studio never sends emails or receives payments.
+
+## Online order form
+
+`orderEndpoint` in `docs/settings.json` is the https address that receives order requests from the website. The studio posts the form fields `name`, `email`, `message`, `offer`, `language`, `designTitle`, `summary`, `estimateTotal` (euros), `design` (the design JSON), `sourceUrl`, a hidden `trap` field and, only when the customer ticks the box, `photo` (JPEG, PNG or WebP up to 8 MB). The service answers `{"ok":true,"reference":"LUMA-…"}`. Leave `orderEndpoint` empty to offer the email draft only. The offline file never sends anything.

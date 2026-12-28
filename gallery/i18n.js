@@ -39,7 +39,7 @@
     store[key]={source,shown};if(shown!==now)write(shown);
   }
   function walk(node){
-    if((node.nodeType===3?node.parentElement:node)?.closest?.('#quoteText,#language'))return;
+    if((node.nodeType===3?node.parentElement:node)?.closest?.('#quoteText,#language,script,style,textarea'))return; // never rewrite code or styles that are still loading
     if(node.nodeType===3){apply(node,'text',()=>node.data,v=>node.data=v);return}
     if(node.nodeType===1){
       if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(node.tagName))return;
@@ -71,7 +71,7 @@
   globalThis.I18n={t,mail,doc,table,page,get lang(){return lang},set lang(v){lang=v}};
   if(!globalThis.document)return;
   const select=document.createElement('select');select.id='language';select.setAttribute('aria-label','Language');
-  select.style.cssText='font:inherit;padding:6px;border-radius:8px;border:1px solid #cbd8d2;background:#fff';
+  
   codes.forEach((c,i)=>select.add(new Option(names[i],c)));select.value=lang;
   select.onchange=()=>{lang=select.value;try{localStorage.setItem('lumaLang',lang)}catch{}document.documentElement.lang=lang;for(const r of roots)walk(r)};
   (document.querySelector('header')||document.body).append(select);

@@ -1,6 +1,7 @@
 {
   "mode": "quote",
   "contactEmail": "kontakt@revo3dprint.com",
+  "orderEndpoint": "https://project--ae98486e-8d53-4071-ba1e-b2e0050b0aae.lovable.app/api/public/order-requests",
   "shopUrl": "",
   "leadTime": "",
   "stripAtCost": 12,
