@@ -57,7 +57,12 @@
  }
  $('resumeYes').onclick=resume;
  $('resumeNo').onclick=()=>{close();forget()};
- globalThis.LumaDraft={photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
+ // The photo on the design being shown, for an order request the customer chooses to send.
+ async function currentPhoto(){
+  if(simple()){const url=globalThis.lumaDIY?.()?.photo();return url?await fetch(url).then(r=>r.blob()):null}
+  return s.picture===7&&personal?sources.get(personal)||null:null
+ }
+ globalThis.LumaDraft={currentPhoto,photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
  const draft=read();
  if(draft){offering=true;$('resumeTitle').textContent=draft.title;banner.hidden=false}
 })();

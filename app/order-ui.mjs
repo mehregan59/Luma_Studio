@@ -69,17 +69,64 @@ export function orderUI(state,download){
     $('quoteTime').hidden=!config.leadTime;
     $('quoteTime').textContent=config.leadTime;
     const link=$('makeContact'),shop=config.mode==='shop';
+    // The online form needs the website; the offline file keeps the email draft.
+    const online=!local&&!shop&&!!config.orderEndpoint&&!price.blocked;
+    $('orderForm').hidden=!online||sent;$('orderDone').hidden=!online||!sent;
+    dialog.querySelector('.attachments').hidden=online||!!price.blocked;
+    link.classList.toggle('quiet',online);
+    if(online)preparePhoto();
     const href=shop?config.shopUrl:draftLink(config,design,body);
     link.hidden=!href;
     if(href)link.href=href;else link.removeAttribute('href');
     if(shop)link.target='_blank';else link.removeAttribute('target');
     $('attachmentTitle').textContent=shop||!href?'Two files for your custom lamp':'Please attach two files to your email';
-    link.textContent=shop?'Visit external shop ↗':'Request a quote by email ↗';
+    link.textContent=shop?'Visit external shop ↗':online?'Or use an email draft ↗':'Request a quote by email ↗';
     $('howTo').textContent=shop?
       'The shop opens separately. Copy the details below to share your design. No photo or settings are transferred.':
+      online?'The email draft opens in your mail program. Add your files yourself.':
       href?'Opens an email draft to '+config.contactEmail+'. Add both files yourself. Nothing is attached or sent automatically.':
       'Email requests are paused. Keep a copy of the details for later. Your photo stays on this device.';
   }
+  // Online order request: the design travels with the form; the photo only when the customer ticks the box.
+  let sent=false,sending=false,photoBlob=null;
+  const MAX_PHOTO=8*1024*1024;
+  async function preparePhoto(){
+    let blob=null;
+    try{blob=await globalThis.LumaDraft?.currentPhoto?.()||null}catch{}
+    photoBlob=blob&&blob.size<=MAX_PHOTO?blob:null;
+    $('orderPhotoRow').hidden=!photoBlob;
+    if(!photoBlob)$('orderPhoto').checked=false;
+  }
+  async function sendRequest(e){
+    e.preventDefault();
+    if(sending||!config?.orderEndpoint)return;
+    const status=$('orderStatus'),name=$('orderName').value.trim(),email=$('orderEmail').value.trim();
+    if(!name){status.textContent='Please enter your name.';$('orderName').focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){status.textContent='Please enter a valid email address.';$('orderEmail').focus();return}
+    const s=state(),price=priceOf(s),design=s.design||describe(s.p,s.d,s.housing);
+    const body=new FormData();
+    body.set('name',name);body.set('email',email);body.set('message',$('orderMessage').value.trim());
+    body.set('offer',$('offer').value.trim());body.set('language',globalThis.I18n?.lang||'en');
+    body.set('designTitle',design.title);body.set('summary',summary(design,price,$('offer').value));
+    body.set('estimateTotal',price.reason?'':(price.total/100).toFixed(2));
+    body.set('design',s.spec?s.json():designFile(s.p));body.set('sourceUrl',location.origin+location.pathname);
+    body.set('trap',$('orderTrap').value);
+    if($('orderPhoto').checked&&photoBlob)body.set('photo',photoBlob,'photo');
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000),button=$('orderSend');
+    sending=true;button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='';
+    try{
+      const result=await fetch(config.orderEndpoint,{method:'POST',body,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+      const answer=await result.json().catch(()=>null);
+      if(!result.ok||!answer?.ok||typeof answer.reference!=='string')throw Error('failed');
+      sent=true;$('orderRef').textContent=answer.reference;
+      $('orderForm').hidden=true;$('orderDone').hidden=false;$('orderDone').focus();
+    }catch{
+      status.textContent='We could not send the request. Please try again, or use the email draft below.';
+    }finally{
+      clearTimeout(timer);sending=false;button.disabled=false;button.removeAttribute('aria-busy');
+    }
+  }
+  $('orderForm').addEventListener('submit',sendRequest);
   function refresh(){
     if($('maker'))$('maker').hidden=!config||folded;
     if($('miniMaker'))$('miniMaker').hidden=!config||!folded;
@@ -96,6 +143,7 @@ export function orderUI(state,download){
   }
   function open(){
     if(!config||state().busy)return;
+    sent=false;$('orderStatus').textContent='';
     const s=state();paint(s,priceOf(s));
     $('fileStatus').textContent='';$('requestDetails').open=false;$('quoteStatus').textContent='';
     dialog.showModal();dialog.scrollTop=0;

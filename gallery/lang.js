@@ -1,4 +1,19 @@
 globalThis.LUMA_LANG=String.raw`
+Send your order request|Envoyez votre demande de commande|Senden Sie Ihre Bestellanfrage
+Your name|Votre nom|Ihr Name
+Email address|Adresse e-mail|E-Mail-Adresse
+Message (optional)|Message (facultatif)|Nachricht (optional)
+Include my photo with the request|Joindre ma photo à la demande|Mein Foto der Anfrage beifügen
+Your details, the design settings and, if ticked, your photo are sent to us and stored to answer your request. Nothing is charged.|Vos coordonnées, les réglages du design et, si la case est cochée, votre photo nous sont envoyés et conservés pour répondre à votre demande. Rien n’est facturé.|Ihre Angaben, die Designeinstellungen und, falls angekreuzt, Ihr Foto werden an uns gesendet und gespeichert, um Ihre Anfrage zu beantworten. Es wird nichts berechnet.
+Send order request|Envoyer la demande de commande|Bestellanfrage senden
+Request sent|Demande envoyée|Anfrage gesendet
+Your reference is|Votre référence est|Ihre Referenz lautet
+. Keep it for your records. We will reply by email with your personal quote.|. Conservez-la. Nous vous répondrons par e-mail avec votre devis personnel.|. Bewahren Sie sie auf. Wir antworten per E-Mail mit Ihrem persönlichen Angebot.
+Or use an email draft ↗|Ou utiliser un brouillon d’e-mail ↗|Oder einen E-Mail-Entwurf verwenden ↗
+The email draft opens in your mail program. Add your files yourself.|Le brouillon s’ouvre dans votre messagerie. Ajoutez vos fichiers vous-même.|Der Entwurf öffnet sich in Ihrem E-Mail-Programm. Fügen Sie Ihre Dateien selbst hinzu.
+Please enter your name.|Veuillez saisir votre nom.|Bitte geben Sie Ihren Namen ein.
+Please enter a valid email address.|Veuillez saisir une adresse e-mail valide.|Bitte geben Sie eine gültige E-Mail-Adresse ein.
+We could not send the request. Please try again, or use the email draft below.|Nous n’avons pas pu envoyer la demande. Réessayez ou utilisez le brouillon d’e-mail ci-dessous.|Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder nutzen Sie den E-Mail-Entwurf unten.
 Export centre|Centre d’export|Export-Zentrale
 Choose your slicer. The steps and the main download follow it.|Choisissez votre trancheur. Les étapes et le téléchargement principal s’y adaptent.|Wählen Sie Ihren Slicer. Die Schritte und der Hauptdownload richten sich danach.
 Slicer|Trancheur|Slicer

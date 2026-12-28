@@ -125,6 +125,12 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
 #inkChips i{border-radius:50%;width:13px;height:13px;border:1px solid var(--c-132d3230,#132d3230)}
 #breakdown,#byRequest{margin-top:16px}.costRow{margin-top:11px;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}.costRow small{display:block;font-size:12px;margin-top:1px}.costTotal{padding-top:12px;border-top:1px solid var(--edge);font-size:17px;color:var(--green)}#grandTotal{font-size:21px}
 #quote p{font-size:12px}#offerField{display:block;font-size:12px;margin:10px 0}#offerField input{display:block;width:100%;margin-top:4px}#quote .terms{margin:6px 0 14px}
+#orderForm{border:1px solid var(--edge);border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:10px}#orderForm[hidden],#orderDone[hidden]{display:none}
+#orderForm h3,#orderDone h3{margin:0}#orderForm label{display:grid;gap:4px;font-size:12px}#orderForm input:not([type=checkbox]),#orderForm textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--edge);border-radius:9px;background:var(--c-ffffff,#ffffff);color:inherit}
+#orderForm textarea{resize:vertical}#orderForm .orderCheck{display:flex;gap:8px;align-items:center;font-size:13px}.orderTrap{position:absolute!important;left:-9999px;width:1px!important;height:1px;opacity:0}
+.orderNote{font-size:12px;margin:0;opacity:.8}#orderStatus{font-size:13px;color:var(--c-9a3412,#9a3412)}#orderStatus:empty{display:none}
+#orderDone{border:1px solid var(--c-cfe1d7,#cfe1d7);background:var(--c-e5f1e9,#e5f1e9);border-radius:12px;padding:14px;margin:12px 0}#orderDone p{margin:6px 0 0}
+#makeContact.quiet{background:none;color:inherit;border:1px solid var(--edge);font-weight:500}#makeContact.quiet:hover{background:var(--c-fafbf8,#fafbf8)}
 #makeContact{display:block;text-align:center;border-radius:10px;padding:12px 14px;background:var(--green);color:var(--c-ffffff,white);text-decoration:none;font-weight:600}
 #makeContact:hover{background:var(--c-07564f,#07564f)}#howTo{overflow-wrap:anywhere}#makeContact[hidden]+#howTo{background:var(--c-fff5e3,#fff5e3);color:var(--c-7e511b,#7e511b);border-radius:9px;padding:11px 14px}
 .summaryTools{gap:10px;margin-top:11px}.summaryTools button{flex:1}
@@ -211,6 +217,18 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
       <div class="fileRow"><span>2</span><div><b>Original photo</b><small>Use the full-size JPG, PNG or WebP from your device.</small></div></div>
       <div id="fileStatus" role="status"></div>
     </div>
+    <form id="orderForm" hidden novalidate>
+      <h3>Send your order request</h3>
+      <label>Your name<input id="orderName" autocomplete="name" maxlength="120" required></label>
+      <label>Email address<input id="orderEmail" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Message (optional)<textarea id="orderMessage" maxlength="2000" rows="3"></textarea></label>
+      <label class="orderCheck" id="orderPhotoRow" hidden><input type="checkbox" id="orderPhoto"><span>Include my photo with the request</span></label>
+      <input id="orderTrap" class="orderTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="orderNote">Your details, the design settings and, if ticked, your photo are sent to us and stored to answer your request. Nothing is charged.</p>
+      <button id="orderSend" class="primary full" type="submit">Send order request</button>
+      <div id="orderStatus" role="status"></div>
+    </form>
+    <div id="orderDone" hidden tabindex="-1"><h3>Request sent</h3><p>Your reference is <b id="orderRef"></b>. Keep it for your records. We will reply by email with your personal quote.</p></div>
     <div id="contactBox">
       <a id="makeContact" hidden rel="noopener noreferrer"></a>
       <p id="howTo"></p>
