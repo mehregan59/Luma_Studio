@@ -14,6 +14,10 @@
   stage(text){const w=el('stageWait');if(text)w.lastElementChild.textContent=text;w.hidden=!text}
  };
  // The opening screen leaves once every script on the page has run.
- const ready=()=>document.documentElement.classList.add('ready');
+ // The brand leads back to the landing page on the website; the offline file has none.
+ const ready=()=>{
+  document.documentElement.classList.add('ready');
+  if(location.protocol==='file:'||!/\/studio\/(index\.html)?$/.test(location.pathname)){el('home')?.removeAttribute('href');el('home')?.removeAttribute('title')}
+ };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
 })();

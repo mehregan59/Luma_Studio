@@ -43,7 +43,7 @@ with sync_playwright() as pw:
         def serve(route):
             url=route.request.url
             if url == site:
-                route.fulfill(path=root/'docs/index.html',content_type='text/html')
+                route.fulfill(path=root/'docs/studio/index.html',content_type='text/html')
             elif url==site+'settings.json':
                 route.fulfill(body=json.dumps(settings[0]),content_type='application/json')
             elif url.startswith('https:'):

@@ -3,7 +3,7 @@ Usage: python3 tests/phase1b.py [url]  (serve docs/ first, for example python3 -
 import asyncio,sys
 from pathlib import Path
 from playwright.async_api import async_playwright,expect
-URL=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8766'
+URL=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8766/studio/'
 PHOTO=Path(__file__).parent/'fixtures'/'photo.png'
 async def main():
  async with async_playwright() as p:

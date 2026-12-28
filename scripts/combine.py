@@ -28,6 +28,12 @@ html=html.replace('</head>','<style>'+pricing+'</style></head>')
 html=html.replace('<script src="switch.js">',quote+template+engine+'<script src="switch.js">')
 html=re.sub(r'<script src="([^"]+\.js)"></script>',script,html)
 html=html.replace("'scenes.webp'","'data:image/webp;base64,"+encode(src/'scenes.webp')+"'")
-for path in ['docs/index.html','Luma_Studio.html']:
+(root/'docs/studio').mkdir(exist_ok=True)
+for path in ['docs/studio/index.html','Luma_Studio.html']:
     (root/path).write_text(html,encoding='utf-8')
 print('Studio built,',len(html.encode('utf-8')),'bytes')
+# The landing page is the front page of the website; the studio lives in docs/studio.
+site=root/'site'
+page=(site/'index.html').read_text().replace('<!--STYLE-->','<style>'+(site/'site.css').read_text()+'</style>').replace('<!--SCRIPT-->','<script>\n'+(site/'site.js').read_text()+'</script>')
+(root/'docs/index.html').write_text(page,encoding='utf-8')
+print('Landing page built,',len(page.encode('utf-8')),'bytes')

@@ -6,7 +6,8 @@ const local=new URL(document.baseURI).protocol==='file:';
 async function liveSettings(){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
   try{
-    const resource=/\/Luma_Studio[^/]*\.html$/i.test(new URL(document.baseURI).pathname)?'./docs/settings.json':'./settings.json';
+    const path=new URL(document.baseURI).pathname;
+    const resource=/\/Luma_Studio[^/]*\.html$/i.test(path)?'./docs/settings.json':/\/studio\/(index\.html)?$/.test(path)?'../settings.json':'./settings.json';
     const result=await fetch(resource,{cache:'no-store',credentials:'same-origin',mode:'same-origin',redirect:'error',
       referrerPolicy:'no-referrer',signal:controller.signal});
     if(!result.ok)throw Error('Settings unavailable');

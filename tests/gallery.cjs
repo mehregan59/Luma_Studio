@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root,f), 'utf8');
-assert.match(read('docs/index.html'), /id="diy-source"/);
+assert.match(read('docs/studio/index.html'), /id="diy-source"/);
 assert.match(read("gallery/index.html"), /data-diy/);
 assert.match(read('gallery/picture-sheet.js'), /scenes\.webp/);
 const src = ['route','shape','frames'].map(n=>read('gallery/'+n+'.js')).join('\n');
