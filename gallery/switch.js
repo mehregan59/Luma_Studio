@@ -79,6 +79,7 @@
    e.stopPropagation()
  },true);
  globalThis.openDIY=(file,photo)=>{switchMode(true);diy.load(file,false,photo)};
+ globalThis.lumaDIY=()=>diy;
  globalThis.openGallery=()=>{if(active)switchMode(false)};
  switchMode(location.hash==='#simple-diy');
  window.addEventListener('hashchange',()=>{if(location.hash==='#simple-diy')switchMode(true)});

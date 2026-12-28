@@ -25,5 +25,11 @@
    (proof||'')+note('Two white base layers, colour in layers 3–9, then white relief. Compare with light behind the flat side. Use the same backlight and brightness for each test.');
  }
  const adjustedRgb=(rgb,contrast)=>rgb.map(v=>Math.round(Math.max(0,Math.min(1,(v/255-.5)*contrast+.5))*255));
- globalThis.LumaSettings={adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,readColour,colourControls};
+ // Previous and next section, in the order the tabs are shown. order: [[tabId,label],…]
+ function stepNav(order,current){
+  const i=order.findIndex(([id])=>id===current);if(i<0)return '';
+  const link=(j,word,cls)=>order[j]?'<button class="'+cls+'" data-tab="'+order[j][0]+'">'+word+': '+order[j][1]+'</button>':'<span></span>';
+  return '<nav class="stepNav" aria-label="Steps">'+link(i-1,'Previous','stepBack')+'<small>Step '+(i+1)+' of '+order.length+'</small>'+link(i+1,'Next','stepNext')+'</nav>';
+ }
+ globalThis.LumaSettings={stepNav,adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,readColour,colourControls};
 })();

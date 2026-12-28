@@ -1,5 +1,9 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Phase 1 · professional look:** a light/dark appearance switch in the header follows the device until a choice is made and is remembered. All stylesheet colours pass through `--c-<hex>` tokens; `scripts/theme.py` writes `gallery/theme.css` and runs with every rebuild. Every settings section ends with Previous/Next step buttons in Lamps, Photo art and Simple DIY. The design in progress, including an uploaded photo, is kept on the device and offered as **Continue where you left off?** on the next visit; **Start new** forgets it. Nothing is uploaded. `tests/phase1.py` checks these in a browser.
+- **Fix · kept photo follows its design:** with personal photos on two gallery designs, Continue now restores the photo of the design that was shown last; each uploaded picture remembers its own file. `tests/phase1.py` covers the two-photo case.
+- **Fix · tour in French and German:** the opening tour and its Tour button now work when the studio starts in French or German. The translator no longer rewrites scripts that are still loading.
+
 - **Unified settings and colour lithophanes:** shared Shape, Picture, Frame, Stand, Lighting and Print icon navigation; Simple DIY assembly and print files are combined under Print. Flat Photo art and Portal gain shared CMY controls, preview, saved settings and outline-preserving four-material 3MF downloads. Curved designs retain monochrome with explicit guidance.
 
 - **Adjustable LED strip dimensions:** Simple DIY, Lamps and Photo art now share 4–20 mm width and 0.5–16 mm mounted-height controls. Luna replaces its fixed 8/10 mm selector with measured width and height inputs, including 5 × 12 mm. Routing, clips, fit warnings, saved designs and exports use the selected dimensions; existing defaults are unchanged.
