@@ -205,7 +205,9 @@ function printControls(){
  const sections='<div class="printSections" role="group" aria-label="Print sections"><button data-print-section="files" aria-pressed="'+!printAssembly+'">Print files</button><button data-print-section="assembly" aria-pressed="'+printAssembly+'">Assembly</button></div>';
  if(printAssembly)return sections+title('Assembly notes')+'<p>Print the picture, frame and stand separately. Test fit and stability before installing the light.</p><p class="note">For LED-lit Photo art, use the matching M3 screw frame and LED back plate. Keep the rear open for daylight and LED tea lights.</p><button class="custom wide spaced" data-switch="3">Frame settings</button><button class="custom wide spaced" data-switch="4">Stand settings</button><button class="custom wide spaced" data-switch="2">Lighting settings</button>';
  const printable=isArt(s)||s.i===6||bedside(s.i);
- return sections+title('Print files')+(s.colour&&LumaSettings.supportsColour(s)?'<button class="primary wide spaced" data-colour-export>CMY + white picture 3MF</button><p class="note">Print flat. White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.</p>':'')+
+ const sample=s.picture!==7,warning=fitIssue(s);
+ const ready=LumaSettings.checklist([[!sample&&!needsPhoto,sample?'A sample picture is in use. Add your own photo under Picture.':needsPhoto?'Reopen your original photo under Picture.':'Your photo is in place.'],[!warning,warning?'A fit warning is open. Review it before printing.':'No fit warnings.'],[true,'Size '+s.w+' × '+s.h+' mm']]);
+ return sections+LumaSettings.exportCentre('parts')+title('Print files')+ready+(s.colour&&LumaSettings.supportsColour(s)?'<button class="primary wide spaced" data-colour-export>CMY + white picture 3MF</button><p class="note">Print flat. White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.</p>':'')+
  (printable?'<button class="'+(s.colour?'custom':'primary')+' wide spaced" id="export">'+icon('cube')+'Picture test STL</button>':s.i===5?'<p class="note">Portal offers a flat colour picture 3MF. Its decorative frame is a preview concept, not a printable assembly.</p>':'<p class="note">Use Edit as a custom shade for a monochrome shell test STL.</p><button class="custom wide spaced" id="remix">Edit as a custom shade</button>')+
  '<button class="custom wide spaced" data-switch="3">Frame files and settings</button><button class="custom wide spaced" data-switch="4">Stand files and settings</button><button class="custom wide spaced" data-switch="2">Lighting fit tests</button><p class="sub">Test with the actual filament and light. Physical fit, electrical and thermal safety require hands-on checks.</p>';
 }
@@ -310,6 +312,7 @@ document.addEventListener('click',e=>{
  if(d.resetColour!==undefined){Object.assign(s,LumaSettings.colourDefaults);controls(false);view(true);return}
  if(d.colourExport!==undefined){prepareColour(b);return}
  if(d.printSection){printAssembly=d.printSection==='assembly';controls();return}
+ if(d.slicer){LumaSettings.setSlicer(d.slicer);controls(false);return}
  if(d.choice==='colour'&&d.val==='true'&&!LumaSettings.supportsColour(s))return;
  if(b.id==='toggleDesigns'){toggleDesignShelf();return}
  if(b.id==='rearKit'){downloadRear(b);return}

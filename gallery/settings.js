@@ -31,5 +31,27 @@
   const link=(j,word,cls)=>order[j]?'<button class="'+cls+'" data-tab="'+order[j][0]+'">'+word+': '+order[j][1]+'</button>':'<span></span>';
   return '<nav class="stepNav" aria-label="Steps">'+link(i-1,'Previous','stepBack')+'<small>Step '+(i+1)+' of '+order.length+'</small>'+link(i+1,'Next','stepNext')+'</nav>';
  }
- globalThis.LumaSettings={stepNav,adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,readColour,colourControls};
+ // Export centre: one slicer choice for every workspace, remembered on this device.
+ const slicers=[['bambu','Bambu Studio'],['orca','OrcaSlicer'],['stl','Other slicer']];
+ let slicer='bambu';
+ try{const kept=localStorage.getItem('lumaSlicer');if(slicers.some(([k])=>k===kept))slicer=kept}catch{}
+ const exportSteps={
+  project:{
+   bambu:['Download the 3MF project and open it with File → Open Project.','Select your installed printer and filament. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
+   orca:['Download the same 3MF project and open it in OrcaSlicer with File → Open Project.','The project requests Bambu Lab X1 Carbon settings. Select your own printer and filament, then confirm the layer height and the supports.','Slice the plate and check the preview layer by layer before printing.'],
+   stl:['Download the complete STL kit and import the parts at 100% scale in millimetres.','Use the settings in the build notes. Enable supports where the notes ask for them.','Print the fit test first, then the remaining parts.']},
+  parts:{
+   bambu:['Download the STL parts and add them to a plate. A colour picture 3MF opens with File → Open Project.','Print the picture with 100% infill and fine layers. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
+   orca:['Download the STL parts and add them to a plate. A colour picture 3MF opens in OrcaSlicer with File → Open Project.','Select your own printer and filament. Print the picture with 100% infill and fine layers.','Slice the plate and check the preview layer by layer before printing.'],
+   stl:['Download the STL parts and import them at 100% scale in millimetres.','Print the picture with 100% infill and fine layers. Colour pictures need a 3MF project and four filament slots.','Print the fit test first, then the remaining parts.']}
+ };
+ // kind: 'project' for Simple DIY (complete 3MF projects), 'parts' for Lamps and Photo art.
+ function exportCentre(kind){
+  return '<section class="exportCentre" aria-label="Export centre"><h3>Export centre</h3><p class="sub">Choose your slicer. The steps and the main download follow it.</p><div class="slicerPick" role="group" aria-label="Slicer">'+
+   slicers.map(([k,name])=>'<button data-slicer="'+k+'" aria-pressed="'+(k===slicer)+'">'+name+'</button>').join('')+'</div><ol class="slicerSteps">'+
+   exportSteps[kind][slicer].map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(slicer==='orca'&&kind==='project'?'<p class="sub">Checked with OrcaSlicer 2.4.2. No G-code is included.</p>':'')+'</section>';
+ }
+ // items: [[ok,text],…] shown before the downloads.
+ const checklist=items=>'<ul class="readyList" aria-label="Before you download">'+items.map(([ok,text])=>'<li class="'+(ok?'ok':'todo')+'"><span aria-hidden="true">'+(ok?'✓':'!')+'</span>'+text+'</li>').join('')+'</ul>';
+ globalThis.LumaSettings={exportCentre,checklist,get slicer(){return slicer},setSlicer(v){if(slicers.some(([k])=>k===v)){slicer=v;try{localStorage.setItem('lumaSlicer',v)}catch{}}},stepNav,adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,readColour,colourControls};
 })();

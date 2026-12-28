@@ -1,4 +1,31 @@
 globalThis.LUMA_LANG=String.raw`
+Export centre|Centre d’export|Export-Zentrale
+Choose your slicer. The steps and the main download follow it.|Choisissez votre trancheur. Les étapes et le téléchargement principal s’y adaptent.|Wählen Sie Ihren Slicer. Die Schritte und der Hauptdownload richten sich danach.
+Slicer|Trancheur|Slicer
+Other slicer|Autre trancheur|Anderer Slicer
+Before you download|Avant de télécharger|Vor dem Herunterladen
+Download the 3MF project and open it with File → Open Project.|Téléchargez le projet 3MF et ouvrez-le avec Fichier → Ouvrir un projet.|Laden Sie das 3MF-Projekt herunter und öffnen Sie es über Datei → Projekt öffnen.
+Select your installed printer and filament. Keep the scale at 100%.|Sélectionnez votre imprimante et votre filament. Conservez l’échelle à 100 %.|Wählen Sie Ihren Drucker und Ihr Filament. Behalten Sie den Maßstab 100 % bei.
+Slice the plate and check the preview layer by layer before printing.|Tranchez le plateau et vérifiez l’aperçu couche par couche avant d’imprimer.|Slicen Sie die Platte und prüfen Sie die Vorschau Schicht für Schicht vor dem Druck.
+Download the same 3MF project and open it in OrcaSlicer with File → Open Project.|Téléchargez le même projet 3MF et ouvrez-le dans OrcaSlicer avec Fichier → Ouvrir un projet.|Laden Sie dasselbe 3MF-Projekt herunter und öffnen Sie es in OrcaSlicer über Datei → Projekt öffnen.
+The project requests Bambu Lab X1 Carbon settings. Select your own printer and filament, then confirm the layer height and the supports.|Le projet demande les réglages de la Bambu Lab X1 Carbon. Sélectionnez votre imprimante et votre filament, puis confirmez la hauteur de couche et les supports.|Das Projekt fordert Einstellungen für den Bambu Lab X1 Carbon an. Wählen Sie Ihren eigenen Drucker und Ihr Filament und bestätigen Sie Schichthöhe und Stützen.
+Download the complete STL kit and import the parts at 100% scale in millimetres.|Téléchargez le kit STL complet et importez les pièces à l’échelle 100 % en millimètres.|Laden Sie das vollständige STL-Kit herunter und importieren Sie die Teile im Maßstab 100 % in Millimetern.
+Use the settings in the build notes. Enable supports where the notes ask for them.|Utilisez les réglages des notes de montage. Activez les supports là où les notes le demandent.|Verwenden Sie die Einstellungen aus den Bauhinweisen. Aktivieren Sie Stützen, wo die Hinweise es verlangen.
+Print the fit test first, then the remaining parts.|Imprimez d’abord le test d’ajustement, puis les autres pièces.|Drucken Sie zuerst die Passprobe, dann die übrigen Teile.
+Download the STL parts and add them to a plate. A colour picture 3MF opens with File → Open Project.|Téléchargez les pièces STL et ajoutez-les à un plateau. Un 3MF d’image couleur s’ouvre avec Fichier → Ouvrir un projet.|Laden Sie die STL-Teile herunter und legen Sie sie auf eine Platte. Ein Farbbild-3MF öffnen Sie über Datei → Projekt öffnen.
+Print the picture with 100% infill and fine layers. Keep the scale at 100%.|Imprimez l’image avec un remplissage de 100 % et des couches fines. Conservez l’échelle à 100 %.|Drucken Sie das Bild mit 100 % Füllung und feinen Schichten. Behalten Sie den Maßstab 100 % bei.
+Download the STL parts and add them to a plate. A colour picture 3MF opens in OrcaSlicer with File → Open Project.|Téléchargez les pièces STL et ajoutez-les à un plateau. Un 3MF d’image couleur s’ouvre dans OrcaSlicer avec Fichier → Ouvrir un projet.|Laden Sie die STL-Teile herunter und legen Sie sie auf eine Platte. Ein Farbbild-3MF öffnen Sie in OrcaSlicer über Datei → Projekt öffnen.
+Select your own printer and filament. Print the picture with 100% infill and fine layers.|Sélectionnez votre imprimante et votre filament. Imprimez l’image avec un remplissage de 100 % et des couches fines.|Wählen Sie Ihren eigenen Drucker und Ihr Filament. Drucken Sie das Bild mit 100 % Füllung und feinen Schichten.
+Download the STL parts and import them at 100% scale in millimetres.|Téléchargez les pièces STL et importez-les à l’échelle 100 % en millimètres.|Laden Sie die STL-Teile herunter und importieren Sie sie im Maßstab 100 % in Millimetern.
+Print the picture with 100% infill and fine layers. Colour pictures need a 3MF project and four filament slots.|Imprimez l’image avec un remplissage de 100 % et des couches fines. Les images couleur nécessitent un projet 3MF et quatre emplacements de filament.|Drucken Sie das Bild mit 100 % Füllung und feinen Schichten. Farbbilder benötigen ein 3MF-Projekt und vier Filament-Slots.
+Checked with OrcaSlicer 2.4.2. No G-code is included.|Vérifié avec OrcaSlicer 2.4.2. Aucun G-code n’est inclus.|Geprüft mit OrcaSlicer 2.4.2. Es ist kein G-Code enthalten.
+A sample picture is in use. Add your own photo under Picture.|Une image d’exemple est utilisée. Ajoutez votre photo sous Image.|Ein Beispielbild wird verwendet. Fügen Sie unter Bild Ihr eigenes Foto hinzu.
+Reopen your original photo under Picture.|Rouvrez votre photo d’origine sous Image.|Öffnen Sie Ihr Originalfoto unter Bild erneut.
+Your photo is in place.|Votre photo est en place.|Ihr Foto ist eingesetzt.
+A fit warning is open. Review it before printing.|Un avertissement d’ajustement est ouvert. Vérifiez-le avant d’imprimer.|Eine Passwarnung ist offen. Prüfen Sie sie vor dem Druck.
+No fit warnings.|Aucun avertissement d’ajustement.|Keine Passwarnungen.
+Size {}|Taille {}|Größe {}
+Luma Studio home|Accueil Luma Studio|Luma Studio Startseite
 Next: {}|Suivant : {}|Weiter: {}
 Previous: {}|Précédent : {}|Zurück: {}
 Steps|Étapes|Schritte

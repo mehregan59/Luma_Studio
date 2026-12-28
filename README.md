@@ -74,7 +74,7 @@ Use the sun/moon button in the header for light or dark mode. Without a choice t
 
 The studio keeps the design you are working on in this browser, together with an uploaded photo, and offers **Continue where you left off?** when you return. **Start new** removes it. This is a convenience copy for one browser: use **Save design** for a file you can keep or move. Nothing leaves the device.
 
-Colours live in the stylesheets as `var(--c-<hex>,<light colour>)`. `python3 scripts/theme.py` (part of `scripts/refresh.sh`) converts new plain colours and regenerates the dark values in `gallery/theme.css`; hand-tuned dark rules go in `gallery/theme-extra.css`. Browser checks: serve `docs/` and run `python3 tests/landing.py http://localhost:8000`, `python3 tests/phase1.py http://localhost:8000/studio/` and `python3 tests/phase1b.py http://localhost:8000/studio/`.
+Colours live in the stylesheets as `var(--c-<hex>,<light colour>)`. `python3 scripts/theme.py` (part of `scripts/refresh.sh`) converts new plain colours and regenerates the dark values in `gallery/theme.css`; hand-tuned dark rules go in `gallery/theme-extra.css`. Browser checks: serve `docs/` and run `python3 tests/landing.py http://localhost:8000`, `python3 tests/export.py http://localhost:8000/studio/`, `python3 tests/phase1.py http://localhost:8000/studio/` and `python3 tests/phase1b.py http://localhost:8000/studio/`.
 
 Waiting states: the opening screen leaves when the page's scripts have run; long gallery exports show a progress panel through `LumaBusy.show(text, percent)` / `LumaBusy.hide()` in `gallery/loading.js`; photo reading and Simple DIY preview builds show a note on the stage. The refreshed header, card and phone-header styles are in `gallery/refresh.css`.
 
