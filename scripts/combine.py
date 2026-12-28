@@ -12,6 +12,7 @@ html=(src/'index.html').read_text()
 style=(src/'style.css').read_text()
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+style+'</style>')
 html=html.replace('<link rel="stylesheet" href="settings.css">','<style>'+(src/'settings.css').read_text()+'</style>')
+html=html.replace('<link rel="stylesheet" href="refresh.css">','<style>'+(src/'refresh.css').read_text()+'</style>')
 html=html.replace('<link rel="stylesheet" href="theme.css">','<style>'+(src/'theme.css').read_text()+'</style>')
 # Share the print engine with Photo art. Mount only the DIY controls in an
 # isolated DOM so its legacy control ids never mask the gallery controls.

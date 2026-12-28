@@ -33,3 +33,6 @@ button{min-height:42px;border-radius:10px}button:focus-visible,input:focus-visib
 .panel .field>span{width:auto}.panel .field>select{width:100%;margin:0}.panel .field:has(>select){display:block}.panel .field:has(>select)>select{margin-top:6px}
 
 #light.switch{color:#172e32}
+
+/* Phase 1 refresh: the same soft card shadow as the gallery cards. */
+.stage,.panel{border-radius:18px;box-shadow:0 1px 2px #10231f0d,0 14px 30px -22px #10231f40}

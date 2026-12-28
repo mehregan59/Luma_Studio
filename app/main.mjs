@@ -175,7 +175,7 @@ function status(){
  refreshEstimate();
  $('save').disabled=!!dlTask;$('panel').inert=!!dlTask;$('tabs').inert=!!dlTask;for(const k of ['reset','load','printFiles','guide','check'])$(k).disabled=!!dlTask;
  let problems=err||data?.issues?.join(' · '),cut=d.cutError;
- $('status').className='status '+(loading?'wait':problems||cut?'error':'');
+ $('status').className='status '+(loading?'wait':problems||cut?'error':'');$('sceneWait').hidden=!loading;
  $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'Review the light fit':data.checks+' fit checks · No overlaps found';
  for(let b of root.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(waitingForPhoto&&['stl','3mf','picture','photo3mf','proof'].includes(b.dataset.dl))||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
  if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. '+(d.tea?'Includes the stand, lights and picture envelope. Test the slot and stability on a print.':'Includes housing, light and cable and picture envelope. Test cable bends, adhesive and snap forces on a print.')
