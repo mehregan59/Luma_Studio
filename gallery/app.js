@@ -405,7 +405,7 @@ async function loadPicture(f){
  let img=new Image(),url=URL.createObjectURL(f);img.src=url;
  try{
   await img.decode();if(img.width<10||img.height<10)throw Error();
-  personal=img;selectedPictures.set(s.i,img);choosePicture(7,needsPhoto);globalThis.LumaDraft?.photo(f)
+  personal=img;selectedPictures.set(s.i,img);choosePicture(7,needsPhoto);globalThis.LumaDraft?.photo(f,img)
  }catch{notify('Could not read the image. Choose a larger JPG, PNG or WebP.')}
  finally{URL.revokeObjectURL(url)}
 };

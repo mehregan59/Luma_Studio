@@ -2,7 +2,9 @@
 // Settings go to localStorage; an uploaded photo goes to IndexedDB. Nothing is sent anywhere.
 (()=>{
  const KEY='lumaDraft',banner=$('resume');
- let timer=0,lastPhoto=null,offering=false,untouchedDIY=null;
+ let timer=0,lastPhoto=null,lastFile=null,offering=false,untouchedDIY=null;
+ // Each uploaded picture remembers its file, so the kept photo is always the one on the design being shown.
+ const sources=new WeakMap();
  const untouched=galleryJSON();
  const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.v===1&&typeof d.json==='string'&&typeof d.title==='string'?d:null}catch{return null}};
  const db=()=>new Promise((ok,no)=>{
@@ -23,7 +25,9 @@
    if(photo!==lastPhoto){lastPhoto=photo;if(photo)fetch(photo).then(r=>r.blob()).then(b=>store('put',b,'diy'));else store('delete','diy')}
    return {v:1,kind:'diy',title:['Halo','Orbit','Luna'][p.shape]+' · Simple DIY',photo:!!photo,json:lumaTools.designFile(p)}
   }
-  return {v:1,kind:'gallery',title:gallery[s.i][0]+' · '+s.w+' × '+s.h+' mm',photo:s.picture===7,json:galleryJSON()}
+  const file=s.picture===7&&personal?sources.get(personal)||null:null;
+  if(file&&file!==lastFile){lastFile=file;store('put',file,'gallery')}
+  return {v:1,kind:'gallery',title:gallery[s.i][0]+' · '+s.w+' × '+s.h+' mm',photo:!!file,json:galleryJSON()}
  }
  function save(){
   if(offering)return;
@@ -42,7 +46,7 @@
  };
  for(const type of ['click','input','pointerup','keyup'])document.addEventListener(type,touch,true);
  addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);save()}});
- function forget(){try{localStorage.removeItem(KEY)}catch{}store('delete','gallery');store('delete','diy')}
+ function forget(){lastFile=null;try{localStorage.removeItem(KEY)}catch{}store('delete','gallery');store('delete','diy')}
  function close(){offering=false;banner.hidden=true}
  async function resume(){
   const d=read();close();if(!d)return;
@@ -53,7 +57,7 @@
  }
  $('resumeYes').onclick=resume;
  $('resumeNo').onclick=()=>{close();forget()};
- globalThis.LumaDraft={photo:f=>{store('put',f,'gallery')},read,forget};
+ globalThis.LumaDraft={photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
  const draft=read();
  if(draft){offering=true;$('resumeTitle').textContent=draft.title;banner.hidden=false}
 })();
