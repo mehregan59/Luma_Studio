@@ -64,3 +64,26 @@ a.brand{color:inherit;text-decoration:none}a.brand[href]:focus-visible{outline:3
 .skipLink{position:absolute;left:-999px;top:8px;z-index:60;background:var(--c-ffffff,#ffffff);color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:600}.skipLink:focus{left:8px;outline:3px solid var(--c-cf932a,#cf932a)}#controls:focus{outline:none}
 #shareDialog h3{margin:18px 0 4px}#shareLink{width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:.8rem;background:var(--c-ffffff,#ffffff);color:var(--ink)}#shareStatus{font-size:.86rem;margin-top:10px;color:var(--c-1b5a45,#1b5a45)}#shareStatus:empty{display:none}
 #myDesigns{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}#myDesigns li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:8px 10px}#myDesigns li div{display:grid;min-width:0}#myDesigns b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}#myDesigns small{font-size:.75rem;opacity:.75}
+
+/* Desktop workspace: the design list, preview and settings share one frame and are divided by hairlines. */
+body{background:radial-gradient(70rem 34rem at 0 -8rem,var(--c-dcece4,#dcece4),transparent 70%),radial-gradient(60rem 30rem at 100% -6rem,var(--c-f8ecd5,#f8ecd5),transparent 70%),var(--page);background-attachment:fixed}
+@media(min-width:900px){
+ main{gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--c-ffffff,#ffffff);box-shadow:0 1px 2px #10231f0d,0 30px 60px -38px #10231f59}
+ main>aside,main>.display{border:0;border-radius:0;box-shadow:none}
+ main>.library{background:var(--c-f7faf8,#f7faf8);border-right:1px solid var(--line)}
+ main>.settings{border-left:1px solid var(--line)}
+ body.designsHidden main>.library{border-right:0;border-bottom:1px solid var(--line)}
+}
+
+/* Smaller desktop windows: the top bar keeps one row; secondary actions show their icon only (each keeps its title and label). */
+.brand b{white-space:nowrap}
+@media(min-width:751px){
+ body>header nav{flex:1 1 0;min-width:0;justify-content:flex-end}body>header nav>button{flex-shrink:0}
+ body>header #priceButton{flex:0 1 auto;min-width:0;overflow:hidden;justify-content:flex-start}
+ body>header #priceButton strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:751px) and (max-width:1500px){body>header nav>button:not(.primary):not(#priceButton):not(#open) span{display:none}}
+@media(min-width:751px) and (max-width:1020px){body>header nav>#open span{display:none}}
+@media(min-width:751px) and (max-width:1280px){#priceButton span{display:none}}
+/* Long tab names (German, French) size to their text instead of overlapping. */
+@media(min-width:751px){.settings .tabrow button{flex:1 0 auto;min-width:44px;padding-inline:3px}}

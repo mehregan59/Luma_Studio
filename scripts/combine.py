@@ -40,3 +40,15 @@ import hashlib
 version=hashlib.sha256(html.encode('utf-8')+page.encode('utf-8')).hexdigest()[:12]
 (root/'docs/sw.js').write_text((site/'sw.js').read_text().replace('/*VERSION*/',version),encoding='utf-8')
 print('Landing page built,',len(page.encode('utf-8')),'bytes')
+# Privacy policy, order terms and imprint share one shell; seller details come from docs/settings.json.
+import json,html as _html
+_settings=json.loads((root/'docs/settings.json').read_text())
+_mail=_html.escape(_settings.get('contactEmail',''))
+_name=_html.escape(_settings.get('legalName','').strip())
+_address=_html.escape(_settings.get('legalAddress','').strip())
+_seller=(_name+'\n'+_address) if _name and _address else '[Seller name and postal address: to be added]'
+_shell=(site/'legal-shell.html').read_text().replace('<!--STYLE-->','<style>'+(site/'site.css').read_text()+'</style>')
+for _page,_title,_fr,_de in [('privacy','Privacy policy','Politique de confidentialité','Datenschutzerklärung'),('terms','Order terms','Conditions de commande','Bestellbedingungen'),('imprint','Imprint','Mentions légales','Impressum')]:
+    _body=(site/(_page+'.html')).read_text().replace('{{SELLER}}',_seller).replace('{{EMAIL}}',_mail)
+    (root/'docs'/(_page+'.html')).write_text(_shell.replace('{{TITLE_FR}}',_fr).replace('{{TITLE_DE}}',_de).replace('{{TITLE}}',_title).replace('<!--BODY-->',_body),encoding='utf-8')
+print('Legal pages built')

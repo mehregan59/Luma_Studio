@@ -36,3 +36,6 @@ button{min-height:42px;border-radius:10px}button:focus-visible,input:focus-visib
 
 /* Phase 1 refresh: the same soft card shadow as the gallery cards. */
 .stage,.panel{border-radius:18px;box-shadow:0 1px 2px #10231f0d,0 14px 30px -22px #10231f40}
+
+/* Desktop workspace: preview and settings join the gallery's single frame. */
+@media(min-width:900px){.stage,.panel{border:0;border-radius:0;box-shadow:none}.panel{border-left:1px solid var(--line)}}

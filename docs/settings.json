@@ -1,6 +1,8 @@
 {
   "mode": "quote",
   "contactEmail": "kontakt@revo3dprint.com",
+  "legalName": "Mehregan Ebrahimi",
+  "legalAddress": "Eugen Martin Str. 5\n79106 Freiburg\nGermany",
   "orderEndpoint": "https://project--ae98486e-8d53-4071-ba1e-b2e0050b0aae.lovable.app/api/public/order-requests",
   "shopUrl": "",
   "leadTime": "",

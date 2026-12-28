@@ -1,5 +1,9 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Wide desktop layout and one workspace frame:** the landing page uses the full desktop width (content up to 1720 px). In the studio, the design list, preview and settings share one framed surface with hairline dividers on a soft gradient page, in light and dark and in Simple DIY. In smaller desktop windows the top bar stays on one row: secondary actions show their icon only and long German and French tab names no longer overlap.
+- **Privacy policy for the public site:** sections 4 and 5 now describe GitHub Pages hosting (IP address logged by GitHub for security), no visitor statistics, no cookies, and the order service hosted by Lovable (English, French, German).
+- **Complete French and German wording:** a click-through of every design, tab and option recorded each text the studio shows; about 670 rows were added to `gallery/lang.js` (Photo art frame, stand and lighting panels, shade editor, strip layout, messages, guides, parts lists and the order email). The Privacy policy, Order terms and Imprint gain a French version, and their header, footer and tab title follow the chosen language. The tour's Back button is now Previous, so Back can mean the rear part. `tests/translations.mjs` checks the rows, guides and emails offline; `tests/translations.py` repeats the click-through (`--live` also in French and German).
+- **Export per slicer and free-use wording:** the slicer choice now decides the file. Bambu Studio and OrcaSlicer each get a 3MF project written for that program (OrcaSlicer files end in `_OrcaSlicer.3mf`; opened and sliced with OrcaSlicer 2.4.2). Other slicer shows STL downloads only; because STL holds no colour, a colour picture downloads as a colour set ZIP: a standard 3MF with named colours, one STL per colour part in the same position and a read-me (`tests/export-formats.mjs`, `tests/export-formats.py`). The landing page states that designing and exporting are free, and that an order is printed and shipped at the agreed price only after the customer confirms it.
 - **Phase 6 · share links and My designs:** a Share button in the header copies a link that opens the current design (`studio/#d=…`, compressed settings, never the photo) and keeps up to 12 designs on the device to reopen or delete. Works for Lamps, Photo art and Simple DIY. `tests/share.py` covers it.
 - **Phase 5 · quality:** an axe-core audit (WCAG 2.1 A and AA) of the landing page and the studio in light and dark reports no violations after fixing four contrast and naming findings (`tests/a11y.py`); the studio gains a Skip to settings link. The website is installable and reopens without a connection after one visit (`docs/manifest.webmanifest`, `site/sw.js` built into `docs/sw.js`, pages always fetched fresh when online; `tests/offline.py`). `tests/run-browser.sh` runs every browser check.
 - **Phase 4 · online order request:** on the website the estimate dialog gains a form (name, email, optional message, optional photo by an unticked box) that sends the request with the design settings and estimate to the address in `orderEndpoint` of `docs/settings.json` and shows a reference. A failed send keeps the form and points to the email draft; the offline file and an empty `orderEndpoint` keep the email draft only. The service itself lives outside this repository. `tests/order.py` covers it.
@@ -96,3 +100,13 @@
 - Added a static Pages entry, build workflow and regression checks.
 
 Read [compatibility and safety notes](README.md) before combining old and new print files.
+
+## Ready projects for Lamps and Photo art
+- With Bambu Studio or OrcaSlicer chosen, Lamps and Photo art download ready 3MF projects instead of STL: one complete project (picture, frame, stand, one plate each) and a 3MF for every single part. STL stays for "Other slicer".
+- Seller name and street added to the Imprint and Privacy Policy.
+
+## Order guidance and consent
+
+- The estimate window says which files help most (a print-ready Bambu Studio project, or the original photo), lists what is attached, and takes an optional `.3mf` project.
+- Sending, by form or email draft, needs the privacy policy and the order terms to be accepted first.
+- New pages: `privacy.html`, `terms.html`, `imprint.html` (English and German), built from `site/` by `scripts/combine.py`. Checks: `tests/consent.py`, `tests/order.py`.

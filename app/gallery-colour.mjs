@@ -2,7 +2,7 @@ import '../gallery/settings.js';
 import {defaults,layout} from './spec.mjs';
 import {mixer} from './colour.mjs';
 import {makeRelief} from './relief.mjs';
-import {project} from './print.mjs';
+import {project,colourSet,slicerTarget} from './print.mjs';
 // The CMY stack is the same seven 0.10 mm pigment steps as Simple DIY.
 export function galleryColourSample(s,r,g,b,light){
  const code=mixer(s)(r,g,b,.5),C=code&7,M=code>>3&7,Y=code>>6;
@@ -51,5 +51,5 @@ export function galleryColourPart(mod,s,outline,img){
 }
 export function galleryColourArchive(mod,s,outline,img,tell){
  const {p,q}=galleryColourPart(mod,s,outline,img);
- return project([q],p,tell);
+ return slicerTarget()==='stl'?colourSet([q],p,tell):project([q],p,tell);
 }

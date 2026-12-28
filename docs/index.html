@@ -20,7 +20,7 @@ h1{font-size:clamp(2.3rem,5.2vw,4.1rem)}h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
 a{color:inherit}img{max-width:100%;height:auto;display:block}
 .skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:8px 14px;border-radius:8px;z-index:9}.skip:focus{left:8px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
-.top,main>section,.foot{padding-inline:max(20px,calc((100vw - 1180px)/2))}
+.top,main>section,.foot{padding-inline:max(clamp(20px,4vw,72px),calc((100vw - 1720px)/2))}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;height:68px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand b{font-size:1.35rem;font-weight:650;letter-spacing:-.03em}.brand b span{font-weight:400}
 .top nav{display:flex;gap:4px;margin-left:auto}.top nav a{text-decoration:none;color:var(--soft);font-weight:600;font-size:.93rem;padding:8px 10px;border-radius:8px}.top nav a:hover{color:var(--ink);background:var(--band)}
@@ -66,6 +66,10 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 @media(max-width:520px){.top{gap:6px;height:60px}.brand b span{display:none}.tools{gap:6px;min-width:0}.top .btn{padding:8px 10px;font-size:.82rem;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block}#lang{max-width:84px}.cards{gap:12px}.card b{font-size:1.1rem;padding:10px 12px 0}.card small{padding:0 12px}.btn.big{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 @media(max-width:430px){.brand b{display:none}}
+
+/* Privacy policy, order terms and imprint */
+.legal{max-width:780px;margin:0 auto;padding:clamp(32px,5vw,64px) 20px 72px}.legal h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}.legal h2{font-size:1.35rem;margin:34px 0 8px}.legal p,.legal li{color:var(--soft);margin-top:10px}.legal ul{padding-left:22px;margin:0}.legal a{color:var(--ink)}.legal .stand{font-size:.88rem}.legal address{font-style:normal;white-space:pre-line;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;color:var(--ink)}
+.legal article,.tr>span{display:none}html:not([data-l]) .legal article[lang=en],html[data-l=fr] .legal article[lang=fr],html[data-l=de] .legal article[lang=de]{display:block}html:not([data-l]) .tr>[lang=en],html[data-l=fr] .tr>[lang=fr],html[data-l=de] .tr>[lang=de]{display:inline}
 </style>
 <script>try{var t=localStorage.getItem('lumaTheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}if(location.hash==='#simple-diy')location.replace('studio/#simple-diy')</script>
 </head>
@@ -81,9 +85,9 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
  <div class="heroText">
   <p class="kicker" data-t="heroKicker">Lithophane lamps and photo art</p>
   <h1 data-t="heroTitle">Your photo, glowing in a lamp you designed.</h1>
-  <p class="lead" data-t="heroLead">Pick a shape, add a picture and see it lit in 3D. Download ready-to-slice files for your printer, or ask us to make it for you.</p>
+  <p class="lead" data-t="heroLead">Luma Studio is free: pick a shape, add a picture, see it lit in 3D and export the print files yourself. Or send us the order form with your finished design. We print it and ship it to you at the agreed price, once you have confirmed it.</p>
   <div class="cta"><a class="btn primary big" href="studio/" data-t="start">Start designing</a><a class="btn ghost big" href="#order" data-t="orderCta">Order a finished piece</a></div>
-  <ul class="facts"><li data-t="fact1">Free, no account</li><li data-t="fact2">Your photo stays on your device</li><li data-t="fact3">English, French, German</li></ul>
+  <ul class="facts"><li data-t="fact1">Free to design and export, no account</li><li data-t="fact2">Your photo stays on your device</li><li data-t="fact3">English, French, German</li></ul>
  </div>
  <figure class="heroShot"><img src="assets/studio.webp" width="1600" height="1000" alt="Luma Studio showing the Reed bedside lamp lit with a photo, with the design list on the left and settings on the right" data-ta="heroAlt" fetchpriority="high"></figure>
 </section>
@@ -93,7 +97,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
  <ol class="steps">
   <li><span class="n">1</span><h3 data-t="s1t">Choose a design</h3><p data-t="s1p">Ceiling and bedside lamps, framed photo art, or a Simple DIY lamp with every part included.</p></li>
   <li><span class="n">2</span><h3 data-t="s2t">Add your photo and adjust</h3><p data-t="s2p">Set the size, frame, stand and light. The preview shows the piece lit, and warns you when something will not fit.</p></li>
-  <li><span class="n">3</span><h3 data-t="s3t">Print it or have it made</h3><p data-t="s3p">Download the print files, or send an order request with your design and a price estimate.</p></li>
+  <li><span class="n">3</span><h3 data-t="s3t">Print it or have it made</h3><p data-t="s3p">Export the print files for free, or send the order form with your finished design. We print and ship it at the agreed price after you confirm.</p></li>
  </ol>
 </section>
 
@@ -115,9 +119,9 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 <section id="export" class="band">
  <div class="sectionHead"><h2 data-t="exportTitle">Print files for your slicer</h2><p data-t="exportLead">Everything is in the studio’s Print section, in one place.</p></div>
  <div class="trio">
-  <article><h3>Bambu Studio</h3><p data-t="exBambu">A 3MF project with the parts arranged on plates, colours assigned and print settings requested. Simple DIY projects are prepared for Bambu Lab printers.</p></article>
-  <article><h3>OrcaSlicer</h3><p data-t="exOrca">The same 3MF project opens in OrcaSlicer. Choose your own printer and filament, then check the settings before slicing.</p></article>
-  <article><h3>STL</h3><p data-t="exStl">Separate STL parts in a ZIP for any other slicer, plus small fit-test pieces to print first.</p></article>
+  <article><h3>Bambu Studio</h3><p data-t="exBambu">Choose Bambu Studio and you get a ready 3MF project: parts arranged on plates, colours assigned and print settings requested. Open it directly with File → Open Project.</p></article>
+  <article><h3>OrcaSlicer</h3><p data-t="exOrca">Choose OrcaSlicer and the 3MF project is written for OrcaSlicer, ready to open directly. Choose your own printer and filament, then check the settings before slicing.</p></article>
+  <article><h3 data-t="exStlTitle">Other slicers</h3><p data-t="exStl">Separate STL parts in a ZIP, plus small fit-test pieces to print first. STL holds no colour, so a colour picture comes as a colour set: a standard 3MF with named colours and one STL per colour.</p></article>
  </div>
  <p class="fine" data-t="exNote">Colour lithophanes use white, cyan, magenta and yellow in four slots and need a flat picture. No G-code is produced: you always slice and check the result yourself.</p>
 </section>
@@ -125,7 +129,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 <section id="order">
  <div class="orderBox">
   <div><h2 data-t="orderTitle">No printer? Request a finished piece.</h2>
-  <p data-t="orderLead">The studio shows a rough price as you design. When you are happy, send an order request with your design. You get a personal quote before anything is made.</p>
+  <p data-t="orderLead">Designing and exporting stay free. If you would rather receive the finished piece, send the order form: your ready design file travels with it. We reply with a price, and only after you confirm the agreed price do we print it and send it to you.</p>
   <ul class="ticks"><li data-t="o1">Itemised estimate while you design</li><li data-t="o2">Your design travels with the request</li><li data-t="o3">Nothing is charged online</li></ul>
   <p class="fine" id="orderFacts" hidden></p></div>
   <div class="orderSide"><a class="btn primary big" href="studio/" data-t="orderStart">Design and request a quote</a><small data-t="orderHint">Open Estimate in the studio header when your design is ready.</small></div>
@@ -135,6 +139,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 <section id="faq" class="band">
  <h2 data-t="faqTitle">Questions</h2>
  <div class="faq">
+  <details><summary data-t="q0">Is it free?</summary><p data-t="a0">Yes. Designing in the studio and exporting your print files cost nothing. You only pay if you ask us to print the piece for you, and only the price we agreed with you after you confirmed it.</p></details>
   <details><summary data-t="q1">Is my photo uploaded?</summary><p data-t="a1">No. Your photo is processed in your browser and stays on your device. It only leaves your device if you choose to include it in an order request.</p></details>
   <details><summary data-t="q2">Which printers can I use?</summary><p data-t="a2">Any FDM printer through the STL parts. The 3MF projects request Bambu Lab X1 Carbon settings; select your own printer and filament in the slicer.</p></details>
   <details><summary data-t="q3">Do I need an account or an installation?</summary><p data-t="a3">No. The studio runs in the browser. There is also a single-file version you can keep and use without an internet connection.</p></details>
@@ -146,7 +151,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 </main>
 <footer class="foot">
  <div><b>Luma Studio</b><small data-t="footLine">Lithophane lamps and photo art for 3D printing.</small></div>
- <nav aria-label="More" data-ta="moreLabel"><a href="studio/" data-t="open">Open the studio</a><a href="https://github.com/mehregan59/Luma_Studio/raw/main/Luma_Studio.html" data-t="offline">Offline version</a><a href="https://github.com/mehregan59/Luma_Studio" data-t="source">Source on GitHub</a><a id="mail" hidden data-t="contact">Contact</a></nav>
+ <nav aria-label="More" data-ta="moreLabel"><a href="studio/" data-t="open">Open the studio</a><a href="https://github.com/mehregan59/Luma_Studio/raw/main/Luma_Studio.html" data-t="offline">Offline version</a><a href="https://github.com/mehregan59/Luma_Studio" data-t="source">Source on GitHub</a><a id="mail" hidden data-t="contact">Contact</a><a href="privacy.html" data-t="privacy">Privacy policy</a><a href="terms.html" data-t="terms">Order terms</a><a href="imprint.html" data-t="imprint">Imprint</a></nav>
 </footer>
 <script>
 // Landing page: language, appearance and the public order settings. English is the source text in index.html.
@@ -155,36 +160,37 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
   skip:['Aller au contenu','Zum Inhalt springen'],navLabel:['Sections','Abschnitte'],navHow:['Comment ça marche','So funktioniert es'],navDesigns:['Designs','Designs'],navExport:['Fichiers d’impression','Druckdateien'],navOrder:['Commander','Bestellen'],navFaq:['Questions','Fragen'],
   open:['Ouvrir le studio','Studio öffnen'],heroKicker:['Lampes lithophanes et art photo','Lithophan-Lampen und Fotokunst'],
   heroTitle:['Votre photo, illuminée dans une lampe que vous avez conçue.','Ihr Foto, leuchtend in einer Lampe, die Sie selbst gestaltet haben.'],
-  heroLead:['Choisissez une forme, ajoutez une image et voyez-la éclairée en 3D. Téléchargez des fichiers prêts à trancher pour votre imprimante, ou demandez-nous de la fabriquer.','Wählen Sie eine Form, fügen Sie ein Bild hinzu und sehen Sie es beleuchtet in 3D. Laden Sie slicerfertige Dateien für Ihren Drucker herunter oder lassen Sie das Stück von uns fertigen.'],
+  heroLead:['Luma Studio est gratuit : choisissez une forme, ajoutez une image, voyez-la éclairée en 3D et exportez vous-même les fichiers d’impression. Ou envoyez-nous le formulaire de commande avec votre design terminé. Nous l’imprimons et vous l’expédions au prix convenu, une fois que vous l’avez confirmé.','Luma Studio ist kostenlos: Wählen Sie eine Form, fügen Sie ein Bild hinzu, sehen Sie es beleuchtet in 3D und exportieren Sie die Druckdateien selbst. Oder senden Sie uns das Bestellformular mit Ihrem fertigen Design. Wir drucken es und senden es Ihnen zum vereinbarten Preis, sobald Sie ihn bestätigt haben.'],
   start:['Commencer à créer','Jetzt gestalten'],orderCta:['Commander une pièce finie','Fertiges Stück bestellen'],
-  fact1:['Gratuit, sans compte','Kostenlos, ohne Konto'],fact2:['Votre photo reste sur votre appareil','Ihr Foto bleibt auf Ihrem Gerät'],fact3:['Anglais, français, allemand','Englisch, Französisch, Deutsch'],
+  fact1:['Création et export gratuits, sans compte','Gestalten und Exportieren kostenlos, ohne Konto'],fact2:['Votre photo reste sur votre appareil','Ihr Foto bleibt auf Ihrem Gerät'],fact3:['Anglais, français, allemand','Englisch, Französisch, Deutsch'],
   heroAlt:['Luma Studio affichant la lampe de chevet Reed éclairée avec une photo, la liste des designs à gauche et les réglages à droite','Luma Studio mit der beleuchteten Nachttischlampe Reed samt Foto, links die Designliste und rechts die Einstellungen'],
   howTitle:['Trois étapes de la photo à la lumière','In drei Schritten vom Foto zum Licht'],
   s1t:['Choisissez un design','Design wählen'],s1p:['Suspensions et lampes de chevet, art photo encadré ou une lampe Simple DIY avec toutes ses pièces.','Pendel- und Nachttischlampen, gerahmte Fotokunst oder eine Simple-DIY-Lampe mit allen Teilen.'],
   s2t:['Ajoutez votre photo et ajustez','Foto hinzufügen und anpassen'],s2p:['Réglez la taille, le cadre, le support et la lumière. L’aperçu montre la pièce éclairée et vous avertit si quelque chose ne s’ajuste pas.','Legen Sie Größe, Rahmen, Ständer und Licht fest. Die Vorschau zeigt das Stück beleuchtet und warnt, wenn etwas nicht passt.'],
-  s3t:['Imprimez-le ou faites-le fabriquer','Selbst drucken oder fertigen lassen'],s3p:['Téléchargez les fichiers d’impression ou envoyez une demande de commande avec votre design et une estimation de prix.','Laden Sie die Druckdateien herunter oder senden Sie eine Bestellanfrage mit Ihrem Design und einer Preisschätzung.'],
+  s3t:['Imprimez-le ou faites-le fabriquer','Selbst drucken oder fertigen lassen'],s3p:['Exportez gratuitement les fichiers d’impression, ou envoyez le formulaire de commande avec votre design terminé. Nous l’imprimons et l’expédions au prix convenu après votre confirmation.','Exportieren Sie die Druckdateien kostenlos oder senden Sie das Bestellformular mit Ihrem fertigen Design. Wir drucken und versenden es zum vereinbarten Preis nach Ihrer Bestätigung.'],
   designsTitle:['Partez d’un design','Mit einem Design beginnen'],designsLead:['Chacun s’ouvre dans le studio, prêt à être modifié.','Jedes öffnet sich im Studio und lässt sich sofort anpassen.'],
   tagBedside:['Lampe de chevet','Nachttischlampe'],tagCeiling:['Suspension','Pendelleuchte'],tagArt:['Art photo','Fotokunst'],tagDiy:['Simple DIY','Simple DIY'],
   cReed:['Lanterne élancée et cannelée','Schlanke, kannelierte Laterne'],cAura:['Capsule douce et arrondie','Sanft gerundete Kapsel'],cKite:['Suspension à facettes','Facettierte Pendelleuchte'],cDune:['Suspension cannelée pour paysages','Kannelierte Pendelleuchte für Landschaften'],
   cHeart:['Souvenir avec cadre et support','Andenken mit Rahmen und Ständer'],cOval:['Médaillon portrait','Porträtmedaillon'],cHex:['Tuile photo à six côtés','Sechseckige Fotokachel'],cLuna:['Lampe enveloppante, toutes pièces incluses','Rundum-Lampe, alle Teile enthalten'],
   allDesigns:['Voir tous les designs dans le studio','Alle Designs im Studio ansehen'],
   exportTitle:['Des fichiers d’impression pour votre trancheur','Druckdateien für Ihren Slicer'],exportLead:['Tout se trouve dans la section Impression du studio, au même endroit.','Alles befindet sich im Bereich Druck des Studios, an einem Ort.'],
-  exBambu:['Un projet 3MF avec les pièces disposées sur des plateaux, les couleurs attribuées et les réglages d’impression demandés. Les projets Simple DIY sont préparés pour les imprimantes Bambu Lab.','Ein 3MF-Projekt mit auf Platten angeordneten Teilen, zugewiesenen Farben und angeforderten Druckeinstellungen. Simple-DIY-Projekte sind für Bambu-Lab-Drucker vorbereitet.'],
-  exOrca:['Le même projet 3MF s’ouvre dans OrcaSlicer. Choisissez votre imprimante et votre filament, puis vérifiez les réglages avant de trancher.','Dasselbe 3MF-Projekt lässt sich in OrcaSlicer öffnen. Wählen Sie Ihren Drucker und Ihr Filament und prüfen Sie die Einstellungen vor dem Slicen.'],
-  exStl:['Des pièces STL séparées dans un ZIP pour tout autre trancheur, plus de petites pièces de test d’ajustement à imprimer d’abord.','Einzelne STL-Teile in einer ZIP-Datei für jeden anderen Slicer, dazu kleine Passproben zum Vorabdruck.'],
+  exBambu:['Choisissez Bambu Studio et vous obtenez un projet 3MF prêt : pièces disposées sur des plateaux, couleurs attribuées et réglages d’impression demandés. Ouvrez-le directement avec Fichier → Ouvrir un projet.','Wählen Sie Bambu Studio und Sie erhalten ein fertiges 3MF-Projekt: Teile auf Platten angeordnet, Farben zugewiesen und Druckeinstellungen angefordert. Öffnen Sie es direkt über Datei → Projekt öffnen.'],
+  exOrca:['Choisissez OrcaSlicer et le projet 3MF est écrit pour OrcaSlicer, prêt à ouvrir directement. Choisissez votre imprimante et votre filament, puis vérifiez les réglages avant de trancher.','Wählen Sie OrcaSlicer und das 3MF-Projekt wird für OrcaSlicer geschrieben und lässt sich direkt öffnen. Wählen Sie Ihren Drucker und Ihr Filament und prüfen Sie die Einstellungen vor dem Slicen.'],
+  exStl:['Des pièces STL séparées dans un ZIP, plus de petites pièces de test d’ajustement à imprimer d’abord. Le STL ne contient pas de couleur : une image couleur est fournie comme un lot couleur, avec un 3MF standard aux couleurs nommées et un STL par couleur.','Einzelne STL-Teile in einer ZIP-Datei, dazu kleine Passproben zum Vorabdruck. STL enthält keine Farbe: Ein Farbbild kommt als Farbset mit einem Standard-3MF mit benannten Farben und einer STL je Farbe.'],
   exNote:['Les lithophanes couleur utilisent le blanc, le cyan, le magenta et le jaune dans quatre emplacements et nécessitent une image plate. Aucun G-code n’est produit : vous tranchez et vérifiez toujours le résultat vous-même.','Farb-Lithophanien nutzen Weiß, Cyan, Magenta und Gelb in vier Slots und benötigen ein flaches Bild. Es wird kein G-Code erzeugt: Sie slicen und prüfen das Ergebnis immer selbst.'],
   orderTitle:['Pas d’imprimante ? Demandez une pièce finie.','Kein Drucker? Fragen Sie ein fertiges Stück an.'],
-  orderLead:['Le studio affiche un prix approximatif pendant que vous créez. Quand le résultat vous plaît, envoyez une demande de commande avec votre design. Vous recevez un devis personnel avant toute fabrication.','Das Studio zeigt beim Gestalten einen ungefähren Preis. Wenn Sie zufrieden sind, senden Sie eine Bestellanfrage mit Ihrem Design. Sie erhalten ein persönliches Angebot, bevor etwas gefertigt wird.'],
+  orderLead:['La création et l’export restent gratuits. Si vous préférez recevoir la pièce finie, envoyez le formulaire de commande : votre fichier de design prêt l’accompagne. Nous répondons avec un prix, et ce n’est qu’après votre confirmation du prix convenu que nous l’imprimons et vous l’envoyons.','Gestalten und Exportieren bleiben kostenlos. Wenn Sie lieber das fertige Stück erhalten möchten, senden Sie das Bestellformular: Ihre fertige Designdatei wird mitgeschickt. Wir antworten mit einem Preis, und erst nachdem Sie den vereinbarten Preis bestätigt haben, drucken wir es und senden es Ihnen zu.'],
   o1:['Estimation détaillée pendant la création','Aufgeschlüsselte Schätzung beim Gestalten'],o2:['Votre design accompagne la demande','Ihr Design wird mit der Anfrage übermittelt'],o3:['Rien n’est facturé en ligne','Online wird nichts berechnet'],
   orderStart:['Créer et demander un devis','Gestalten und Angebot anfragen'],orderHint:['Ouvrez Estimation dans l’en-tête du studio quand votre design est prêt.','Öffnen Sie Schätzung in der Kopfzeile des Studios, wenn Ihr Design fertig ist.'],
   faqTitle:['Questions','Fragen'],
   q1:['Ma photo est-elle envoyée ?','Wird mein Foto hochgeladen?'],a1:['Non. Votre photo est traitée dans votre navigateur et reste sur votre appareil. Elle ne le quitte que si vous choisissez de l’inclure dans une demande de commande.','Nein. Ihr Foto wird in Ihrem Browser verarbeitet und bleibt auf Ihrem Gerät. Es verlässt Ihr Gerät nur, wenn Sie es einer Bestellanfrage beifügen.'],
+  exStlTitle:['Autres trancheurs','Andere Slicer'],q0:['Est-ce gratuit ?','Ist es kostenlos?'],a0:['Oui. Créer dans le studio et exporter vos fichiers d’impression ne coûte rien. Vous ne payez que si vous nous demandez d’imprimer la pièce, et seulement le prix convenu avec vous après votre confirmation.','Ja. Das Gestalten im Studio und der Export Ihrer Druckdateien kosten nichts. Sie zahlen nur, wenn Sie uns mit dem Druck beauftragen, und nur den mit Ihnen vereinbarten Preis nach Ihrer Bestätigung.'],
   q2:['Quelles imprimantes puis-je utiliser ?','Welche Drucker kann ich verwenden?'],a2:['Toute imprimante FDM grâce aux pièces STL. Les projets 3MF demandent les réglages de la Bambu Lab X1 Carbon ; sélectionnez votre imprimante et votre filament dans le trancheur.','Jeden FDM-Drucker über die STL-Teile. Die 3MF-Projekte fordern Einstellungen für den Bambu Lab X1 Carbon an; wählen Sie Ihren eigenen Drucker und Ihr Filament im Slicer.'],
   q3:['Faut-il un compte ou une installation ?','Brauche ich ein Konto oder eine Installation?'],a3:['Non. Le studio fonctionne dans le navigateur. Il existe aussi une version en un seul fichier que vous pouvez conserver et utiliser sans connexion internet.','Nein. Das Studio läuft im Browser. Es gibt auch eine Ein-Datei-Version, die Sie behalten und ohne Internetverbindung nutzen können.'],
   q4:['Puis-je imprimer en couleur ?','Kann ich in Farbe drucken?'],a4:['Oui, pour les images plates : le studio sépare la photo en couches blanche, cyan, magenta et jaune pour une imprimante multi-matériaux à quatre emplacements. Les abat-jour courbes sont monochromes.','Ja, bei flachen Bildern: Das Studio trennt das Foto in weiße, cyanfarbene, magentafarbene und gelbe Schichten für einen Mehrmaterialdrucker mit vier Slots. Gewölbte Schirme sind einfarbig.'],
   q5:['Mon design est-il enregistré ?','Wird mein Design gespeichert?'],a5:['Le studio conserve votre design en cours sur cet appareil et propose de le reprendre la prochaine fois. Enregistrer le design télécharge aussi un fichier à rouvrir ou à partager.','Das Studio behält Ihr aktuelles Design auf diesem Gerät und bietet beim nächsten Mal an, es fortzusetzen. Design speichern lädt außerdem eine Datei herunter, die Sie erneut öffnen oder teilen können.'],
   q6:['Est-ce sûr à utiliser ?','Ist die Nutzung sicher?'],a6:['Utilisez uniquement des lumières LED et des bougies chauffe-plat LED sans flamme, jamais de bougie ni de flamme nue. Imprimez d’abord les tests d’ajustement. Les designs ne sont pas des produits certifiés : la fixation, la sécurité électrique et thermique restent à vérifier par vous.','Verwenden Sie nur LED-Leuchten und flammenlose LED-Teelichter, niemals eine Kerze oder offene Flamme. Drucken Sie zuerst die Passproben. Die Designs sind keine zertifizierten Produkte: Befestigung sowie elektrische und thermische Sicherheit müssen Sie selbst prüfen.'],
-  footLine:['Lampes lithophanes et art photo pour l’impression 3D.','Lithophan-Lampen und Fotokunst für den 3D-Druck.'],moreLabel:['Plus','Mehr'],offline:['Version hors ligne','Offline-Version'],source:['Code source sur GitHub','Quellcode auf GitHub'],contact:['Contact','Kontakt']
+  footLine:['Lampes lithophanes et art photo pour l’impression 3D.','Lithophan-Lampen und Fotokunst für den 3D-Druck.'],moreLabel:['Plus','Mehr'],offline:['Version hors ligne','Offline-Version'],source:['Code source sur GitHub','Quellcode auf GitHub'],contact:['Contact','Kontakt'],privacy:['Politique de confidentialité','Datenschutzerklärung'],terms:['Conditions de commande','Bestellbedingungen'],imprint:['Mentions légales','Impressum']
  };
  const extra={
   title:['Luma Studio · Design photo lamps and lithophanes for 3D printing','Luma Studio · Créez des lampes photo et des lithophanes à imprimer en 3D','Luma Studio · Fotolampen und Lithophanien für den 3D-Druck gestalten'],

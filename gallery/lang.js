@@ -24,8 +24,28 @@ Send your order request|Envoyez votre demande de commande|Senden Sie Ihre Bestel
 Your name|Votre nom|Ihr Name
 Email address|Adresse e-mail|E-Mail-Adresse
 Message (optional)|Message (facultatif)|Nachricht (optional)
-Include my photo with the request|Joindre ma photo à la demande|Mein Foto der Anfrage beifügen
-Your details, the design settings and, if ticked, your photo are sent to us and stored to answer your request. Nothing is charged.|Vos coordonnées, les réglages du design et, si la case est cochée, votre photo nous sont envoyés et conservés pour répondre à votre demande. Rien n’est facturé.|Ihre Angaben, die Designeinstellungen und, falls angekreuzt, Ihr Foto werden an uns gesendet und gespeichert, um Ihre Anfrage zu beantworten. Es wird nichts berechnet.
+Which files help us most?|Quels fichiers nous aident le plus ?|Welche Dateien helfen uns am meisten?
+Best: your final design as a Bambu Studio project (.3mf). A print-ready file speeds up production.|L’idéal : votre design final sous forme de projet Bambu Studio (.3mf). Un fichier prêt à imprimer accélère la production.|Am besten: Ihr fertiges Design als Bambu-Studio-Projekt (.3mf). Eine druckfertige Datei beschleunigt die Fertigung.
+Not sure? Send us your original photo and we prepare the design for you.|Un doute ? Envoyez-nous votre photo originale et nous préparons le design pour vous.|Nicht sicher? Senden Sie uns Ihr Originalfoto und wir bereiten das Design für Sie vor.
+We always send you the final design to approve before we print.|Nous vous envoyons toujours le design final pour validation avant d’imprimer.|Wir senden Ihnen das endgültige Design immer zur Freigabe, bevor wir drucken.
+Attached to this request|Joint à cette demande|Dieser Anfrage beigefügt
+Your design settings|Les réglages de votre design|Ihre Designeinstellungen
+Attached automatically.|Joints automatiquement.|Automatisch beigefügt.
+Your original photo|Votre photo originale|Ihr Originalfoto
+Attached. Untick to keep it on your device.|Jointe. Décochez pour la garder sur votre appareil.|Beigefügt. Haken entfernen, um es auf Ihrem Gerät zu behalten.
+Bambu Studio project (.3mf)|Projet Bambu Studio (.3mf)|Bambu-Studio-Projekt (.3mf)
+Optional. Download it in the Print step, then add it here.|Facultatif. Téléchargez-le à l’étape Impression, puis ajoutez-le ici.|Optional. Laden Sie es im Schritt Drucken herunter und fügen Sie es hier hinzu.
+Add file|Ajouter un fichier|Datei hinzufügen
+Remove file|Retirer le fichier|Datei entfernen
+Please choose a .3mf project file.|Veuillez choisir un fichier de projet .3mf.|Bitte wählen Sie eine .3mf-Projektdatei.
+This file is larger than 25 MB. Please send it by email instead.|Ce fichier dépasse 25 Mo. Veuillez plutôt l’envoyer par e-mail.|Diese Datei ist größer als 25 MB. Bitte senden Sie sie stattdessen per E-Mail.
+I have read the privacy policy and agree that my details and files are used to answer my request.|J’ai lu la politique de confidentialité et j’accepte que mes coordonnées et mes fichiers soient utilisés pour répondre à ma demande.|Ich habe die Datenschutzerklärung gelesen und bin einverstanden, dass meine Angaben und Dateien zur Beantwortung meiner Anfrage verwendet werden.
+I accept the order terms. My request is free and non-binding.|J’accepte les conditions de commande. Ma demande est gratuite et sans engagement.|Ich akzeptiere die Bestellbedingungen. Meine Anfrage ist kostenlos und unverbindlich.
+Privacy policy ↗|Politique de confidentialité ↗|Datenschutzerklärung ↗
+Order terms ↗|Conditions de commande ↗|Bestellbedingungen ↗
+Imprint ↗|Mentions légales ↗|Impressum ↗
+Tick both boxes to continue.|Cochez les deux cases pour continuer.|Bitte beide Kästchen ankreuzen, um fortzufahren.
+Your details and the files listed above are sent to us and stored to answer your request. Nothing is charged.|Vos coordonnées et les fichiers indiqués ci-dessus nous sont envoyés et conservés pour répondre à votre demande. Rien n’est facturé.|Ihre Angaben und die oben genannten Dateien werden an uns gesendet und gespeichert, um Ihre Anfrage zu beantworten. Es wird nichts berechnet.
 Send order request|Envoyer la demande de commande|Bestellanfrage senden
 Request sent|Demande envoyée|Anfrage gesendet
 Your reference is|Votre référence est|Ihre Referenz lautet
@@ -54,6 +74,16 @@ Download the STL parts and add them to a plate. A colour picture 3MF opens in Or
 Select your own printer and filament. Print the picture with 100% infill and fine layers.|Sélectionnez votre imprimante et votre filament. Imprimez l’image avec un remplissage de 100 % et des couches fines.|Wählen Sie Ihren eigenen Drucker und Ihr Filament. Drucken Sie das Bild mit 100 % Füllung und feinen Schichten.
 Download the STL parts and import them at 100% scale in millimetres.|Téléchargez les pièces STL et importez-les à l’échelle 100 % en millimètres.|Laden Sie die STL-Teile herunter und importieren Sie sie im Maßstab 100 % in Millimetern.
 Print the picture with 100% infill and fine layers. Colour pictures need a 3MF project and four filament slots.|Imprimez l’image avec un remplissage de 100 % et des couches fines. Les images couleur nécessitent un projet 3MF et quatre emplacements de filament.|Drucken Sie das Bild mit 100 % Füllung und feinen Schichten. Farbbilder benötigen ein 3MF-Projekt und vier Filament-Slots.
+Download the 3MF project. It is prepared for Bambu Studio: open it with File → Open Project.|Téléchargez le projet 3MF. Il est préparé pour Bambu Studio : ouvrez-le avec Fichier → Ouvrir un projet.|Laden Sie das 3MF-Projekt herunter. Es ist für Bambu Studio vorbereitet: Öffnen Sie es über Datei → Projekt öffnen.
+Download the 3MF project. It is prepared for OrcaSlicer: open it with File → Open Project.|Téléchargez le projet 3MF. Il est préparé pour OrcaSlicer : ouvrez-le avec Fichier → Ouvrir un projet.|Laden Sie das 3MF-Projekt herunter. Es ist für OrcaSlicer vorbereitet: Öffnen Sie es über Datei → Projekt öffnen.
+Use the settings in the build notes. Enable supports where the notes ask for them. STL holds no colour: a colour picture downloads as a colour set with a standard 3MF and one STL per colour.|Utilisez les réglages des notes de montage. Activez les supports là où les notes le demandent. Le STL ne contient pas de couleur : une image couleur se télécharge comme un lot couleur avec un 3MF standard et un STL par couleur.|Verwenden Sie die Einstellungen aus den Bauhinweisen. Aktivieren Sie Stützen, wo die Hinweise es verlangen. STL enthält keine Farbe: Ein Farbbild wird als Farbset mit einem Standard-3MF und einer STL je Farbe heruntergeladen.
+Download the STL parts and add them to a plate. A colour picture 3MF is prepared for Bambu Studio: open it with File → Open Project.|Téléchargez les pièces STL et ajoutez-les à un plateau. Un 3MF d’image couleur est préparé pour Bambu Studio : ouvrez-le avec Fichier → Ouvrir un projet.|Laden Sie die STL-Teile herunter und legen Sie sie auf eine Platte. Ein Farbbild-3MF ist für Bambu Studio vorbereitet: Öffnen Sie es über Datei → Projekt öffnen.
+Download the STL parts and add them to a plate. A colour picture 3MF is prepared for OrcaSlicer and opens in OrcaSlicer with File → Open Project.|Téléchargez les pièces STL et ajoutez-les à un plateau. Un 3MF d’image couleur est préparé pour OrcaSlicer et s’ouvre dans OrcaSlicer avec Fichier → Ouvrir un projet.|Laden Sie die STL-Teile herunter und legen Sie sie auf eine Platte. Ein Farbbild-3MF ist für OrcaSlicer vorbereitet und lässt sich in OrcaSlicer über Datei → Projekt öffnen öffnen.
+Print the picture with 100% infill and fine layers. STL holds no colour: a colour picture downloads as a colour set with a standard 3MF and one STL per colour.|Imprimez l’image avec un remplissage de 100 % et des couches fines. Le STL ne contient pas de couleur : une image couleur se télécharge comme un lot couleur avec un 3MF standard et un STL par couleur.|Drucken Sie das Bild mit 100 % Füllung und feinen Schichten. STL enthält keine Farbe: Ein Farbbild wird als Farbset mit einem Standard-3MF und einer STL je Farbe heruntergeladen.
+Colour picture set (ZIP)|Lot image couleur (ZIP)|Farbbild-Set (ZIP)
+Download colour set|Télécharger le lot couleur|Farbset herunterladen
+Preparing colour set…|Préparation du lot couleur…|Farbset wird vorbereitet…
+A standard 3MF with four named colours and one STL per colour part, with a read-me. Import the parts together as one object and assign white, cyan, magenta and yellow.|Un 3MF standard avec quatre couleurs nommées et un STL par pièce de couleur, avec une notice. Importez les pièces ensemble comme un seul objet et attribuez blanc, cyan, magenta et jaune.|Ein Standard-3MF mit vier benannten Farben und eine STL je Farbteil, mit Hinweisen. Importieren Sie die Teile gemeinsam als ein Objekt und weisen Sie Weiß, Cyan, Magenta und Gelb zu.
 Checked with OrcaSlicer 2.4.2. No G-code is included.|Vérifié avec OrcaSlicer 2.4.2. Aucun G-code n’est inclus.|Geprüft mit OrcaSlicer 2.4.2. Es ist kein G-Code enthalten.
 A sample picture is in use. Add your own photo under Picture.|Une image d’exemple est utilisée. Ajoutez votre photo sous Image.|Ein Beispielbild wird verwendet. Fügen Sie unter Bild Ihr eigenes Foto hinzu.
 Reopen your original photo under Picture.|Rouvrez votre photo d’origine sous Image.|Öffnen Sie Ihr Originalfoto unter Bild erneut.
@@ -80,6 +110,29 @@ Colour print ready|Impression couleur prête|Farbdruck bereit
 Close colour download|Fermer le téléchargement couleur|Farbdownload schließen
 Download colour 3MF|Télécharger le 3MF couleur|Farb-3MF herunterladen
 Picture test STL|STL de test de l’image|Bild-Test-STL
+Download the complete 3MF project. It is prepared for Bambu Studio: open it with File → Open Project. Every part download is a 3MF too.|Téléchargez le projet 3MF complet. Il est préparé pour Bambu Studio : ouvrez-le avec Fichier → Ouvrir un projet. Chaque pièce se télécharge aussi en 3MF.|Laden Sie das vollständige 3MF-Projekt herunter. Es ist für Bambu Studio vorbereitet: Öffnen Sie es mit Datei → Projekt öffnen. Auch jedes Einzelteil wird als 3MF geladen.
+Download the complete 3MF project. It is prepared for OrcaSlicer: open it with File → Open Project. Every part download is a 3MF too.|Téléchargez le projet 3MF complet. Il est préparé pour OrcaSlicer : ouvrez-le avec Fichier → Ouvrir un projet. Chaque pièce se télécharge aussi en 3MF.|Laden Sie das vollständige 3MF-Projekt herunter. Es ist für OrcaSlicer vorbereitet: Öffnen Sie es mit Datei → Projekt öffnen. Auch jedes Einzelteil wird als 3MF geladen.
+Complete 3MF project for Bambu Studio|Projet 3MF complet pour Bambu Studio|Vollständiges 3MF-Projekt für Bambu Studio
+Complete 3MF project for OrcaSlicer|Projet 3MF complet pour OrcaSlicer|Vollständiges 3MF-Projekt für OrcaSlicer
+Preparing 3MF project…|Préparation du projet 3MF…|3MF-Projekt wird vorbereitet…
+Preparing 3MF project|Préparation du projet 3MF|3MF-Projekt wird vorbereitet
+Unable to prepare the 3MF project. Review the design and try again.|Impossible de préparer le projet 3MF. Vérifiez le design et réessayez.|Das 3MF-Projekt konnte nicht vorbereitet werden. Prüfen Sie das Design und versuchen Sie es erneut.
+3MF project saved. Open it in Bambu Studio with File → Open Project.|Projet 3MF enregistré. Ouvrez-le dans Bambu Studio avec Fichier → Ouvrir un projet.|3MF-Projekt gespeichert. Öffnen Sie es in Bambu Studio mit Datei → Projekt öffnen.
+3MF project saved. Open it in OrcaSlicer with File → Open Project.|Projet 3MF enregistré. Ouvrez-le dans OrcaSlicer avec Fichier → Ouvrir un projet.|3MF-Projekt gespeichert. Öffnen Sie es in OrcaSlicer mit Datei → Projekt öffnen.
+One plate: the picture.|Un plateau : l’image.|Eine Platte: das Bild.
+Two plates: picture and frame.|Deux plateaux : image et cadre.|Zwei Platten: Bild und Rahmen.
+Two plates: picture and stand.|Deux plateaux : image et support.|Zwei Platten: Bild und Ständer.
+Three plates: picture, frame and stand.|Trois plateaux : image, cadre et support.|Drei Platten: Bild, Rahmen und Ständer.
+One plate: the stand.|Un plateau : le support.|Eine Platte: der Ständer.
+Two plates: frame and stand.|Deux plateaux : cadre et support.|Zwei Platten: Rahmen und Ständer.
+One plate: the frame.|Un plateau : le cadre.|Eine Platte: der Rahmen.
+The picture is set to fine layers and 100% infill.|L’image est réglée sur des couches fines et un remplissage à 100 %.|Das Bild ist auf feine Schichten und 100 % Füllung eingestellt.
+The LED screw frame and back plate download as their own 3MF project under Frame.|Le cadre vissé LED et la plaque arrière se téléchargent comme projet 3MF séparé sous Cadre.|LED-Schraubrahmen und Rückplatte werden unter Rahmen als eigenes 3MF-Projekt geladen.
+Picture test 3MF|3MF de test de l’image|Bild-Test-3MF
+Download test 3MF|Télécharger le 3MF de test|Test-3MF herunterladen
+Export insert 3MF|Exporter le 3MF de l’image|3MF des Einsatzes exportieren
+Preparing 3MF…|Préparation du 3MF…|3MF wird vorbereitet…
+Export shade test 3MF|Exporter le test 3MF de l’abat-jour|Schirm-Test-3MF exportieren
 Frame files and settings|Fichiers et réglages du cadre|Rahmendateien und Einstellungen
 Stand files and settings|Fichiers et réglages du support|Ständerdateien und Einstellungen
 Lighting fit tests|Tests d’ajustement de l’éclairage|Beleuchtungs-Passtests
@@ -98,13 +151,11 @@ Open as a project. White, cyan, magenta and yellow use four slots. Keep all part
 Portal offers a flat colour picture 3MF. Its decorative frame is a preview concept, not a printable assembly.|Portal propose une image couleur plate en 3MF. Son cadre décoratif est un concept de prévisualisation, pas un ensemble imprimable.|Portal bietet ein flaches Farbbild als 3MF. Sein dekorativer Rahmen ist ein Vorschaukonzept, keine druckbare Baugruppe.
 Use Edit as a custom shade for a monochrome shell test STL.|Utilisez Modifier comme abat-jour personnalisé pour un STL de test monochrome.|Für ein einfarbiges Schirm-Test-STL „Als individuellen Schirm bearbeiten“ verwenden.
 Test with the actual filament and light. Physical fit, electrical and thermal safety require hands-on checks.|Testez avec le filament et la lumière réels. L’ajustement et la sécurité électrique et thermique nécessitent des contrôles pratiques.|Mit tatsächlichem Filament und Licht testen. Physische Passung sowie elektrische und thermische Sicherheit erfordern praktische Prüfungen.
-
 Turn count|Nombre de tours|Anzahl der Windungen
 Auto count|Nombre automatique|Automatische Anzahl
 Choose count|Choisir le nombre|Anzahl wählen
 Selected turns|Tours choisis|Gewählte Windungen
 Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.|Les spirales comptent des tours complets. Le serpentin compte les virages aller-retour. Le nombre choisi doit tenir dans le modèle et la longueur disponible.|Spiral- und Turmverläufe zählen volle Windungen. Serpentinen zählen die Wendebögen. Die gewählte Anzahl muss zum Streifen und Entwurf passen.
-
 Frameless|Sans cadre|Rahmenlos
 Frame and stand colour|Couleur du cadre et du support|Rahmen- und Ständerfarbe
 Frame + stand|Cadre + support|Rahmen + Ständer
@@ -355,7 +406,7 @@ Zoom in|Zoomer|Vergrößern
 Model views|Vues du modèle|Modellansichten
 Lamp|Lampe|Lampe
 Front|Face|Vorne
-Back|Arrière|Hinten
+Back|Arrière|Rückseite
 Cable exit|Sortie du câble|Kabelausgang
 Exploded|Vue éclatée|Explosionsansicht
 Relief|Relief|Relief
@@ -490,7 +541,7 @@ Picture STL ↓|STL de l’image ↓|Bild-STL ↓
 Fit test ↓|Test d’ajustement ↓|Passtest ↓
 Stand 3MF ↓|Support 3MF ↓|Ständer 3MF ↓
 Stand STL ↓|Support STL ↓|Ständer STL ↓
-Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates. Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in Bambu Studio. No G-code.|Recherchez les trous ou zones flottantes dans les couches tranchées. Le profil de départ utilise des plateaux de 256 × 256 mm. Choisissez votre imprimante et vos filaments. Vérifiez buse, plateau, supports et tour de purge dans Bambu Studio. Aucun G-code.|Prüfen Sie die geslicten Schichten auf Lücken oder schwebende Bereiche. Das Startprofil nutzt Platten mit 256 × 256 mm. Wählen Sie Ihren Drucker und Ihre Filamente. Prüfen Sie Düse, Druckbett, Stützen und Spülturm in Bambu Studio. Kein G-Code.
+Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates. Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in your slicer. No G-code.|Recherchez les trous ou zones flottantes dans les couches tranchées. Le profil de départ utilise des plateaux de 256 × 256 mm. Choisissez votre imprimante et vos filaments. Vérifiez buse, plateau, supports et tour de purge dans votre trancheur. Aucun G-code.|Prüfen Sie die geslicten Schichten auf Lücken oder schwebende Bereiche. Das Startprofil nutzt Platten mit 256 × 256 mm. Wählen Sie Ihren Drucker und Ihre Filamente. Prüfen Sie Düse, Druckbett, Stützen und Spülturm in Ihrem Slicer. Kein G-Code.
 Test the USB lead, stand groove and selected fasteners with the fit samples. Check cable slack, stability and temperature before use.|Testez le câble USB, la rainure du support et les fixations avec les échantillons. Vérifiez le mou du câble, la stabilité et la température avant usage.|Testen Sie USB-Kabel, Ständernut und Befestigungen mit den Passmustern. Vor Gebrauch Kabelspiel, Standfestigkeit und Temperatur prüfen.
 Image resolution|Résolution de l’image|Bildauflösung
 0.4 mm nozzle|Buse 0,4 mm|0,4-mm-Düse
@@ -1093,7 +1144,7 @@ Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, c
 The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.|La tour à ruban de Luna demande des supports normaux sous les clips dans le 3MF. Retirez-les avec soin avant de poser le ruban.|Der Luna-Streifenturm verlangt in der 3MF normale Stützen unter den Clips. Entfernen Sie sie vorsichtig, bevor Sie den Streifen montieren.
 Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.|Recherchez trous ou zones flottantes dans les couches tranchées. Le profil de départ utilise des plateaux de 256 × 256 mm.|Prüfen Sie die geslicten Schichten auf Lücken oder schwebende Bereiche. Das Startprofil nutzt Platten mit 256 × 256 mm.
 Switch to a suitable printer before slicing. Keep the scale at 100%.|Passez à une imprimante adaptée avant de trancher. Gardez l’échelle à 100 %.|Vor dem Slicen auf einen passenden Drucker wechseln. Maßstab bei 100 % lassen.
-Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in Bambu Studio. No G-code.|Choisissez votre imprimante et vos filaments. Vérifiez buse, plateau, supports et tour de purge dans Bambu Studio. Aucun G-code.|Wählen Sie Drucker- und Filamentprofile. Prüfen Sie Düse, Druckbett, Stützen und Spülturm in Bambu Studio. Kein G-Code.
+Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in your slicer. No G-code.|Choisissez votre imprimante et vos filaments. Vérifiez buse, plateau, supports et tour de purge dans votre trancheur. Aucun G-code.|Wählen Sie Drucker- und Filamentprofile. Prüfen Sie Düse, Druckbett, Stützen und Spülturm in Ihrem Slicer. Kein G-Code.
 Five M3 × 10 rear screws and five inserts. Check screw length and head seating. Keep the controller outside the cover.|Cinq vis arrière M3 × 10 et cinq inserts. Vérifiez longueur et assise des têtes. Gardez le contrôleur à l’extérieur.|Fünf M3-×-10-Schrauben hinten und fünf Einsätze. Schraubenlänge und Kopfsitz prüfen. Der Regler bleibt außen.
 The export enlarges the crop. A larger original or less zoom can reveal more detail.|L’export agrandit le cadrage. Un original plus grand ou moins de zoom révèle plus de détails.|Der Export vergrößert den Ausschnitt. Ein größeres Original oder weniger Zoom zeigt mehr Details.
 Your photo covers the export grid.|Votre photo couvre la grille d’export.|Ihr Foto deckt das Exportraster ab.
@@ -1226,7 +1277,6 @@ Add a frame for USB lights ↗|Ajouter un cadre pour les lumières USB ↗|Rahme
 The frameless picture sits in the stand slot.|L’image sans cadre se pose dans la fente du support.|Das rahmenlose Bild steht im Ständerschlitz.
 Use daylight behind the bare picture.|Utilisez la lumière du jour derrière l’image seule.|Nutzen Sie Tageslicht hinter dem Bild ohne Rahmen.
 frameless|sans cadre|rahmenlos
-Frameless|Sans cadre|Rahmenlos
 Frameless picture|Image sans cadre|Rahmenloses Bild
 None · frameless|Aucun · sans cadre|Keiner · rahmenlos
 Increase the size or reduce the LED diameter for an LED tea light.|Augmentez la taille ou réduisez le diamètre de la LED pour une bougie LED.|Vergrößern Sie das Bild oder verringern Sie den LED-Durchmesser für ein LED-Teelicht.
@@ -1302,7 +1352,6 @@ Design library|Bibliothèque de modèles|Entwurfsbibliothek
 Tour|Visite guidée|Rundgang
 Close tour|Fermer la visite|Rundgang schließen
 Skip tour|Passer la visite|Rundgang überspringen
-Back|Retour|Zurück
 Next|Suivant|Weiter
 Start designing|Commencer à créer|Gestaltung starten
 Step {} of {}|Étape {} sur {}|Schritt {} von {}
@@ -1347,13 +1396,11 @@ The Guide button has more detail.|Le bouton Guide donne plus de détails.|Die Sc
 144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm|144×164 mm 4 faces planes, paroi 1–2,8 mm, ruban LED USB 1550 mm|144×164 mm 4 flache Seiten, Wand 1–2,8 mm, LED-Streifen USB 1550 mm
 194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm|194×126 mm évasé, feston à 8 pétales, paroi 1–2,8 mm, pastille USB, ouverture Ø60,6 mm|194×126 mm ausladend, 8-blättriger Wellenrand, Wand 1–2,8 mm, USB-Puck, Öffnung Ø60,6 mm
 142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm|142×186 mm panneau plat, sommet arqué, paroi 1–2,8 mm, ruban LED USB 425 mm|142×186 mm flache Platte, oben gewölbt, Wand 1–2,8 mm, LED-Streifen USB 425 mm
-
 M3 screw connection · frame and LED back plate|Connexion par vis M3 · cadre et plaque LED arrière|M3-Schraubverbindung · Rahmen und LED-Rückplatte
 Download screw frame + LED back ZIP|Télécharger cadre à vis + dos LED ZIP|Schraubrahmen + LED-Rückplatte als ZIP laden
 Use the matching screw frame and LED back plate together. The picture and stand are separate downloads.|Utilisez ensemble le cadre à vis et la plaque LED correspondante. L’image et le support se téléchargent séparément.|Passenden Schraubrahmen und LED-Rückplatte zusammen verwenden. Bild und Standfuß separat laden.
 Screw frame + LED back ↗|Cadre à vis + dos LED ↗|Schraubrahmen + LED-Rückplatte ↗
 Four M3 screws connect the matching frame and LED back plate. Download both together in Frame.|Quatre vis M3 relient le cadre et la plaque LED correspondante. Téléchargez les deux dans Cadre.|Vier M3-Schrauben verbinden den passenden Rahmen mit der LED-Rückplatte. Beide unter Rahmen laden.
-
 M3 screws · required for LED-lit frames|Vis M3 · obligatoires pour les cadres éclairés par LED|M3-Schrauben · erforderlich für LED-beleuchtete Rahmen
 The stand follows this shape: the slot curves with the picture.|Le support suit cette forme : la fente épouse la courbe de l’image.|Der Ständer folgt dieser Form: Der Schlitz verläuft entlang der Bildkrümmung.
 The stand follows this shape: the cradle rises under its lower outline.|Le support suit cette forme : le berceau remonte sous son contour inférieur.|Der Ständer folgt dieser Form: Die Auflage steigt unter der unteren Kontur an.
@@ -1362,4 +1409,670 @@ Reading your photo…|Lecture de votre photo…|Ihr Foto wird gelesen…
 Building preview…|Création de l’aperçu…|Vorschau wird erstellt…
 Preparing colour 3MF…|Préparation du 3MF couleur…|Farb-3MF wird vorbereitet…
 Progress|Progression|Fortschritt
+Open Simple DIY for Halo, Orbit and Luna, with monochrome and colour lithophanes, printable stands, assembly instructions and STL or 3MF downloads.|Ouvrez Simple DIY pour Halo, Orbit et Luna, avec des lithophanies monochromes et en couleurs, des supports imprimables, des instructions de montage et des téléchargements STL ou 3MF.|Öffnen Sie Simple DIY für Halo, Orbit und Luna – mit einfarbigen und farbigen Lithophanien, druckbaren Ständern, Montageanleitung und STL- oder 3MF-Downloads.
+New Simple DIY frames start with five M3 rear screws.|Les nouveaux cadres Simple DIY commencent avec cinq vis M3 à l’arrière.|Neue Simple-DIY-Rahmen beginnen mit fünf M3-Schrauben an der Rückseite.
+LED-lit frames always use screws; snap-in features remain for other parts.|Les cadres éclairés par LED utilisent toujours des vis ; les clips restent pour les autres pièces.|LED-beleuchtete Rahmen werden immer verschraubt; Rastverbindungen bleiben für andere Teile.
+Change the back and the light housing together.|Modifiez le dos et le boîtier d’éclairage ensemble.|Ändern Sie Rückwand und Lichtgehäuse gemeinsam.
+Switch collections at any time.|Changez de collection à tout moment.|Wechseln Sie jederzeit die Kollektion.
+Your edits stay in this tab.|Vos modifications restent dans cet onglet.|Ihre Änderungen bleiben in diesem Tab erhalten.
+Choose Estimate for an itemised price.|Choisissez Estimation pour un prix détaillé.|Wählen Sie Kostenschätzung für einen aufgeschlüsselten Preis.
+The original lamp presets are visual concepts.|Les modèles de lampes d’origine sont des concepts visuels.|Die ursprünglichen Lampenvorlagen sind visuelle Konzepte.
+Aura, Pebble and Reed add bedside lithophane shade test STLs and a Free bedside design starting point.|Aura, Pebble et Reed ajoutent des STL de test d’abat-jour lithophane de chevet et un point de départ pour une création libre de chevet.|Aura, Pebble und Reed bieten Test-STLs für Nachttisch-Lithophanschirme und einen Ausgangspunkt für einen freien Nachttischentwurf.
+Their stands are separate fit tests; light holders and retention are not supplied.|Leurs supports sont des tests d’ajustement séparés ; les porte-lampes et les fixations ne sont pas fournis.|Ihre Ständer sind separate Passtests; Lichthalter und Befestigung werden nicht mitgeliefert.
+Desk lights offer separate stand fit tests in Lighting.|Les lampes de bureau proposent des tests d’ajustement du support séparés dans Éclairage.|Schreibtischleuchten bieten unter Beleuchtung separate Ständer-Passtests.
+Use Create shade or Photo art for monochrome test STLs.|Utilisez Créer un abat-jour ou Art photo pour des STL de test monochromes.|Nutzen Sie Schirm erstellen oder Fotokunst für einfarbige Test-STLs.
+Separate frame and stand test STLs are available in their respective tabs.|Des STL de test séparés pour le cadre et le support sont disponibles dans leurs onglets respectifs.|Separate Test-STLs für Rahmen und Ständer finden Sie in den jeweiligen Tabs.
+Lighting offers a clip sample and a separate plate test for flat layouts.|Éclairage propose un échantillon de clip et un test de plaque séparé pour les dispositions à plat.|Beleuchtung bietet ein Clip-Muster und einen separaten Plattentest für flache Layouts.
+In Photo art, choose Design and a USB light, then open Frame for the matching M3 screw-frame and LED-back ZIP.|Dans Art photo, choisissez Design et une lumière USB, puis ouvrez Cadre pour le ZIP du cadre à vis M3 et du dos LED assortis.|Wählen Sie in Fotokunst Design und ein USB-Licht und öffnen Sie dann Rahmen für das passende ZIP mit M3-Schraubrahmen und LED-Rückplatte.
+Four M3 screws connect the parts.|Quatre vis M3 relient les pièces.|Vier M3-Schrauben verbinden die Teile.
+USB-lit frames download only as matching pairs; the standalone open frame is for daylight and LED tea lights.|Les cadres éclairés par USB se téléchargent uniquement par paires assorties ; le cadre ouvert seul est destiné à la lumière du jour et aux bougies LED.|USB-beleuchtete Rahmen werden nur als passendes Paar geladen; der einzelne offene Rahmen ist für Tageslicht und LED-Teelichter gedacht.
+Keep the rear open for daylight and LED tea lights.|Laissez l’arrière ouvert pour la lumière du jour et les bougies LED.|Lassen Sie die Rückseite für Tageslicht und LED-Teelichter offen.
+Test each mount before use.|Testez chaque fixation avant usage.|Prüfen Sie jede Halterung vor Gebrauch.
+The USB lead exits at the bottom and follows the stand groove to the rear.|Le câble USB sort par le bas et suit la rainure du support vers l’arrière.|Das USB-Kabel tritt unten aus und folgt der Ständernut nach hinten.
+Keep any inline dimmer outside.|Gardez tout variateur en ligne à l’extérieur.|Lassen Sie einen Kabeldimmer außerhalb.
+Lighting layouts are illustrative.|Les dispositions d’éclairage sont indicatives.|Beleuchtungslayouts dienen der Veranschaulichung.
+No powered assemblies are supplied.|Aucun ensemble sous tension n’est fourni.|Es werden keine stromführenden Baugruppen geliefert.
+Check its dimensions, thickness, slopes, bed fit and supports in the slicer.|Vérifiez ses dimensions, son épaisseur, ses pentes, sa place sur le plateau et les supports dans le slicer.|Prüfen Sie Maße, Wandstärke, Neigungen, Druckbettgröße und Stützen im Slicer.
+Keep prototypes unpowered until mounting, electrical and thermal checks are complete.|Laissez les prototypes hors tension tant que les vérifications de fixation, électriques et thermiques ne sont pas terminées.|Lassen Sie Prototypen stromlos, bis Befestigung, Elektrik und Wärme geprüft sind.
+Frame, lithophane, diffuser and stand|Cadre, lithophanie, diffuseur et support|Rahmen, Lithophanie, Diffusor und Ständer
+white|blanc|weiß
+black|noir|schwarz
+Hardware concept|Concept de montage|Befestigungskonzept
+Ø42 mm shade|Abat-jour Ø42 mm|Schirm Ø42 mm
+Ø28 mm with reducer|Ø28 mm avec réducteur|Ø28 mm mit Reduzierring
+One shade opening|Une seule ouverture d’abat-jour|Eine Schirmöffnung
+Kite, Twist, Dune and hanging custom shades share a fixed 42 mm top opening.|Kite, Twist, Dune et les abat-jour suspendus personnalisés partagent une ouverture supérieure fixe de 42 mm.|Kite, Twist, Dune und eigene Hängeschirme haben dieselbe feste obere Öffnung von 42 mm.
+The switched ChiliTec cord takes a 28 mm opening.|Le cordon ChiliTec à interrupteur demande une ouverture de 28 mm.|Das ChiliTec-Kabel mit Schalter benötigt eine 28-mm-Öffnung.
+A separate compatible 42 to 28 mm reducer is required.|Un réducteur compatible 42 vers 28 mm, vendu séparément, est nécessaire.|Ein separater, passender Reduzierring von 42 auf 28 mm ist erforderlich.
+Check that the reducer seats securely with this holder.|Vérifiez que le réducteur tient solidement avec cette douille.|Prüfen Sie, dass der Reduzierring mit dieser Fassung sicher sitzt.
+Fit unverified.|Ajustement non vérifié.|Passung nicht geprüft.
+Unpowered prototype only.|Prototype hors tension uniquement.|Nur stromloser Prototyp.
+Have a qualified professional check the suspension, socket, bulb clearance, heat and electrical safety before use.|Faites vérifier la suspension, la douille, le dégagement de l’ampoule, la chaleur et la sécurité électrique par un professionnel qualifié avant usage.|Lassen Sie Aufhängung, Fassung, Abstand zum Leuchtmittel, Wärme und elektrische Sicherheit vor Gebrauch von einer Fachkraft prüfen.
+The printed shell must never support the fixture.|La coque imprimée ne doit jamais porter le luminaire.|Die gedruckte Schale darf die Leuchte niemals tragen.
+All parts & links|Toutes les pièces et liens|Alle Teile und Links
+verify ring fit|vérifiez l’ajustement de la bague|Ringpassung prüfen
+The Behogan ring must be measured before purchase or printing.|La bague Behogan doit être mesurée avant l’achat ou l’impression.|Der Behogan-Ring muss vor Kauf oder Druck vermessen werden.
+The listing’s 100 mm dimension does not confirm the shade opening.|La cote de 100 mm de l’annonce ne confirme pas l’ouverture de l’abat-jour.|Das im Angebot genannte Maß von 100 mm bestätigt die Schirmöffnung nicht.
+dimmable|à variateur|dimmbar
+trim at marks|coupez aux repères|an den Marken kürzen
+Table light|Lampe de table|Tischleuchte
+fixed Ø60 × 8 mm|fixe Ø60 × 8 mm|fest Ø60 × 8 mm
+Low|Bas|Niedrig
+Step|Marche|Stufe
+Flare|Évasé|Ausgestellt
+Arc|Arc|Bogen
+Trim colour|Couleur de la finition|Akzentfarbe
+Juniper|Genévrier|Wacholder
+Bronze|Bronze|Bronze
+Walnut|Noyer|Walnuss
+Slate|Ardoise|Schiefer
+Jade|Jade|Jade
+A 7.2 mm channel carries the lead from the bottom to the rear.|Un canal de 7,2 mm guide le câble du bas vers l’arrière.|Ein 7,2-mm-Kanal führt das Kabel von unten nach hinten.
+Check balance and light attachment separately.|Vérifiez séparément l’équilibre et la fixation de la lumière.|Prüfen Sie Standfestigkeit und Lichtbefestigung getrennt.
+Stand fit test|Test d’ajustement du support|Ständer-Passtest
+Fixed USB light|Lumière USB fixe|Festes USB-Licht
+001-compatible LED puck, Ø60 × 8 mm.|Pastille LED compatible 001, Ø60 × 8 mm.|001-kompatibler LED-Puck, Ø60 × 8 mm.
+Check the actual light and cable exit against the listing before making a base.|Comparez la lumière réelle et la sortie du câble avec l’annonce avant de fabriquer un socle.|Vergleichen Sie das tatsächliche Licht und den Kabelausgang mit dem Angebot, bevor Sie einen Sockel herstellen.
+The shade starts with a Ø60.6 mm opening.|L’abat-jour commence par une ouverture de Ø60,6 mm.|Der Schirm beginnt mit einer Öffnung von Ø60,6 mm.
+That leaves a proposed 0.3 mm gap on each side.|Cela laisse un jeu proposé de 0,3 mm de chaque côté.|Das ergibt einen vorgesehenen Spalt von 0,3 mm pro Seite.
+The retaining base and cable exit are separate parts.|Le socle de maintien et la sortie du câble sont des pièces séparées.|Haltesockel und Kabelausgang sind separate Teile.
+Base height|Hauteur du socle|Sockelhöhe
+Stem thickness|Épaisseur de la tige|Stieldicke
+Lean|Inclinaison|Neigung
+Crown spread|Envergure de la couronne|Kronenbreite
+wired USB|USB câblé|kabelgebundenes USB
+USB 5 V|USB 5 V|USB 5 V
+Dimmer|Variateur|Dimmer
+LED strip|Ruban LED|LED-Streifen
+Keep the lead and inline dimmer outside the lamp.|Gardez le câble et le variateur en ligne hors de la lampe.|Lassen Sie Kabel und Kabeldimmer außerhalb der Lampe.
+Full brightness|Pleine luminosité|Volle Helligkeit
+The view simulates ten levels.|La vue simule dix niveaux.|Die Ansicht simuliert zehn Stufen.
+Use the inline dimmer on the strip to set the actual brightness.|Réglez la luminosité réelle avec le variateur en ligne du ruban.|Stellen Sie die tatsächliche Helligkeit mit dem Kabeldimmer am Streifen ein.
+Strip references|Références de rubans|Streifen-Referenzen
+Strip dimensions|Dimensions du ruban|Streifenmaße
+Set these to the markings on your strip.|Réglez ces valeurs selon les repères de votre ruban.|Stellen Sie diese Werte nach den Markierungen Ihres Streifens ein.
+Marked interval|Intervalle marqué|Markierter Abstand
+Marked cut interval|Intervalle de coupe marqué|Markierter Schnittabstand
+Clips + adhesive|Clips + adhésif|Clips + Klebstoff
+Clip spacing|Espacement des clips|Clipabstand
+Height above strip|Hauteur au-dessus du ruban|Höhe über dem Streifen
+Edge grip|Prise sur le bord|Randgriff
+Reduce spacing for more clips.|Réduisez l’espacement pour avoir plus de clips.|Verringern Sie den Abstand für mehr Clips.
+Height adds clearance above the measured strip.|La hauteur ajoute du jeu au-dessus du ruban mesuré.|Die Höhe gibt zusätzlichen Freiraum über dem gemessenen Streifen.
+Grip is the overlap on each edge.|La prise est le recouvrement sur chaque bord.|Der Griff ist die Überlappung an jeder Kante.
+{} intervals|{} intervalles|{} Abschnitte
+{} mm left.|{} mm restants.|{} mm übrig.
+Measure your reel before printing.|Mesurez votre bobine avant d’imprimer.|Messen Sie Ihre Rolle vor dem Druck.
+Verify bend radius and cut interval.|Vérifiez le rayon de pliage et l’intervalle de coupe.|Prüfen Sie Biegeradius und Schnittabstand.
+Unplug before fitting and trim the tail at an approved mark.|Débranchez avant le montage et coupez l’excédent sur un repère autorisé.|Vor dem Einbau ausstecken und das Ende an einer zugelassenen Marke kürzen.
+Never kink the strip or overlap turns.|Ne pliez jamais le ruban à angle vif et ne superposez pas les tours.|Den Streifen niemals knicken und Windungen nicht überlappen.
+Check light spread and heat.|Vérifiez la répartition de la lumière et la chaleur.|Prüfen Sie Lichtverteilung und Wärme.
+USB wrap|Ruban USB enroulé|USB-Wickelband
+8 mm strip|ruban de 8 mm|8-mm-Streifen
+6 mm strip|ruban de 6 mm|6-mm-Streifen
+Petals|Pétales|Blütenblätter
+USB side bend|USB à pliage latéral|USB, seitlich biegbar
+Side-bending strip|Ruban à pliage latéral|Seitlich biegbarer Streifen
+Auto tries continuous routes first.|Auto essaie d’abord les tracés continus.|Auto versucht zuerst durchgehende Verläufe.
+Cut & Join is optional and requires a reconnectable strip.|Couper et raccorder est facultatif et nécessite un ruban reconnectable.|Schneiden und Verbinden ist optional und erfordert einen wiederverbindbaren Streifen.
+Auto direction|Sens automatique|Richtung automatisch
+Small clip test|Petit test de clip|Kleiner Clip-Test
+ZIP ↓|ZIP ↓|ZIP ↓
+LED plate test|Test de plaque LED|LED-Platten-Test
+Print the sample before the full plate.|Imprimez l’échantillon avant la plaque complète.|Drucken Sie das Muster vor der ganzen Platte.
+Caps are supplied flat side down.|Les capuchons sont fournis face plane vers le bas.|Kappen werden mit der flachen Seite nach unten geliefert.
+Powered Photo art designs include the mounting features in the frame + back ZIP.|Les designs Art photo éclairés incluent les fixations dans le ZIP cadre + dos.|Beleuchtete Fotokunst-Designs enthalten die Befestigungen im ZIP mit Rahmen und Rückplatte.
+Photo lantern|Lanterne photo|Fotolaterne
+Portrait light|Lampe portrait|Porträtleuchte
+Custom shade|Abat-jour personnalisé|Eigener Schirm
+Your own shade|Votre propre abat-jour|Ihr eigener Schirm
+Fixed opening|Ouverture fixe|Feste Öffnung
+Change lighting|Changer l’éclairage|Beleuchtung ändern
+Drag the handles to shape both sides.|Déplacez les points pour façonner les deux côtés.|Ziehen Sie die Punkte, um beide Seiten zu formen.
+The live view adds the fixed rim.|La vue en direct ajoute le rebord fixe.|Die Live-Ansicht ergänzt den festen Rand.
+Profile editor|Éditeur de profil|Profil-Editor
+Width from base, point {}|Largeur depuis la base, point {}|Breite ab Boden, Punkt {}
+Bottom to top|De bas en haut|Von unten nach oben
+Straighten|Redresser|Begradigen
+Round|Rond|Rund
+Square|Carré|Quadrat
+Octagon|Octogone|Achteck
+Diameter limit|Limite de diamètre|Durchmessergrenze
+Steepest side ≈ {}° from vertical.|Côté le plus incliné ≈ {}° par rapport à la verticale.|Steilste Seite ≈ {}° zur Senkrechten.
+Export test 3MF|Exporter le 3MF de test|Test-3MF exportieren
+Export test STL|Exporter le STL de test|Test-STL exportieren
+Monochrome shell only.|Coque monochrome uniquement.|Nur einfarbige Schale.
+The base and light holder are separate design work.|Le socle et le porte-lampe restent à concevoir séparément.|Sockel und Lichthalter müssen separat entworfen werden.
+Choose a light|Choisissez une lumière|Licht wählen
+common shade opening|ouverture d’abat-jour courante|gängige Schirmöffnung
+Back to 3D|Retour à la 3D|Zurück zu 3D
+Centre section|Coupe centrale|Mittelschnitt
+nominal wall|paroi nominale|Nennwandstärke
+Centre section with TOP|Coupe centrale avec HAUT|Mittelschnitt mit OBEN
+Ø42 mm and reference dimensions|Ø42 mm et cotes de référence|Ø42 mm und Referenzmaße
+TOP|HAUT|OBEN
+E27 / ring fit unverified|E27 / ajustement de la bague non vérifié|E27 / Ringpassung nicht geprüft
+E14 / reducer to Ø28 mm|E14 / réducteur vers Ø28 mm|E14 / Reduzierring auf Ø28 mm
+Collapse design|Réduire le design|Design einklappen
+Light off|Lumière éteinte|Licht aus
+Photo frame|Cadre photo|Bilderrahmen
+Bare|Sans cadre|Ohne Rahmen
+Design|Design|Design
+Fit my frame|Adapter mon cadre|Meinen Rahmen anpassen
+Draw the rim|Dessinez le rebord|Rand zeichnen
+Shape the raised edge from the picture out to the frame.|Façonnez le bord en relief, de l’image vers le cadre.|Formen Sie die erhöhte Kante vom Bild nach außen zum Rahmen.
+Crown|Bombé|Gewölbt
+Slope|Pente|Schräge
+Ripple|Ondulation|Welle
+Rim section editor|Éditeur de coupe du rebord|Editor für den Randquerschnitt
+Rim height point {}|Hauteur du rebord, point {}|Randhöhe, Punkt {}
+Inside → outside|Intérieur → extérieur|Innen → außen
+Drag the dots|Déplacez les points|Punkte ziehen
+daylight|lumière du jour|Tageslicht
+open back for LED|dos ouvert pour LED|offene Rückseite für LED
+Border width|Largeur de la bordure|Randbreite
+Depth behind insert|Profondeur derrière la plaque|Tiefe hinter dem Einsatz
+Picture overlap|Recouvrement de l’image|Bildüberdeckung
+Gap per edge|Jeu par bord|Spalt pro Kante
+Export open frame 3MF|Exporter le 3MF du cadre ouvert|3MF des offenen Rahmens exportieren
+Export open frame STL|Exporter le STL du cadre ouvert|STL des offenen Rahmens exportieren
+Standalone bezel and insert ledge without a rear plate or fastener sockets.|Lunette seule avec rebord d’appui pour la plaque, sans plaque arrière ni logements de fixation.|Einzelne Blende mit Auflage für den Einsatz, ohne Rückplatte und ohne Befestigungsaufnahmen.
+For a rectangular frame you own, measure the back recess where the photo sits.|Pour un cadre rectangulaire que vous possédez, mesurez le logement arrière où repose la photo.|Messen Sie bei einem eigenen rechteckigen Rahmen die hintere Vertiefung, in der das Foto sitzt.
+Use millimetres.|Utilisez des millimètres.|Verwenden Sie Millimeter.
+Insert {} × {} mm|Plaque {} × {} mm|Einsatz {} × {} mm
+{} mm behind relief.|{} mm derrière le relief.|{} mm hinter dem Relief.
+Back recess|Logement arrière|Hintere Vertiefung
+Recess width|Largeur du logement|Breite der Vertiefung
+Recess height|Hauteur du logement|Höhe der Vertiefung
+Usable depth|Profondeur utile|Nutzbare Tiefe
+Gap per side|Jeu par côté|Spalt pro Seite
+Visible window|Fenêtre visible|Sichtfenster
+Window width|Largeur de la fenêtre|Fensterbreite
+Window height|Hauteur de la fenêtre|Fensterhöhe
+Outside measurements|Dimensions extérieures|Außenmaße
+Outer width|Largeur extérieure|Außenbreite
+Outer height|Hauteur extérieure|Außenhöhe
+Thickness|Épaisseur|Dicke
+The insert is centred with a gap on each side.|La plaque est centrée avec un jeu de chaque côté.|Der Einsatz ist mit einem Spalt pro Seite zentriert.
+The existing frame is a visual reference.|Le cadre existant sert de repère visuel.|Der vorhandene Rahmen dient als optische Referenz.
+The stand uses the outside measurements.|Le support utilise les dimensions extérieures.|Der Ständer verwendet die Außenmaße.
+Position picture|Positionner l’image|Bild positionieren
+My frame|Mon cadre|Mein Rahmen
+Custom frame|Cadre personnalisé|Eigener Rahmen
+Tile dimensions follow your measured recess.|Les dimensions de la plaque suivent le logement mesuré.|Die Maße der Platte folgen Ihrer gemessenen Vertiefung.
+Edit frame measurements|Modifier les dimensions du cadre|Rahmenmaße bearbeiten
+Edit frame|Modifier le cadre|Rahmen bearbeiten
+Create a frame|Créer un cadre|Rahmen erstellen
+Add a frame|Ajouter un cadre|Rahmen hinzufügen
+bare insert|image seule|Einsatz ohne Rahmen
+framed|encadré|gerahmt
+Four designs · draw your own base|Quatre designs · dessinez votre propre socle|Vier Designs · eigenen Sockel zeichnen
+Start with a stand|Commencez par un support|Mit einem Ständer beginnen
+Wave|Vague|Welle
+Easel|Chevalet|Staffelei
+Taper|Effilé|Verjüngt
+automatic fit|ajustement automatique|automatische Anpassung
+A low rounded plinth follows the frame.|Un socle bas et arrondi suit le cadre.|Ein flacher, gerundeter Sockel folgt dem Rahmen.
+Taller frames get more depth.|Les cadres plus hauts reçoivent plus de profondeur.|Höhere Rahmen erhalten mehr Tiefe.
+Test balance with the actual light and cable.|Testez l’équilibre avec la lumière et le câble réels.|Prüfen Sie die Standfestigkeit mit dem echten Licht und Kabel.
+{} mm wide|{} mm de large|{} mm breit
+{} mm deep|{} mm de profondeur|{} mm tief
+{} mm slot.|{} mm de fente.|{} mm Schlitz.
+Export stand 3MF ↓|Exporter le 3MF du support ↓|Ständer-3MF exportieren ↓
+Export stand 3MF|Exporter le 3MF du support|Ständer-3MF exportieren
+Export stand STL ↓|Exporter le STL du support ↓|Ständer-STL exportieren ↓
+Export stand STL|Exporter le STL du support|Ständer-STL exportieren
+Choose a pedestal or an arched base.|Choisissez un piédestal ou un socle en arche.|Wählen Sie einen Sockel oder einen Bogenfuß.
+Then draw the side profile, set its proportions and pick a finish.|Dessinez ensuite le profil latéral, réglez ses proportions et choisissez une finition.|Zeichnen Sie dann das Seitenprofil, legen Sie die Proportionen fest und wählen Sie eine Oberfläche.
+Drag the dots to change the width at each height.|Déplacez les points pour modifier la largeur à chaque hauteur.|Ziehen Sie die Punkte, um die Breite in jeder Höhe zu ändern.
+The cradle follows the frame thickness.|Le berceau suit l’épaisseur du cadre.|Die Auflage folgt der Rahmendicke.
+Stand outline editor|Éditeur du contour du support|Editor für den Ständerumriss
+Stand width point {}|Largeur du support, point {}|Ständerbreite, Punkt {}
+Base → cradle|Socle → berceau|Sockel → Auflage
+Height below frame|Hauteur sous le cadre|Höhe unter dem Rahmen
+Width limit|Limite de largeur|Breitengrenze
+Combined width limit|Limite de largeur totale|Gesamtbreitengrenze
+Extra foot depth|Profondeur de pied supplémentaire|Zusätzliche Fußtiefe
+The cradle leaves 0.4 mm per side.|Le berceau laisse 0,4 mm par côté.|Die Auflage lässt 0,4 mm pro Seite.
+USB designs include a bottom-to-back groove.|Les designs USB comportent une rainure du bas vers l’arrière.|USB-Designs haben eine Nut von unten nach hinten.
+Check balance, strength and fit with a physical test.|Vérifiez l’équilibre, la solidité et l’ajustement par un essai réel.|Prüfen Sie Standfestigkeit, Stabilität und Passung mit einem echten Test.
+Auto plans one light per 100 mm of image width, up to four.|Auto prévoit une lumière par 100 mm de largeur d’image, jusqu’à quatre.|Auto plant ein Licht pro 100 mm Bildbreite, höchstens vier.
+Above 105 mm of visible height, expect a dimmer top.|Au-delà de 105 mm de hauteur visible, attendez-vous à un haut plus sombre.|Über 105 mm sichtbarer Höhe ist mit einem dunkleren oberen Bereich zu rechnen.
+These are estimates.|Ce sont des estimations.|Dies sind Schätzwerte.
+Lagoon|Lagon|Lagune
+Prism|Prisme|Prisma
+Manta|Manta|Manta
+Petal|Pétale|Blütenblatt
+Draw the base|Dessinez le socle|Sockel zeichnen
+See LED|Voir la LED|LED ansehen
+See relief|Voir le relief|Relief ansehen
+Drag any dot sideways.|Déplacez un point latéralement.|Ziehen Sie einen Punkt seitlich.
+The recess stays fixed.|Le logement reste fixe.|Die Vertiefung bleibt fest.
+The front slot follows the frame thickness.|La fente avant suit l’épaisseur du cadre.|Der vordere Schlitz folgt der Rahmendicke.
+Custom LED base outline|Contour personnalisé du socle LED|Eigener Umriss des LED-Sockels
+Base width point {}|Largeur du socle, point {}|Sockelbreite, Punkt {}
+Top view|Vue de dessus|Draufsicht
+front at bottom|avant en bas|Vorderseite unten
+Reset outline|Réinitialiser le contour|Umriss zurücksetzen
+Base finish|Finition du socle|Sockeloberfläche
+Base {} × {} mm|Socle {} × {} mm|Sockel {} × {} mm
+Ø{} mm × {} recesses|Ø{} mm × {} logements|Ø{} mm × {} Vertiefungen
+Ø{} mm × {} recess|Ø{} mm × {} logement|Ø{} mm × {} Vertiefung
+{} mm centre spacing|{} mm d’entraxe|{} mm Mittenabstand
+{} mm frame slot.|{} mm de fente pour le cadre.|{} mm Rahmenschlitz.
+Measure your LED|Mesurez votre LED|Messen Sie Ihre LED
+The default is an example.|La valeur par défaut est un exemple.|Der Standardwert ist ein Beispiel.
+Check the diameter of the body and total height including the LED tip.|Vérifiez le diamètre du corps et la hauteur totale, pointe LED comprise.|Prüfen Sie den Durchmesser des Körpers und die Gesamthöhe einschließlich der LED-Spitze.
+Total LED height|Hauteur totale de la LED|Gesamthöhe der LED
+Base thickness|Épaisseur du socle|Sockeldicke
+Base spread|Largeur du socle|Sockelbreite
+Export LED stand 3MF|Exporter le 3MF du support LED|LED-Ständer-3MF exportieren
+Export LED stand STL|Exporter le STL du support LED|LED-Ständer-STL exportieren
+4 mm recess|logement de 4 mm|4 mm Vertiefung
+0.4 mm clearance per side.|0,4 mm de jeu par côté.|0,4 mm Spiel pro Seite.
+The dim glow is illustrative.|La lueur douce est indicative.|Das schwache Leuchten dient der Veranschaulichung.
+Use an open back.|Utilisez un dos ouvert.|Verwenden Sie eine offene Rückseite.
+Use an open frame.|Utilisez un cadre ouvert.|Verwenden Sie einen offenen Rahmen.
+Check stability with an unpowered test.|Vérifiez la stabilité par un essai hors tension.|Prüfen Sie die Standfestigkeit mit einem stromlosen Test.
+Try {} LED tea lights.|Essayez {} bougies LED.|Probieren Sie {} LED-Teelichter.
+No powered backlight|Sans rétroéclairage électrique|Keine elektrische Hintergrundbeleuchtung
+Flameless only · includes matching stand|Sans flamme uniquement · support assorti inclus|Nur flammenlos · mit passendem Ständer
+Each proposed seat is Ø{} mm, 4 mm deep.|Chaque logement proposé mesure Ø{} mm et 4 mm de profondeur.|Jeder vorgesehene Sitz hat Ø{} mm und ist 4 mm tief.
+Design LED stand|Créer le support LED|LED-Ständer gestalten
+Adds {} mm rear space|Ajoute {} mm d’espace à l’arrière|Benötigt {} mm zusätzlichen Platz hinten
+Arched portrait|Portrait en arche|Bogenporträt
+Heart keepsake|Souvenir en cœur|Herz-Andenken
+Hexagon tile|Plaque hexagonale|Sechseck-Platte
+Oval medallion|Médaillon ovale|Ovales Medaillon
+Custom photo art|Art photo personnalisé|Eigene Fotokunst
+Housing, no stand|Boîtier, sans support|Gehäuse, ohne Ständer
+Housing without stand|Boîtier sans support|Gehäuse ohne Ständer
+Diffuser and M3 hardware|Diffuseur et visserie M3|Diffusor und M3-Befestigungsteile
+5 × M3 × 10 mm round head screws|5 × vis M3 × 10 mm à tête ronde|5 × M3 × 10 mm Rundkopfschrauben
+5 × M3 heat-set inserts|5 × inserts M3 à chaud|5 × M3-Einschmelzgewinde
+× XSTRON N5V-02|× XSTRON N5V-02|× XSTRON N5V-02
+× KISUFU Neon Flex|× KISUFU Neon Flex|× KISUFU Neon Flex
+× USB inline dimmer|× variateur USB en ligne|× USB-Kabeldimmer
+× 5 V dimmable wrap tape|× ruban enroulable 5 V à variateur|× dimmbares 5-V-Wickelband
+{} × Snap-in clips|{} × clips|{} × Rastclips
+{} × Light tower|{} × tour lumineuse|{} × Lichtturm
+{} × Opal sleeve|{} × manchon opale|{} × Opalhülse
+{} × Top cap|{} × capuchon supérieur|{} × Deckkappe
+{} × 5 V USB wrap tape|{} × ruban USB 5 V enroulable|{} × 5-V-USB-Wickelband
+Slow slicing likely|Tranchage probablement lent|Slicen dauert voraussichtlich lange
+Large meshes can take minutes to export and slice.|L’export et le tranchage de gros maillages peuvent prendre plusieurs minutes.|Export und Slicen großer Netze können Minuten dauern.
+A finer grid does not guarantee more printable detail.|Une grille plus fine ne garantit pas davantage de détails imprimables.|Ein feineres Raster garantiert nicht mehr druckbare Details.
+Five recessed M3 screws|Cinq vis M3 noyées|Fünf versenkte M3-Schrauben
+Start with the USB end at the foot and wrap upwards.|Commencez par l’extrémité USB au pied et enroulez vers le haut.|Beginnen Sie mit dem USB-Ende am Fuß und wickeln Sie nach oben.
+Use a panorama.|Utilisez un panorama.|Verwenden Sie ein Panorama.
+Both sides meet at the back.|Les deux côtés se rejoignent à l’arrière.|Beide Seiten treffen sich hinten.
+The sleeve limits outward slopes to reduce overhangs.|Le manchon limite les pentes vers l’extérieur pour réduire les surplombs.|Die Hülse begrenzt nach außen geneigte Flächen, um Überhänge zu verringern.
+Thickness and border|Épaisseur et bordure|Dicke und Rand
+Fit needs attention|Ajustement à vérifier|Passung prüfen
+Fit blocked|Ajustement impossible|Passung nicht möglich
+dim areas|zones sombres|dunkle Bereiche
+LED only|LED uniquement|Nur LED
+Light layout|Disposition de l’éclairage|Lichtlayout
+Edit the profile|Modifier le profil|Profil bearbeiten
+Restore original photo|Restaurer la photo d’origine|Originalfoto wiederherstellen
+Choose another photo|Choisir une autre photo|Anderes Foto wählen
+Reopen the original image to restore this crop.|Rouvrez l’image d’origine pour restaurer ce cadrage.|Öffnen Sie das Originalbild erneut, um diesen Ausschnitt wiederherzustellen.
+Use my photo|Utiliser ma photo|Mein Foto verwenden
+STL ↓|STL ↓|STL ↓
+Point {}|Point {}|Punkt {}
+3MF project saved.|Projet 3MF enregistré.|3MF-Projekt gespeichert.
+Open it in {} with File → Open Project.|Ouvrez-le dans {} avec Fichier → Ouvrir un projet.|Öffnen Sie es in {} über Datei → Projekt öffnen.
+Enter {}–{} mm.|Saisissez {}–{} mm.|{}–{} mm eingeben.
+Custom frame set to {} mm behind the insert.|Cadre personnalisé réglé à {} mm derrière la plaque.|Eigener Rahmen auf {} mm hinter dem Einsatz eingestellt.
+{} mm across × {} mm high|{} mm de large × {} mm de haut|{} mm breit × {} mm hoch
+{} × {} samples|{} × {} échantillons|{} × {} Abtastpunkte
+Open shell only|Coque ouverte uniquement|Nur offene Schale
+Ø{} mm base opening|Ouverture de base Ø{} mm|Bodenöffnung Ø{} mm
+Ø{} mm top opening|Ouverture supérieure Ø{} mm|Obere Öffnung Ø{} mm
+top opening Ø42 mm|ouverture supérieure Ø42 mm|obere Öffnung Ø42 mm
+base Ø{} mm|base Ø{} mm|Boden Ø{} mm
+4 mm rim.|Rebord de 4 mm.|4 mm Rand.
+No holder or hardware.|Sans support ni quincaillerie.|Ohne Halter und Befestigungsteile.
+Insert|Plaque|Einsatz
+Colour needs a flat print.|La couleur nécessite une impression à plat.|Farbe erfordert einen flachen Druck.
+Choose a flat Photo art shape or Portal.|Choisissez une forme Art photo plate ou Portal.|Wählen Sie eine flache Fotokunst-Form oder Portal.
+Unable to prepare colour print.|Impossible de préparer l’impression couleur.|Der Farbdruck konnte nicht vorbereitet werden.
+Review the picture and try again.|Vérifiez l’image et réessayez.|Prüfen Sie das Bild und versuchen Sie es erneut.
+Four insert seats|Quatre logements d’inserts|Vier Einsatzsitze
+M3 × {} mm screws|Vis M3 × {} mm|M3 × {} mm Schrauben
+Matching test parts for the selected light.|Pièces de test assorties à la lumière choisie.|Passende Testteile für das gewählte Licht.
+Print the picture and stand separately.|Imprimez l’image et le support séparément.|Drucken Sie Bild und Ständer getrennt.
+Check clearances before installation.|Vérifiez les jeux avant l’installation.|Prüfen Sie die Abstände vor dem Einbau.
+The stand follows this shape:|Le support suit cette forme :|Der Ständer folgt dieser Form:
+{} × Ø{} mm, 4 mm deep.|{} × Ø{} mm, 4 mm de profondeur.|{} × Ø{} mm, 4 mm tief.
+no stand.|sans support.|kein Ständer.
+test print|impression de test|Testdruck
+one piece.|d’une seule pièce.|einteilig.
+frame only.|cadre seul.|nur Rahmen.
+Needs adjustment|À ajuster|Anpassung nötig
+see Light|voir Lumière|siehe Licht
+Open rear|Arrière ouvert|Offene Rückseite
+Flameless LED only|LED sans flamme uniquement|Nur flammenlose LED
+no flame|sans flamme|keine Flamme
+Select for the correct bending direction|À choisir selon le bon sens de pliage|Passend zur Biegerichtung wählen
+Electrical connection|Raccordement électrique|Elektrischer Anschluss
+Solder wires|Fils soudés|Drähte löten
+Solderless|Sans soudure|Lötfrei
+Use only a strip approved for reconnection.|Utilisez uniquement un ruban prévu pour être reconnecté.|Verwenden Sie nur einen Streifen, der zum Wiederverbinden zugelassen ist.
+Cut on marks and match polarity.|Coupez sur les repères et respectez la polarité.|An den Marken schneiden und die Polarität beachten.
+Connector width|Largeur du connecteur|Verbinderbreite
+Connector length|Longueur du connecteur|Verbinderlänge
+Connector height|Hauteur du connecteur|Verbinderhöhe
+Wire retention|Maintien des fils|Drahthalterung
+One insulated wire Ø|Un fil isolé Ø|Ein isolierter Draht Ø
+Use daylight through an open back.|Utilisez la lumière du jour à travers un dos ouvert.|Nutzen Sie Tageslicht durch eine offene Rückseite.
+Select an available light to see its layout.|Choisissez une lumière disponible pour voir sa disposition.|Wählen Sie ein verfügbares Licht, um sein Layout zu sehen.
+A new printed frame can deepen automatically.|Un nouveau cadre imprimé peut s’approfondir automatiquement.|Ein neuer gedruckter Rahmen kann automatisch tiefer werden.
+A measured frame stays fixed.|Un cadre mesuré reste fixe.|Ein vermessener Rahmen bleibt unverändert.
+Allow for a rear holder and a centred light.|Prévoyez un support arrière et une lumière centrée.|Planen Sie einen hinteren Halter und ein mittiges Licht ein.
+One puck can leave dark edges on a wide image.|Une seule pastille peut laisser des bords sombres sur une image large.|Ein einzelner Puck kann bei einem breiten Bild dunkle Ränder lassen.
+Rear space|Espace arrière|Platz hinten
+The puck and proposed optical gap require {} mm.|La pastille et l’écart optique proposé nécessitent {} mm.|Der Puck und der vorgesehene optische Abstand benötigen {} mm.
+Leaves the mounting surface clear.|Laisse la surface de montage libre.|Lässt die Montagefläche frei.
+Test adhesion before use.|Testez l’adhérence avant usage.|Prüfen Sie die Haftung vor Gebrauch.
+Use the LED tea-light stand|Utiliser le support pour bougie LED|LED-Teelicht-Ständer verwenden
+Use the Minimal stand|Utiliser le support Minimal|Minimal-Ständer verwenden
+Deepen the frame to {} mm|Approfondir le cadre à {} mm|Rahmen auf {} mm vertiefen
+Use a taller LED|Utiliser une LED plus haute|Höhere LED verwenden
+Switch to daylight|Passer à la lumière du jour|Auf Tageslicht wechseln
+No light fits.|Aucune lumière ne rentre.|Kein Licht passt.
+Use a smaller LED or widen the window.|Utilisez une LED plus petite ou élargissez la fenêtre.|Verwenden Sie eine kleinere LED oder verbreitern Sie das Fenster.
+NO FIT / revise profile|NE RENTRE PAS / revoir le profil|PASST NICHT / Profil anpassen
+LED / {} mm strip|LED / ruban de {} mm|LED / {}-mm-Streifen
+Invalid colour settings.|Réglages de couleur non valides.|Ungültige Farbeinstellungen.
+Previous|Précédent|Zurück
+Unknown link|Lien inconnu|Unbekannter Link
+Choose a whole turn count from 1 to 30.|Choisissez un nombre entier de tours entre 1 et 30.|Wählen Sie eine ganze Windungszahl von 1 bis 30.
+Choose a whole turn count from 0 (Auto) to 30.|Choisissez un nombre entier de tours entre 0 (Auto) et 30.|Wählen Sie eine ganze Windungszahl von 0 (Auto) bis 30.
+Selected turns do not fit the size and minimum bend radius.|Les tours choisis ne rentrent pas dans la taille et le rayon de pliage minimal.|Die gewählten Windungen passen nicht zu Größe und Mindestbiegeradius.
+Selected turns do not fit the size, available strip, cut interval and bend radius.|Les tours choisis ne rentrent pas dans la taille, le ruban disponible, l’intervalle de coupe et le rayon de pliage.|Die gewählten Windungen passen nicht zu Größe, verfügbarem Streifen, Schnittabstand und Biegeradius.
+Enlarge the design or reduce the turn count.|Agrandissez le design ou réduisez le nombre de tours.|Vergrößern Sie das Design oder verringern Sie die Windungszahl.
+Selected turns need at least {} mm at the marked cut interval.|Les tours choisis demandent au moins {} mm à l’intervalle de coupe marqué.|Die gewählten Windungen benötigen beim markierten Schnittabstand mindestens {} mm.
+Increase available strip or reduce the turn count.|Augmentez la longueur de ruban disponible ou réduisez le nombre de tours.|Erhöhen Sie die verfügbare Streifenlänge oder verringern Sie die Windungszahl.
+Space for {} mm.|Place pour {} mm.|Platz für {} mm.
+A {} mm strip will not fit.|Un ruban de {} mm ne rentre pas.|Ein {}-mm-Streifen passt nicht.
+Core radius {} mm is below the selected {} mm minimum.|Le rayon du noyau de {} mm est inférieur au minimum choisi de {} mm.|Der Kernradius von {} mm liegt unter dem gewählten Minimum von {} mm.
+Increase the diameter or change the light.|Augmentez le diamètre ou changez de lumière.|Vergrößern Sie den Durchmesser oder wechseln Sie das Licht.
+Too short for one wrap.|Trop court pour un tour.|Zu kurz für eine Windung.
+Choose at least {} mm.|Choisissez au moins {} mm.|Wählen Sie mindestens {} mm.
+No wire clips|Sans clips de fil|Keine Drahtclips
+Press-in clips|Clips à enfoncer|Einpress-Clips
+Locking covers|Capots verrouillables|Verriegelbare Abdeckungen
+Reduced to {} to fit this width.|Réduit à {} pour tenir dans cette largeur.|Auf {} reduziert, damit es in diese Breite passt.
+5 V USB with inline dimmer|USB 5 V avec variateur en ligne|5-V-USB mit Kabeldimmer
+This light needs {} mm behind the insert.|Cette lumière demande {} mm derrière la plaque.|Dieses Licht benötigt {} mm hinter dem Einsatz.
+Only {} mm is available.|Seuls {} mm sont disponibles.|Es sind nur {} mm verfügbar.
+At {} mm from the base, the profile allows Ø{} mm.|À {} mm de la base, le profil permet Ø{} mm.|In {} mm Höhe über dem Boden lässt das Profil Ø{} mm zu.
+The wired tower needs Ø{} mm.|La tour câblée demande Ø{} mm.|Der kabelgebundene Turm benötigt Ø{} mm.
+The USB seat needs Ø{} mm.|Le logement USB demande Ø{} mm.|Der USB-Sitz benötigt Ø{} mm.
+Increase width to at least {} mm or widen the profile.|Augmentez la largeur à au moins {} mm ou élargissez le profil.|Erhöhen Sie die Breite auf mindestens {} mm oder verbreitern Sie das Profil.
+Widen the profile.|Élargissez le profil.|Verbreitern Sie das Profil.
+Settings unavailable|Réglages indisponibles|Einstellungen nicht verfügbar
+On request|Sur demande|Auf Anfrage
+Two files for your custom lamp|Deux fichiers pour votre lampe personnalisée|Zwei Dateien für Ihre individuelle Lampe
+Visit external shop|Visiter la boutique externe|Externen Shop besuchen
+Opens an email draft to {}.|Ouvre un brouillon d’e-mail adressé à {}.|Öffnet einen E-Mail-Entwurf an {}.
+Add both files yourself.|Ajoutez vous-même les deux fichiers.|Fügen Sie beide Dateien selbst hinzu.
+Nothing is attached or sent automatically.|Rien n’est joint ni envoyé automatiquement.|Nichts wird automatisch angehängt oder gesendet.
+Quote|Devis|Angebot
+Downloaded {}.|{} téléchargé.|{} heruntergeladen.
+The photo is separate.|La photo est séparée.|Das Foto ist separat.
+Review colour thickness and dimensions.|Vérifiez l’épaisseur de la couleur et les dimensions.|Prüfen Sie Farbdicke und Maße.
+Invalid picture outline.|Contour d’image non valide.|Ungültiger Bildumriss.
+Unable to trim the white relief.|Impossible de découper le relief blanc.|Das weiße Relief konnte nicht zugeschnitten werden.
+Review the outline.|Vérifiez le contour.|Prüfen Sie den Umriss.
+Empty picture outline.|Contour d’image vide.|Leerer Bildumriss.
+Gallery lithophane|Lithophanie de la galerie|Galerie-Lithophanie
+Use {} mm|Utiliser {} mm|{} mm verwenden
+Preparing download|Préparation du téléchargement|Download wird vorbereitet
+Preparing|Préparation|Vorbereitung
+Check the layout before printing|Vérifiez la disposition avant d’imprimer|Layout vor dem Druck prüfen
+Review the light fit|Vérifiez l’ajustement de la lumière|Lichtpassung prüfen
+No overlaps found|Aucun chevauchement trouvé|Keine Überschneidungen gefunden
+Collecting settings|Collecte des réglages|Einstellungen werden gesammelt
+Preparing export|Préparation de l’export|Export wird vorbereitet
+Sampling image|Échantillonnage de l’image|Bild wird abgetastet
+Sampling picture|Échantillonnage de l’image|Bild wird abgetastet
+Large build volume required|Grand volume d’impression requis|Großer Bauraum erforderlich
+Some parts may exceed 256 mm.|Certaines pièces peuvent dépasser 256 mm.|Einige Teile können 256 mm überschreiten.
+Check width, depth and height on your printer.|Vérifiez la largeur, la profondeur et la hauteur sur votre imprimante.|Prüfen Sie Breite, Tiefe und Höhe an Ihrem Drucker.
+The kit keeps full size and supplies one 3MF per part in a ZIP.|Le kit conserve la taille réelle et fournit un 3MF par pièce dans un ZIP.|Das Kit behält die volle Größe und liefert je Teil ein 3MF in einem ZIP.
+No tiling or scaling.|Ni découpage ni mise à l’échelle.|Kein Aufteilen und kein Skalieren.
+Very fine photo grids can use several GB of memory.|Les grilles photo très fines peuvent utiliser plusieurs Go de mémoire.|Sehr feine Fotoraster können mehrere GB Speicher belegen.
+Check the space for brims, supports and the purge tower in your slicer.|Vérifiez la place pour les bordures, les supports et la tour de purge dans votre slicer.|Prüfen Sie im Slicer den Platz für Brims, Stützen und den Reinigungsturm.
+Colour test strip|Bandelette de test couleur|Farbteststreifen
+0.10 mm colour layers.|Couches de couleur de 0,10 mm.|0,10 mm Farbschichten.
+The 0.2 mm profile requests 0.04 mm layers in the upper white region.|Le profil 0,2 mm demande des couches de 0,04 mm dans la zone blanche supérieure.|Das 0,2-mm-Profil fordert 0,04-mm-Schichten im oberen weißen Bereich.
+Confirm the override in the slicer.|Confirmez ce réglage dans le slicer.|Bestätigen Sie die Abweichung im Slicer.
+Group colour dots for smaller files|Regrouper les points de couleur pour des fichiers plus petits|Farbpunkte für kleinere Dateien gruppieren
+Monochrome picture 3MF|3MF image monochrome|Einfarbiges Bild-3MF
+Lamp shape|Forme de la lampe|Lampenform
+Unlock ratio|Déverrouiller le rapport|Seitenverhältnis entsperren
+Edit light ↘|Modifier la lumière ↘|Licht bearbeiten ↘
+80–350 mm per picture dimension.|80–350 mm par dimension d’image.|80–350 mm je Bildmaß.
+The bottom cable exit stays the same size.|La sortie de câble inférieure garde la même taille.|Der untere Kabelausgang bleibt gleich groß.
+Replace photo|Remplacer la photo|Foto ersetzen
+Use sample|Utiliser l’exemple|Beispiel verwenden
+Choose original photo|Choisir la photo d’origine|Originalfoto wählen
+Change photo|Changer de photo|Foto ändern
+Frame colours|Couleurs du cadre|Rahmenfarben
+Cut depth|Profondeur de coupe|Schnitttiefe
+Fine|Fin|Fein
+Standard|Standard|Standard
+Bold|Marqué|Kräftig
+Smooth rear face|Face arrière lisse|Glatte Rückseite
+faster slicing|tranchage plus rapide|schnelleres Slicen
+Smooth cap face|Face du capuchon lisse|Glatte Kappenfläche
+Use a single custom filament colour|Utiliser une seule couleur de filament personnalisée|Eine einzelne eigene Filamentfarbe verwenden
+Accent|Accent|Akzent
+Outer band|Bande extérieure|Äußeres Band
+Light + stripe|Lumière + bande|Licht + Streifen
+Stand filament|Filament du support|Ständer-Filament
+Slot {}|Emplacement {}|Slot {}
+flat|à plat|flach
+Individual 3MFs|3MF individuels|Einzelne 3MFs
+Frame, stand and diffuser 3MF|3MF cadre, support et diffuseur|3MF mit Rahmen, Ständer und Diffusor
+Lamp + picture 3MF|3MF lampe + image|3MF Lampe + Bild
+Frame only|Cadre seul|Nur Rahmen
+3MFs in ZIP|3MF dans un ZIP|3MFs im ZIP
+Complete STL kit + guide|Kit STL complet + guide|Komplettes STL-Kit + Anleitung
+The Simple stand uses automatic tree supports in 3MF.|Le support Simple utilise des supports arborescents automatiques dans le 3MF.|Der Simple-Ständer nutzt im 3MF automatische Baumstützen.
+The Simple stand uses automatic normal supports in 3MF.|Le support Simple utilise des supports normaux automatiques dans le 3MF.|Der Simple-Ständer nutzt im 3MF automatische normale Stützen.
+Enable supports on the stand when using STL.|Activez les supports sur le support d’image si vous utilisez le STL.|Aktivieren Sie bei STL die Stützen für den Ständer.
+Selected colour profile|Profil de couleur choisi|Gewähltes Farbprofil
+The STL contains only the relief.|Le STL ne contient que le relief.|Die STL enthält nur das Relief.
+For colour, open the picture 3MF as a project and keep all parts together.|Pour la couleur, ouvrez le 3MF de l’image comme projet et gardez toutes les pièces ensemble.|Für Farbe öffnen Sie das Bild-3MF als Projekt und halten alle Teile zusammen.
+Check that the purge tower and its brim fit on the bed and clear the picture before printing.|Avant d’imprimer, vérifiez que la tour de purge et sa bordure tiennent sur le plateau sans toucher l’image.|Prüfen Sie vor dem Druck, dass Reinigungsturm und Brim auf das Druckbett passen und das Bild nicht berühren.
+Slice plate → Preview → Filament.|Trancher le plateau → Aperçu → Filament.|Platte slicen → Vorschau → Filament.
+Check white at 0.10–0.20 mm, then colour where needed at 0.30–0.90 mm, then white relief.|Vérifiez le blanc à 0,10–0,20 mm, puis la couleur là où il faut à 0,30–0,90 mm, puis le relief blanc.|Prüfen Sie Weiß bei 0,10–0,20 mm, dann Farbe wo nötig bei 0,30–0,90 mm, dann das weiße Relief.
+The frame downloads separately.|Le cadre se télécharge séparément.|Der Rahmen wird separat geladen.
+Seat the picture in the open frame, fit the M3 inserts and screws, then lower the frame into the stand.|Placez l’image dans le cadre ouvert, posez les inserts et les vis M3, puis descendez le cadre dans le support.|Setzen Sie das Bild in den offenen Rahmen, montieren Sie M3-Gewindeeinsätze und Schrauben und stellen Sie den Rahmen dann in den Ständer.
+Seat each light in its recess.|Placez chaque lumière dans son logement.|Setzen Sie jedes Licht in seine Vertiefung.
+Design settings loaded|Réglages du design chargés|Designeinstellungen geladen
+The preview uses a sample.|L’aperçu utilise un exemple.|Die Vorschau verwendet ein Beispielbild.
+Choose the original photo to restore the saved crop and tones.|Choisissez la photo d’origine pour restaurer le cadrage et les tons enregistrés.|Wählen Sie das Originalfoto, um den gespeicherten Ausschnitt und die Tonwerte wiederherzustellen.
+Photo after crop|Photo après cadrage|Foto nach dem Zuschnitt
+Add a frame under Shape to use USB lighting.|Ajoutez un cadre sous Forme pour utiliser un éclairage USB.|Fügen Sie unter Form einen Rahmen hinzu, um USB-Beleuchtung zu nutzen.
+Distance between cut marks|Distance entre les repères de coupe|Abstand zwischen den Schnittmarken
+Measure from one cut mark to the next.|Mesurez d’un repère de coupe au suivant.|Messen Sie von einer Schnittmarke zur nächsten.
+You can enter decimals, such as 16.67 mm.|Vous pouvez saisir des décimales, par exemple 16.67 mm.|Sie können Dezimalwerte eingeben, zum Beispiel 16.67 mm.
+The path capacity is {} mm.|La capacité du tracé est de {} mm.|Der Verlauf fasst {} mm.
+Foot spread|Largeur des pieds|Fußbreite
+Foot depth|Profondeur des pieds|Fußtiefe
+Stand height|Hauteur du support|Ständerhöhe
+Branch spread|Envergure des branches|Astbreite
+Leaves a smooth surface for the adhesive.|Laisse une surface lisse pour l’adhésif.|Lässt eine glatte Fläche für den Klebstoff.
+USB LED|LED USB|USB-LED
+Fixed 60.7 mm locating seat.|Logement de centrage fixe de 60,7 mm.|Fester Zentriersitz mit 60,7 mm.
+Check the actual light, cord attachment and temperature.|Vérifiez la lumière réelle, la fixation du cordon et la température.|Prüfen Sie das tatsächliche Licht, die Kabelbefestigung und die Temperatur.
+A single puck may give uneven light on a large picture.|Une seule pastille peut donner une lumière inégale sur une grande image.|Ein einzelner Puck kann bei einem großen Bild ungleichmäßiges Licht ergeben.
+LED 001 style on Amazon.de|Style LED 001 sur Amazon.de|LED im 001-Stil auf Amazon.de
+Light gap|Écart de lumière|Lichtabstand
+Print a small fit test|Imprimez un petit test d’ajustement|Kleinen Passtest drucken
+Total cut length|Longueur de coupe totale|Gesamte Schnittlänge
+Check fit|Vérifier l’ajustement|Passung prüfen
+Material map|Carte des matériaux|Materialkarte
+White|Blanc|Weiß
+Cut interval rounded to {} mm.|Intervalle de coupe arrondi à {} mm.|Schnittabstand auf {} mm gerundet.
+Allowed range is {}–{} mm.|La plage autorisée est de {}–{} mm.|Zulässig sind {}–{} mm.
+Cancelled|Annulé|Abgebrochen
+We print orders up to {} cm in any direction.|Nous imprimons des commandes jusqu’à {} cm dans chaque direction.|Wir drucken Bestellungen bis {} cm in jeder Richtung.
+This design is {} cm (width × height × depth).|Ce design mesure {} cm (largeur × hauteur × profondeur).|Dieses Design misst {} cm (Breite × Höhe × Tiefe).
+Make it smaller to order it.|Réduisez-le pour pouvoir le commander.|Verkleinern Sie es, um es zu bestellen.
+Your own DIY files have no size limit.|Vos propres fichiers DIY n’ont pas de limite de taille.|Für Ihre eigenen DIY-Dateien gibt es keine Größenbegrenzung.
+Check compatibility|Vérifiez la compatibilité|Kompatibilität prüfen
+USB LED puck|Pastille LED USB|USB-LED-Puck
+each|pièce|je Stück
+No light kit needed|Aucun kit d’éclairage nécessaire|Kein Lichtset nötig
+Unknown light option|Option d’éclairage inconnue|Unbekannte Lichtoption
+Open M3 frame|Cadre ouvert M3|Offener M3-Rahmen
+Open M3 frame in an LED tea-light stand|Cadre ouvert M3 dans un support pour bougie LED|Offener M3-Rahmen in einem LED-Teelicht-Ständer
+Frameless picture in an LED tea-light stand|Image sans cadre dans un support pour bougie LED|Rahmenloses Bild in einem LED-Teelicht-Ständer
+spread {}%|largeur {} %|Breite {} %
+depth {} mm|profondeur {} mm|Tiefe {} mm
+rise {} mm|élévation {} mm|Höhe {} mm
+lean {}%|inclinaison {} %|Neigung {} %
+stem {} mm|tige {} mm|Stiel {} mm
+spread of branches {}%|envergure des branches {} %|Astbreite {} %
+Strip|Ruban|Streifen
+USB puck Ø60 × 8 mm|Pastille USB Ø60 × 8 mm|USB-Puck Ø60 × 8 mm
+5 V USB|USB 5 V|5-V-USB
+lights inside the ring|lumières à l’intérieur de l’anneau|Lichter im Ring
+Price on request|Prix sur demande|Preis auf Anfrage
+Luma quote request|Demande de devis Luma|Luma-Angebotsanfrage
+Measure the body diameter of your flameless LED tea light and enter it under Lighting.|Mesurez le diamètre du corps de votre bougie LED sans flamme et saisissez-le sous Éclairage.|Messen Sie den Körperdurchmesser Ihres flammenlosen LED-Teelichts und tragen Sie ihn unter Beleuchtung ein.
+The open frame should slide into the matching stand without force.|Le cadre ouvert doit glisser dans le support assorti sans forcer.|Der offene Rahmen sollte sich ohne Kraft in den passenden Ständer schieben lassen.
+Fit the M3 inserts, seat the picture and screw on the retaining part.|Posez les inserts M3, placez l’image et vissez la pièce de maintien.|Setzen Sie die M3-Gewindeeinsätze ein, legen Sie das Bild ein und schrauben Sie das Halteteil an.
+Check screw length and engagement.|Vérifiez la longueur et la prise des vis.|Prüfen Sie Schraubenlänge und Einschraubtiefe.
+Place the open frame in its matching stand.|Placez le cadre ouvert dans son support assorti.|Stellen Sie den offenen Rahmen in den passenden Ständer.
+Very large export|Export très volumineux|Sehr großer Export
+Open M3 frame seat|Logement du cadre ouvert M3|Sitz für offenen M3-Rahmen
+9 mm slot|fente de 9 mm|9-mm-Schlitz
+Open back; no cable cover|Dos ouvert ; sans cache-câble|Offene Rückseite; keine Kabelabdeckung
+Remove to change the picture|À retirer pour changer l’image|Zum Bildwechsel abnehmen
+Choose length to suit the retaining part and insert; test before assembly|Choisissez la longueur selon la pièce de maintien et l’insert ; testez avant le montage|Länge passend zu Halteteil und Gewindeeinsatz wählen; vor der Montage testen
+Ø{} mm body|corps Ø{} mm|Körper Ø{} mm
+measure before printing|mesurez avant d’imprimer|vor dem Druck messen
+never an open flame|jamais de flamme nue|niemals offene Flamme
+Too narrow|Trop étroit|Zu schmal
+Serializing settings and photo|Enregistrement des réglages et de la photo|Einstellungen und Foto werden gespeichert
+Preparing design file|Préparation du fichier de design|Designdatei wird vorbereitet
+Comparing three colour separations|Comparaison de trois séparations de couleurs|Drei Farbseparationen werden verglichen
+Packing the comparison strip|Assemblage de la bandelette de comparaison|Vergleichsstreifen wird gepackt
+Starting geometry engine|Démarrage du moteur de géométrie|Geometrie-Engine wird gestartet
+Separating gallery colour layers|Séparation des couches de couleur|Farbschichten werden getrennt
+Separating pigments|Séparation des pigments|Pigmente werden getrennt
+LED plate|Plaque LED|LED-Platte
+Checking frame and rear plate|Vérification du cadre et de la plaque arrière|Rahmen und Rückplatte werden geprüft
+Photo art frame|Cadre Art photo|Fotokunst-Rahmen
+Building parts and checking fit|Création des pièces et vérification de l’ajustement|Teile werden erstellt und Passung geprüft
+Separating colour and building relief|Séparation des couleurs et création du relief|Farben werden getrennt und Relief erstellt
+Building full resolution relief|Création du relief en pleine résolution|Relief in voller Auflösung wird erstellt
+Preparing print files|Préparation des fichiers d’impression|Druckdateien werden vorbereitet
+Writing picture STL|Écriture du STL de l’image|Bild-STL wird geschrieben
+Finalizing download|Finalisation du téléchargement|Download wird abgeschlossen
+Packing|Assemblage|Wird gepackt
+Collapsed triangle on {}.|Triangle dégénéré sur {}.|Entartetes Dreieck bei {}.
+Try changing the fit by 0.02 mm.|Essayez de modifier l’ajustement de 0,02 mm.|Ändern Sie die Passung versuchsweise um 0,02 mm.
+1 Print|1 Imprimer|1 Drucken
+Inspect sliced layers and bed size before printing.|Vérifiez les couches tranchées et la taille du plateau avant d’imprimer.|Prüfen Sie die geslicten Schichten und die Druckbettgröße vor dem Druck.
+2 Assemble|2 Assembler|2 Zusammenbauen
+3 Safety|3 Sécurité|3 Sicherheit
+1 Print and dry-fit|1 Imprimer et essayer à blanc|1 Drucken und trocken anpassen
+2 Install the lighting|2 Installer l’éclairage|2 Beleuchtung einbauen
+3 Route the USB cable|3 Guider le câble USB|3 USB-Kabel verlegen
+4 Fit the picture|4 Poser l’image|4 Bild einsetzen
+Empty part.|Pièce vide.|Leeres Teil.
+LUMA / colour picture set|LUMA / kit d’image en couleurs|LUMA / Farbbild-Set
+STL files hold no colour.|Les fichiers STL ne contiennent pas de couleur.|STL-Dateien enthalten keine Farbe.
+This set gives two ways to print the picture in colour in any multi-material slicer.|Ce kit offre deux façons d’imprimer l’image en couleurs dans tout slicer multi-matériaux.|Dieses Set bietet zwei Wege, das Bild in jedem Mehrmaterial-Slicer farbig zu drucken.
+A standard 3MF with four named colours: White, Cyan, Magenta, Yellow.|Un 3MF standard avec quatre couleurs nommées : blanc, cyan, magenta, jaune.|Ein Standard-3MF mit vier benannten Farben: Weiß, Cyan, Magenta, Gelb.
+Open or import it, keep all parts together as one object and assign one filament to each colour.|Ouvrez-le ou importez-le, gardez toutes les pièces ensemble comme un seul objet et attribuez un filament à chaque couleur.|Öffnen oder importieren Sie es, halten Sie alle Teile als ein Objekt zusammen und weisen Sie jeder Farbe ein Filament zu.
+One STL per colour part|Un STL par pièce de couleur|Eine STL je Farbteil
+Every STL uses the same position.|Chaque STL utilise la même position.|Jede STL verwendet dieselbe Position.
+Import all of them together as ONE object with several parts (PrusaSlicer: "multi-part object"; Cura: select all, then Merge models).|Importez-les tous ensemble comme UN seul objet en plusieurs parties (PrusaSlicer : « objet en plusieurs parties » ; Cura : tout sélectionner, puis Fusionner les modèles).|Importieren Sie alle zusammen als EIN Objekt mit mehreren Teilen (PrusaSlicer: „mehrteiliges Objekt“; Cura: alle auswählen, dann Modelle zusammenführen).
+Assign the filament named in each file name.|Attribuez le filament indiqué dans chaque nom de fichier.|Weisen Sie das im jeweiligen Dateinamen genannte Filament zu.
+Do not move a single part.|Ne déplacez aucune pièce seule.|Verschieben Sie kein einzelnes Teil.
+Print flat with the smooth side on the bed at 100% scale, in millimetres.|Imprimez à plat, face lisse sur le plateau, à l’échelle 100 %, en millimètres.|Drucken Sie flach mit der glatten Seite auf dem Druckbett, im Maßstab 100 %, in Millimetern.
+0.10 mm layers, 100% infill.|Couches de 0,10 mm, remplissage 100 %.|0,10 mm Schichten, 100 % Füllung.
+Slot 1 white, 2 cyan, 3 magenta, 4 yellow.|Emplacement 1 blanc, 2 cyan, 3 magenta, 4 jaune.|Slot 1 Weiß, 2 Cyan, 3 Magenta, 4 Gelb.
+The first two layers are white, colour sits in layers 3 to 9, the white relief is above.|Les deux premières couches sont blanches, la couleur se trouve dans les couches 3 à 9, le relief blanc est au-dessus.|Die ersten zwei Schichten sind weiß, die Farbe liegt in den Schichten 3 bis 9, darüber das weiße Relief.
+Check the sliced layers and the purge tower before printing.|Vérifiez les couches tranchées et la tour de purge avant d’imprimer.|Prüfen Sie die geslicten Schichten und den Reinigungsturm vor dem Druck.
+No print settings or G-code are included.|Aucun réglage d’impression ni G-code n’est inclus.|Druckeinstellungen und G-Code sind nicht enthalten.
+LED tape|Ruban LED|LED-Band
+Cable|Câble|Kabel
+Cathedral|Cathédrale|Kathedrale
+Straight grain|Fil droit|Gerade Maserung
+Burls|Loupes|Maserknollen
+Brushed|Brossé|Gebürstet
+Rust pits|Piqûres de rouille|Rostnarben
+Matte|Mat|Matt
+Veined|Veiné|Geädert
+Rough stone|Pierre brute|Rauer Stein
+Honey oak|Chêne miel|Honigeiche
+Dark ash|Frêne foncé|Dunkle Esche
+Steel|Acier|Stahl
+Brass|Laiton|Messing
+Copper|Cuivre|Kupfer
+Building the lamp…|Création de la lampe…|Lampe wird erstellt…
+Housing|Boîtier|Gehäuse
+{} without stand|{} sans support|{} ohne Ständer
+5 V USB side-bending strip|Ruban USB 5 V à pliage latéral|5-V-USB-Streifen, seitlich biegbar
+{} × 5 V USB side-bending strip|{} × ruban USB 5 V à pliage latéral|{} × 5-V-USB-Streifen, seitlich biegbar
+{} × Stand pieces|{} × pièces du support|{} × Ständerteile
+dose {}|dose {}|Dosis {}
+patch fine|motif fin|Feld fein
+Ø{} body|corps Ø{}|Körper Ø{}
+{} behind the picture|{} derrière l’image|{} hinter dem Bild
+frameless, Ø{} mm, {} mm|sans cadre, Ø{} mm, {} mm|rahmenlos, Ø{} mm, {} mm
+framed, Ø{} mm, {} mm|encadré, Ø{} mm, {} mm|gerahmt, Ø{} mm, {} mm
+frameless, Ø{} mm, lights inside the ring|sans cadre, Ø{} mm, lumières à l’intérieur de l’anneau|rahmenlos, Ø{} mm, Lichter im Ring
+framed, Ø{} mm, lights inside the ring|encadré, Ø{} mm, lumières à l’intérieur de l’anneau|gerahmt, Ø{} mm, Lichter im Ring
+Frameless design with two printed parts, the picture and the stand.|Design sans cadre en deux pièces imprimées : l’image et le support.|Rahmenloses Design mit zwei gedruckten Teilen: Bild und Ständer.
+Frameless design with two printed parts, the picture and the base.|Design sans cadre en deux pièces imprimées : l’image et le socle.|Rahmenloses Design mit zwei gedruckten Teilen: Bild und Sockel.
+Print the stand flat with the seat facing up.|Imprimez le support à plat, logement vers le haut.|Drucken Sie den Ständer flach mit dem Sitz nach oben.
+Print the base flat with the seat facing up.|Imprimez le socle à plat, logement vers le haut.|Drucken Sie den Sockel flach mit dem Sitz nach oben.
+Assemble|Assembler|Zusammenbauen
+Safety|Sécurité|Sicherheit
+Lower the picture into the 9 mm slot with the relief facing the display side.|Descendez l’image dans la fente de 9 mm, relief tourné vers le côté visible.|Setzen Sie das Bild in den 9-mm-Schlitz, das Relief zur Sichtseite.
+Flameless LED tea lights only.|Uniquement des bougies LED sans flamme.|Nur flammenlose LED-Teelichter.
+Never put a burning candle, wax tea light or open flame in this printed holder.|Ne placez jamais de bougie allumée, de chauffe-plat en cire ni de flamme nue dans ce support imprimé.|Stellen Sie niemals eine brennende Kerze, ein Wachsteelicht oder eine offene Flamme in diesen gedruckten Halter.
+frameless.|sans cadre.|rahmenlos.
+framed.|encadré.|gerahmt.
+{} × LED tea-light stand|{} × support pour bougie LED|{} × LED-Teelicht-Ständer
+{} × Flameless LED tea light|{} × bougie LED sans flamme|{} × flammenloses LED-Teelicht
+{} × USB puck|{} × pastille USB|{} × USB-Puck
+{} × Open M3 frame|{} × cadre ouvert M3|{} × offener M3-Rahmen
+{} × M3 retaining frame|{} × cadre de maintien M3|{} × M3-Halterahmen
+{} × M3 retaining ring|{} × anneau de maintien M3|{} × M3-Haltering
+{} × M3 screws|{} × vis M3|{} × M3-Schrauben
+{} × M3 heat-set inserts|{} × inserts M3 à chaud|{} × M3-Einschmelzgewinde
+{} × Locking bridges|{} × ponts verrouillables|{} × verriegelbare Brücken
+{} × Lock caps|{} × capuchons de verrouillage|{} × Verriegelungskappen
+{} × Side retainers|{} × retenues latérales|{} × seitliche Halter
+{} × Rear snap tabs|{} × languettes arrière clipsables|{} × hintere Rastlaschen
+Open-frame design with four printed parts: picture, open M3 frame, retaining frame, and tea-light stand.|Design à cadre ouvert en quatre pièces imprimées : image, cadre ouvert M3, cadre de maintien et support pour bougie LED.|Design mit offenem Rahmen aus vier gedruckten Teilen: Bild, offener M3-Rahmen, Halterahmen und Teelicht-Ständer.
+Open-frame design with four printed parts: picture, open M3 frame, retaining ring, and tea-light base.|Design à cadre ouvert en quatre pièces imprimées : image, cadre ouvert M3, anneau de maintien et socle pour bougie LED.|Design mit offenem Rahmen aus vier gedruckten Teilen: Bild, offener M3-Rahmen, Haltering und Teelicht-Sockel.
+Fit {} M3 heat-set inserts in the 4 mm bores (5.6 mm deep).|Posez {} inserts M3 à chaud dans les perçages de 4 mm (profondeur 5,6 mm).|Setzen Sie {} M3-Einschmelzgewinde in die 4-mm-Bohrungen (5,6 mm tief).
+Check your actual inserts.|Vérifiez vos inserts réels.|Prüfen Sie Ihre tatsächlichen Gewindeeinsätze.
+Seat the picture in the open frame and secure the retaining frame with matching M3 screws.|Placez l’image dans le cadre ouvert et fixez le cadre de maintien avec des vis M3 adaptées.|Setzen Sie das Bild in den offenen Rahmen und befestigen Sie den Halterahmen mit passenden M3-Schrauben.
+Seat the picture in the open frame and secure the retaining ring with matching M3 screws.|Placez l’image dans le cadre ouvert et fixez l’anneau de maintien avec des vis M3 adaptées.|Setzen Sie das Bild in den offenen Rahmen und befestigen Sie den Haltering mit passenden M3-Schrauben.
+Check length and engagement; do not clamp or distort the picture.|Vérifiez la longueur et la prise ; ne serrez pas et ne déformez pas l’image.|Prüfen Sie Länge und Einschraubtiefe; das Bild nicht einklemmen oder verformen.
+Lower the frame into its stand.|Descendez le cadre dans son support.|Stellen Sie den Rahmen in seinen Ständer.
+M3 retaining frame|Cadre de maintien M3|M3-Halterahmen
+M3 retaining ring|Anneau de maintien M3|M3-Haltering
+4 mm bore, 5.6 mm deep; check actual insert fit|Perçage de 4 mm, profondeur 5,6 mm ; vérifiez l’ajustement réel de l’insert|4-mm-Bohrung, 5,6 mm tief; tatsächliche Passung des Einsatzes prüfen
+ring seat|logement annulaire|Ringsitz
+{}, Monochrome|{}, monochrome|{}, einfarbig
+{}, Full colour|{}, en couleurs|{}, Vollfarbe
+{} mounts, {} mm spacing, {} mm clearance, {} mm grip|{} fixations, espacement {} mm, jeu {} mm, prise {} mm|{} Halter, {} mm Abstand, {} mm Luft, {} mm Griff
+5 V USB side-bending strip with inline dimmer, {} × {} mm, {} mm cut interval, {} mm total|Ruban USB 5 V à pliage latéral avec variateur en ligne, {} × {} mm, intervalle de coupe {} mm, {} mm au total|5-V-USB-Streifen, seitlich biegbar, mit Kabeldimmer, {} × {} mm, Schnittabstand {} mm, {} mm gesamt
+5 V USB wrap strip with inline dimmer, {} × {} mm, {} mm cut interval, {} mm total|Ruban USB 5 V enroulable avec variateur en ligne, {} × {} mm, intervalle de coupe {} mm, {} mm au total|5-V-USB-Wickelband mit Kabeldimmer, {} × {} mm, Schnittabstand {} mm, {} mm gesamt
+{}–{} mm, {} mm sampling, {} mm nozzle|{}–{} mm, échantillonnage {} mm, buse {} mm|{}–{} mm, Abtastung {} mm, Düse {} mm
+{} × LED tea-light base|{} × socle pour bougie LED|{} × LED-Teelicht-Sockel
 `;
