@@ -100,11 +100,11 @@ function makeRenderer(canvas,viewport){
     if(s.i===4)y+=H*.055*Math.cos(8*a)*t*t*t;
     if(s.i===3)trim=(Math.abs(Math.cos(2*a))<.054||t<.019||t>.982)
    }
-   if(trim)return paint(x,y,z,a);
-   const f=wrap?frac(.5+(u-.5-s.twist/360*(t-.5))*s.repeats):u;
-   const idx=4*(Math.floor(f*(img.w-1))+Math.floor((1-t)*(img.h-1))*img.w);
+   if(trim)return paint(x,y,z,a);if(s.i===5||s.i===2)t=y/H+.5;
+   const multi=s.picture===7&&s.photos?.length>1;const f=wrap?frac(.5+(photoU(s,u,t)-.5)*(multi?1:s.repeats)):u;const contrast=multi?s.photos[Math.min(s.photos.length-1,Math.floor(f*s.photos.length))].contrast:s.contrast;
+   const idx=4*(Math.floor(f*(img.w-1))+Math.floor(clamp(1-t,0,1)*(img.h-1))*img.w);
    const lum=(col[idx]*.2126+col[idx+1]*.7152+col[idx+2]*.0722)/255;
-   const value=clamp(.5+(lum-.5)*s.contrast,.02,1);
+   const value=clamp(.5+(lum-.5)*contrast,.02,1);
    const inv=1/Math.hypot(nx,ny,nz),facing=((nz*c-nx*q)*b+ny*r)*inv,shine=(ny*.68-(nx*c+nz*q)*.48+(nz*c-nx*q)*.48)*inv;
    if(isArt(s))z+=mix(s.high,s.low,value);
    let A,B,C;
@@ -130,7 +130,7 @@ function makeRenderer(canvas,viewport){
     }
     const l=transmission*light*lightField*(isArt(s)?1.09:wrap?1.54:1.04);
     if(s.colour){
-     [A,B,C]=globalThis.lumaTools?.colourSample?globalThis.lumaTools.colourSample(s,...LumaSettings.adjustedRgb([col[idx],col[idx+1],col[idx+2]],s.contrast),l):[240*l,230*l,206*l]
+     [A,B,C]=globalThis.lumaTools?.colourSample?globalThis.lumaTools.colourSample(s,...LumaSettings.adjustedRgb([col[idx],col[idx+1],col[idx+2]],contrast),l):[240*l,230*l,206*l]
     }else{
      const warm=s.power===3?.15:s.power===0?.68:1;
      A=280*l;B=269*l*(1-.18*warm);C=252*l*(1-.45*warm)+Math.pow(value,2)*18

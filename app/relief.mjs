@@ -1,3 +1,4 @@
+import {warpMesh,combine} from './surface-colour.mjs';
 import {highMono} from './mono.mjs';
 import {detailedWhite} from './detail.mjs';
 import {grid,atField,flatPieces,separate} from './pigments.mjs';
@@ -19,6 +20,11 @@ export function makeRelief(p,img,preview=false,separateOutput=true){
  let pts,tri,c=0,f=0;
  const color=!!p.colour;
  if(color&&!preview){
+  if(tube){
+   const l=layout(p),flat={...p,shape:0,w:l.lightWidth,h:l.h,vertical:false,lazy:false},q=makeRelief(flat,img,false,separateOutput),D=layout(flat).D;
+   const map=(x,y,z)=>{const a=2*pi*x/l.lightWidth,r=l.ri+z-D;return [r*Math.sin(a),-r*Math.cos(a),l.zi+y+l.h/2]};
+   const pieces=q.pieces.map(r=>warpMesh(r,map,{seamWidth:l.lightWidth}));return {...q,orient:'z',pieces,mono:combine(pieces)};
+  }
   const field=separate(p,img);
   const mono=detailedWhite(p,field,D,circle||!separateOutput);
   const pieces=separateOutput?flatPieces(p,field,mono,D):[{idx:3,...mono}];
@@ -27,10 +33,10 @@ export function makeRelief(p,img,preview=false,separateOutput=true){
  const ink=color?new Uint8Array((m+1)*(n+1)*3):null;
  const index=(u,v)=>Math.max(0,Math.min(img.w-1,Math.round(u*(img.w-1))))+img.w*Math.max(0,Math.min(img.h-1,Math.round((1-v)*(img.h-1))));
  const field=color?separate(p,img,true):null;
- if(color&&(p.shape===2||p.vertical))throw Error('Colour is available for flat prints only.');
+
  function thick(u,v,e){
   if(e<=p.band+.0001)return p.edge;
-  if(color)return atField(field,(u-.5)*w/field.u+.5,(v-.5)*h/field.v+.5,ink,c);
+  if(color)return atField(field,(u-.5)*(tube?layout(p).lightWidth:w)/field.u+.5,(v-.5)*h/field.v+.5,ink,c);
   let l=img.p[index(u,v)]/255;
   const rel=p.lo+(1-l)*(p.hi-p.lo);
   return p.edge+(rel-p.edge)*Math.min(1,(e-p.band)/(tube?.85:Math.max(.115,p.pitch)));

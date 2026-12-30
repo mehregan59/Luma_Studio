@@ -3,7 +3,7 @@ import {packInk} from './compact.mjs';
 import {layout} from './spec.mjs';
 // Image spacing and extrusion width are separate settings.
 export function grid(p,preview=false){
- const d=layout(p),u=d.w-2*p.band,v=d.h-2*p.band;
+ const d=layout(p),u=(d.tube?d.lightWidth:d.w)-2*p.band,v=d.h-2*p.band;
  const gap=Math.max(.06,p.pitch,preview?Math.sqrt(u*v/750000):0);
  return {u,v,m:Math.max(4,2*Math.floor(u/(2*gap)+1e-6)),n:Math.max(4,2*Math.floor(v/(2*gap)+1e-6))}
 }
@@ -36,7 +36,6 @@ export function completePatchInside(outline,x0,y0,x1,y1){
  return true;
 }
 export function separate(p,img,preview=false,crop=null){
- if(p.shape===2||p.vertical)throw Error('Colour pictures must be flat.');
  const g=crop||grid(p,preview),{m,n,u,v}=g,[dx,dy]=patchSize(p,g);
  const out=new Uint8Array(m*n*3),rgb=img.rgb,z=new Float32Array((m+1)*(n+1));
  if(!rgb)throw Error('Choose a colour picture.');

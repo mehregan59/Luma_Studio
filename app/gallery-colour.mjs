@@ -1,8 +1,11 @@
 import '../gallery/settings.js';
+import '../gallery/shape.js';
+import '../gallery/photo.js';
+import {warpMesh,combine} from './surface-colour.mjs';
 import {defaults,layout} from './spec.mjs';
 import {mixer} from './colour.mjs';
 import {makeRelief} from './relief.mjs';
-import {project,colourSet,slicerTarget} from './print.mjs';
+import {project,colourSet,slicerTarget,meshFromSTL} from './print.mjs';
 // The CMY stack is the same seven 0.10 mm pigment steps as Simple DIY.
 export function galleryColourSample(s,r,g,b,light){
  const code=mixer(s)(r,g,b,.5),C=code&7,M=code>>3&7,Y=code>>6;
@@ -23,7 +26,16 @@ export function insideOutline(points,x,y){
  return inside;
 }
 export function galleryColourPart(mod,s,outline,img){
- const p=galleryColourParams(s);
+ const p=galleryColourParams(s),surface=globalThis.LumaGallerySurface;
+ if(!globalThis.LumaSettings.flatColour(s)){
+  const wrap=!surface.panel(s),width=wrap?surface.wrapWidth(s):s.w,flat={...p,w:width,h:s.h,shape:0,vertical:false,lazy:false};
+  const rgb=new Uint8Array(img.w*img.h*3),multi=s.picture===7&&s.photos?.length>1;
+  for(let y=0;y<img.h;y++)for(let x=0;x<img.w;x++){let u=2/width+x/(img.w-1)*(1-4/width),v=2/s.h+y/(img.h-1)*(1-4/s.h);if(wrap&&!multi)u=((.5+(u-.5)*s.repeats)%1+1)%1;const k=4*(Math.round(u*(img.w-1))+img.w*Math.round(v*(img.h-1)));rgb.set(img.rgba.subarray(k,k+3),3*(x+y*img.w))}
+  const q=makeRelief(flat,{w:img.w,h:img.h,rgb},false,true),D=layout(flat).D;
+  const map=(x,y,z)=>{const u=x/width+.5,t=y/s.h+.5,depth=z-D;if(wrap){const a=surface.photoAngle(s,u,.5)+s.twist*Math.PI/180*(t-.5),r=surface.radius(s,a,t)-s.high+depth;return [r*Math.sin(a),-r*Math.cos(a),t*s.h]}if(s.i===9){const a=(2*u-1)*Math.sin(s.arc*Math.PI/360),R=s.w/(2*Math.sin(s.arc*Math.PI/360));return [x,y,R*Math.sqrt(1-a*a)-R*Math.cos(s.arc*Math.PI/360)+depth]}const a=(u-.5)*1.45,R=s.w/(2*Math.sin(.725));return [Math.sin(a)*R,y,R*(Math.cos(a)-.86)+depth]};
+  const pieces=q.pieces.map(r=>warpMesh(r,map,{seamWidth:wrap?width:0}));
+  return {p:{...p,vertical:!wrap,shape:wrap?2:0},q:{...q,name:'Gallery lithophane',orient:wrap?'z':'up',pieces,mono:combine(pieces)}};
+ }
  if(!Array.isArray(outline)||outline.length<4||outline.length>1200||outline.some(q=>q.length!==2||q.some(x=>!Number.isFinite(x))))throw Error('Invalid picture outline.');
  const rgb=new Uint8Array(img.w*img.h*3);
  // The engine takes the photo inside the two-mm white border, not the entire crop.
@@ -49,7 +61,8 @@ export function galleryColourPart(mod,s,outline,img){
  if(!pieces.some(r=>r.idx===0))throw Error('Empty picture outline.');
  return {p,q:{...q,name:'Gallery lithophane',pieces}};
 }
-export function galleryColourArchive(mod,s,outline,img,tell){
+export function galleryColourArchive(mod,s,outline,img,tell,extra=[]){
  const {p,q}=galleryColourPart(mod,s,outline,img);
- return slicerTarget()==='stl'?colourSet([q],p,tell):project([q],p,tell);
+ const parts=[q,...extra.map(r=>{const m=meshFromSTL(r.data);return {name:r.name,idx:0,zone:'part',orient:'z',mono:m,pieces:[{...m,idx:0}]}})];
+ return slicerTarget()==='stl'?colourSet(parts,p,tell):project(parts,p,tell);
 }

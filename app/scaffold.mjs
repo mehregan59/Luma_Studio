@@ -1,5 +1,5 @@
 import {layout} from './spec.mjs';
-export const upright=p=>p.shape!==2&&!p.colour&&p.vertical;
+export const upright=p=>p.shape!==2&&p.vertical;
 export function scaffold(mod,p){
  const {w,h,D,R,circle}=layout(p),H=h/2,M=mod.Manifold,parts=[];
  if(!upright(p)||!p.brace)return [];

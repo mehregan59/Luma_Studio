@@ -11,7 +11,7 @@ import {scaffold,attach} from './scaffold.mjs';
 import {stl,kit,project,projects,colourSet,partsProject} from './print.mjs';
 import {unzipSync} from 'fflate';
 import {families,bedInfo,layout,feet,plinths} from './spec.mjs';
-onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto,lang,slicer}})=>{
+onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slicer}})=>{
  globalThis.I18n.lang=lang||'en';globalThis.LumaTarget=slicer;
  // Name the program a project was written for, so that files for two slicers are not confused.
  const named=name=>slicer==='orca'&&name.endsWith('.3mf')?name.slice(0,-4)+'_OrcaSlicer.3mf':name;
@@ -32,11 +32,11 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto,lang,slicer}})=>{
   }
   if(kind==='save'){
    stage('Serializing settings and photo',28);
-   const payload=JSON.stringify({luma:1,version:14,settings:p,photo,checks,...(waitingForPhoto?{purpose:'quote'}:{})});
+   const payload=JSON.stringify({luma:1,version:14,settings:p,photo,photos,checks,...(waitingForPhoto?{purpose:'quote'}:{})});
    stage('Preparing design file',83);
    postMessage({file:new Blob([payload],{type:'application/json'}),name:families[p.shape]+'_Design.json'});return
   }
-  if(kind!=='galleryColour'&&p.colour&&(p.shape===2||p.vertical))throw Error('Use a flat plate for CMY + white.');
+
   if(kind==='inspect'){
    const detail=fullPreview(p,img);postMessage(detail,[detail.rgba.buffer,detail.doses.buffer]);return
   }
@@ -53,7 +53,7 @@ onmessage=async({data:{p,img,kind,photo,checks,waitingForPhoto,lang,slicer}})=>{
   const mod=await M({locateFile:()=> 'inline.wasm',wasmBinary:Uint8Array.from(atob('WASMSTRING'),c=>c.charCodeAt(0))});mod.setup();
   if(kind==='galleryColour'){
    stage('Separating gallery colour layers',31);
-   const file=await galleryColourArchive(mod,p.s,p.outline,img,tell);
+   const file=await galleryColourArchive(mod,p.s,p.outline,img,tell,p.parts);
    postMessage({file,name:slicer==='stl'?'Luma_'+p.name+'_Colour_Set.zip':named('Luma_'+p.name+'_CMYW.3mf')});return
   }
   if(['3mf','frame','stl'].includes(kind)&&layout(p).cutError)throw Error(layout(p).cutError);

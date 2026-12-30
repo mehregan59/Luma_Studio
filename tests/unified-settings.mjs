@@ -15,13 +15,13 @@ assert.equal(completePatchInside(notched,-1.5,.5,-.5,1.5),true,'patches beside t
 const model=vm.runInNewContext(['route','shape','frames'].map(n=>fs.readFileSync(new URL('../gallery/'+n+'.js',import.meta.url),'utf8')).join('\n')+'\n;({start,tilePoint,boundaryOf})');
 assert.deepEqual(adjustedRgb([32,128,224],1),[32,128,224]);
 assert.deepEqual(adjustedRgb([32,128,224],1.5),[0,128,255]);
-for(let i=0;i<18;i++)assert.equal(supportsColour({i}),i===5||i>=8&&i<=14&&i!==9);
+for(let i=0;i<18;i++){assert.equal(supportsColour({i}),true);assert.equal(globalThis.LumaSettings.flatColour({i}),i===5||i>=8&&i<=14&&i!==9);}
 const old={...model.start(8)},restored={...old};readColour(old,restored);assert.equal(restored.colour,false);assert.equal(restored.look,0);
 for(const i of [5,8,10,11,12,13,14]){
  const a={...model.start(i),...colourDefaults,colour:true,look:2,ink:1.25,cyan:1.1,strongDots:true},b={...model.start(i)};
  readColour(JSON.parse(JSON.stringify(a)),b);for(const k of ['colour','look','ink','cyan','strongDots'])assert.equal(a[k],b[k]);
 }
-for(const i of [0,9,15])assert.throws(()=>galleryColourParams({...model.start(i),...colourDefaults}),/flat/);
+for(const i of [0,9,15])assert.equal(galleryColourParams({...model.start(i),...colourDefaults}).colour,1);
 assert.throws(()=>readColour({...old,look:3},restored));assert.throws(()=>readColour({...old,nozzle:.3},restored));
 assert.notDeepEqual(galleryColourSample({...colourDefaults,look:0},230,90,120,1),galleryColourSample({...colourDefaults,look:2},230,90,120,1));
 console.log('PASS flat color eligibility, old/new saved settings, invalid setting rejection and shared profile preview');

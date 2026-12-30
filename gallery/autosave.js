@@ -21,12 +21,12 @@
   if(simple()){
    const diy=globalThis.lumaDIY?.();if(!diy)return null;
    const {p,busy}=diy.state();if(busy)return null;
-   const photo=diy.photo();
-   if(photo!==lastPhoto){lastPhoto=photo;if(photo)fetch(photo).then(r=>r.blob()).then(b=>store('put',b,'diy'));else store('delete','diy')}
+   const photo=diy.photo(),saved=diy.saved();
+   if(saved!==lastPhoto){lastPhoto=saved;if(photo)store('put',new Blob([saved],{type:'application/json'}),'diy');else store('delete','diy')}
    return {v:1,kind:'diy',title:['Halo','Orbit','Luna'][p.shape]+' · Simple DIY',photo:!!photo,json:lumaTools.designFile(p)}
   }
-  const file=s.picture===7&&personal?sources.get(personal)||null:null;
-  if(file&&file!==lastFile){lastFile=file;store('put',file,'gallery')}
+  const file=s.picture===7&&personal?sources.get(personal)||null:null,set=galleryPhotos();
+  if(file&&file!==lastFile){lastFile=file;store('put',set.length>1?set.map(q=>q.file):file,'gallery')}
   return {v:1,kind:'gallery',title:gallery[s.i][0]+' · '+s.w+' × '+s.h+' mm',photo:!!file,json:galleryJSON()}
  }
  function save(){
@@ -51,7 +51,7 @@
  async function resume(){
   const d=read();close();if(!d)return;
   const files=[new File([d.json],'Luma_draft.json',{type:'application/json'})];
-  if(d.photo){const blob=await store('get',d.kind);if(blob)files.push(new File([blob],'photo',{type:blob.type}))}
+  if(d.photo){const blob=await store('get',d.kind);if(Array.isArray(blob))files.push(...blob);else if(blob?.type==='application/json')files[0]=new File([blob],'Luma_draft.json',{type:'application/json'});else if(blob)files.push(new File([blob],'photo',{type:blob.type}))}
   if(d.kind==='diy')lastPhoto=null;
   $('project').onchange({target:{files,value:''}})
  }
@@ -60,7 +60,7 @@
  // The photo on the design being shown, for an order request the customer chooses to send.
  async function currentPhoto(){
   if(simple()){const url=globalThis.lumaDIY?.()?.photo();return url?await fetch(url).then(r=>r.blob()):null}
-  return s.picture===7&&personal?sources.get(personal)||null:null
+  if(s.picture===7&&galleryPhotos().length>1){texture();return await new Promise(ok=>tex.toBlob(ok,'image/png'))}return s.picture===7&&personal?sources.get(personal)||null:null
  }
  globalThis.LumaDraft={snapshot,currentPhoto,photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
  const draft=read();

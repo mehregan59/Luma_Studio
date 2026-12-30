@@ -371,9 +371,9 @@ function analyse(s){
 }
 // Sample a picture using angular position. Fade to a consistent thickness at joins and rims.
 function tone(s,pic,u,t){
- const f=isArt(s)?u:frac(.5+(u-.5-s.twist/360*(t-.5))*s.repeats);
+ const multi=s.picture===7&&s.photos?.length>1;const f=panel(s)?u:frac(.5+(photoU(s,u,t)-.5)*(multi?1:s.repeats));
  const ix=Math.floor(f*(pic.w-1)),iy=Math.floor((1-t)*(pic.h-1)),p=(ix+iy*pic.w)*4;
- const z=pic.rgba,lum=clamp(((z[p]*.2126+z[p+1]*.7152+z[p+2]*.0722)/255-.5)*s.contrast+.5,0,1);
+ const contrast=multi?s.photos[Math.min(s.photos.length-1,Math.floor(f*s.photos.length))].contrast:s.contrast;const z=pic.rgba,lum=clamp(((z[p]*.2126+z[p+1]*.7152+z[p+2]*.0722)/255-.5)*contrast+.5,0,1);
  return mix(.52,lum,Math.min(1,Math.min(f,1-f)*60,Math.min(t,1-t)*s.h/2.5))
 }
 function dimensions(s){
@@ -452,3 +452,26 @@ function testSTL(s,pic){
  return b
 }
 if(typeof module!=='undefined')module.exports={routeFor,lightCircle,teaSizing,artSize,frameIssue,withLight,choiceIssue,minTray,syncInsert,throat,start,analyse,testSTL,dimensions,hardware,fitIssue,allowed,tilePoint,radius,wall};
+
+// Surface coordinates shared by crop fitting and colour exports.
+function wrapWidth(s){
+ if(panel(s))return s.w;
+ let total=0,prev;
+ for(let i=0;i<=720;i++){const a=(i/720-.5)*TAU,r=radius(s,a,.5),p=[r*Math.sin(a),-r*Math.cos(a)];if(prev)total+=Math.hypot(p[0]-prev[0],p[1]-prev[1]);prev=p}return total;
+}
+function photoOutline(s){
+ const points=[],at=(u,t)=>{if(s.i===5){const k=Math.min(s.w*.5,s.h*.59);return [(u-.5)*s.w,t*(s.h-k+k*Math.sqrt(Math.max(0,1-(2*u-1)**2)))-s.h/2]}if(s.i===2)return [(u-.5)*s.w,(t-.5)*s.h+.061*s.h*Math.sin(TAU*u)];const [x,v]=tilePoint(s,u,t);return [x,(v-.5)*s.h]};
+ for(let edge=0;edge<4;edge++)for(let j=0;j<128;j++){const k=j/128;points.push(at(edge===0?k:edge===1?1:edge===2?1-k:0,edge===0?0:edge===1?k:edge===2?1:1-k))}return points;
+}
+globalThis.LumaGallerySurface={wrapWidth,outline:photoOutline,radius,panel,tilePoint,isArt};
+
+const photoSurfaceMemo=new WeakMap();
+function photoSurface(s){
+ const key=[s.w,s.sides,s.ribs,s.r,s.power,s.holder,s.twist].join('/'),old=photoSurfaceMemo.get(s);if(old?.key===key)return old;
+ const lengths=[0],N=720;let prev;
+ for(let j=0;j<=N;j++){const a=(j/N-.5)*TAU,r=radius(s,a,.5),p=[r*Math.sin(a),-r*Math.cos(a)];if(prev)lengths.push(lengths.at(-1)+Math.hypot(p[0]-prev[0],p[1]-prev[1]));prev=p}
+ const total=lengths.at(-1);const value={key,lengths:Float64Array.from(lengths,x=>x/total),total};photoSurfaceMemo.set(s,value);return value;
+}
+function photoU(s,u,t){const a=frac(u-s.twist/360*(t-.5))*720,j=Math.floor(a),lengths=photoSurface(s).lengths;return mix(lengths[j],lengths[j+1],a-j)}
+function photoAngle(s,u,t){const lengths=photoSurface(s).lengths;let lo=0,hi=720;while(hi-lo>1){const k=(lo+hi)>>1;if(lengths[k]>u)hi=k;else lo=k}const f=(lo+(u-lengths[lo])/(lengths[hi]-lengths[lo]))/720;return (f-.5)*TAU+s.twist/360*TAU*(t-.5)}
+Object.assign(globalThis.LumaGallerySurface,{photoU,photoAngle});

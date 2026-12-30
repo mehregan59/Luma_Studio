@@ -44,7 +44,7 @@ export function layout(p){
 }
 export function bedInfo(p,onlyPhoto=false){
  const l=layout(p),{tube,circle,A,B,w,h,zt}=l;
- const upright=!tube&&p.vertical&&!p.colour;
+ const upright=!tube&&p.vertical;
  const size=tube?w:upright?Math.max(w,h+(circle&&p.brace?3:0)):Math.max(w,h);
  const outer=tube?Math.max(2*A+(p.stand===7?20:p.stand===1?17:p.stand===6?12:8),zt-21-l.lift+.3):Math.max(2*A+(p.stand===7?(circle?16:24):0),2*B);
  const standMax=p.stand>=8&&p.stand!==11?(tube?2*(A+4+(p.baseWidth-72)*.32):Math.max(p.baseDepth,p.baseRise+8)):0;

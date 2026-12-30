@@ -6,7 +6,8 @@
  const icon=name=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
  const colourDefaults={look:0,ink:1,cyan:1,magenta:1,yellow:1,blend:.78,strongDots:false,cluster:false,pitch:.2,nozzle:.2};
  const colourBounds={look:[0,2,1],ink:[.45,1.8,.05],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],blend:[0,1,.02],pitch:[.06,.42,.02],nozzle:[.2,.4,.2]};
- const supportsColour=s=>s.i===5||(s.i>=8&&s.i<=14&&s.i!==9);
+ const supportsColour=s=>Number.isInteger(s.i)&&s.i>=0&&s.i<=17;
+ const flatColour=s=>s.i===5||(s.i>=8&&s.i<=14&&s.i!==9);
  function readColour(a,v){
   for(const [k,[min,max,step]] of Object.entries(colourBounds)){
    const x=Object.hasOwn(a,k)?a[k]:colourDefaults[k];
@@ -53,5 +54,5 @@
  }
  // items: [[ok,text],…] shown before the downloads.
  const checklist=items=>'<ul class="readyList" aria-label="Before you download">'+items.map(([ok,text])=>'<li class="'+(ok?'ok':'todo')+'"><span aria-hidden="true">'+(ok?'✓':'!')+'</span>'+text+'</li>').join('')+'</ul>';
- globalThis.LumaSettings={exportCentre,checklist,get slicer(){return slicer},setSlicer(v){if(slicers.some(([k])=>k===v)){slicer=v;try{localStorage.setItem('lumaSlicer',v)}catch{}}},stepNav,adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,readColour,colourControls};
+ globalThis.LumaSettings={exportCentre,checklist,get slicer(){return slicer},setSlicer(v){if(slicers.some(([k])=>k===v)){slicer=v;try{localStorage.setItem('lumaSlicer',v)}catch{}}},stepNav,adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,flatColour,readColour,colourControls};
 })();
