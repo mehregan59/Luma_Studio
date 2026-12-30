@@ -128,7 +128,13 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
 #orderForm{border:1px solid var(--edge);border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:10px}#orderForm[hidden],#orderDone[hidden]{display:none}
 #orderForm h3,#orderDone h3{margin:0}#orderForm label{display:grid;gap:4px;font-size:12px}#orderForm input:not([type=checkbox]),#orderForm textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--edge);border-radius:9px;background:var(--c-ffffff,#ffffff);color:inherit}
 #orderForm textarea{resize:vertical}#orderForm .orderCheck{display:flex;gap:8px;align-items:center;font-size:13px}.orderTrap{position:absolute!important;left:-9999px;width:1px!important;height:1px;opacity:0}
-.orderNote{font-size:12px;margin:0}#orderStatus{font-size:13px;color:var(--c-9a3412,#9a3412)}#orderStatus:empty{display:none}
+.orderNote{font-size:12px;margin:0}
+.fileAdvice{border-left:3px solid var(--green);padding:2px 0 2px 12px;margin:12px 0;font-size:12.5px;line-height:1.45}.fileAdvice ul{margin:6px 0 0;padding-left:18px}.fileAdvice li{margin:3px 0}
+.attached{border:1px solid var(--edge);border-radius:10px;padding:8px 12px 10px;margin:0;min-width:0}.attached legend{font-size:12px;font-weight:600;padding:0 4px}
+#orderForm .attRow{display:flex;align-items:center;gap:10px;font-size:12.5px;line-height:1.35;padding:6px 0}.attRow+.attRow{border-top:1px solid var(--edge)}.attRow>div{flex:1;min-width:0}.attRow small{display:block;font-size:11.5px;overflow-wrap:anywhere}.attRow>span{flex:none;width:18px;text-align:center;font-weight:700;color:var(--green)}.attRow>input{flex:none;width:18px;height:18px;margin:0}
+.fileAdd{flex:none;cursor:pointer;border:1px solid var(--edge);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600}.fileAdd:focus-within{outline:2px solid var(--green);outline-offset:2px}#orderForm .fileAdd{position:relative;display:block}#orderForm .fileAdd input{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0}#orderProjectRemove{flex:none}#orderProjectRemove[hidden],.fileAdd[hidden],.attRow[hidden],#consentBox[hidden]{display:none!important}
+#consentBox{display:grid;gap:6px;margin:4px 0 10px;font-size:13px}#consentBox label{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}#consentBox input{flex:none;width:18px;height:18px;margin:1px 0 0}#consentBox a{color:var(--green);font-weight:600}#consentBox .legalLinks{display:flex;flex-wrap:wrap;gap:4px 16px;padding-left:26px;font-size:12.5px}
+#makeContact[aria-disabled=true]{opacity:.45;cursor:not-allowed}#orderStatus{font-size:13px;color:var(--c-9a3412,#9a3412)}#orderStatus:empty{display:none}
 #orderDone{border:1px solid var(--c-cfe1d7,#cfe1d7);background:var(--c-e5f1e9,#e5f1e9);border-radius:12px;padding:14px;margin:12px 0}#orderDone p{margin:6px 0 0}
 #makeContact.quiet{background:none;color:inherit;border:1px solid var(--edge);font-weight:500}#makeContact.quiet:hover{background:var(--c-fafbf8,#fafbf8)}
 #makeContact{display:block;text-align:center;border-radius:10px;padding:12px 14px;background:var(--green);color:var(--c-ffffff,white);text-decoration:none;font-weight:600}
@@ -211,6 +217,14 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
     <p class="terms">This is a rough, non-binding estimate. Send us your files: we check them and then give you the final cost, before you decide. Shipping is extra.</p>
     <label id="offerField">Have a different budget? Your suggested price in € (optional)<input id="offer" type="number" min="0" step="0.5" inputmode="decimal"></label>
     <p id="quoteTime" hidden></p>
+    <div class="fileAdvice">
+      <strong>Which files help us most?</strong>
+      <ul>
+        <li>Best: your final design as a Bambu Studio project (.3mf). A print-ready file speeds up production.</li>
+        <li>Not sure? Send us your original photo and we prepare the design for you.</li>
+        <li>We always send you the final design to approve before we print.</li>
+      </ul>
+    </div>
     <div class="attachments">
       <strong id="attachmentTitle">Please attach two files to your email</strong>
       <div class="fileRow"><span>1</span><div><b>Design JSON</b><small>Settings and crop only</small></div><button id="exportSettings" class="secondary">Export JSON ↓</button></div>
@@ -222,9 +236,19 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
       <label>Your name<input id="orderName" autocomplete="name" maxlength="120" required></label>
       <label>Email address<input id="orderEmail" type="email" autocomplete="email" maxlength="254" required></label>
       <label>Message (optional)<textarea id="orderMessage" maxlength="2000" rows="3"></textarea></label>
-      <label class="orderCheck" id="orderPhotoRow" hidden><input type="checkbox" id="orderPhoto"><span>Include my photo with the request</span></label>
+      <fieldset class="attached"><legend>Attached to this request</legend>
+        <div class="attRow"><span aria-hidden="true">✓</span><div><b>Your design settings</b><small>Attached automatically.</small></div></div>
+        <label class="attRow" id="orderPhotoRow" hidden><input type="checkbox" id="orderPhoto"><div><b>Your original photo</b><small>Attached. Untick to keep it on your device.</small></div></label>
+        <div class="attRow"><span id="orderProjectMark" aria-hidden="true">+</span><div><b>Bambu Studio project (.3mf)</b><small id="orderProjectNote">Optional. Download it in the Print step, then add it here.</small><small id="orderProjectName" hidden></small></div><label class="fileAdd" id="orderProjectAdd"><span>Add file</span><input type="file" id="orderProject" accept=".3mf"></label><button type="button" id="orderProjectRemove" class="link" hidden>Remove file</button></div>
+      </fieldset>
       <input id="orderTrap" class="orderTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="orderNote">Your details, the design settings and, if ticked, your photo are sent to us and stored to answer your request. Nothing is charged.</p>
+      <p class="orderNote">Your details and the files listed above are sent to us and stored to answer your request. Nothing is charged.</p>
+      <div id="consentBox">
+        <label><input type="checkbox" id="agreePrivacy"><span>I have read the privacy policy and agree that my details and files are used to answer my request.</span></label>
+        <label><input type="checkbox" id="agreeTerms"><span>I accept the order terms. My request is free and non-binding.</span></label>
+        <div class="legalLinks"><a data-legal="privacy.html" target="_blank" rel="noopener">Privacy policy ↗</a><a data-legal="terms.html" target="_blank" rel="noopener">Order terms ↗</a><a data-legal="imprint.html" target="_blank" rel="noopener">Imprint ↗</a></div>
+        <p class="orderNote" id="consentHint">Tick both boxes to continue.</p>
+      </div>
       <button id="orderSend" class="primary full" type="submit">Send order request</button>
       <div id="orderStatus" role="status"></div>
     </form>

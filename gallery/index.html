@@ -61,7 +61,7 @@
  <div class="row"><span class="tourBrand">Luma Studio</span><button id="tourClose" aria-label="Close tour">×</button></div>
  <div id="tourProgress" class="tourProgress" role="status" aria-live="polite"></div>
  <h2 id="tourTitle"></h2><p id="tourText"></p><p id="tourTip" class="tourTip"></p>
- <div class="tourActions"><button id="tourSkip">Skip tour</button><div><button id="tourBack">Back</button><button id="tourNext" class="primary">Next</button></div></div>
+ <div class="tourActions"><button id="tourSkip">Skip tour</button><div><button id="tourBack">Previous</button><button id="tourNext" class="primary">Next</button></div></div>
  </div>
 </dialog>
 <dialog id="guide"><div class="row"><h2>Explore Luma Studio</h2><button id="close" aria-label="Close guide" data-icon="x"></button></div>
@@ -81,7 +81,7 @@
 <h3>My designs</h3><p class="sub">Kept on this device only, without photos. Up to 12 designs.</p>
 <button id="keepDesign" class="custom wide">Keep this design</button>
 <div id="shareStatus" role="status"></div><ul id="myDesigns"></ul><p id="noDesigns" class="sub">No designs kept yet.</p></dialog>
-<dialog id="colourDownload" aria-labelledby="colourTitle"><div class="row"><h2 id="colourTitle">Colour print ready</h2><form method="dialog"><button aria-label="Close colour download">×</button></form></div><p>Open as a project. White, cyan, magenta and yellow use four slots. Keep all parts together and check sliced layers and the purge tower before printing.</p><button id="colourReady" class="primary wide">Download colour 3MF</button></dialog>
+<dialog id="colourDownload" aria-labelledby="colourTitle"><div class="row"><h2 id="colourTitle">Colour print ready</h2><form method="dialog"><button aria-label="Close colour download">×</button></form></div><p id="colourHow">Open as a project. White, cyan, magenta and yellow use four slots. Keep all parts together and check sliced layers and the purge tower before printing.</p><button id="colourReady" class="primary wide">Download colour 3MF</button></dialog>
 <dialog id="exportDialog"><div class="row"><h2 id="fileTitle">Custom shade test</h2><button data-icon="x" aria-label="Close" id="cancel"></button></div><p id="fileInfo"></p><p id="fileNotes"></p><div id="report"></div><button id="build" class="primary wide" data-icon="download">Download test STL</button></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="busy" role="status" hidden><div class="row"><span id="busyText"></span><b id="busyPct"></b></div><progress id="busyBar" aria-label="Progress" max="100"></progress></div>

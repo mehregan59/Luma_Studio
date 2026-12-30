@@ -37,13 +37,13 @@
  try{const kept=localStorage.getItem('lumaSlicer');if(slicers.some(([k])=>k===kept))slicer=kept}catch{}
  const exportSteps={
   project:{
-   bambu:['Download the 3MF project and open it with File → Open Project.','Select your installed printer and filament. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
-   orca:['Download the same 3MF project and open it in OrcaSlicer with File → Open Project.','The project requests Bambu Lab X1 Carbon settings. Select your own printer and filament, then confirm the layer height and the supports.','Slice the plate and check the preview layer by layer before printing.'],
-   stl:['Download the complete STL kit and import the parts at 100% scale in millimetres.','Use the settings in the build notes. Enable supports where the notes ask for them.','Print the fit test first, then the remaining parts.']},
+   bambu:['Download the 3MF project. It is prepared for Bambu Studio: open it with File → Open Project.','Select your installed printer and filament. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
+   orca:['Download the 3MF project. It is prepared for OrcaSlicer: open it with File → Open Project.','The project requests Bambu Lab X1 Carbon settings. Select your own printer and filament, then confirm the layer height and the supports.','Slice the plate and check the preview layer by layer before printing.'],
+   stl:['Download the complete STL kit and import the parts at 100% scale in millimetres.','Use the settings in the build notes. Enable supports where the notes ask for them. STL holds no colour: a colour picture downloads as a colour set with a standard 3MF and one STL per colour.','Print the fit test first, then the remaining parts.']},
   parts:{
-   bambu:['Download the STL parts and add them to a plate. A colour picture 3MF opens with File → Open Project.','Print the picture with 100% infill and fine layers. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
-   orca:['Download the STL parts and add them to a plate. A colour picture 3MF opens in OrcaSlicer with File → Open Project.','Select your own printer and filament. Print the picture with 100% infill and fine layers.','Slice the plate and check the preview layer by layer before printing.'],
-   stl:['Download the STL parts and import them at 100% scale in millimetres.','Print the picture with 100% infill and fine layers. Colour pictures need a 3MF project and four filament slots.','Print the fit test first, then the remaining parts.']}
+   bambu:['Download the complete 3MF project. It is prepared for Bambu Studio: open it with File → Open Project. Every part download is a 3MF too.','Print the picture with 100% infill and fine layers. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
+   orca:['Download the complete 3MF project. It is prepared for OrcaSlicer: open it with File → Open Project. Every part download is a 3MF too.','Select your own printer and filament. Print the picture with 100% infill and fine layers.','Slice the plate and check the preview layer by layer before printing.'],
+   stl:['Download the STL parts and import them at 100% scale in millimetres.','Print the picture with 100% infill and fine layers. STL holds no colour: a colour picture downloads as a colour set with a standard 3MF and one STL per colour.','Print the fit test first, then the remaining parts.']}
  };
  // kind: 'project' for Simple DIY (complete 3MF projects), 'parts' for Lamps and Photo art.
  function exportCentre(kind){

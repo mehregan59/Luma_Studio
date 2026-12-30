@@ -2,7 +2,7 @@ import {colourPlan} from './colour.mjs';
 import {csv,safety,product} from './electrical.mjs';
 import {grid} from './pigments.mjs';
 import {Zip, ZipDeflate, strToU8} from 'fflate';
-import {palette,layout,bedInfo,families,styles,feet,plinths,rnd,teaWarning} from './spec.mjs';
+import {palette,layout,bedInfo,families,styles,feet,plinths,rnd,teaWarning,defaults} from './spec.mjs';
 import {resolution} from './relief.mjs';
 // Apply supports only to the plates with projecting seats or texture islands.
 export function standSupports(p){
@@ -211,15 +211,22 @@ function profile(p,fil){
   bed_exclude_area:['0x0','18x0','18x28','0x28'],resolution:'0.012'}
 }
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n',md=(k,v)=>'<metadata key="'+k+'" value="'+v+'"/>\n';
+// The slicer the files are written for: 'bambu', 'orca' or 'stl' (any other slicer).
+// Both programs read the same project layout; each file names the program it is written for.
+export const slicerTarget=()=>['orca','stl'].includes(globalThis.LumaTarget)?globalThis.LumaTarget:'bambu';
+const generator=()=>slicerTarget()==='orca'?'OrcaSlicer-2.3.0':'BambuStudio-02.03.00.70';
+// p.standard writes a plain 3MF (core specification, named colours, no slicer settings) for any slicer.
+// p.eachPiece(piece, vertices, name, slot) receives every mesh as it is written.
 export function project(parts,p,tell){
  let z=archive(),cols=p.separations?['#FFFFFF','#0086D6','#EC008C','#F4EE2A']:palette(p);
  let ranges='',pic=parts.find(q=>q.zone==='picture');
  let used=[...new Set(parts.flatMap(q=>q.pieces.map(a=>a.idx)))].sort(),fil=p.separations?cols:[...new Set(used.map(i=>cols[i].toUpperCase()))],no=i=>fil.indexOf(cols[i].toUpperCase())+1;
  z.add('[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="application/octet-stream"/></Types>');
  z.add('_rels/.rels',xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>');
- z.add('Metadata/project_settings.config',JSON.stringify({name:'Luma '+families[p.shape],printable_area:['0x0','256x0','256x256','0x256'],printable_height:'256',...materialsForProject(p,fil),...(pic&&parts.length===1?{initial_layer_print_height:'0.1',layer_height:'0.1',wall_loops:'4',enable_support:'0',sparse_infill_density:'100%',sparse_infill_pattern:'zig-zag',line_width:p.nozzle===.2?'0.22':'0.42'}:{}),...profile(p,fil)},null,2));
+ if(!p.standard)z.add('Metadata/project_settings.config',JSON.stringify({name:p.title||'Luma '+families[p.shape],printable_area:['0x0','256x0','256x256','0x256'],printable_height:'256',...materialsForProject(p,fil),...(pic&&parts.length===1?{initial_layer_print_height:'0.1',layer_height:'0.1',wall_loops:'4',enable_support:'0',sparse_infill_density:'100%',sparse_infill_pattern:'zig-zag',line_width:p.nozzle===.2?'0.22':'0.42'}:{}),...profile(p,fil)},null,2));
  const send=z.start('3D/3dmodel.model');
- send(xml+'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021"><metadata name="Application">BambuStudio-02.03.00.70</metadata><metadata name="BambuStudio:3mfVersion">1</metadata><metadata name="Title">Luma '+families[p.shape]+'</metadata><metadata name="Designer">Luma offline studio</metadata><resources><basematerials id="1">'+fil.map((c,i)=>'<base name="Colour '+(i+1)+'" displaycolor="'+c+'"/>').join('')+'</basematerials>\n');
+ const inks=p.separations?['White','Cyan','Magenta','Yellow']:fil.map((c,i)=>'Colour '+(i+1));
+ send(xml+'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"'+(p.standard?'><metadata name="Application">Luma Studio</metadata>':' xmlns:BambuStudio="http://schemas.bambulab.com/package/2021"><metadata name="Application">'+generator()+'</metadata><metadata name="BambuStudio:3mfVersion">1</metadata>')+'<metadata name="Title">'+(p.title||'Luma '+families[p.shape])+'</metadata><metadata name="Designer">Luma offline studio</metadata><resources><basematerials id="1">'+fil.map((c,i)=>'<base name="'+inks[i]+'" displaycolor="'+c+'"/>').join('')+'</basematerials>\n');
  const weight=(r)=>r.make?Math.max(50000,pic?.mono.t.length*.33||1):r.t.length+r.v.length;
  const units=parts.reduce((n,q)=>n+q.pieces.reduce((k,r)=>k+weight(r),0),0);
  let written=0;
@@ -235,6 +242,7 @@ export function project(parts,p,tell){
    if(p.separations)tell('3MF · '+r.name+' · '+Math.round(r.t.length/3).toLocaleString()+' triangles');
    let v=coords(r,q.orient),t=r.t,s='',name=r.name||q.name+' '+no(r.idx);
    const tick=j=>tell('Compressing · '+name,(written+cost*j/(v.length+t.length))/units);
+   p.eachPiece?.(r,v,name,no(r.idx));
    tick(0);
    send('<object id="'+id+'" name="'+name+'" type="model" pid="1" pindex="'+(no(r.idx)-1)+'"><mesh><vertices>\n');
    for(let j=0;j<v.length;j+=3){
@@ -280,9 +288,71 @@ export function project(parts,p,tell){
   plates+='<plate>'+md('plater_id',i+1)+md('plater_name',q.name)+md('locked','false')+md('filament_map_mode','Auto For Flush')+'<model_instance>'+md('object_id',id)+md('instance_id',0)+md('identify_id',i+21)+'</model_instance></plate>\n';id++
  }
  send('</resources><build>'+build+'</build></model>',true);
+ if(p.standard)return z.finish();
  if(ranges)z.add('Metadata/layer_config_ranges.xml',xml+'<objects>'+ranges+'</objects>');
  z.add('Metadata/model_settings.config',xml+'<config>'+objects+plates+'</config>');
  return z.finish()
+}
+// Lamps and Photo art build their parts as binary STL. Weld each one into an indexed mesh.
+export function meshFromSTL(data){
+ const a=data instanceof Uint8Array?data:new Uint8Array(data),d=new DataView(a.buffer,a.byteOffset,a.byteLength),n=a.length>=84?d.getUint32(80,true):0;
+ if(!n||a.length<84+50*n)throw Error('Empty part.');
+ const seen=new Map(),v=[],t=new Uint32Array(n*3);
+ for(let i=0,pos=84;i<n;i++,pos+=50)for(let k=0;k<3;k++){
+  const o=pos+12+k*12,x=d.getFloat32(o,true),y=d.getFloat32(o+4,true),z=d.getFloat32(o+8,true),key=x+','+y+','+z;
+  let j=seen.get(key);
+  if(j===undefined){j=v.length/3;seen.set(key,j);v.push(x,y,z)}
+  t[i*3+k]=j
+ }
+ return {v:new Float32Array(v),t}
+}
+// One ready project for Bambu Studio or OrcaSlicer from finished parts: [{name, zone, data}], one plate each.
+// Parts keep the orientation of their STL. Only the picture carries print settings (fine layers, solid).
+export function partsProject(items,title,tell){
+ const parts=items.map(({name,zone,data})=>{
+  const m=meshFromSTL(data);
+  return {name,zone:zone==='picture'?'picture':'part',idx:0,orient:'z',mono:m,pieces:[{...m,idx:0}]}
+ });
+ return project(parts,{...defaults,kit:0,style:0,matchBase:true,brace:false,title:'Luma '+title},tell)
+}
+// STL holds no colour. For slicers other than Bambu Studio and OrcaSlicer, a colour picture is a ZIP with
+// a standard 3MF (named colours) and one STL per colour part, all in the same position.
+const setNotes=`LUMA / colour picture set
+
+STL files hold no colour. This set gives two ways to print the picture in colour in any multi-material slicer.
+
+1. Luma_Colour_Picture.3mf
+A standard 3MF with four named colours: White, Cyan, Magenta, Yellow. Open or import it, keep all parts together as one object and assign one filament to each colour.
+
+2. One STL per colour part
+Every STL uses the same position. Import all of them together as ONE object with several parts (PrusaSlicer: "multi-part object"; Cura: select all, then Merge models). Assign the filament named in each file name. Do not move a single part.
+
+Printing
+Print flat with the smooth side on the bed at 100% scale, in millimetres. 0.10 mm layers, 100% infill. Slot 1 white, 2 cyan, 3 magenta, 4 yellow. The first two layers are white, colour sits in layers 3 to 9, the white relief is above.
+Check the sliced layers and the purge tower before printing. No print settings or G-code are included.
+`;
+export async function colourSet(parts,p,tell){
+ const zip=archive(),seen={};
+ zip.add('Read_me.txt',setNotes);
+ const eachPiece=(r,v,name,slot)=>{
+  const t=r.t,ink=['White','Cyan','Magenta','Yellow'][slot-1],base=slot+'_'+ink+(name===ink?'':'_'+slug(name));
+  seen[base]=(seen[base]||0)+1;
+  const a=new Uint8Array(84+50*t.length/3),b=new DataView(a.buffer);
+  a.set(strToU8('LUMA / '+ink+' / millimetres'));b.setUint32(80,t.length/3,true);
+  let pos=84;
+  for(let i=0;i<t.length;i+=3){
+   const j=t[i]*3,k=t[i+1]*3,l=t[i+2]*3;
+   const x=v[k]-v[j],y=v[k+1]-v[j+1],z=v[k+2]-v[j+2],u=v[l]-v[j],w=v[l+1]-v[j+1],q=v[l+2]-v[j+2];
+   const f=y*q-z*w,g=z*u-x*q,h=x*w-y*u,L=Math.sqrt(f*f+g*g+h*h)||1;
+   for(const n of [f/L,g/L,h/L,v[j],v[j+1],v[j+2],v[k],v[k+1],v[k+2],v[l],v[l+1],v[l+2]]){b.setFloat32(pos,n,true);pos+=4}
+   pos+=2
+  }
+  const push=zip.start(base+(seen[base]>1?'_'+seen[base]:'')+'.stl');
+  for(let i=0;i<a.length;i+=2000000){const end=Math.min(a.length,i+2000000);push(a.subarray(i,end),end===a.length)}
+ };
+ const file=project(parts,{...p,separations:true,standard:true,eachPiece},tell);
+ zip.add('Luma_Colour_Picture.3mf',new Uint8Array(await file.arrayBuffer()));
+ return zip.finish()
 }
 
 // Separate oversized parts so a large model cannot cross into another virtual plate.

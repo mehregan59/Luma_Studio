@@ -7,7 +7,7 @@ h1{font-size:clamp(2.3rem,5.2vw,4.1rem)}h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
 a{color:inherit}img{max-width:100%;height:auto;display:block}
 .skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:8px 14px;border-radius:8px;z-index:9}.skip:focus{left:8px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
-.top,main>section,.foot{padding-inline:max(20px,calc((100vw - 1180px)/2))}
+.top,main>section,.foot{padding-inline:max(clamp(20px,4vw,72px),calc((100vw - 1720px)/2))}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;height:68px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand b{font-size:1.35rem;font-weight:650;letter-spacing:-.03em}.brand b span{font-weight:400}
 .top nav{display:flex;gap:4px;margin-left:auto}.top nav a{text-decoration:none;color:var(--soft);font-weight:600;font-size:.93rem;padding:8px 10px;border-radius:8px}.top nav a:hover{color:var(--ink);background:var(--band)}
@@ -53,3 +53,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 @media(max-width:520px){.top{gap:6px;height:60px}.brand b span{display:none}.tools{gap:6px;min-width:0}.top .btn{padding:8px 10px;font-size:.82rem;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block}#lang{max-width:84px}.cards{gap:12px}.card b{font-size:1.1rem;padding:10px 12px 0}.card small{padding:0 12px}.btn.big{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 @media(max-width:430px){.brand b{display:none}}
+
+/* Privacy policy, order terms and imprint */
+.legal{max-width:780px;margin:0 auto;padding:clamp(32px,5vw,64px) 20px 72px}.legal h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}.legal h2{font-size:1.35rem;margin:34px 0 8px}.legal p,.legal li{color:var(--soft);margin-top:10px}.legal ul{padding-left:22px;margin:0}.legal a{color:var(--ink)}.legal .stand{font-size:.88rem}.legal address{font-style:normal;white-space:pre-line;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;color:var(--ink)}
+.legal article,.tr>span{display:none}html:not([data-l]) .legal article[lang=en],html[data-l=fr] .legal article[lang=fr],html[data-l=de] .legal article[lang=de]{display:block}html:not([data-l]) .tr>[lang=en],html[data-l=fr] .tr>[lang=fr],html[data-l=de] .tr>[lang=de]{display:inline}

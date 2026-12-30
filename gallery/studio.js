@@ -207,7 +207,7 @@ function furnitureAction(b){
  if(b.id==='build'&&d.part){
   try{
    saveFile('Luma_'+gallery[s.i][0]+'_'+(d.part==='stand'&&s.stand===3?'LED_ONLY_'+teaSizing(s).count+'x_'+teaDesigns[s.teaStyle][0]:d.part==='stand'&&s.stand===2?'arch_stand':d.part)+'_Test.stl',framePartSTL(s,d.part),'model/stl');
-   $('exportDialog').close();notify('Check the test STL in your slicer.')
+   $('exportDialog').close();if(!wantsProject())notify('Check the test STL in your slicer.')
   }catch(err){$('report').textContent=err.message}
   return true
  }

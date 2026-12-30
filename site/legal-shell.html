@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}} · Luma Studio</title>
+<meta name="description" content="{{TITLE}} of Luma Studio, the free designer for photo lamps and lithophanes.">
+<meta name="theme-color" content="#153d39">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<!--STYLE-->
+<script>try{var t=localStorage.getItem('lumaTheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('lumaLang')||navigator.language.slice(0,2);if(l==='de'||l==='fr'){document.documentElement.dataset.l=l;document.documentElement.lang=l}}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="./" aria-label="Luma Studio"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio</span></b></a>
+ <div class="tools" style="margin-left:auto"><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option></select><a class="btn primary tr" href="studio/"><span lang="en">Open the studio</span><span lang="fr">Ouvrir le studio</span><span lang="de">Studio öffnen</span></a></div>
+</header>
+<main class="legal" id="main">
+<!--BODY-->
+</main>
+<footer class="foot">
+ <div><b>Luma Studio</b></div>
+ <nav id="legalNav" aria-label="Legal"><a class="tr" href="privacy.html"><span lang="en">Privacy policy</span><span lang="fr">Politique de confidentialité</span><span lang="de">Datenschutzerklärung</span></a><a class="tr" href="terms.html"><span lang="en">Order terms</span><span lang="fr">Conditions de commande</span><span lang="de">Bestellbedingungen</span></a><a class="tr" href="imprint.html"><span lang="en">Imprint</span><span lang="fr">Mentions légales</span><span lang="de">Impressum</span></a></nav>
+</footer>
+<script>(function(){var r=document.documentElement,s=document.getElementById('lang'),T={en:['{{TITLE}}','Language','Legal'],fr:['{{TITLE_FR}}','Langue','Mentions légales'],de:['{{TITLE_DE}}','Sprache','Rechtliches']};function paint(){var l=r.dataset.l||'en';s.value=l;document.title=T[l][0]+' · Luma Studio';s.setAttribute('aria-label',T[l][1]);document.getElementById('legalNav').setAttribute('aria-label',T[l][2])}s.onchange=function(){if(s.value==='en'){delete r.dataset.l}else{r.dataset.l=s.value}r.lang=s.value;try{localStorage.setItem('lumaLang',s.value)}catch(e){}paint()};paint()})()</script>
+</body></html>

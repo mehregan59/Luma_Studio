@@ -198,7 +198,7 @@ function pictureType(){
   heading:t=>title(t)+'<button class="link" data-reset-colour>Reset</button>',segments,range:(k,t)=>{const [min,max,step]=LumaSettings.colourBounds[k];return range(k,t,min,max,'',step)},
   checkbox:(k,t)=>'<label class="match"><input type="checkbox" data-colour-check="'+k+'" '+(s[k]?'checked':'')+'> '+t+'</label>',
   note:t=>'<p class="note">'+t+'</p>',spacing:'<label class="field">Image spacing<select data-colour-select="pitch" aria-label="Image spacing">'+[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42].map(v=>'<option value="'+v+'" '+(s.pitch===v?'selected':'')+'>'+v.toFixed(2)+' mm</option>').join('')+'</select></label>'
- })+'<h3>Relief thickness</h3>'+range('low','Highlights',1,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+'<button class="primary wide spaced" data-colour-export>CMY + white picture 3MF</button>':'');
+ })+'<h3>Relief thickness</h3>'+range('low','Highlights',1,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+'<button class="primary wide spaced" data-colour-export>'+(LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF')+'</button>':'');
 }
 let printAssembly=false;
 function printControls(){
@@ -207,8 +207,9 @@ function printControls(){
  const printable=isArt(s)||s.i===6||bedside(s.i);
  const sample=s.picture!==7,warning=fitIssue(s);
  const ready=LumaSettings.checklist([[!sample&&!needsPhoto,sample?'A sample picture is in use. Add your own photo under Picture.':needsPhoto?'Reopen your original photo under Picture.':'Your photo is in place.'],[!warning,warning?'A fit warning is open. Review it before printing.':'No fit warnings.'],[true,'Size '+s.w+' × '+s.h+' mm']]);
- return sections+LumaSettings.exportCentre('parts')+title('Print files')+ready+(s.colour&&LumaSettings.supportsColour(s)?'<button class="primary wide spaced" data-colour-export>CMY + white picture 3MF</button><p class="note">Print flat. White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.</p>':'')+
- (printable?'<button class="'+(s.colour?'custom':'primary')+' wide spaced" id="export">'+icon('cube')+'Picture test STL</button>':s.i===5?'<p class="note">Portal offers a flat colour picture 3MF. Its decorative frame is a preview concept, not a printable assembly.</p>':'<p class="note">Use Edit as a custom shade for a monochrome shell test STL.</p><button class="custom wide spaced" id="remix">Edit as a custom shade</button>')+
+ const included=LumaSettings.slicer==='stl'?[]:projectKinds();
+ return sections+LumaSettings.exportCentre('parts')+title('Print files')+ready+(included.length?'<button class="primary wide spaced" data-project-export>'+icon('download')+(LumaSettings.slicer==='orca'?'Complete 3MF project for OrcaSlicer':'Complete 3MF project for Bambu Studio')+'</button><p class="sub" id="projectParts">'+projectNotes[included.join('+')]+'</p><p class="sub">The picture is set to fine layers and 100% infill.</p>'+(isArt(s)&&s.frame&&s.power<2?'<p class="sub">The LED screw frame and back plate download as their own 3MF project under Frame.</p>':'')+'':'')+(s.colour&&LumaSettings.supportsColour(s)?'<button class="primary wide spaced" data-colour-export>'+(LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF')+'</button><p class="note">Print flat. White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.</p>':'')+
+ (printable?'<button class="'+(s.colour||included.length?'custom':'primary')+' wide spaced" id="export">'+icon('cube')+'Picture test STL</button>':s.i===5?'<p class="note">Portal offers a flat colour picture 3MF. Its decorative frame is a preview concept, not a printable assembly.</p>':'<p class="note">Use Edit as a custom shade for a monochrome shell test STL.</p><button class="custom wide spaced" id="remix">Edit as a custom shade</button>')+
  '<button class="custom wide spaced" data-switch="3">Frame files and settings</button><button class="custom wide spaced" data-switch="4">Stand files and settings</button><button class="custom wide spaced" data-switch="2">Lighting fit tests</button><p class="sub">Test with the actual filament and light. Physical fit, electrical and thermal safety require hands-on checks.</p>';
 }
 function modelFrameControls(){return isArt(s)?frameControls():title('Frame')+'<p class="note">This lamp has no separate printable frame. Its silhouette is edited under Shape.</p><button class="custom wide spaced" data-switch="0">Shape settings</button>'}
@@ -228,6 +229,7 @@ function controls(resetScroll=true){
  if($('drawCurve'))initCurve();
  if($('planEditor'))initTea();
  if($('profile'))initProfile();
+ if(wantsProject())for(const b of panel.querySelectorAll('button'))for(const n of b.childNodes)if(n.nodeType===3&&n.data.includes('STL'))n.data=n.data.replaceAll('STL','3MF');
  dimensionsUI();texture();panel.scrollTop=resetScroll?0:top;
 }
 
@@ -265,7 +267,43 @@ function initProfile(){
 function galleryJSON(){
  return JSON.stringify({lumaGallery:8,shape:s,hardware:hardware(s),fitWarning:fitIssue(s)||undefined},null,2)
 }
-function saveFile(filename,data,type){
+// With Bambu Studio or OrcaSlicer chosen, every part download is a ready 3MF project instead of an STL.
+const wantsProject=()=>LumaSettings.slicer!=='stl';
+const fileWord=text=>wantsProject()?text.replaceAll('STL','3MF'):text;
+const slicerName=()=>LumaSettings.slicer==='orca'?'OrcaSlicer':'Bambu Studio';
+let projectBusy=false;
+function saveProject(file,parts,button){
+ if(projectBusy)return;projectBusy=true;
+ const title=gallery[s.i][0],url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),worker=new Worker(url),original=button?.innerHTML;
+ if(button){button.disabled=true;LumaBusy.button(button,true)}LumaBusy.show('Preparing 3MF project…');
+ const finish=()=>{projectBusy=false;worker.terminate();URL.revokeObjectURL(url);LumaBusy.hide();if(button){button.disabled=false;button.innerHTML=original;LumaBusy.button(button,false)}};
+ worker.onerror=()=>{finish();notify('Unable to prepare the 3MF project. Review the design and try again.')};
+ worker.onmessage=({data})=>{
+  if(data.status){LumaBusy.show(data.status,data.progress);return}
+  finish();if(data.error){notify(data.error);return}
+  saveFile(data.name,data.file,'model/3mf');notify('3MF project saved. Open it in '+slicerName()+' with File → Open Project.')
+ };
+ worker.postMessage({kind:'galleryProject',p:{name:title,file,parts},lang:globalThis.I18n?.lang,slicer:LumaSettings.slicer},parts.map(q=>q.data));
+}
+// Every printable part of the current design, for one complete project.
+function projectKinds(){
+ const kinds=[];
+ if(isArt(s)||s.i===6||bedside(s.i))kinds.push('picture');
+ if(isArt(s)&&s.frame&&s.power>=2&&!measured(s))kinds.push('frame');
+ if((isArt(s)&&s.stand)||deskLamp(s))kinds.push('stand');
+ return kinds
+}
+function completeProject(button){
+ if(needsPhoto||!image){notify('First restore the original photo or select a sample.');return}
+ if(fitIssue(s)){notify(fitIssue(s));return}
+ try{
+  const parts=projectKinds().map(k=>({name:{picture:'Picture',frame:'Frame',stand:'Stand'}[k],zone:k==='picture'?'picture':'part',data:k==='picture'?testSTL(s,image):framePartSTL(s,k)}));
+  saveProject(gallery[s.i][0],parts,button)
+ }catch(error){notify(error.message)}
+}
+const projectNotes={picture:'One plate: the picture.','picture+frame':'Two plates: picture and frame.','picture+stand':'Two plates: picture and stand.','picture+frame+stand':'Three plates: picture, frame and stand.',stand:'One plate: the stand.','frame+stand':'Two plates: frame and stand.',frame:'One plate: the frame.'};
+function saveFile(filename,data,type,zone='part'){
+ if(type==='model/stl'&&wantsProject()){const base=filename.replace(/^Luma_/,'').replace(/\.stl$/,'');saveProject(base,[{name:base.replaceAll('_',' '),zone,data}]);return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=filename;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
@@ -311,6 +349,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(d.resetColour!==undefined){Object.assign(s,LumaSettings.colourDefaults);controls(false);view(true);return}
  if(d.colourExport!==undefined){prepareColour(b);return}
+ if(d.projectExport!==undefined){completeProject(b);return}
  if(d.printSection){printAssembly=d.printSection==='assembly';controls();return}
  if(d.slicer){LumaSettings.setSlicer(d.slicer);controls(false);return}
  if(d.choice==='colour'&&d.val==='true'&&!LumaSettings.supportsColour(s))return;
@@ -319,7 +358,7 @@ document.addEventListener('click',e=>{
  if(isArt(s)&&furnitureAction(b))return;
  if(b.id==='lampBase'&&deskLamp(s)){
   if(fitIssue(s)){notify('Check the light fit first.');return}
-  saveFile('Luma_'+gallery[s.i][0]+'_'+lampBase(s).name+'_Stand_Test.stl',framePartSTL(s,'stand'),'model/stl');notify('Stand only. Check fit and mounting before use.');return
+  saveFile('Luma_'+gallery[s.i][0]+'_'+lampBase(s).name+'_Stand_Test.stl',framePartSTL(s,'stand'),'model/stl');if(!wantsProject())notify('Stand only. Check fit and mounting before use.');return
  }
  if(b.id==='plateTest'||b.id==='coupon'){downloadRear(b,'mountSample');return}
  if(d.parts!==undefined){$('partLinks').innerHTML=[0,1,2,3,4].map(buy).join('')+'<h3>Size reference</h3>'+ringSource;$('partsDialog').showModal();return}
@@ -390,12 +429,12 @@ document.addEventListener('click',e=>{
   }
   case 'cancel':$('exportDialog').close();break;
   case 'build':{
-   if(working||(!isArt(s)&&s.i!==6&&!bedside(s.i))||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent='Preparing STL…';LumaBusy.button(b,true);LumaBusy.show('Preparing STL…');
+   if(working||(!isArt(s)&&s.i!==6&&!bedside(s.i))||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent=fileWord('Preparing STL…');LumaBusy.button(b,true);LumaBusy.show(fileWord('Preparing STL…'));
    setTimeout(()=>{
     try{
-     saveFile('Luma_'+gallery[s.i][0]+'_'+(isArt(s)?'Insert':s.power===2?'Pendant_42mm':s.power===1?'USB':'USB_Strip')+'_Test.stl',testSTL(s,image),'model/stl');$('exportDialog').close();notify('Check the test STL in your slicer.')
+     saveFile('Luma_'+gallery[s.i][0]+'_'+(isArt(s)?'Insert':s.power===2?'Pendant_42mm':s.power===1?'USB':'USB_Strip')+'_Test.stl',testSTL(s,image),'model/stl','picture');$('exportDialog').close();if(!wantsProject())notify('Check the test STL in your slicer.')
     }catch(error){$('report').textContent=error.message}
-    finally{working=false;b.disabled=false;LumaBusy.button(b,false);LumaBusy.hide();b.innerHTML=icon('download')+'Download test STL'}
+    finally{working=false;b.disabled=false;LumaBusy.button(b,false);LumaBusy.hide();b.innerHTML=icon('download')+fileWord('Download test STL')}
    },45);break
   }
  }
@@ -514,10 +553,10 @@ async function downloadRear(b,kind='pairedArt'){
    if(data.status){b.textContent=data.status+' · '+data.progress+'%';LumaBusy.show(data.status,data.progress);return}
    done();
    if(data.error)notify(data.error);
-   else{saveFile(data.name,data.file,'application/zip');notify('Parts saved. Verify fit before use.')}
+   else{saveFile(data.name,data.file,data.name.endsWith('.3mf')?'model/3mf':'application/zip');notify('Parts saved. Verify fit before use.')}
   };
   worker.onerror=()=>{done();notify('Unable to build these parts. Check your profile and try again.')};
-  worker.postMessage({kind,p})
+  worker.postMessage({kind,p,lang:globalThis.I18n?.lang,slicer:LumaSettings.slicer})
  }catch(err){done();notify(err.message)}
 }
 
@@ -540,14 +579,15 @@ function prepareColour(button){
  colourBusy=true;const state=structuredClone(s),pic={w:image.w,h:image.h,rgba:image.rgba.slice()},outline=colourOutline(state);
  for(let i=0;i<pic.rgba.length;i+=4)pic.rgba.set(LumaSettings.adjustedRgb(Array.from(pic.rgba.subarray(i,i+3)),state.contrast),i);
  const original=button.textContent,url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),worker=new Worker(url);
- button.disabled=true;button.textContent='Preparing colour 3MF…';LumaBusy.button(button,true);LumaBusy.show('Preparing colour 3MF…');
+ button.disabled=true;const busy=LumaSettings.slicer==='stl'?'Preparing colour set…':'Preparing colour 3MF…';button.textContent=busy;LumaBusy.button(button,true);LumaBusy.show(busy);
  const finish=()=>{colourBusy=false;worker.terminate();URL.revokeObjectURL(url);button.disabled=false;button.textContent=original;LumaBusy.button(button,false);LumaBusy.hide()};
  worker.onerror=()=>{finish();notify('Unable to prepare colour print. Review the picture and try again.')};
  worker.onmessage=({data})=>{
   if(data.status){button.textContent=data.status+' · '+data.progress+'%';LumaBusy.show(data.status,data.progress);return}
   finish();if(data.error){notify(data.error);return}
   const dialog=$('colourDownload'),ready=$('colourReady');
-  ready.onclick=()=>{saveFile(data.name,data.file,'model/3mf');dialog.close()};dialog.showModal();
+  const set=data.name.endsWith('.zip');$('colourHow').textContent=set?'A standard 3MF with four named colours and one STL per colour part, with a read-me. Import the parts together as one object and assign white, cyan, magenta and yellow.':'Open as a project. White, cyan, magenta and yellow use four slots. Keep all parts together and check sliced layers and the purge tower before printing.';ready.textContent=set?'Download colour set':'Download colour 3MF';
+  ready.onclick=()=>{saveFile(data.name,data.file,set?'application/zip':'model/3mf');dialog.close()};dialog.showModal();
  };
- worker.postMessage({kind:'galleryColour',p:{s:state,outline,name:gallery[state.i][0]},img:pic,lang:globalThis.I18n?.lang},[pic.rgba.buffer]);
+ worker.postMessage({kind:'galleryColour',p:{s:state,outline,name:gallery[state.i][0]},img:pic,lang:globalThis.I18n?.lang,slicer:LumaSettings.slicer},[pic.rgba.buffer]);
 }

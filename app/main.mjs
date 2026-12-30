@@ -214,7 +214,7 @@ async function run(kind){
     task('Sampling image',Math.round(3+9*t.value));await tick();if(dlTask!==w)return
    }
   }
-  w.postMessage({p,img,kind,lang:globalThis.I18n?.lang},img?[img.p.buffer,...(img.rgb?[img.rgb.buffer]:[])]:[])
+  w.postMessage({p,img,kind,lang:globalThis.I18n?.lang,slicer:globalThis.LumaSettings.slicer},img?[img.p.buffer,...(img.rgb?[img.rgb.buffer]:[])]:[])
  }catch(e){if(dlTask===w){stop();msg(e.message)}}
 }
 function toolbar(){
@@ -311,7 +311,7 @@ function meshControls(){
  (p.colour&&p.compact?checkbox('cluster','Group colour dots for smaller files')+
  note(p.cluster?'Nearby patches share a dither threshold. Small dots may merge and grain may change. Check the sliced colour layers for gaps. The white relief stays the same.':'Standard colour keeps every pigment patch. Grouping dots changes the colour pattern and can reduce slicing time.'):'')
 }
-function picButton(){return down('photo3mf',p.colour?'CMY + white picture 3MF':'Monochrome picture 3MF',true)}
+function picButton(){return globalThis.LumaSettings.slicer==='stl'&&!p.colour?'':down('photo3mf',p.colour?(globalThis.LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF'):'Monochrome picture 3MF',true)}
 function printSections(){return '<div class="printSections" role="group" aria-label="Print sections"><button id="printDownloads" aria-pressed="'+!printAssembly+'">Print files</button><button id="printAssembly" aria-pressed="'+printAssembly+'">Assembly</button></div>'}
 function screen(reset=false){
  const scroll=reset?0:panel.scrollTop,expand=reset?[]:[...panel.querySelectorAll('details[open] summary')].map(t=>t.textContent);toolbar();
@@ -369,13 +369,13 @@ function screen(reset=false){
  '<div class="box">'+row('Distinct filaments',new Set(c).size+' of 4')+row('Frame finish',styles[p.style])+'</div>'
  }else if(tab===4){text=ledControls()}else if(tab===3&&printAssembly){text=printSections()+buildPanel()}else{
  text=printSections()+globalThis.LumaSettings.exportCentre('project')+'<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
- qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF',globalThis.LumaSettings.slicer!=='stl')+(p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+down('stl','Complete STL kit + guide',globalThis.LumaSettings.slicer==='stl')+
+ qualityPanel()+heading(p.colour?'Full colour · flat':'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+(globalThis.LumaSettings.slicer==='stl'?'':down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF',true)+(p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF')))+down('stl','Complete STL kit + guide',globalThis.LumaSettings.slicer==='stl')+
  (d.tea?'<button class="secondary full" data-dl="picture">Picture STL ↓</button>':pair('<button class="secondary" data-dl="picture">Picture STL ↓</button>','<button class="secondary" data-dl="test">Fit test ↓</button>'))+
  (!d.tea&&p.style>=3?note(d.tube?'If slicing is slow, use Finish to smooth the cap or rear face.':p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
  (towerSupports(p)?note('The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.'):'')+
  (standSupports(p)?note('The Simple stand uses automatic '+(d.tube?'normal':'tree')+' supports in 3MF. Enable supports on the stand when using STL.'):'')+
- heading('Stand only')+pair('<button class="secondary" data-dl="standmf">Stand 3MF ↓</button>','<button class="secondary" data-dl="stand">Stand STL ↓</button>')+
- note('Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.'+(bedInfo(p).large?' Switch to a suitable printer before slicing. Keep the scale at 100%.':'')+' Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in Bambu Studio. No G-code.')+
+ heading('Stand only')+(globalThis.LumaSettings.slicer==='stl'?'<button class="secondary full" data-dl="stand">Stand STL ↓</button>':pair('<button class="secondary" data-dl="standmf">Stand 3MF ↓</button>','<button class="secondary" data-dl="stand">Stand STL ↓</button>'))+
+ note('Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.'+(bedInfo(p).large?' Switch to a suitable printer before slicing. Keep the scale at 100%.':'')+' Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in your slicer. No G-code.')+
  (p.colour?note('Selected colour profile · '+looks[p.look]+'. The STL contains only the relief. For colour, open the picture 3MF as a project and keep all parts together. Check that the purge tower and its brim fit on the bed and clear the picture before printing. Slice plate → Preview → Filament. Check white at 0.10–0.20 mm, then colour where needed at 0.30–0.90 mm, then white relief. The frame downloads separately.'):'')+
  note(d.tea&&p.frame?'Print the frame and stand, fit the inserts and test screw engagement. Check stability before use.':d.tea?'Print the stand and try the picture in its slot. Check stability before use.':'Test the USB lead, stand groove and selected fasteners with the fit samples. Check cable slack, stability and temperature before use.')+
  precision(res)+'<hr>'+ledControls()+'<hr>'+heading('Assembly notes')+note(d.tea?(p.frame?'Seat the picture in the open frame, fit the M3 inserts and screws, then lower the frame into the stand. Seat each light in its recess. ':'Lower the picture into the stand and seat each light in its recess. ')+teaWarning:!p.fastener?'Seat the cable first. Press the cover evenly until the side latches engage. Keep the controller outside.':'Five M3 × 10 rear screws and five inserts. Check screw length and head seating. Keep the controller outside the cover.')+

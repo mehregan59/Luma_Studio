@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order terms · Luma Studio</title>
+<meta name="description" content="Order terms of Luma Studio, the free designer for photo lamps and lithophanes.">
+<meta name="theme-color" content="#153d39">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>:root{--bg:#f6f3ea;--paper:#fffdf7;--ink:#12302e;--soft:#4d615e;--line:#e2dccb;--teal:#143d38;--tealHi:#206456;--amber:#c9872a;--amberText:#85540f;--amberSoft:#f6e3bd;--band:#efeadb;--shadow:0 24px 60px -30px #0f3a3380;--r:18px;color-scheme:light}
+:root[data-theme=dark]{--bg:#0e1a19;--paper:#152524;--ink:#eef2ea;--soft:#a9b9b4;--line:#28403d;--teal:#f3cb88;--tealHi:#ffdca6;--amber:#f3cb88;--amberText:#f3cb88;--amberSoft:#3a2f1b;--band:#122120;--shadow:0 24px 60px -30px #000;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4.1rem)}h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}h3{font-size:1.1rem;margin:0 0 6px}p{margin:0}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:8px 14px;border-radius:8px;z-index:9}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.top,main>section,.foot{padding-inline:max(clamp(20px,4vw,72px),calc((100vw - 1720px)/2))}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;height:68px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand b{font-size:1.35rem;font-weight:650;letter-spacing:-.03em}.brand b span{font-weight:400}
+.top nav{display:flex;gap:4px;margin-left:auto}.top nav a{text-decoration:none;color:var(--soft);font-weight:600;font-size:.93rem;padding:8px 10px;border-radius:8px}.top nav a:hover{color:var(--ink);background:var(--band)}
+.tools{display:flex;align-items:center;gap:8px}
+#lang{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:0 8px;font:inherit;font-size:.86rem}
+#theme{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:650;font-size:.93rem;padding:9px 16px;border-radius:11px;border:1px solid transparent;white-space:nowrap;transition:transform .15s,background .15s}
+.btn.primary{background:var(--teal);color:var(--bg)}.btn.primary:hover{background:var(--tealHi)}
+.btn.ghost{border-color:var(--ink);color:var(--ink)}.btn.ghost:hover{background:var(--band)}
+.btn.big{padding:14px 24px;font-size:1.02rem;border-radius:13px}.btn:active{transform:translateY(1px)}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,7vw,96px)}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amberText);margin-bottom:16px}
+.lead{font-size:clamp(1.05rem,1.4vw,1.22rem);color:var(--soft);margin-top:20px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:26px 0 0;color:var(--soft);font-size:.9rem}.facts li:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:8px;vertical-align:middle}
+.heroShot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--paper);aspect-ratio:16/10}
+.band{background:var(--band)}
+main>section{padding-block:clamp(48px,6vw,88px)}
+.sectionHead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:30px}.sectionHead p{color:var(--soft)}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}.steps p,.trio p{color:var(--soft);font-size:.96rem}
+.n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--amberSoft);color:var(--ink);font-weight:700;margin-bottom:16px;font-family:Georgia,serif}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding-bottom:16px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.card img{aspect-ratio:1;width:100%;object-fit:cover;background:#eef1f5}
+.card b{font-family:Georgia,serif;font-weight:500;font-size:1.3rem;padding:14px 16px 0}.card small{color:var(--soft);padding:0 16px;font-size:.88rem}
+.tag{position:absolute;top:12px;left:12px;background:#12302ed9;color:#fff;font-size:.72rem;font-weight:650;letter-spacing:.04em;padding:4px 9px;border-radius:99px}
+.more{margin-top:26px;text-align:center}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.trio article{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;border-top:4px solid var(--amber)}
+.fine{color:var(--soft);font-size:.88rem;margin-top:20px;max-width:60em}
+.orderBox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--teal);color:var(--bg);border-radius:26px;padding:clamp(28px,4vw,56px)}
+.orderBox p{margin-top:16px;opacity:.9}.orderBox .fine{color:inherit;opacity:.8}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}.ticks li:before{content:'✓';margin-right:10px;font-weight:700}
+.orderSide{display:grid;gap:12px;justify-items:start}.orderSide small{opacity:.8}
+.orderBox .btn.primary{background:var(--bg);color:var(--teal)}.orderBox .btn.primary:hover{background:var(--paper)}
+:root[data-theme=dark] .orderBox{background:#f3cb88;color:#12201f}:root[data-theme=dark] .orderBox .btn.primary{background:#12201f;color:#f3cb88}
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px;margin-top:30px;align-items:start}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 18px}summary{cursor:pointer;font-weight:650;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:1.3rem;line-height:1;color:var(--amber)}details[open] summary:after{content:'–'}details p{color:var(--soft);padding-bottom:18px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-block:34px;border-top:1px solid var(--line);font-size:.9rem}.foot div{display:grid}.foot small{color:var(--soft)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{color:var(--soft)}.foot a:hover{color:var(--ink)}
+@media(max-width:980px){.top nav{display:none}.tools{margin-left:auto}.hero{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.steps,.trio,.faq,.orderBox{grid-template-columns:1fr}}
+@media(max-width:520px){.top{gap:6px;height:60px}.brand b span{display:none}.tools{gap:6px;min-width:0}.top .btn{padding:8px 10px;font-size:.82rem;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block}#lang{max-width:84px}.cards{gap:12px}.card b{font-size:1.1rem;padding:10px 12px 0}.card small{padding:0 12px}.btn.big{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+@media(max-width:430px){.brand b{display:none}}
+
+/* Privacy policy, order terms and imprint */
+.legal{max-width:780px;margin:0 auto;padding:clamp(32px,5vw,64px) 20px 72px}.legal h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}.legal h2{font-size:1.35rem;margin:34px 0 8px}.legal p,.legal li{color:var(--soft);margin-top:10px}.legal ul{padding-left:22px;margin:0}.legal a{color:var(--ink)}.legal .stand{font-size:.88rem}.legal address{font-style:normal;white-space:pre-line;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;color:var(--ink)}
+.legal article,.tr>span{display:none}html:not([data-l]) .legal article[lang=en],html[data-l=fr] .legal article[lang=fr],html[data-l=de] .legal article[lang=de]{display:block}html:not([data-l]) .tr>[lang=en],html[data-l=fr] .tr>[lang=fr],html[data-l=de] .tr>[lang=de]{display:inline}
+</style>
+<script>try{var t=localStorage.getItem('lumaTheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('lumaLang')||navigator.language.slice(0,2);if(l==='de'||l==='fr'){document.documentElement.dataset.l=l;document.documentElement.lang=l}}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="./" aria-label="Luma Studio"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#143a39"/><path d="M11 30V15l10-5v21l-10 4z" fill="#f3cb88"/><path d="M24 10v21l9 4V15z" fill="#f9f8ed"/><path d="M15 27v-9l3-1.6V26z" fill="#143a39"/></svg><b>Luma <span>Studio</span></b></a>
+ <div class="tools" style="margin-left:auto"><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option></select><a class="btn primary tr" href="studio/"><span lang="en">Open the studio</span><span lang="fr">Ouvrir le studio</span><span lang="de">Studio öffnen</span></a></div>
+</header>
+<main class="legal" id="main">
+<article lang="en">
+<h1>Order terms</h1>
+<p class="stand">Version 2026-12-28</p>
+<h2>1. Free to use</h2>
+<p>Luma Studio is free: you can design and export print files yourself without an account and without paying.</p>
+<h2>2. Your request is not yet an order</h2>
+<p>Sending the order form or an email is a free, non-binding request. The price shown in the studio is a rough estimate, not an offer.</p>
+<h2>3. How an order comes about</h2>
+<ul>
+<li>We check your files. A print-ready Bambu Studio project speeds this up; otherwise we prepare the design from your original photo.</li>
+<li>We send you the final design and the final price, including shipping, by email.</li>
+<li>A contract exists only once you confirm both the design and the price by email. We do not print before that.</li>
+</ul>
+<h2>4. Made for you</h2>
+<p>Every piece is made individually from your picture and your choices. For goods made to the customer's specifications there is no statutory right of withdrawal (§ 312g para. 2 no. 1 German Civil Code). Your statutory rights in case of defects are not affected.</p>
+<p>Printed pieces can differ slightly in colour and brightness from the preview on your screen.</p>
+<h2>5. Your pictures</h2>
+<p>You confirm that you are allowed to use the pictures you send us and that people shown in them agree. We use your pictures only to make your order.</p>
+<h2>6. Safe use</h2>
+<p>Use only LED lights and flameless LED tea lights, never a candle or open flame.</p>
+<h2>7. Applicable law</h2>
+<p>German law applies. If you are a consumer living in another EU country, the mandatory consumer protection rules of that country continue to apply to you.</p>
+<p>Questions: <a href="mailto:kontakt@revo3dprint.com">kontakt@revo3dprint.com</a></p>
+</article>
+<article lang="fr">
+<h1>Conditions de commande</h1>
+<p class="stand">Version 2026-12-28</p>
+<h2>1. Utilisation gratuite</h2>
+<p>Luma Studio est gratuit : vous pouvez créer et exporter vous-même des fichiers d’impression, sans compte et sans payer.</p>
+<h2>2. Votre demande n’est pas encore une commande</h2>
+<p>L’envoi du formulaire de commande ou d’un e-mail est une demande gratuite et sans engagement. Le prix affiché dans le studio est une estimation approximative, pas une offre.</p>
+<h2>3. Comment une commande est conclue</h2>
+<ul>
+<li>Nous vérifions vos fichiers. Un projet Bambu Studio prêt à imprimer accélère cette étape ; sinon, nous préparons le design à partir de votre photo originale.</li>
+<li>Nous vous envoyons par e-mail le design final et le prix final, frais d’expédition compris.</li>
+<li>Un contrat n’existe qu’une fois que vous avez confirmé par e-mail à la fois le design et le prix. Nous n’imprimons pas avant.</li>
+</ul>
+<h2>4. Fabriqué pour vous</h2>
+<p>Chaque pièce est fabriquée individuellement à partir de votre image et de vos choix. Pour les biens confectionnés selon les spécifications du client, il n’existe pas de droit de rétractation légal (§ 312g al. 2 n° 1 du Code civil allemand). Vos droits légaux en cas de défaut ne sont pas affectés.</p>
+<p>Les pièces imprimées peuvent différer légèrement, en couleur et en luminosité, de l’aperçu affiché sur votre écran.</p>
+<h2>5. Vos images</h2>
+<p>Vous confirmez que vous êtes autorisé à utiliser les images que vous nous envoyez et que les personnes qui y figurent sont d’accord. Nous utilisons vos images uniquement pour réaliser votre commande.</p>
+<h2>6. Utilisation sûre</h2>
+<p>Utilisez uniquement des lumières LED et des bougies LED sans flamme, jamais de bougie ni de flamme nue.</p>
+<h2>7. Droit applicable</h2>
+<p>Le droit allemand s’applique. Si vous êtes un consommateur résidant dans un autre pays de l’UE, les règles impératives de protection des consommateurs de ce pays continuent de s’appliquer à vous.</p>
+<p>Questions : <a href="mailto:kontakt@revo3dprint.com">kontakt@revo3dprint.com</a></p>
+</article>
+<article lang="de">
+<h1>Bestellbedingungen</h1>
+<p class="stand">Stand 2026-12-28</p>
+<h2>1. Kostenlose Nutzung</h2>
+<p>Luma Studio ist kostenlos: Sie können ohne Konto und ohne Bezahlung selbst gestalten und Druckdateien exportieren.</p>
+<h2>2. Ihre Anfrage ist noch keine Bestellung</h2>
+<p>Das Absenden des Bestellformulars oder einer E-Mail ist eine kostenlose, unverbindliche Anfrage. Der im Studio angezeigte Preis ist eine grobe Schätzung und kein Angebot.</p>
+<h2>3. So kommt eine Bestellung zustande</h2>
+<ul>
+<li>Wir prüfen Ihre Dateien. Ein druckfertiges Bambu-Studio-Projekt beschleunigt dies; andernfalls bereiten wir das Design aus Ihrem Originalfoto vor.</li>
+<li>Wir senden Ihnen das endgültige Design und den endgültigen Preis einschließlich Versand per E-Mail.</li>
+<li>Ein Vertrag kommt erst zustande, wenn Sie Design und Preis per E-Mail bestätigen. Vorher drucken wir nicht.</li>
+</ul>
+<h2>4. Für Sie angefertigt</h2>
+<p>Jedes Stück wird individuell nach Ihrem Bild und Ihren Vorgaben angefertigt. Für Waren, die nach Kundenspezifikation angefertigt werden, besteht kein gesetzliches Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB). Ihre gesetzlichen Mängelrechte bleiben unberührt.</p>
+<p>Gedruckte Stücke können in Farbe und Helligkeit leicht von der Vorschau auf Ihrem Bildschirm abweichen.</p>
+<h2>5. Ihre Bilder</h2>
+<p>Sie bestätigen, dass Sie die uns gesendeten Bilder verwenden dürfen und dass abgebildete Personen einverstanden sind. Wir verwenden Ihre Bilder ausschließlich zur Anfertigung Ihrer Bestellung.</p>
+<h2>6. Sichere Verwendung</h2>
+<p>Verwenden Sie nur LED-Leuchten und flammenlose LED-Teelichter, niemals eine Kerze oder offene Flamme.</p>
+<h2>7. Anwendbares Recht</h2>
+<p>Es gilt deutsches Recht. Wenn Sie als Verbraucher in einem anderen EU-Land wohnen, gelten die zwingenden Verbraucherschutzvorschriften dieses Landes für Sie weiterhin.</p>
+<p>Fragen: <a href="mailto:kontakt@revo3dprint.com">kontakt@revo3dprint.com</a></p>
+</article>
+
+</main>
+<footer class="foot">
+ <div><b>Luma Studio</b></div>
+ <nav id="legalNav" aria-label="Legal"><a class="tr" href="privacy.html"><span lang="en">Privacy policy</span><span lang="fr">Politique de confidentialité</span><span lang="de">Datenschutzerklärung</span></a><a class="tr" href="terms.html"><span lang="en">Order terms</span><span lang="fr">Conditions de commande</span><span lang="de">Bestellbedingungen</span></a><a class="tr" href="imprint.html"><span lang="en">Imprint</span><span lang="fr">Mentions légales</span><span lang="de">Impressum</span></a></nav>
+</footer>
+<script>(function(){var r=document.documentElement,s=document.getElementById('lang'),T={en:['Order terms','Language','Legal'],fr:['Conditions de commande','Langue','Mentions légales'],de:['Bestellbedingungen','Sprache','Rechtliches']};function paint(){var l=r.dataset.l||'en';s.value=l;document.title=T[l][0]+' · Luma Studio';s.setAttribute('aria-label',T[l][1]);document.getElementById('legalNav').setAttribute('aria-label',T[l][2])}s.onchange=function(){if(s.value==='en'){delete r.dataset.l}else{r.dataset.l=s.value}r.lang=s.value;try{localStorage.setItem('lumaLang',s.value)}catch(e){}paint()};paint()})()</script>
+</body></html>

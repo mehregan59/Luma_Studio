@@ -3,6 +3,9 @@ import {readSettings,estimate,priceParts,euros,describe,summary,draftLink,design
 
 const $=id=>document.getElementById(id);
 const local=new URL(document.baseURI).protocol==='file:';
+// The version of the privacy policy and order terms shown to the customer; the service records it.
+const POLICY_VERSION='2026-12-28',MAX_PROJECT=25*1024*1024;
+const legalBase=local?'https://mehregan59.github.io/Luma_Studio/':'../';
 async function liveSettings(){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
   try{
@@ -11,7 +14,12 @@ async function liveSettings(){
     const result=await fetch(resource,{cache:'no-store',credentials:'same-origin',mode:'same-origin',redirect:'error',
       referrerPolicy:'no-referrer',signal:controller.signal});
     if(!result.ok)throw Error('Settings unavailable');
-    return readSettings(await result.json());
+    const settings=readSettings(await result.json());
+    // The local development copy uses its own order service; the GitHub site and
+    // standalone offline file keep their original configuration.
+    if(settings&&path.startsWith('/development/studio/')&&settings.orderEndpoint)
+      settings.orderEndpoint=new URL('/api/public/order-requests',location.origin).href;
+    return settings;
   }catch{return null}
   finally{clearTimeout(timer)}
 }
@@ -53,7 +61,7 @@ export function orderUI(state,download){
     $('byRequest').hidden=!price.reason;
     $('quoteWhy').textContent=price.reason;
     $('byRequest').querySelector('h3').textContent=price.blocked||'Individual quote';
-    for(const node of dialog.querySelectorAll('#offerField,.attachments,#contactBox,#requestDetails,.terms'))node.hidden=!!price.blocked;
+    for(const node of dialog.querySelectorAll('#offerField,.attachments,.fileAdvice,#contactBox,#requestDetails,.terms'))node.hidden=!!price.blocked;
     if(!price.reason){
       const rows=price.items.map(({label,value,note})=>{
         const row=document.createElement('div'),text=document.createElement('div'),amount=document.createElement('b');
@@ -77,7 +85,14 @@ export function orderUI(state,download){
     if(online)preparePhoto();
     const href=shop?config.shopUrl:draftLink(config,design,body);
     link.hidden=!href;
-    if(href)link.href=href;else link.removeAttribute('href');
+    // Sending is possible only after the customer accepted the privacy policy and the order terms.
+    const needs=!shop&&!price.blocked&&(online||!!href),ok=!needs||agreed();
+    const box=$('consentBox');box.hidden=!needs;
+    if(needs){const before=online?$('orderSend'):link;if(box.nextElementSibling!==before)before.before(box)}
+    $('consentHint').hidden=ok;
+    $('orderSend').disabled=sending||!ok;
+    link.setAttribute('aria-disabled',String(!ok));
+    if(href&&ok)link.href=href;else link.removeAttribute('href');
     if(shop)link.target='_blank';else link.removeAttribute('target');
     $('attachmentTitle').textContent=shop||!href?'Two files for your custom lamp':'Please attach two files to your email';
     link.textContent=shop?'Visit external shop ↗':online?'Or use an email draft ↗':'Request a quote by email ↗';
@@ -88,18 +103,37 @@ export function orderUI(state,download){
       'Email requests are paused. Keep a copy of the details for later. Your photo stays on this device.';
   }
   // Online order request: the design travels with the form; the photo only when the customer ticks the box.
-  let sent=false,sending=false,photoBlob=null;
+  let sent=false,sending=false,photoBlob=null,photoOffered=false,projectFile=null;
+  const agreed=()=>$('agreePrivacy').checked&&$('agreeTerms').checked;
+  for(const a of dialog.querySelectorAll('[data-legal]'))a.href=legalBase+a.dataset.legal;
+  function showProject(){
+    $('orderProjectMark').textContent=projectFile?'✓':'+';
+    $('orderProjectNote').hidden=!!projectFile;$('orderProjectName').hidden=!projectFile;
+    $('orderProjectName').textContent=projectFile?projectFile.name+' · '+(projectFile.size/1048576).toFixed(1)+' MB':'';
+    $('orderProjectAdd').hidden=!!projectFile;$('orderProjectRemove').hidden=!projectFile;
+  }
+  $('orderProject').addEventListener('change',e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(!file)return;
+    const status=$('orderStatus');
+    if(!/\.3mf$/i.test(file.name)){status.textContent='Please choose a .3mf project file.';return}
+    if(file.size>MAX_PROJECT){status.textContent='This file is larger than 25 MB. Please send it by email instead.';return}
+    status.textContent='';projectFile=file;showProject();$('orderProjectRemove').focus();
+  });
+  $('orderProjectRemove').addEventListener('click',()=>{projectFile=null;showProject();$('orderProject').focus()});
   const MAX_PHOTO=8*1024*1024;
   async function preparePhoto(){
     let blob=null;
     try{blob=await globalThis.LumaDraft?.currentPhoto?.()||null}catch{}
     photoBlob=blob&&blob.size<=MAX_PHOTO?blob:null;
     $('orderPhotoRow').hidden=!photoBlob;
-    if(!photoBlob)$('orderPhoto').checked=false;
+    // The photo is attached by default the first time it is offered; the customer may untick it.
+    if(!photoBlob){$('orderPhoto').checked=false;photoOffered=false}
+    else if(!photoOffered){$('orderPhoto').checked=true;photoOffered=true}
   }
   async function sendRequest(e){
     e.preventDefault();
-    if(sending||!config?.orderEndpoint)return;
+    if(sending||!config?.orderEndpoint||!agreed())return;
     const status=$('orderStatus'),name=$('orderName').value.trim(),email=$('orderEmail').value.trim();
     if(!name){status.textContent='Please enter your name.';$('orderName').focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){status.textContent='Please enter a valid email address.';$('orderEmail').focus();return}
@@ -111,8 +145,10 @@ export function orderUI(state,download){
     body.set('estimateTotal',price.reason?'':(price.total/100).toFixed(2));
     body.set('design',s.spec?s.json():designFile(s.p));body.set('sourceUrl',location.origin+location.pathname);
     body.set('trap',$('orderTrap').value);
+    body.set('privacy','yes');body.set('terms','yes');body.set('policyVersion',POLICY_VERSION);
     if($('orderPhoto').checked&&photoBlob)body.set('photo',photoBlob,'photo');
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000),button=$('orderSend');
+    if(projectFile)body.set('project',projectFile,projectFile.name);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),projectFile?180000:45000),button=$('orderSend');
     sending=true;button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='';
     try{
       const result=await fetch(config.orderEndpoint,{method:'POST',body,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
@@ -123,10 +159,11 @@ export function orderUI(state,download){
     }catch{
       status.textContent='We could not send the request. Please try again, or use the email draft below.';
     }finally{
-      clearTimeout(timer);sending=false;button.disabled=false;button.removeAttribute('aria-busy');
+      clearTimeout(timer);sending=false;button.disabled=!agreed();button.removeAttribute('aria-busy');
     }
   }
   $('orderForm').addEventListener('submit',sendRequest);
+  for(const id of ['agreePrivacy','agreeTerms'])$(id).addEventListener('change',()=>refresh());
   function refresh(){
     if($('maker'))$('maker').hidden=!config||folded;
     if($('miniMaker'))$('miniMaker').hidden=!config||!folded;
@@ -144,7 +181,7 @@ export function orderUI(state,download){
   }
   function open(){
     if(!config||state().busy)return;
-    sent=false;$('orderStatus').textContent='';
+    sent=false;photoOffered=false;$('orderStatus').textContent='';showProject();
     const s=state();paint(s,priceOf(s));
     $('fileStatus').textContent='';$('requestDetails').open=false;$('quoteStatus').textContent='';
     dialog.showModal();dialog.scrollTop=0;
