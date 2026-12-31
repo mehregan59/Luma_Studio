@@ -2108,4 +2108,18 @@ Thin colour regions may need nozzle and filament calibration.|Les zones de coule
 Print vertically at 100% scale in millimetres, with 100% infill.|Imprimez verticalement à l’échelle 100 % en millimètres, avec un remplissage de 100 %.|Drucken Sie vertikal mit 100 % Maßstab in Millimetern und 100 % Füllung.
 Assign white, cyan, magenta and yellow.|Assignez le blanc, le cyan, le magenta et le jaune.|Weisen Sie Weiß, Cyan, Magenta und Gelb zu.
 Inspect every material path; thin radial colour features may need calibration.|Vérifiez chaque trajet de matériau ; les détails couleur radiaux fins peuvent nécessiter un étalonnage.|Prüfen Sie jede Materialbahn; dünne radiale Farbdetails können eine Kalibrierung erfordern.
+
+Combine up to four different photos on one shape.|Combinez jusqu’à quatre photos différentes sur une seule forme.|Kombinieren Sie bis zu vier verschiedene Fotos auf einer Form.
+Combine up to four different photos on one shape. Select a photo to adjust its own crop.|Combinez jusqu’à quatre photos différentes sur une seule forme. Sélectionnez une photo pour régler son cadrage.|Kombinieren Sie bis zu vier verschiedene Fotos auf einer Form. Wählen Sie ein Foto, um seinen eigenen Ausschnitt anzupassen.
+Add photos|Ajouter des photos|Fotos hinzufügen
+Remove selected photo|Supprimer la photo sélectionnée|Ausgewähltes Foto entfernen
+Move photo earlier|Avancer la photo|Foto nach vorne verschieben
+Move photo later|Reculer la photo|Foto nach hinten verschieben
+Photo layout|Disposition des photos|Fotoanordnung
+Side by side|Côte à côte|Nebeneinander
+Top to bottom|De haut en bas|Untereinander
+Grid|Grille|Raster
+Combined photos on shape|Photos combinées sur la forme|Kombinierte Fotos auf der Form
+Choose up to four photos.|Choisissez jusqu’à quatre photos.|Wählen Sie bis zu vier Fotos.
+Saved design with all photos.|Design enregistré avec toutes les photos.|Design mit allen Fotos gespeichert.
 `;

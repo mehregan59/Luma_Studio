@@ -1,5 +1,7 @@
 # Unreleased · bedside lithophanes, frameless pictures and LED tea lights
 
+- **Four-photo composition on every shape:** add up to four distinct photos without replacing existing photos, remove/reorder them, choose side-by-side, top-to-bottom or grid layouts, and adjust each crop independently. Full-shape composition preview, geometry sampling and colour exports share slot coordinates. Saved gallery projects include all photos; share links still exclude them. Controls translated EN/FR/DE.
+
 - **Photo adjustment on all shapes:** aspect-preserving placement, zoom-out to 0.05×, drag/scroll crop editing, fit/fill and rotation. Portal uses physical panel coordinates rather than stretching its arch. Up to six photos have independent crops on wrapped/multi-sided lamps and Luna, retained in saved designs and local drafts. Non-flat colour is selectable with EN/FR/DE time and filament-waste warnings; geometry-preserving four-material projects now cover curved shades and cylinders. Real printing and filament/nozzle calibration remain required.
 
 - **Wide desktop layout and one workspace frame:** the landing page uses the full desktop width (content up to 1720 px). In the studio, the design list, preview and settings share one framed surface with hairline dividers on a soft gradient page, in light and dark and in Simple DIY. In smaller desktop windows the top bar stays on one row: secondary actions show their icon only and long German and French tab names no longer overlap.

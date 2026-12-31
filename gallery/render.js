@@ -101,7 +101,7 @@ function makeRenderer(canvas,viewport){
     if(s.i===3)trim=(Math.abs(Math.cos(2*a))<.054||t<.019||t>.982)
    }
    if(trim)return paint(x,y,z,a);if(s.i===5||s.i===2)t=y/H+.5;
-   const multi=s.picture===7&&s.photos?.length>1;const f=wrap?frac(.5+(photoU(s,u,t)-.5)*(multi?1:s.repeats)):u;const contrast=multi?s.photos[Math.min(s.photos.length-1,Math.floor(f*s.photos.length))].contrast:s.contrast;
+   const multi=s.picture===7&&s.photos?.length>1;const f=wrap?frac(.5+(photoU(s,u,t)-.5)*(multi?1:s.repeats)):u;const contrast=multi?1:s.contrast;
    const idx=4*(Math.floor(f*(img.w-1))+Math.floor(clamp(1-t,0,1)*(img.h-1))*img.w);
    const lum=(col[idx]*.2126+col[idx+1]*.7152+col[idx+2]*.0722)/255;
    const value=clamp(.5+(lum-.5)*contrast,.02,1);

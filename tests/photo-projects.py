@@ -17,7 +17,7 @@ async def main():
    tabs=page.get_by_role('group',name='Controls',exact=True)
    await tabs.get_by_role('button',name='Picture',exact=True).click()
    await page.locator('#picture').set_input_files(str(D/'photo0.png'))
-   await expect(page.get_by_role('button',name='Choose another photo',exact=True)).to_be_visible()
+   await expect(page.get_by_role('button',name='Add photos',exact=True)).to_be_visible()
    zoom=page.get_by_role('slider',name='Zoom',exact=True);await expect(zoom).to_have_attribute('min','0.05')
    await page.get_by_role('button',name='Fit whole photo',exact=True).click();await expect(zoom).not_to_have_value('1')
    await zoom.fill('0.5');await page.get_by_role('slider',name='Vertical',exact=True).fill('30')

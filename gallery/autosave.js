@@ -26,7 +26,7 @@
    return {v:1,kind:'diy',title:['Halo','Orbit','Luna'][p.shape]+' · Simple DIY',photo:!!photo,json:lumaTools.designFile(p)}
   }
   const file=s.picture===7&&personal?sources.get(personal)||null:null,set=galleryPhotos();
-  if(file&&file!==lastFile){lastFile=file;store('put',set.length>1?set.map(q=>q.file):file,'gallery')}
+  const signature=set.map(q=>q.src).join();if(file&&(file!==lastFile||signature!==lastPhoto)){lastFile=file;lastPhoto=signature;store('put',set.length>1?set.map(q=>q.file):file,'gallery')}
   return {v:1,kind:'gallery',title:gallery[s.i][0]+' · '+s.w+' × '+s.h+' mm',photo:!!file,json:galleryJSON()}
  }
  function save(){

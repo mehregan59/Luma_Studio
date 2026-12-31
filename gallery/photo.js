@@ -31,10 +31,38 @@
   canvas.onwheel=e=>{e.preventDefault();set({zoom:clamp(get().zoom*Math.exp(-e.deltaY*.0015),.05,5)})};
   canvas.onkeydown=e=>{const q=get(),v={ArrowLeft:{x:q.xOffset-.02},ArrowRight:{x:q.xOffset+.02},ArrowUp:{y:q.yOffset-.02},ArrowDown:{y:q.yOffset+.02},'+':{zoom:q.zoom+.05},'-':{zoom:q.zoom-.05}}[e.key];if(v){e.preventDefault();set(v)}};
  }
+
+ // All workspaces use the same slots in developed surface coordinates.
+ function checkCount(count){if(!Number.isInteger(count)||count<1||count>4)throw Error('Choose up to four photos.');return count}
+ function readLayout(value){return [0,1,2].includes(value)?value:0}
+ function slots(count,layout=0){
+  checkCount(count);layout=readLayout(layout);
+  return Array.from({length:count},(_,i)=>{
+   if(layout===1)return {x:0,y:i/count,w:1,h:1/count};
+   if(layout===2&&count>2)return {x:i===2&&count===3?0:(i%2)/2,y:Math.floor(i/2)/2,w:i===2&&count===3?1:.5,h:.5};
+   return {x:i/count,y:0,w:1/count,h:1};
+  });
+ }
+ function slotAt(count,layout,x,y){x=clamp(x,0,1-Number.EPSILON);y=clamp(y,0,1-Number.EPSILON);const list=slots(count,layout);return Math.max(0,list.findIndex(q=>x>=q.x&&x<q.x+q.w&&y>=q.y&&y<q.y+q.h))}
+ function compose(ctx,images,edits,w,h,layout=0,gallery=false,x0=0,y0=0){
+  const list=slots(images.length,layout);
+  list.forEach((q,i)=>{const e=edits[i]||{},x=q.x*w-x0,y=q.y*h-y0,pw=q.w*w,ph=q.h*h;
+   ctx.save();ctx.beginPath();ctx.rect(x,y,pw,ph);ctx.clip();ctx.translate(x,y);
+   draw(ctx,images[i],pw,ph,{zoom:e.zoom,x:gallery?(e.offset||0)/100:e.dx,y:gallery?(e.vertical||0)/100:e.dy,rotation:e.rotation,mirror:e.mirror});ctx.restore();
+  });return list;
+ }
+ function layoutControls(count,layout,active,group='segment'){
+  if(!count)return '<p>Combine up to four different photos on one shape.</p>';
+  return '<p>Combine up to four different photos on one shape. Select a photo to adjust its own crop.</p>'+
+   '<div class="'+group+'" style="flex-wrap:wrap" role="group" aria-label="Photos">'+Array.from({length:count},(_,i)=>'<button style="min-width:0;white-space:normal" class="'+(i===active?'active':'')+'" data-photo-index="'+i+'" aria-pressed="'+(i===active)+'">Photo '+(i+1)+'</button>').join('')+'</div>'+
+   '<div class="'+group+'" style="flex-wrap:wrap"><button style="flex:1 1 100%;white-space:normal" data-photo-action="remove">Remove selected photo</button><button style="flex:1 1 100%;white-space:normal" data-photo-action="earlier" '+(active===0?'disabled':'')+'>Move photo earlier</button><button style="flex:1 1 100%;white-space:normal" data-photo-action="later" '+(active===count-1?'disabled':'')+'>Move photo later</button></div>'+
+   (count>1?'<h3>Photo layout</h3><div class="'+group+'" style="flex-wrap:wrap" role="group" aria-label="Photo layout">'+['Side by side','Top to bottom','Grid'].map((t,i)=>'<button style="min-width:0;white-space:normal" class="'+(i===readLayout(layout)?'active':'')+'" data-photo-layout="'+i+'" aria-pressed="'+(i===readLayout(layout))+'">'+t+'</button>').join('')+'</div><h3>Combined photos on shape</h3><canvas data-photo-overview aria-label="Combined photos on shape"></canvas>':'');
+ }
+ function outlineSelection(ctx,w,h,count,layout,active){const q=slots(count,layout)[active];ctx.save();ctx.strokeStyle='#c78024';ctx.lineWidth=Math.max(2,w/180);ctx.strokeRect(q.x*w+1,q.y*h+1,q.w*w-2,q.h*h-2);ctx.restore()}
  const warning='Non-flat colour prints stand vertically and can take much longer, with high filament and purge waste. Prefer monochrome unless you have an independent multi-nozzle or multi-tool printer. These printers reduce colour-change waste but normally use one tool at a time. Select your actual printer and inspect the sliced colour paths before printing.';
  function readEdits(list,gallery=false){
-  if(list===undefined)return [];if(!Array.isArray(list)||list.length>6)throw Error('Invalid photo crops.');
+  if(list===undefined)return [];if(!Array.isArray(list)||list.length>4)throw Error('Invalid photo crops.');
   return list.map(q=>{const out={};for(const [k,a,b,fallback] of gallery?[['zoom',.05,5,1],['offset',-100,100,0],['vertical',-100,100,0],['contrast',.5,1.7,1]]:[['zoom',.05,5,1],['dx',-1,1,0],['dy',-1,1,0],['brightness',-.5,.5,0],['contrast',.2,2.4,1],['gamma',.4,2.6,1]]){const v=q[k]??fallback;if(!Number.isFinite(v)||v<a||v>b)throw Error('Invalid photo crops.');out[k]=v}out.rotation=[0,90,180,270].includes(q.rotation)?q.rotation:0;out.mirror=q.mirror===true;out.invert=q.invert===true;return out});
  }
- globalThis.LumaPhoto={placement,draw,fit,bind,warning,readEdits,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
+ globalThis.LumaPhoto={placement,draw,fit,bind,warning,readEdits,checkCount,readLayout,slots,slotAt,compose,layoutControls,outlineSelection,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
 })();

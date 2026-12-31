@@ -69,11 +69,19 @@ const copy=o=>JSON.parse(JSON.stringify(o)),settings=()=>copy(defaults);
 let waitingForPhoto=false;let photos=[],activePhoto=0;
 function keepPhotoEdit(){if(p.photoEdits?.[activePhoto])for(const k of photoKeys)p.photoEdits[activePhoto][k]=p[k]}
 function restorePhotoEdit(){if(p.photoEdits?.[activePhoto])Object.assign(p,p.photoEdits[activePhoto])}
-function photoChoices(){return d.tube&&photos.length>1?'<div class="segment" role="group" aria-label="Photos">'+photos.map((_,i)=>'<button data-photo-index="'+i+'" aria-pressed="'+(i===activePhoto)+'">Photo '+(i+1)+'</button>').join('')+'</div>':''}
+function photoChoices(){return LumaPhoto.layoutControls(photos.length,p.photoLayout,activePhoto)}
+function photoAction(action){
+ if(!photos.length)return;keepPhotoEdit();
+ if(action==='remove'){photos.splice(activePhoto,1);p.photoEdits.splice(activePhoto,1);activePhoto=Math.min(activePhoto,photos.length-1)}
+ else{const next=activePhoto+(action==='earlier'?-1:1);if(next<0||next>=photos.length)return;[photos[next],photos[activePhoto]]=[photos[activePhoto],photos[next]];[p.photoEdits[next],p.photoEdits[activePhoto]]=[p.photoEdits[activePhoto],p.photoEdits[next]];activePhoto=next}
+ if(!photos.length){activePhoto=0;custom='';resetImg()}else{source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit()}
+ screen();draw();
+}
+
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
 try{display=viewer($)}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
 const bounds={...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),...globalThis.Wind.stripLimits,teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],bend:[12,100,.5],length:[50,10000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[.05,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02]};
-const choices={standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],cut:[10,25,50]};
+const choices={photoLayout:[0,1,2],standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],cut:[10,25,50]};
 const photoKeys=['brightness','contrast','gamma','invert','mirror','rotation','dx','dy','zoom'];
 const presets=[['Graphite','#293446','#f7f6f2','#8391a7','#ffffff'],['Porcelain','#f7f6f2','#293446','#8391a7','#ffffff'],['Jade','#14343a','#e8b974','#448c82','#fbf7eb'],['Clay','#583d40','#f5b889','#be6751','#fffaf1'],['Linen','#e1d6c1','#203b45','#b56b38','#ffffff'],['Night','#1c2036','#80dbc7','#465190','#fafaff'],['Plum','#392337','#edbc86','#985173','#fff7f2'],['Ink','#242728','#a9b5b8','#585d5e','#f8f6ec']];
 function msg(text,busy=false){
@@ -135,16 +143,13 @@ function* sampleTiles(preview){
  for(let y0=0;y0<h;y0+=th)for(let x0=0;x0<w;x0+=tw){
  const cw=tmp.width=Math.min(w-x0,tw),ch=tmp.height=Math.min(h-y0,th);
  let g=tmp.getContext('2d',{willReadFrequently:true});g.fillStyle='white';g.fillRect(0,0,w,h);
- const multi=d.tube&&photos.length>1,count=multi?photos.length:1;
- for(let j=0;j<count;j++){
-  const edit=multi?p.photoEdits[j]:p,src=multi?photos[j].img:source,pw=w/count;
-  g.save();g.beginPath();g.rect(j*pw-x0,-y0,pw,h);g.clip();g.translate(j*pw-x0,-y0);
-  LumaPhoto.draw(g,src,pw,h,{zoom:edit.zoom,x:edit.dx,y:edit.dy,rotation:edit.rotation,mirror:edit.mirror});g.restore();
- }
+ const multi=photos.length>1;
+ if(multi)LumaPhoto.compose(g,photos.map(q=>q.img),p.photoEdits,w,h,p.photoLayout,false,x0,y0);
+ else{g.save();g.translate(-x0,-y0);LumaPhoto.draw(g,source,w,h,{zoom:p.zoom,x:p.dx,y:p.dy,rotation:p.rotation,mirror:p.mirror});g.restore()}
 
  buf=g.getImageData(0,0,cw,ch);let a=buf.data;
  for(let i=0,row=0;row<ch;row++)for(let col=0,k=(y0+row)*w+x0;col<cw;col++,i+=4,k++){
-  const edit=d.tube&&photos.length>1?p.photoEdits[Math.min(photos.length-1,Math.floor((x0+col)/w*photos.length))]:p;let b=(.2126*a[i]+.7152*a[i+1]+.0722*a[i+2])/255;
+  const edit=photos.length>1?p.photoEdits[LumaPhoto.slotAt(photos.length,p.photoLayout,(x0+col)/w,(y0+row)/h)]:p;let b=(.2126*a[i]+.7152*a[i+1]+.0722*a[i+2])/255;
   b=clamp(.5+(b-.5)*edit.contrast+edit.brightness,0,1)**(1/edit.gamma);if(edit.invert)b=1-b;
   v[k]=Math.round(255*b);
   if(rgb){
@@ -162,12 +167,13 @@ function* sampleTiles(preview){
  if(!preview)yield (y0*w+ch*(x0+cw))/(h*w);
  }
  if(show){
-  const count=d.tube&&photos.length>1?photos.length:1;show.width=Math.round(w/count);show.height=h;
-  let c=show.getContext('2d');c.putImageData(buf,-Math.round(activePhoto*w/count),0);
-  if(d.circle){c.globalCompositeOperation='destination-in';c.beginPath();c.arc(w/2,h/2,w/2,0,2*pi);c.fill()}
+  const count=photos.length||1,q=LumaPhoto.slots(count,p.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0];show.width=Math.round(w*q.w);show.height=Math.round(h*q.h);
+  let c=show.getContext('2d');c.putImageData(buf,-Math.round(q.x*w),-Math.round(q.y*h));
+  const overview=panel.querySelector('[data-photo-overview]');if(overview){overview.width=w;overview.height=h;overview.style.cssText='width:100%;max-height:260px;object-fit:contain';const g=overview.getContext('2d');g.putImageData(buf,0,0);if(d.circle){g.globalCompositeOperation='destination-in';g.beginPath();g.arc(w/2,h/2,w/2,0,2*pi);g.fill();g.globalCompositeOperation='source-over'}LumaPhoto.outlineSelection(g,w,h,count,p.photoLayout,activePhoto)}
+  if(d.circle&&count===1){c.globalCompositeOperation='destination-in';c.beginPath();c.arc(w/2,h/2,w/2,0,2*pi);c.fill()}
   let inset=p.colour?1:p.band*w/d.lightWidth;c.globalCompositeOperation='source-over';c.strokeStyle='#e6be78';c.lineWidth=1.6;
-  if(d.circle){c.beginPath();c.arc(w/2,h/2,w/2-inset,0,2*pi);c.stroke()}
-  else c.strokeRect(d.tube?-4:inset,inset,d.tube?show.width+8:w-2*inset,h-2*inset);
+  if(d.circle&&count===1){c.beginPath();c.arc(w/2,h/2,w/2-inset,0,2*pi);c.stroke()}
+  else if(count===1)c.strokeRect(d.tube?-4:inset,inset,d.tube?show.width+8:w-2*inset,h-2*inset);
  }
  return {w,h,p:v,rgb}
 }
@@ -335,11 +341,11 @@ function screen(reset=false){
  heading('Lighting','Change lighting ↗','cutEdit')+note(globalThis.Wind.label(d.route))+
  heading('Stand','Edit stand ↗','standSettings')+note(d.tea?(d.tube?'LED tea-light ring base':'LED tea-light stand'):(d.tube?plinths:feet)[p.stand])+
  '<hr>'+
- heading('Your lithophane','Edit photo ↗','edit')+'<button class="upload full" id="pick">'+(custom?'Replace photo':'Add your own photo')+'</button>'+
+ heading('Your lithophane','Edit photo ↗','edit')+'<button class="upload full" id="pick">'+(custom?'Add photos':'Add your own photo')+'</button>'+
  (d.tea?'':'<details><summary>Light and cable fit</summary>'+ledControls()+'</details>')
  }else if(tab===1){
  text=heading('Picture',custom||waitingForPhoto?'Use sample':'Reset edits','sample')+
- '<button class="upload full" id="pick">'+(waitingForPhoto?'Choose original photo':custom?'Change photo':'Upload a photo')+'</button>'+
+ '<button class="upload full" id="pick">'+(waitingForPhoto?'Choose original photo':custom?'Add photos':'Upload a photo')+'</button>'+
  photoChoices()+'<canvas id="thumb" aria-label="Cropped image"></canvas><p>Drag to move the photo. Scroll to zoom in or out.</p><div class="segment"><button id="fitWholePhoto">Fit whole photo</button><button id="fillShapePhoto">Fill shape</button></div>'+method()+illumination()+
  note((d.tube?'Use a panorama. Both sides meet at the back. The sleeve limits outward slopes to reduce overhangs. ':'')+(p.colour?'The crop shows the image inside the border.':'The fine line marks the border. Dark pixels print thicker.'))+precision(res)+'<hr>'+
  heading('Crop','Reset crop','resetCrop')+range('zoom','Zoom')+range('dx','Horizontal')+range('dy','Vertical')+seg('rotation',choices.rotation,i=>i+'°')+
@@ -618,9 +624,10 @@ async function load(file,photo,original){
  if(!file)return;
  try{
   if(photo){
-   const files=Array.isArray(file)?file:[file];if(files.length>6)throw Error('Choose up to six photos.');if(!d.tube&&files.length>1)throw Error('This shape uses one photo. Choose one image.');
-   const set=[];for(const f of files){const src=await read(f),img=await image(src);set.push({src,img})}photos=set;activePhoto=0;source=set[0].img;custom=set[0].src;
-   if(!waitingForPhoto||p.photoEdits?.length!==set.length){resetImg();p.photoEdits=set.map(()=>Object.fromEntries(photoKeys.map(k=>[k,defaults[k]])))}restorePhotoEdit();
+   const files=Array.isArray(file)?file:[file],existing=waitingForPhoto?[]:photos;LumaPhoto.checkCount(existing.length+files.length);keepPhotoEdit();
+   const set=[];for(const f of files){const src=await read(f),img=await image(src);set.push({src,img})}photos=[...existing,...set];activePhoto=existing.length;source=photos[activePhoto].img;custom=photos[activePhoto].src;
+   const fresh=()=>Object.fromEntries(photoKeys.map(k=>[k,defaults[k]]));
+   if(!waitingForPhoto)p.photoEdits=[...(p.photoEdits||[]).slice(0,existing.length),...set.map(fresh)];else if(p.photoEdits?.length!==photos.length)p.photoEdits=photos.map(fresh);restorePhotoEdit();
    checks.fill(false);step=-1;waitingForPhoto=false;tab=1;mode=0;lit=true;screen(true);draw(true)
   }else{
    const a=JSON.parse(await file.text());if(a.luma!==1||!a.settings)throw Error('Choose a Luma design JSON file.');
@@ -642,7 +649,7 @@ async function load(file,photo,original){
    if(original&&!quote)throw Error('Choose a Luma settings JSON and the original photo, or open a saved project on its own.');
    v.photoEdits=LumaPhoto.readEdits(a.settings.photoEdits);
    const picture=quote?(original?await read(original):''):(a.photo||'');
-   photos=[];activePhoto=0;if(!quote&&Array.isArray(a.photos)&&a.photos.length){if(a.photos.length>6)throw Error('Choose up to six photos.');for(const src of a.photos)photos.push({src,img:await image(src)});source=photos[0].img}else if(picture){source=await image(picture);photos=[{src:picture,img:source}]}
+   photos=[];activePhoto=0;if(!quote&&Array.isArray(a.photos)&&a.photos.length){LumaPhoto.checkCount(a.photos.length);for(const src of a.photos)photos.push({src,img:await image(src)});source=photos[0].img}else if(picture){source=await image(picture);photos=[{src:picture,img:source}]}
    if(photos.length&&v.photoEdits.length!==photos.length)v.photoEdits=photos.map(()=>Object.fromEntries(photoKeys.map(k=>[k,v[k]])));
    waitingForPhoto=quote&&!picture;
    checks=Array.from({length:10},(_,i)=>!quote&&a.version>=13&&a.checks?.[i]===true);step=-1;custom=photos[0]?.src||picture;p=v;restorePhotoEdit();tab=quote?1:0;mode=0;lit=true;update();screen(true);build()
@@ -694,6 +701,8 @@ panel.addEventListener('change',e=>{
 root.addEventListener('click',e=>{
  let t=e.target.closest('button');if(!t||t.disabled)return;
  let b=t.dataset;
+ if(b.photoLayout!==undefined){p.photoLayout=+b.photoLayout;screen();draw();return}
+ if(b.photoAction){photoAction(b.photoAction);return}
  if(b.photoIndex!==undefined){keepPhotoEdit();activePhoto=+b.photoIndex;source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit();screen();draw();return}
  if(b.key==='colour'&&+b.val===p.colour)return;
  if(b.key)return change(b.key,b.val==='true'?true:b.val==='false'?false:+b.val);
@@ -718,7 +727,7 @@ root.addEventListener('click',e=>{
   case 'standSettings':tab=6;go(9);screen(true);break;
   case 'standFinish':tab=2;go(9);screen(true);break;
   case 'reset':photos=[];activePhoto=0;waitingForPhoto=false;checks.fill(false);step=-1;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
-  case 'fitWholePhoto':case 'fillShapePhoto':p.zoom=t.id==='fillShapePhoto'?1:LumaPhoto.fit(source,d.lightWidth/(d.tube?photos.length||1:1),d.lightHeight,p.rotation);p.dx=p.dy=0;keepPhotoEdit();screen();draw();break;
+  case 'fitWholePhoto':case 'fillShapePhoto':const q=LumaPhoto.slots(photos.length||1,p.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0];p.zoom=t.id==='fillShapePhoto'?1:LumaPhoto.fit(source,d.lightWidth*q.w,d.lightHeight*q.h,p.rotation);p.dx=p.dy=0;keepPhotoEdit();screen();draw();break;
   case 'inspectBtn':inspect();break;
   case 'closeImage':inspector.close();break;
   case 'fitImage':scaleDetail(0);break;
@@ -750,7 +759,8 @@ for(let b of root.querySelectorAll('header .action'))b.insertAdjacentHTML('after
 update();screen();build();
 
 
- return {load,photos:()=>photos.map(q=>q.src),saved:()=>JSON.stringify({luma:1,version:14,settings:p,photos:photos.map(q=>q.src),photo:custom,checks}),action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>{if(!custom)return '';if(!d.tube||photos.length<2)return custom;const c=document.createElement('canvas');c.width=1200;c.height=Math.round(1200*d.lightHeight/d.lightWidth);const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);for(let i=0;i<photos.length;i++){g.save();g.beginPath();g.rect(i*c.width/photos.length,0,c.width/photos.length,c.height);g.clip();g.translate(i*c.width/photos.length,0);const e=p.photoEdits[i];LumaPhoto.draw(g,photos[i].img,c.width/photos.length,c.height,{zoom:e.zoom,x:e.dx,y:e.dy,rotation:e.rotation,mirror:e.mirror});g.restore()}return c.toDataURL('image/png')}};
+ return {load,photos:()=>photos.map(q=>q.src),saved:()=>JSON.stringify({luma:1,version:14,settings:p,photos:photos.map(q=>q.src),photo:custom,checks}),action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>{if(!custom)return '';if(photos.length<2)return custom;const c=document.createElement('canvas');c.width=1200;c.height=Math.round(1200*d.lightHeight/d.lightWidth);const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);LumaPhoto.compose(g,photos.map(q=>q.img),p.photoEdits,c.width,c.height,p.photoLayout);return c.toDataURL('image/png')}};
+
 }
 if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI,designFile,colourSample:galleryColourSample};
 else mount(document);
