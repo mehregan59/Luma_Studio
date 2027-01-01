@@ -106,6 +106,8 @@ export function priceParts(config,spec){
 }
 
 export function estimate(config,p,d,fitIssue=false,size){
+  // Folding fan: blades, pin, cap and clip, no light kit; the stand is optional.
+  if(d.fan)return priceParts(config,{size,w:d.w,h:d.h,power:3,colour:0,stand:d.fan.stand?'Fan':'',frame:'Pin, cap and clip',problem:''});
   return priceParts(config,{
     size,w:d.w,h:d.h,power:d.tea?4:p.kit?1:0,teaCount:d.tea?.count,total:d.total,route:d.route,colour:p.colour,
     stand:d.tea?'LED tea-light':(d.tube?plinths:feet)[p.stand],frame:d.tea?(p.frame?'Open M3 frame':''):'Diffuser and '+(p.fastener?'M3 hardware':'snap-in back'),
@@ -114,6 +116,10 @@ export function estimate(config,p,d,fitIssue=false,size){
 }
 
 export function describe(p,d,bodySize){
+  if(d.fan){
+    const f=d.fan,title='Fan · '+Math.round(f.W)+' × '+Math.round(f.H)+' mm',stand=f.stand?'Fan stand':'';
+    return {title,stand,colours:[palette(p)[0]],finish:'Frameless',picture:'Monochrome',lines:['Picture – '+title+', Monochrome',f.n+' separate blades, radius '+f.R+' mm, opening '+Math.round(f.A*180/Math.PI)+'°, '+['rounded','flat','lotus','pointed'][f.tip]+' blade tips.','No frame – pivot pin, snap-on cap and snap-on clip','Stand – '+(stand||'No stand'),'Relief – '+p.lo+'–'+p.hi+' mm, '+p.pitch+' mm sampling, '+p.nozzle+' mm nozzle']};
+  }
   const size=d.tube?'Ø '+d.w+' × '+d.h:d.circle?'Ø '+d.w:d.w+' × '+d.h;
   const title=families[p.shape]+' · '+size+' mm';
   const picture=p.colour?'Full colour · '+looks[p.look]:'Monochrome';
@@ -123,7 +129,7 @@ export function describe(p,d,bodySize){
   if(p.style>=3){
     finish.push(grains[p.style-3][p.grain]);
     if(p.smoothBack)finish.push('Smooth rear face');
-    if(p.shape>=2&&p.smoothCap)finish.push('Smooth cap face');
+    if((p.shape===2||p.shape===3)&&p.smoothCap)finish.push('Smooth cap face');
     if(!p.monoView)finish.push(materials[p.style-3][[p.wood,p.metal,p.marble][p.style-3]][0]);
   }
   const lines=[

@@ -1,6 +1,7 @@
 import '../gallery/route.js';
-export const defaults={photoLayout:0,...globalThis.Wind.options,frame:true,matchBase:true,standInk:1,kit:0,smoothBack:false,smoothCap:false,fastener:1,mounts:1,clipStep:40,clipLift:.32,grip:.38,baseWidth:92,baseDepth:68,baseRise:58,branch:65,stem:15,lean:12,flatW:6,flatH:12,bend:20,length:2000,look:0,cyan:1,magenta:1,yellow:1,strongDots:false,dimmer:10,manualCut:false,customCut:25,compact:true,cluster:false,shape:0,w:108,h:144,d:176,diam:184,tall:152,edge:3.2,band:2,lo:1,hi:3.2,gap:7.5,fit:.3,stand:11,style:0,pin:2,tide:3,wood:0,metal:0,marble:0,cols:['#293446','#f7f6f2','#8391a7','#ffffff'],pitch:.12,nozzle:.2,colour:0,x1:true,ink:1,blend:.78,exposure:1,scatter:.64,grain:0,texture:1,monoView:false,vertical:true,brace:true,zoom:1,dx:0,dy:0,brightness:0,contrast:1,gamma:1,rotation:0,mirror:false,invert:false,lock:false,cut:25,tape:8,ledH:1.5,teaCount:0,teaD:38,teaGap:12};
-export const families=['Halo','Orbit','Luna','Globe'],feet=['Simple','Blade','Arch','Tulip','Cross','Loop','Reed','Eclipse','Line','Grove','Trunk','Minimal'],styles=['Plain','Pinstripe','Tide','Wood','Metal','Marble'];
+import {fanSpec} from './fan.mjs';
+export const defaults={photoLayout:0,...globalThis.Wind.options,frame:true,matchBase:true,standInk:1,kit:0,smoothBack:false,smoothCap:false,fastener:1,mounts:1,clipStep:40,clipLift:.32,grip:.38,baseWidth:92,baseDepth:68,baseRise:58,branch:65,stem:15,lean:12,flatW:6,flatH:12,bend:20,length:2000,look:0,cyan:1,magenta:1,yellow:1,strongDots:false,dimmer:10,manualCut:false,customCut:25,compact:true,cluster:false,shape:0,w:108,h:144,d:176,diam:184,tall:152,edge:3.2,band:2,lo:1,hi:3.2,gap:7.5,fit:.3,stand:11,style:0,pin:2,tide:3,wood:0,metal:0,marble:0,cols:['#293446','#f7f6f2','#8391a7','#ffffff'],pitch:.12,nozzle:.2,colour:0,x1:true,ink:1,blend:.78,exposure:1,scatter:.64,grain:0,texture:1,monoView:false,vertical:true,brace:true,zoom:1,dx:0,dy:0,brightness:0,contrast:1,gamma:1,rotation:0,mirror:false,invert:false,lock:false,cut:25,tape:8,ledH:1.5,teaCount:0,teaD:38,teaGap:12,glow:0,fanBlades:12,fanAngle:140,fanR:160,fanTip:0,fanStand:true};
+export const families=['Halo','Orbit','Luna','Globe','Fan'],feet=['Simple','Blade','Arch','Tulip','Cross','Loop','Reed','Eclipse','Line','Grove','Trunk','Minimal'],styles=['Plain','Pinstripe','Tide','Wood','Metal','Marble'];
 export const plinths=['Simple','Blade','Arcade','Tulip','Lattice','Helix','Flute','Orrery','Line','Grove','Trunk','Minimal'];
 export const grains=[['Cathedral','Straight grain','Burls'],['Brushed','Rust pits','Matte'],['Veined','Rough stone','Slate']];
 export const materials=[[['Walnut','#96552f'],['Honey oak','#c6914f'],['Dark ash','#544031']],[['Steel','#a8b2bc'],['Brass','#c59b56'],['Copper','#bc7653']],[['Carrara','#e6e5e0'],['Nero','#282830'],['Verde','#20534a']]];
@@ -22,8 +23,15 @@ export function ledFrameSettings(p){
  if(p.frame===false)return {...p,kit:2};
  return p.kit===2&&p.frame!==true?p:{...p,fastener:1}
 }
+// Luna and Globe wrap the picture around a tower. The Fan (4) is a flat, frameless set of blades.
+export const tubeShape=p=>p.shape===2||p.shape===3;
 export function layout(p){
- let tube=p.shape>=2,circle=p.shape===1,round=tube||circle;
+ if(p.shape===4){
+  // The photo covers the open fan. Housing values come from a plain rectangle of that size and are not printed.
+  const fan=fanSpec(p),flat=layout({...p,shape:0,kit:1,frame:true,w:fan.W,h:fan.H});
+  return {...flat,fan,tea:null,route:{puck:true,name:'No built-in light',points:[],total:0,error:''},total:0,cutError:'',lightWidth:fan.W,lightHeight:fan.H}
+ }
+ let tube=tubeShape(p),circle=p.shape===1,round=tube||circle;
  const w=tube?p.diam:circle?p.d:p.w,h=tube?p.tall:circle?w:p.h;
  const R=w/2,capA=R+9;
  // Keep the five mounting posts. A shallow cable tray takes the rear load.
@@ -47,6 +55,7 @@ export function layout(p){
  return {tea,latches,tape,thick,lift,route,w,h,A,B,X,R,capA,tube,circle,round,posts,dz,D,C,F,zi,zt,ri,rd,rt,total:route.total,cutError:route.error,bulge,swell,lightWidth:tube?2*pi*(ri+.7*swell):w,lightHeight:h}
 }
 export function bedInfo(p,onlyPhoto=false){
+ if(p.shape===4){const f=fanSpec(p),span=Math.ceil(Math.max(f.bladeL,f.stand&&!onlyPhoto?2*(f.ra+30):0));return {large:span>256,near:span>244,span}}
  const l=layout(p),{tube,circle,A,B,w,h,zt}=l;
  const upright=!tube&&p.vertical;
  const size=tube?w+2*(l.swell?l.swell+p.hi:0):upright?Math.max(w,h+(circle&&p.brace?3:0)):Math.max(w,h);

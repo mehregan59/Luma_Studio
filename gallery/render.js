@@ -135,6 +135,8 @@ function makeRenderer(canvas,viewport){
     }else{
      A=B=C=255*l
     }
+    // Warm white bulb preview. Daylight stays neutral white.
+    if(s.glow===1){B*=.94;C*=.8}
    }else{
     const diff=idx>4?((col[idx]-col[idx-4])+(col[idx+1]-col[idx-3]))/510:0;
     const l=.71+.23*shine+.075*value+diff*.42;
@@ -202,7 +204,7 @@ function makeRenderer(canvas,viewport){
    cylinder(white?19:24,H*.5+1,3,true);cylinder(1.7,H*.5+12,2500,false,false,white)
   }else if(s.i===3||s.i===4||s.i===6||bedside(s.i)){
    const v=s.i===3,rad=v?Math.max(base,W*.51):base,height=13;
-   showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
+   if(deskStand(s))showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
    if(s.power===1)cylinder(30,-H*.5,8,false,false,true);
    cord(0,-H*.5-3.3,0,lampBase(s).reach/2+8);
    if(v){cylinder(rad,H*.5-1,5,false,true);cylinder(rad+.2,H*.5+1,1,true,true)}
@@ -217,7 +219,7 @@ function makeRenderer(canvas,viewport){
    for(const at of [0,1])grid(1,75,(u,t)=>{
     let p=surface(at,t);kdepth(p,minTray(s)*u,rot);return p
    });
-   if(s.i===5)showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
+   if(s.i===5&&deskStand(s))showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
   }
   // External lead and inline dimmer, illustrative only.
   function cord(x,y,z,run){

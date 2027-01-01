@@ -86,7 +86,7 @@ const allowed=i=>isArt({i})?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1
 function start(i){
  const [, , ,w,h,sides,twist,ribs,power,repeats]=gallery[i];
  return {...globalThis.Wind.options,...(globalThis.LumaSettings?.colourDefaults||{}),matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(bedside(i)?bedsideProfiles[i-15]:profiles[i]||profiles[3]).slice(),low:1,high:2.8,
-    photoLayout:0,picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:i===BOOK?60:80,brightness:100,origin:i,
+    photoLayout:0,picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,tone:0,gamma:1,invert:false,glow:0,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:i===BOOK?60:80,brightness:100,origin:i,
     frame:i===BOOK?0:1,fastener:1,bezel:[11,27,30].includes(i)?22:[12,26,28,29].includes(i)?16:12,depth:12,gap:.3,lip:2.4,finish:6,mould:[.12,.34,.25,.95,.8,.36,.15],
     stand:i===BOOK?0:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
     recessW:150,recessH:100,sightW:144,sightH:94,stockDepth:10,stockW:174,stockH:124,stockT:16,teaStyle:0,teaCount:0,teaD:38,teaH:35,teaBase:10,setback:12,plan:teaDesigns[0][1].slice()}
@@ -94,7 +94,7 @@ function start(i){
 // Remix keeps the photo, light and base choices while moving to the editable shell.
 function customShade(source){
  const fresh=start(6);fresh.origin=source.i===6?source.origin:source.i;
- for(const k of ['w','h','r','sides','ribs','twist','power','picture','repeats','contrast','zoom','offset','vertical','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough','pedestal','finish','baseFinish','matchBase','low','high'])if(!panel(source)||!['tape','tapeH'].includes(k))fresh[k]=structuredClone(source[k]);
+ for(const k of ['w','h','r','sides','ribs','twist','power','picture','repeats','contrast','tone','gamma','invert','glow','zoom','offset','vertical','holder','tape','tapeH','cut','bend','length','brightness','mounts','clipStep','clipLift','grip','treeRise','treeLean','treeStem','bough','pedestal','finish','baseFinish','matchBase','low','high'])if(!panel(source)||!['tape','tapeH'].includes(k))fresh[k]=structuredClone(source[k]);
  if(fresh.mounts>1)fresh.mounts=1;
  if(source.i===2||source.i===5)fresh.repeats=source.picture===6?1:3;
  return fresh
@@ -192,7 +192,7 @@ function artSize(s){
  const slim=stand&&s.stand===7;
  // A bare insert stands in a closer, deeper slot than a framed one.
  const width=slim?W*([11,13,27,28,30].includes(s.i)?.69:.98):W*s.spread/100,slot=hold+(bare&&s.stand!==3?.5:.8)+ease,lip=bare&&s.stand!==3?9:5;
- const reach=slim?Math.max(slot+(bare?26:10),H*.28):slot+s.reach,foot=stand?s.lift:0;
+ const reach=slim?Math.max(slot+(bare?26:10),H*([11,27,30].includes(s.i)?.34:.28)):slot+s.reach,foot=stand?s.lift:0;
  const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand,lip,bare,bow,mid};
  if(stand&&s.stand===3){
   const tea=teaPlan(s,geom);

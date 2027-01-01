@@ -22,3 +22,11 @@
 .readyList{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;font-size:.86rem}
 .readyList li{display:flex;gap:8px;align-items:flex-start}.readyList span{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:.75rem;font-weight:700}
 .readyList .ok span{background:var(--c-dcefe4,#dcefe4);color:var(--c-1b5a45,#1b5a45)}.readyList .todo span{background:var(--c-ffe6b8,#ffe6b8);color:var(--c-7a4b06,#7a4b06)}
+
+/* What a download contains, and the complete download, shared by all workspaces. */
+.fileList{border:1px solid var(--line,var(--c-d5e0dc,#d5e0dc));border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--card,var(--c-ffffff,#fff))}
+.fileList h3{margin:0 0 6px;font-size:.9rem}.fileList ul{list-style:none;margin:0;padding:0}
+.fileList li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:.84rem;border-top:1px solid var(--line,var(--c-d5e0dc,#d5e0dc))}
+.fileList li:first-child{border-top:0}.fileList li span{text-align:right;opacity:.8}.fileList .sub{margin:8px 0 0}
+button.everything{width:100%;min-height:44px;margin-top:10px;font-weight:650}
+.everythingNote{margin:6px 0 12px}

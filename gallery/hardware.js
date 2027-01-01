@@ -47,13 +47,20 @@ function stripRange(k,title){
  const [min,max,step]=Wind.stripLimits[k];
  return range(k,title,min,max,' mm',step)
 }
-function lightControls(){
+function lightPreview(){
+ const on=typeof lit==='undefined'||lit,cmp=typeof compare!=='undefined'&&compare;
+ return '<h3 class="spaced">Light preview</h3><div class="segments" role="group" aria-label="Light preview">'+[['Daylight',0],['Warm white',1],['Off',2]].map(([name,v])=>'<button data-glow="'+v+'" aria-pressed="'+(v===2?!on:on&&(s.glow||0)===v)+'">'+name+'</button>').join('')+'</div>'+
+ '<div class="segments"><button id="compareLight" aria-pressed="'+cmp+'" style="flex:1 1 100%">Compare lit and unlit</button></div>'+
+ '<p class="sub">'+(cmp?'Left half: light off. Right half: light on.':'The preview colour is an estimate. Your lamp or bulb decides the real colour.')+'</p>'
+}
+function lightControls(){return lightPreview()+lightSettings()}
+function lightSettings(){
  const hw=hardware(s);
  const frameLink=isArt(s)&&s.frame===1&&s.power<2?'<button class="custom wide spaced" data-switch="3">Screw frame + LED back ↗</button><p class="sub">Four M3 screws connect the matching frame and LED back plate. Download both together in Frame.</p>':'';
  const heading=frameLink+title(s.i===6?'Choose a light':s.power===2?'Hanging lamp':'Lighting')+
  (allowed(s.i).length>1?allowed(s.i).map(i=>powerRow(i)).join(''):'')+
  (isArt(s)&&!s.frame?'<p class="note">Frameless picture · choose daylight or LED tea lights.</p><button class="link" data-choice="frame" data-val="1">Add a frame for USB lights ↗</button>':'')+
- (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+'<div class="baseList">'+segments('pedestal',[7,0,1,2,3,4,5,6].map(i=>[lampBases[i][0],i]))+'</div><h3 class="spaced">Trim colour</h3>'+palette('finish')+colourLink()+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'');
+ (deskLamp(s)?'<h3 class="spaced">Stand</h3>'+'<div class="baseList">'+segments('pedestal',[8,7,0,1,2,3,4,5,6].map(i=>[lampBases[i][0],i]))+'</div>'+(deskStand(s)?'<h3 class="spaced">Trim colour</h3>'+palette('finish')+colourLink()+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="link">Stand fit test · STL ↓</button>':'<p class="note">No stand: the shade rests on its own rim. Give the light and its lead their own safe support, and check that the shade stands firmly.</p>'):'');
  if(s.power===4)return heading+'<p class="note warn">'+teaWarning+'</p><p>'+(s.frame?'Use an open frame.':'The frameless picture sits in the stand slot.')+' Each proposed seat is Ø'+hw.opening+' mm, 4 mm deep.</p>'+teaSelector()+'<button id="teaStand" class="custom wide spaced">Design LED stand ↗</button><div id="fitAlert" hidden></div>';
  if(s.power===3)return heading+'<p class="note">'+(isArt(s)&&!s.frame?'Use daylight behind the bare picture.':'Use daylight through an open back. Select an available light to see its layout. A new printed frame can deepen automatically. A measured frame stays fixed.')+'</p><button class="link" data-switch="3">Edit frame ↗</button>'+(isArt(s)?'<button class="link" data-switch="4">Design stand ↗</button>':'');
  if(s.power===2)return heading+segments('holder',[['E14 · white',14],['E27 · black',27]])+diagram()+

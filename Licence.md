@@ -1,50 +1,46 @@
-# Non-Commercial Use Licence (NCUL)
+# Luma Studio Licence — personal, non-commercial use only
 
-**Copyright © 2026. All Rights Reserved.**
+**Copyright © 2026–2027 Mehregan Ebrahimi. All rights reserved.**
 
-Copyright holder: Mehregan Ebrahimi  
-Commercial licensing enquiries: mehregan.ebrahimi@gmail.com
+Copyright holder: Mehregan Ebrahimi
+Permission requests: mehregan.ebrahimi@gmail.com
 
-## 1. Non-Commercial Use – Free
+## 1. Ownership
 
-Permission is granted, free of charge, to any person obtaining a copy of this software and its associated documentation files, to use, copy, modify, and distribute the software for non-commercial purposes, subject to the following conditions:
+Luma Studio, including its software, source code, shapes, designs, texts, translations, graphics and website, belongs exclusively to Mehregan Ebrahimi. No ownership or other right passes to you, except the permission in section 2.
 
-- Personal, educational, academic, scientific, and research use is permitted free of charge.
-- Users may modify and adapt the software for non-commercial purposes.
-- Users may share and redistribute the software, provided this licence and the original copyright notice remain included.
-- Users must acknowledge the original project and its source when redistributing or publishing modified versions.
+## 2. What you may do
 
-## 2. Commercial Use – Paid Licence Required
+You may use Luma Studio on its official website free of charge for your own personal, private and non-commercial purposes: create designs with your photos, export the print files and print them for yourself or as a personal gift.
 
-Any commercial use of this software requires prior written permission and a valid commercial licence obtained from the copyright holder.
+## 3. What is not permitted
 
-Commercial use includes, but is not limited to:
+Without prior written permission from Mehregan Ebrahimi you may not:
 
-- Using the software in a business or commercial organisation.
-- Using the software to provide paid services or products.
-- Incorporating the software into commercial applications, platforms, or products.
-- Using the software to generate revenue, directly or indirectly.
-- Offering access to the software or its functionality as part of a paid service.
-- Redistributing, sublicensing, or selling the software as part of a commercial solution.
+- copy, download for reuse, mirror, host, publish or redistribute Luma Studio or any part of it;
+- modify it, translate it, or build other software, websites or services from it;
+- use it, or the files it produces, commercially: this includes selling prints, lamps or files, offering it as a service and using it in a business;
+- sell, rent, lend or sublicense it;
+- remove or change copyright and licence notices.
 
-Commercial licensing enquiries and requests should be sent to:
+This repository is public only because the website is served from it. That does not give any right to copy, fork for reuse or redistribute its contents.
 
-**mehregan.ebrahimi@gmail.com**
+## 4. Your photos and designs
 
-No commercial rights are granted unless explicitly agreed to in writing by the copyright holder.
+Your photos stay yours. Designs and print files you create are for your personal, non-commercial use under this licence.
 
-## 3. Restrictions
+## 5. Third-party components
 
-Except as expressly permitted by this licence, users may not commercially exploit, sell, sublicense, or redistribute the software for commercial purposes without obtaining prior written permission and a valid commercial licence.
+Luma Studio contains third-party components (three.js, Manifold and fflate). They remain under their own licences, listed in `THIRD_PARTY_NOTICES.txt`.
 
-## 4. Termination
+## 6. Commercial use
 
-Any violation of the terms of this licence automatically terminates the permissions granted under it, subject to applicable law. Upon termination, the user must cease any unauthorised use and distribution of the software.
+For commercial use or any other use not permitted here, ask for written permission at the address above.
 
-## 5. Governing Law
+## 7. End of permission
 
-This licence shall be interpreted in accordance with applicable laws. Nothing in this licence excludes or limits rights or liabilities that cannot legally be excluded or limited.
+The permission in section 2 ends automatically if you break this licence. You must then stop using Luma Studio and delete all copies.
 
----
+## 8. No warranty
 
-**By using, copying, modifying, or distributing this software, you acknowledge that you have read and agree to the terms of this licence.**
+Luma Studio is provided as it is, without warranty, as far as the law allows. See `DISCLAIMER.md`. Rights that the law does not allow to be excluded remain unaffected.

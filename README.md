@@ -1,6 +1,6 @@
 # Luma Studio 14 · LED layouts and minimal stands
 
-[Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) or download [Luma_Studio.html](Luma_Studio.html) and open it in a browser. Both contain the same studio. Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. On wider screens the design list sits beside the preview. Lamp cards have equal width and appear in ceiling, bedside, then other-lamp order. After choosing a design, use **Hide designs** for more space and **Show designs** to reopen the list. Collection switching stays available in either view. Select the price tag in the header to see an itemised estimate for the active design.
+[Open Luma Studio](https://mehregan59.github.io/Luma_Studio/) in a browser. © Mehregan Ebrahimi, all rights reserved: personal, non-commercial use only, no copying or redistribution — see [Licence.md](Licence.md). Photos are processed locally. Use **Lamps**, **Photo art** and **Simple DIY** in the same workspace. Each keeps your edits until you close or reload the page. On wider screens the design list sits beside the preview. Lamp cards have equal width and appear in ceiling, bedside, then other-lamp order. After choosing a design, use **Hide designs** for more space and **Show designs** to reopen the list. Collection switching stays available in either view. Select the price tag in the header to see an itemised estimate for the active design.
 
 ## Strip dimensions, length and turns
 

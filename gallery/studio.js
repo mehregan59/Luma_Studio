@@ -76,7 +76,7 @@ const bareStand='No frame · the picture sits directly in a 9 mm deep slot. Test
 const fittedStand='The stand follows this shape: ';
 function standFit(){
  const g=artSize(s);
- return g.bow?'<p class="note">'+fittedStand+'the slot curves with the picture.</p>':curvedBase(s.i)?'<p class="note">'+fittedStand+'the cradle rises under its lower outline.</p>':''
+ return g.bow?'<p class="note">'+fittedStand+'the slot curves with the picture.</p>':curvedBase(s)?'<p class="note">'+fittedStand+'the cradle rises under its lower outline and the foot stays flat and wide.</p>':''
 }
 function standControls(){
  const head=title('Design a stand')+segments('stand',[['None',0],['Pedestal',1],['Arch',2]])+
@@ -248,7 +248,7 @@ function drawInside(){
  const lamp=hardware(s),bad=fitIssue(s),art=isArt(s),flat=panel(s);
  if(s.power===4){$('sectionView').innerHTML='<svg viewBox="0 0 400 400" role="img" aria-label="LED tea light stand top view">'+teaDrawing(s,false)+'</svg>';return}
  if(lamp.top)return drawSection();
- const g=art?artSize(s):deskLamp(s)?lampBase(s):{W:s.w,H:s.h,foot:0,stand:false};
+ const g=art?artSize(s):deskStand(s)?lampBase(s):{W:s.w,H:s.h,foot:0,stand:false};
  const k=Math.min(306/g.W,251/(g.H+g.foot)),base=182+k*(g.H-g.foot)/2;
  const q=s.power===0?routeFor(s):null,powered=s.power<2;
  const line=(points,c,b,dash='')=>`<polyline points="${points.map(p=>p.slice(0,2).map(v=>v.toFixed(2)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;

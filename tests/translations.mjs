@@ -53,6 +53,18 @@ for(const shape of [0,1,2])for(const stand of [0,1,2,3,4,5,6,7,8,9,10,11])for(co
   for(const price of [estimate(config,p,d),estimate(config,p,d,true)])for(const line of summary(design,price,'25').split('\n'))check(line,'order email');
   designs++;
 }
+// The folding fan has its own build notes, order summary and complete-download read-me.
+{
+  const {fanNotes}=await import(R+'app/fan.mjs');
+  globalThis.LumaSettings=undefined;(0,eval)(fs.readFileSync(R+'gallery/settings.js','utf8'));
+  for(const v of [{},{fanStand:false,fanTip:1},{fanTip:2,fanBlades:15},{fanTip:3,fanBlades:10}]){
+    const p={...defaults,shape:4,lo:.6,hi:2.2,...v},d=layout(p),design=describe(p,d,'300 × 170 × 70');
+    doc(fanNotes(p),'fan build notes');
+    for(const line of summary(design,estimate(config,p,d,false,[300,170,70]),'25').split('\n'))check(line,'fan order email');
+    designs++;
+  }
+  for(const [hasPrint,photos] of [[true,2],[false,0]])doc(globalThis.LumaSettings.everythingNotes('Fan · Simple DIY',hasPrint,photos),'complete download read-me');
+}
 let recorded=0;
 if(process.argv[2]){const list=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));recorded=list.length;for(const s of list)check(s,'screen')}
 if(missing.size){for(const [k,from] of missing)console.error('MISSING ['+from+'] '+k);process.exit(1)}

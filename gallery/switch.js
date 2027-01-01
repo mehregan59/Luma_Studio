@@ -4,7 +4,7 @@
  let active=false,diy,lastDIY;
   // Outer size of the finished model in mm, including its stand: [width, height, depth].
   function orderSize(){
-    const art=isArt(s),framed=art&&s.frame===1,box=art?artSize(s):deskLamp(s)?lampBase(s):null;
+    const art=isArt(s),framed=art&&s.frame===1,box=art?artSize(s):deskStand(s)?lampBase(s):null;
     const range=()=>{const r=[Infinity,-Infinity];return Object.assign(v=>{r[0]=Math.min(r[0],v);r[1]=Math.max(r[1],v)},{r,len:()=>r[1]-r[0]})};
     let w,h,d;
     if(framed){w=box.W;h=box.H;d=box.seat}
@@ -27,7 +27,7 @@
    const standType=standPresets.find(([,kind,h,w,r,foot])=>kind===s.stand&&h===s.lift&&w===s.spread&&r===s.reach&&foot.every((v,i)=>v===s.foot[i]));
    const stand=art?(!artSize(s).stand?'':s.stand===3?teaDesigns[s.teaStyle][0]:
      standType?.[0]||['','Pedestal','Arch','','Grove','Trunk','Line','Minimal'][s.stand]):
-     deskLamp(s)?lampBases[s.pedestal][0]:'';
+     deskStand(s)?lampBases[s.pedestal][0]:'';
    const frame=art&&s.frame===1?materials[s.finish][0]+(s.power<2?' · M3 hardware':''):'';
    const finish=art?(frame|| (measured(s)?'Use existing frame':'Bare insert')):gallery[s.i][2];
    const colours=art?[...(frame?[s.finish]:[]),...(stand?[s.baseFinish]:[])].map(i=>'rgb('+materials[i].slice(1).join(',')+')'):[];
@@ -80,12 +80,13 @@
  },true);
  globalThis.openDIY=(file,photo)=>{switchMode(true);diy.load(file,false,photo)};
  globalThis.lumaDIY=()=>diy;
+ globalThis.openFan=()=>{switchMode(true);diy.family(4)};
  globalThis.openGallery=()=>{if(active)switchMode(false)};
  switchMode(location.hash==='#simple-diy');
  // Links from the landing page open a chosen design: ?design=Aura, ?design=heart or ?design=luna.
  const wanted=(new URLSearchParams(location.search).get('design')||'').toLowerCase();
  if(wanted){
-   const family=['halo','orbit','luna','globe'].indexOf(wanted),n=gallery.findIndex((g,i)=>i!==6&&g[0].toLowerCase()===wanted);
+   const family=['halo','orbit','luna','globe','fan'].indexOf(wanted),n=gallery.findIndex((g,i)=>i!==6&&g[0].toLowerCase()===wanted);
    if(family>=0){switchMode(true);diy.family(family)}
    else if(n>=0)select(n);
    else if(wanted==='photo-art')$('art').click();

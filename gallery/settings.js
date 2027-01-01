@@ -41,21 +41,27 @@
  try{const kept=localStorage.getItem('lumaSlicer');if(slicers.some(([k])=>k===kept))slicer=kept}catch{}
  const exportSteps={
   project:{
-   bambu:['Download the 3MF project. It is prepared for Bambu Studio: open it with File → Open Project.','Select your installed printer and filament. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
-   orca:['Download the 3MF project. It is prepared for OrcaSlicer: open it with File → Open Project.','The project requests Bambu Lab X1 Carbon settings. Select your own printer and filament, then confirm the layer height and the supports.','Slice the plate and check the preview layer by layer before printing.'],
-   stl:['Download the complete STL kit and import the parts at 100% scale in millimetres.','Use the settings in the build notes. Enable supports where the notes ask for them. STL holds no colour: a colour picture downloads as a colour set with a standard 3MF and one STL per colour.','Print the fit test first, then the remaining parts.']},
+   bambu:['Download the complete 3MF project. It is prepared for Bambu Studio: open it with File → Open Project. Every part download is a 3MF too.','Select your installed printer and filament. Keep the scale at 100%. Print the picture with 100% infill and fine layers.','Slice the plate and check the preview layer by layer before printing.'],
+   orca:['Download the complete 3MF project. It is prepared for OrcaSlicer: open it with File → Open Project. Every part download is a 3MF too.','The project requests Bambu Lab X1 Carbon settings. Select your own printer and filament, then confirm the layer height and the supports.','Slice the plate and check the preview layer by layer before printing.'],
+   stl:['Download the STL parts and import them at 100% scale in millimetres.','Use the settings in the build notes. Enable supports where the notes ask for them. STL holds no colour: a colour picture downloads as a colour set with a standard 3MF and one STL per colour.','Print the fit test first, then the remaining parts.']},
   parts:{
    bambu:['Download the complete 3MF project. It is prepared for Bambu Studio: open it with File → Open Project. Every part download is a 3MF too.','Print the picture with 100% infill and fine layers. Keep the scale at 100%.','Slice the plate and check the preview layer by layer before printing.'],
    orca:['Download the complete 3MF project. It is prepared for OrcaSlicer: open it with File → Open Project. Every part download is a 3MF too.','Select your own printer and filament. Print the picture with 100% infill and fine layers.','Slice the plate and check the preview layer by layer before printing.'],
    stl:['Download the STL parts and import them at 100% scale in millimetres.','Print the picture with 100% infill and fine layers. STL holds no colour: a colour picture downloads as a colour set with a standard 3MF and one STL per colour.','Print the fit test first, then the remaining parts.']}
  };
- // kind: 'project' for Simple DIY (complete 3MF projects), 'parts' for Lamps and Photo art.
+ // One export flow for every workspace and shape: the slicer choice decides every file, the steps are the same everywhere.
+ exportSteps.parts=exportSteps.project;
  function exportCentre(kind){
   return '<section class="exportCentre" aria-label="Export centre"><h3>Export centre</h3><p class="sub">Choose your slicer. The steps and the main download follow it.</p><div class="slicerPick" role="group" aria-label="Slicer">'+
    slicers.map(([k,name])=>'<button data-slicer="'+k+'" aria-pressed="'+(k===slicer)+'">'+name+'</button>').join('')+'</div><ol class="slicerSteps">'+
-   exportSteps[kind][slicer].map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(slicer==='orca'&&kind==='project'?'<p class="sub">Checked with OrcaSlicer 2.4.2. No G-code is included.</p>':'')+'</section>';
+   exportSteps[kind][slicer].map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(slicer==='orca'?'<p class="sub">Checked with OrcaSlicer 2.4.2. No G-code is included.</p>':'')+'</section>';
  }
  // items: [[ok,text],…] shown before the downloads.
  const checklist=items=>'<ul class="readyList" aria-label="Before you download">'+items.map(([ok,text])=>'<li class="'+(ok?'ok':'todo')+'"><span aria-hidden="true">'+(ok?'✓':'!')+'</span>'+text+'</li>').join('')+'</ul>';
- globalThis.LumaSettings={exportCentre,checklist,get slicer(){return slicer},setSlicer(v){if(slicers.some(([k])=>k===v)){slicer=v;try{localStorage.setItem('lumaSlicer',v)}catch{}}},stepNav,adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,flatColour,readColour,colourControls};
+ // What the main download holds, shown before it is saved. rows: [[part, detail],…].
+ const fileList=(rows,file)=>'<section class="fileList" data-file-list aria-label="In this download"><h3>In this download</h3><ul>'+rows.map(([a,b])=>'<li><b>'+a+'</b><span>'+(b||'')+'</span></li>').join('')+'</ul><p class="sub">'+file+'</p></section>';
+ // One ZIP with the print files, every setting and the photos, the same button in every workspace.
+ const everything=()=>'<button class="everything custom wide spaced secondary full" data-everything>Download everything</button><p class="sub everythingNote">One ZIP with the print files, every setting and your photos. Open its design file in Luma Studio to see exactly this result.</p>';
+ const everythingNotes=(title,hasPrint,photos)=>'LUMA    /    COMPLETE DOWNLOAD\n\nDesign – '+title+'\n\nThis ZIP holds everything needed to see and print exactly this design.\n\n'+(hasPrint?'Print files: the files for your slicer.\n':'Print files: this design has no printable file yet.\n')+'Design: the Luma design file with every setting and your photos.\n'+(photos?'Photos: your original photos.\n':'Photos: no own photo was added, so the design uses a sample picture.\n')+'\nTo see exactly the same result, open Luma Studio, choose Open and select the design file from the Design folder.\n\nLuma Studio © Mehregan Ebrahimi. All rights reserved. Personal, non-commercial use only. Copying, redistribution and commercial use are not permitted.\n';
+ globalThis.LumaSettings={fileList,everything,everythingNotes,exportCentre,checklist,get slicer(){return slicer},setSlicer(v){if(slicers.some(([k])=>k===v)){slicer=v;try{localStorage.setItem('lumaSlicer',v)}catch{}}},stepNav,adjustedRgb,sections,icon,colourDefaults,colourBounds,supportsColour,flatColour,readColour,colourControls};
 })();

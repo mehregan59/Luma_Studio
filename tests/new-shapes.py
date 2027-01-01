@@ -32,9 +32,11 @@ async def main():
    for i in range(18,26):
     await tile(i).click();await expect(tile(i)).to_have_attribute('aria-pressed','true')
    await page.get_by_role('button',name='Photo art',exact=True).click()
-   for i in range(26,33):
+   # The flat Photo art fan is retired: the folding fan lives in Simple DIY.
+   await expect(tile(26)).to_have_count(0)
+   for i in range(27,33):
     await tile(i).click();await expect(tile(i)).to_have_attribute('aria-pressed','true')
-   print('check: studio fills the window; 8 new lamps and 7 new Photo art shapes open')
+   print('check: studio fills the window; 8 new lamps and 6 new Photo art shapes open; no flat fan in Photo art')
    # One Clear button; samples only while no own photo is in use; the photo follows every shape.
    await tile(8).click();await tabs.get_by_role('button',name='Picture',exact=True).click()
    await expect(page.locator('#controls .samples')).to_have_count(1)
@@ -43,7 +45,7 @@ async def main():
    await expect(clear).to_be_visible();await expect(page.locator('#controls .samples')).to_have_count(0)
    for old in ['Remove selected photo','Move photo earlier','Move photo later']:await expect(page.get_by_role('button',name=old,exact=True)).to_have_count(0)
    await expect(page.locator('#options.ownPhoto')).to_have_count(1)
-   for i in [30,31,32,26]:
+   for i in [30,31,32,27]:
     await tile(i).click();await tabs.get_by_role('button',name='Picture',exact=True).click();await expect(clear).to_be_visible();await expect(page.locator('#controls .samples')).to_have_count(0)
    await page.get_by_role('button',name='Lamps',exact=True).click();await tile(20).click();await tabs.get_by_role('button',name='Picture',exact=True).click();await expect(clear).to_be_visible()
    await clear.click();await expect(page.locator('#controls .samples')).to_have_count(1);await expect(page.locator('#options.ownPhoto')).to_have_count(0);await expect(page.get_by_role('button',name='Photo 1',exact=True)).to_have_count(0)
@@ -87,8 +89,8 @@ async def main():
    context,page,errors=await start(browser,1280,1800,lang)
    await page.locator('#tourSkip').click()
    await expect(page.locator('#options button[data-design="20"]')).to_contain_text(words[2])
-   await page.locator('#art').click();await expect(page.locator('#options button[data-design="30"]')).to_contain_text(words[0]);await expect(page.locator('#options button[data-design="26"]')).to_contain_text(words[1])
-   for i in range(26,33):
+   await page.locator('#art').click();await expect(page.locator('#options button[data-design="30"]')).to_contain_text(words[0]);await expect(page.locator('#options button[data-design="26"]')).to_have_count(0)
+   for i in range(27,33):
     await page.locator(f'#options button[data-design="{i}"]').click();text=await page.locator('#controls').inner_text()
     for english in ['A photo window','An open fan','A five-point star','Two panels meet','A square turned','A soft drop','A rounded cloud','Fold angle']:assert english not in text,(lang,i,english)
    await page.locator('#options button[data-design="8"]').click();await page.locator('.tabrow [data-tab="1"]').click()

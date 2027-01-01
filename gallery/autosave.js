@@ -23,7 +23,7 @@
    const {p,busy}=diy.state();if(busy)return null;
    const photo=diy.photo(),saved=diy.saved();
    if(saved!==lastPhoto){lastPhoto=saved;if(photo)store('put',new Blob([saved],{type:'application/json'}),'diy');else store('delete','diy')}
-   return {v:1,kind:'diy',title:['Halo','Orbit','Luna','Globe'][p.shape]+' · Simple DIY',photo:!!photo,json:lumaTools.designFile(p)}
+   return {v:1,kind:'diy',title:['Halo','Orbit','Luna','Globe','Fan'][p.shape]+' · Simple DIY',photo:!!photo,json:lumaTools.designFile(p)}
   }
   const file=s.picture===7&&personal?sources.get(personal)||null:null,set=galleryPhotos();
   const signature=set.map(q=>q.src).join();if(file&&(file!==lastFile||signature!==lastPhoto)){lastFile=file;lastPhoto=signature;store('put',set.length>1?set.map(q=>q.file):file,'gallery')}

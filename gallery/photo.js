@@ -62,15 +62,15 @@
  const warning='Non-flat colour prints stand vertically and can take much longer, with high filament and purge waste. Prefer monochrome unless you have an independent multi-nozzle or multi-tool printer. These printers reduce colour-change waste but normally use one tool at a time. Select your actual printer and inspect the sliced colour paths before printing.';
  function readEdits(list,gallery=false){
   if(list===undefined)return [];if(!Array.isArray(list)||list.length>4)throw Error('Invalid photo crops.');
-  return list.map(q=>{const out={};for(const [k,a,b,fallback] of gallery?[['zoom',.05,5,1],['offset',-100,100,0],['vertical',-100,100,0],['contrast',.5,1.7,1]]:[['zoom',.05,5,1],['dx',-1,1,0],['dy',-1,1,0],['brightness',-.5,.5,0],['contrast',.2,2.4,1],['gamma',.4,2.6,1]]){const v=q[k]??fallback;if(!Number.isFinite(v)||v<a||v>b)throw Error('Invalid photo crops.');out[k]=v}out.rotation=[0,90,180,270].includes(q.rotation)?q.rotation:0;out.mirror=q.mirror===true;out.invert=q.invert===true;out.auto=q.auto===true;return out});
+  return list.map(q=>{const out={};for(const [k,a,b,fallback] of gallery?[['zoom',.05,5,1],['offset',-100,100,0],['vertical',-100,100,0],['contrast',.5,1.7,1],['tone',-.5,.5,0],['gamma',.4,2.6,1]]:[['zoom',.05,5,1],['dx',-1,1,0],['dy',-1,1,0],['brightness',-.5,.5,0],['contrast',.2,2.4,1],['gamma',.4,2.6,1]]){const v=q[k]??fallback;if(!Number.isFinite(v)||v<a||v>b)throw Error('Invalid photo crops.');out[k]=v}out.rotation=[0,90,180,270].includes(q.rotation)?q.rotation:0;out.mirror=q.mirror===true;out.invert=q.invert===true;out.auto=q.auto===true;return out});
  }
  // The gallery and the bundled DIY engine each contain this module. Keep one
  // session on globalThis so bundling cannot split the user's photo library.
  const session=globalThis.__lumaPhotoSession||(globalThis.__lumaPhotoSession={photos:[],edits:[],layout:0,active:0,layoutAuto:true});
  const freshEdit=()=>({zoom:1,x:0,y:0,rotation:0,mirror:false,contrast:1,brightness:0,gamma:1,invert:false,auto:true});
- function fromGallery(q={}){return {...freshEdit(),zoom:q.zoom??1,x:(q.offset??0)/100,y:(q.vertical??0)/100,rotation:q.rotation??0,mirror:q.mirror===true,contrast:q.contrast??1,auto:q.auto===true}}
+ function fromGallery(q={}){return {...freshEdit(),zoom:q.zoom??1,x:(q.offset??0)/100,y:(q.vertical??0)/100,rotation:q.rotation??0,mirror:q.mirror===true,contrast:q.contrast??1,brightness:q.tone??0,gamma:q.gamma??1,invert:q.invert===true,auto:q.auto===true}}
  function fromDIY(q={}){return {...freshEdit(),zoom:q.zoom??1,x:q.dx??0,y:q.dy??0,rotation:q.rotation??0,mirror:q.mirror===true,brightness:q.brightness??0,contrast:q.contrast??1,gamma:q.gamma??1,invert:q.invert===true,auto:q.auto===true}}
- function toGallery(q){return {zoom:q.zoom,offset:q.x*100,vertical:q.y*100,contrast:q.contrast,rotation:q.rotation,mirror:q.mirror,auto:q.auto===true}}
+ function toGallery(q){return {zoom:q.zoom,offset:q.x*100,vertical:q.y*100,contrast:q.contrast,tone:q.brightness??0,gamma:q.gamma??1,invert:q.invert===true,rotation:q.rotation,mirror:q.mirror,auto:q.auto===true}}
  function toDIY(q){return {zoom:q.zoom,dx:q.x,dy:q.y,brightness:q.brightness,contrast:q.contrast,gamma:q.gamma,invert:q.invert,rotation:q.rotation,mirror:q.mirror,auto:q.auto===true}}
  function clearSession(){session.photos.splice(0);session.edits=[];session.layout=0;session.active=0;session.layoutAuto=true}
  function autoLayout(images,w,h){if(images.length<2)return 0;if(images.length===2)return w>=h?0:1;return 2}
@@ -86,5 +86,29 @@
    return q;
   });
  }
- globalThis.LumaPhoto={placement,draw,fit,bind,warning,readEdits,checkCount,readLayout,slots,slotAt,compose,layoutControls,outlineSelection,session,fromGallery,fromDIY,toGallery,toDIY,clearSession,adapt,autoLayout,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
+ // Brightness, gamma and inverted tones, applied to the drawn pixels. `pick` returns the edit for a pixel.
+ const plain=e=>!e||!(e.tone||e.invert||(e.gamma??1)!==1);
+ function tones(ctx,w,h,pick){
+  const one=typeof pick==='function'?null:pick;if(one&&plain(one))return;
+  const pixels=ctx.getImageData(0,0,w,h),a=pixels.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const e=one||pick(x/w,y/h);if(plain(e))continue;
+   const i=4*(y*w+x),g=1/(e.gamma??1);
+   for(let k=0;k<3;k++){let u=clamp(a[i+k]/255+(e.tone||0),0,1)**g;if(e.invert)u=1-u;a[i+k]=Math.round(255*u)}
+  }
+  ctx.putImageData(pixels,0,0);
+ }
+ // Source pixels per printed millimetre for each photo. Below about three, fine detail prints soft.
+ const sharpEnough=3;
+ function density(images,edits,w,h,layout=0){
+  if(!images.length)return [];
+  const list=slots(images.length,layout);
+  return images.map((img,i)=>{const e=edits[i]||{},sw=img.naturalWidth||img.width,sh=img.naturalHeight||img.height;return 1/placement(sw,sh,w*list[i].w,h*list[i].h,{zoom:e.zoom,rotation:e.rotation}).scale});
+ }
+ function softPhotos(images,edits,w,h,layout=0){return density(images,edits,w,h,layout).map((d,i)=>d<sharpEnough?i+1:0).filter(Boolean)}
+ function softNote(images,edits,w,h,layout=0,cls='note warn'){
+  const low=softPhotos(images,edits,w,h,layout);if(!low.length)return '';
+  return '<p class="'+cls+'" data-low-resolution>'+(images.length>1?'Photo '+low.join(', ')+' has too few pixels for this size and may print soft.':'This photo has too few pixels for this size and may print soft.')+' Use a larger original, zoom out or make the design smaller.</p>';
+ }
+ globalThis.LumaPhoto={tones,density,softPhotos,softNote,sharpEnough,placement,draw,fit,bind,warning,readEdits,checkCount,readLayout,slots,slotAt,compose,layoutControls,outlineSelection,session,fromGallery,fromDIY,toGallery,toDIY,clearSession,adapt,autoLayout,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
 })();

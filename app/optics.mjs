@@ -25,6 +25,16 @@ export function irradiance(p,d){
   return (.39+factor*((1-b)*((1-a)*map[k]+a*map[k+1])+b*((1-a)*map[k+stride]+a*map[k+stride+1])))*p.exposure
  }
 }
+// Fan blades carry their own thickness per point: light from behind, or the plain printed surface.
+export function bladeLight(r,p,tint,on){
+ const a=new Float32Array(r.v.length);
+ for(let i=0,k=0;i<a.length;i+=3,k++){
+  const th=r.th[k];
+  if(on)a.set(pigmentTransmission(0,0,0,Math.max(.003,.62*p.exposure*Math.exp(-1.55*(th-1)))),i);
+  else{const q=.74+.18*Math.max(0,Math.min(1,(p.hi-th)/(p.hi-p.lo)));a[i]=q*tint.r;a[i+1]=q*tint.g;a[i+2]=q*tint.b}
+ }
+ return a
+}
 export function transmission(r,p,d,tint,on){
  const v=r.v,a=new Float32Array(v.length),illum=on?irradiance(p,d):null;
  for(let i=0;i<v.length;i+=3){

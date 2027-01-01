@@ -64,6 +64,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 /* Privacy policy, order terms and imprint */
 .legal{max-width:780px;margin:0 auto;padding:clamp(32px,5vw,64px) 20px 72px}.legal h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}.legal h2{font-size:1.35rem;margin:34px 0 8px}.legal p,.legal li{color:var(--soft);margin-top:10px}.legal ul{padding-left:22px;margin:0}.legal a{color:var(--ink)}.legal .stand{font-size:.88rem}.legal address{font-style:normal;white-space:pre-line;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;color:var(--ink)}
 .legal article,.tr>span{display:none}html:not([data-l]) .legal article[lang=en],html[data-l=fr] .legal article[lang=fr],html[data-l=de] .legal article[lang=de]{display:block}html:not([data-l]) .tr>[lang=en],html[data-l=fr] .tr>[lang=fr],html[data-l=de] .tr>[lang=de]{display:inline}
+
+.foot .rights{flex-basis:100%;opacity:.75;font-size:.8rem;margin-top:6px}
 </style>
 <script>try{var t=localStorage.getItem('lumaTheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('lumaLang')||navigator.language.slice(0,2);if(l==='de'||l==='fr'){document.documentElement.dataset.l=l;document.documentElement.lang=l}}catch(e){}</script>
 </head>
@@ -149,7 +151,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 </main>
 <footer class="foot">
  <div><b>Luma Studio</b></div>
- <nav id="legalNav" aria-label="Legal"><a class="tr" href="privacy.html"><span lang="en">Privacy policy</span><span lang="fr">Politique de confidentialité</span><span lang="de">Datenschutzerklärung</span></a><a class="tr" href="terms.html"><span lang="en">Order terms</span><span lang="fr">Conditions de commande</span><span lang="de">Bestellbedingungen</span></a><a class="tr" href="imprint.html"><span lang="en">Imprint</span><span lang="fr">Mentions légales</span><span lang="de">Impressum</span></a></nav>
+ <nav id="legalNav" aria-label="Legal"><a class="tr" href="privacy.html"><span lang="en">Privacy policy</span><span lang="fr">Politique de confidentialité</span><span lang="de">Datenschutzerklärung</span></a><a class="tr" href="terms.html"><span lang="en">Order terms</span><span lang="fr">Conditions de commande</span><span lang="de">Bestellbedingungen</span></a><a class="tr" href="imprint.html"><span lang="en">Imprint</span><span lang="fr">Mentions légales</span><span lang="de">Impressum</span></a><a class="tr" href="licence.html"><span lang="en">Licence</span><span lang="fr">Licence</span><span lang="de">Lizenz</span></a></nav>
 </footer>
 <script>(function(){var r=document.documentElement,s=document.getElementById('lang'),T={en:['Order terms','Language','Legal'],fr:['Conditions de commande','Langue','Mentions légales'],de:['Bestellbedingungen','Sprache','Rechtliches']};function paint(){var l=r.dataset.l||'en';s.value=l;document.title=T[l][0]+' · Luma Studio';s.setAttribute('aria-label',T[l][1]);document.getElementById('legalNav').setAttribute('aria-label',T[l][2])}s.onchange=function(){if(s.value==='en'){delete r.dataset.l}else{r.dataset.l=s.value}r.lang=s.value;try{localStorage.setItem('lumaLang',s.value)}catch(e){}paint()};paint()})()</script>
 </body></html>

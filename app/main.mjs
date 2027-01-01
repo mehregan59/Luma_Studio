@@ -8,7 +8,8 @@ import {quality,safety,bill,csv,product} from './electrical.mjs';
 import {steps,manual} from './manual.mjs';
 import {patchSize,grid as pigmentGrid} from './pigments.mjs';
 import {grid} from './pigments.mjs';
-import {defaults,families,feet,styles,plinths,grains,materials,palette,layout,ledFrameSettings,bedInfo,pi,rnd,teaWarning} from './spec.mjs';
+import {defaults,families,feet,styles,plinths,grains,materials,palette,layout,ledFrameSettings,bedInfo,pi,rnd,teaWarning,tubeShape} from './spec.mjs';
+import {fanTips,fanLimits,fanNotes,fanIssues} from './fan.mjs';
 import {viewer} from './display.mjs';
 import {resolution} from './relief.mjs';
 import {guide,standSupports,towerSupports} from './print.mjs';
@@ -97,8 +98,8 @@ function photoAction(action){
 
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
 try{display=viewer($)}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
-const bounds={...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),...globalThis.Wind.stripLimits,teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],bend:[12,100,.5],length:[50,10000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[.05,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02]};
-const choices={photoLayout:[0,1,2],standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2,3],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],cut:[10,25,50]};
+const bounds={...fanLimits,...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),...globalThis.Wind.stripLimits,teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],bend:[12,100,.5],length:[50,10000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[.05,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02]};
+const choices={glow:[0,1],photoLayout:[0,1,2],standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2,3,4],fanTip:[0,1,2,3],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],cut:[10,25,50]};
 const photoKeys=['brightness','contrast','gamma','invert','mirror','rotation','dx','dy','zoom'];
 const presets=[['Graphite','#293446','#f7f6f2','#8391a7','#ffffff'],['Porcelain','#f7f6f2','#293446','#8391a7','#ffffff'],['Jade','#14343a','#e8b974','#448c82','#fbf7eb'],['Clay','#583d40','#f5b889','#be6751','#fffaf1'],['Linen','#e1d6c1','#203b45','#b56b38','#ffffff'],['Night','#1c2036','#80dbc7','#465190','#fafaff'],['Plum','#392337','#edbc86','#985173','#fff7f2'],['Ink','#242728','#a9b5b8','#585d5e','#f8f6ec']];
 function msg(text,busy=false){
@@ -119,20 +120,22 @@ function assembledSize(){
  }
  return hi.map((x,k)=>x-lo[k]);
 }
-const state=()=>({p,d,size:assembledSize(),housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)});
+const state=()=>({p,d,size:d.fan?[d.fan.width,d.fan.height,d.fan.thick]:assembledSize(),housing:bodySize(),busy:!!dlTask,problem:!loading&&!!(err||data?.issues?.length)});
 const refreshEstimate=sync?()=>sync(state()):orderUI(state,download);
 function update(){
  p=ledFrameSettings(p);
  if(p.manualCut)p.cut=rnd(p.customCut);
  if(!p.compact)p.cluster=false;
- if(p.shape>=2)p.band=Math.max(5,p.band);
- if(p.shape>=2)p.vertical=true;
+ if(tubeShape(p))p.band=Math.max(5,p.band);
+ if(tubeShape(p))p.vertical=true;
+ // The folding fan prints flat in one colour, blade by blade.
+ if(p.shape===4){p.colour=0;p.vertical=false;p.brace=false;p.fanBlades=Math.round(p.fanBlades);p.fanAngle=Math.round(p.fanAngle);p.fanR=Math.round(p.fanR)}
  if(p.colour)p.brace=false;
  p.pitch=Math.max(.06,p.pitch);
- if(p.colour){p.lo=Math.max(p.lo,p.shape>=2?1.5:1);p.edge=Math.max(p.edge,p.lo);p.hi=Math.max(p.lo+.4,p.hi)}
+ if(p.colour){p.lo=Math.max(p.lo,tubeShape(p)?1.5:1);p.edge=Math.max(p.edge,p.lo);p.hi=Math.max(p.lo+.4,p.hi)}
  p.hi=Math.max(p.hi,p.lo+.25);
  d=layout(p);
- mode=validPreview(mode,!!d.tea,d.tube);
+ mode=validPreview(mode,!!d.tea,d.tube,!!d.fan);
 }
 function sample(preview){applyPhotoDefaults();const parts=sampleTiles(preview);let t;do{t=parts.next()}while(!t.done);return t.value}
 // Select a distinct photographic sample for each aspect ratio.
@@ -150,7 +153,7 @@ function* sampleTiles(preview){
  const {m,n}=p.colour?grid(p,preview):resolution(p,preview),w=m+1,h=n+1;
  let rgb=p.colour?new Uint8Array(3*w*h):null;
  if(!custom){
-  let key=String(p.shape);if(!demo[key])demo[key]=artwork(...[[109,153],[165,165],[545,156],[545,156]][p.shape],null).image;
+  let key=String(p.shape);if(!demo[key])demo[key]=artwork(...[[109,153],[165,165],[545,156],[545,156],[320,152]][p.shape],null).image;
   source=demo[key]
  }
  let tmp=document.createElement('canvas'),v=new Uint8Array(w*h),show=preview&&tab===1&&$('thumb'),buf;
@@ -190,7 +193,9 @@ function* sampleTiles(preview){
   if(d.circle&&count===1){c.globalCompositeOperation='destination-in';c.beginPath();c.arc(w/2,h/2,w/2,0,2*pi);c.fill()}
   let inset=p.colour?1:p.band*w/d.lightWidth;c.globalCompositeOperation='source-over';c.strokeStyle='#e6be78';c.lineWidth=1.6;
   if(d.circle&&count===1){c.beginPath();c.arc(w/2,h/2,w/2-inset,0,2*pi);c.stroke()}
-  else if(count===1)c.strokeRect(d.tube?-4:inset,inset,d.tube?show.width+8:w-2*inset,h-2*inset);
+  else if(count===1&&!d.fan)c.strokeRect(d.tube?-4:inset,inset,d.tube?show.width+8:w-2*inset,h-2*inset);
+  // Show the open fan over the crop: everything outside the blades is not printed.
+  if(d.fan){const f=d.fan,k=w/f.W,cx=w/2,cy=h*(1+f.yb/f.H),half=Math.min(f.A/2+.6/f.r0,pi/2);for(const g of [c,overview?.getContext('2d')].filter(Boolean)){g.save();g.beginPath();g.rect(0,0,w,h);g.arc(cx,cy,f.R*k,-pi/2-half,-pi/2+half);g.arc(cx,cy,f.r0*k,-pi/2+half,-pi/2-half,true);g.closePath();g.fillStyle='rgba(20,28,38,.62)';g.fill('evenodd');g.restore()}}
  }
  return {w,h,p:v,rgb}
 }
@@ -206,12 +211,15 @@ function status(){
  $('save').disabled=!!dlTask;$('panel').inert=!!dlTask;$('tabs').inert=!!dlTask;for(const k of ['reset','load','printFiles','guide','check'])$(k).disabled=!!dlTask;
  let problems=err||data?.issues?.join(' · '),cut=d.cutError;
  $('status').className='status '+(loading?'wait':problems||cut?'error':'');$('sceneWait').hidden=!loading;
- $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'Review the light fit':data.checks+' fit checks · No overlaps found';
+ $('status').querySelector('span').textContent=loading?'Checking part fit…':problems?'Check the layout before printing':cut?'Review the light fit':d.fan?'Fan parts ready · print the fit test first':data.checks+' fit checks · No overlaps found';
  for(let b of root.querySelectorAll('[data-dl]'))b.disabled=!!dlTask||(waitingForPhoto&&['stl','3mf','picture','photo3mf','proof'].includes(b.dataset.dl))||(!!cut&&['3mf','frame','stl'].includes(b.dataset.dl))||((loading||!!problems)&&!['test','picture'].includes(b.dataset.dl));
- if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. '+(d.tea?'Includes the stand, lights and picture envelope. Test the slot and stability on a print.':'Includes housing, light and cable and picture envelope. Test cable bends, adhesive and snap forces on a print.')
+ if($('checks'))$('checks').textContent=loading?'Rebuilding geometry…':problems||cut||(d.fan?d.fan.n+' blades, one pin, one cap and one clip'+(d.fan.stand?', plus the stand. ':'. ')+'Print the fit test first: the blades must turn freely and the cap must snap on.':'')||data.parts.length+1+' printable parts. '+data.checks+' pair checks passed. '+(d.tea?'Includes the stand, lights and picture envelope. Test the slot and stability on a print.':'Includes housing, light and cable and picture envelope. Test cable bends, adhesive and snap forces on a print.')
 }
 function build(){
- clearTimeout(wait);previewTask?.terminate();loading=true;err='';status();
+ clearTimeout(wait);previewTask?.terminate();
+ // The fan is built in the page itself: it has no housing to fit-check in the geometry engine.
+ if(d.fan){previewTask=null;loading=false;err=fanIssues(p).join(' ');data={fan:true,parts:[],refs:[],ribs:[],issues:[],checks:0};if(err)msg(err);else draw(true);status();refreshEstimate();return}
+ loading=true;err='';status();
  wait=setTimeout(()=>{
   let w=previewTask=new Worker(workerURL);
   function finish(r){
@@ -223,21 +231,22 @@ function build(){
  },95)
 }
 function stop(){dlTask?.terminate();dlTask=null;$('task').hidden=true;status()}
-async function run(kind){
- if(dlTask)return;
+// One worker job. Resolves with the finished file, rejects with the reason, stays pending when cancelled.
+function work(kind,extra){
+ return new Promise(async(ok,no)=>{
  const w=dlTask=new Worker(workerURL);status();
- task(kind==='save'?'Collecting settings':'Preparing export',2);
  w.onmessage=({data:r})=>{
   if(dlTask!==w)return;
   if(r.status){task(r.status,r.progress);return}
-  stop();if(r.error)msg(r.error);else notifyDone(r.name,r.file)
+  w.terminate();if(r.error)no(Error(r.error));else ok(r)
  };
- w.onerror=e=>{if(dlTask===w){stop();msg(e.message||'Export failed. Try a coarser image spacing.')}};
+ w.onerror=e=>{if(dlTask===w){w.terminate();no(Error(e.message||'Export failed. Try a coarser image spacing.'))}};
  try{
   await tick();if(dlTask!==w)return;
   if(kind==='save'){keepPhotoEdit();w.postMessage({kind,p,photo:custom,photos:photos.map(q=>q.src),checks,waitingForPhoto});return}
+  if(kind==='bundle'){w.postMessage({kind,p:extra,lang:globalThis.I18n?.lang,slicer:globalThis.LumaSettings.slicer},extra.files.map(f=>f.data));return}
   let img=null;
-  if(!['test','frame','standmf','stand'].includes(kind)&&!(kind==='3mf'&&p.colour)){
+  if(!['test','frame','standmf','stand','fantest'].includes(kind)&&!(kind==='3mf'&&p.colour)){
    const tiles=sampleTiles(false);
    for(;;){
     let t=tiles.next();if(t.done){img=t.value;break}
@@ -245,15 +254,46 @@ async function run(kind){
    }
   }
   w.postMessage({p,img,kind,lang:globalThis.I18n?.lang,slicer:globalThis.LumaSettings.slicer},img?[img.p.buffer,...(img.rgb?[img.rgb.buffer]:[])]:[])
- }catch(e){if(dlTask===w){stop();msg(e.message)}}
+ }catch(e){if(dlTask===w)no(e)}
+ })
+}
+async function run(kind){
+ if(dlTask)return;
+ task(kind==='save'?'Collecting settings':'Preparing export',2);
+ try{const r=await work(kind);stop();notifyDone(r.name,r.file)}catch(e){stop();msg(e.message)}
+}
+// Print files for the chosen slicer, the design file with every setting and photo, and the photos, in one ZIP.
+async function everything(){
+ if(dlTask)return;
+ if(waitingForPhoto){msg('Choose the original photo first.');return}
+ if(loading||err||data?.issues?.length||d.cutError){msg('Check the layout before downloading everything.');return}
+ task('Preparing export',2);
+ try{
+  const stl=globalThis.LumaSettings.slicer==='stl',kinds=d.fan?['fan']:[stl?'stl':'3mf',...(p.colour?['photo3mf']:[])],files=[];
+  for(const kind of kinds){const r=await work(kind);files.push({name:'Print files/'+r.name,data:await r.file.arrayBuffer()})}
+  const design=await work('save');files.push({name:'Design/Luma_'+design.name,data:await design.file.arrayBuffer()});
+  const title=families[p.shape],r=await work('bundle',{files,photos:photos.map(q=>q.src),title,readme:globalThis.LumaSettings.everythingNotes(title+' · Simple DIY',true,photos.length)});
+  stop();notifyDone(r.name,r.file)
+ }catch(e){stop();msg(e.message)}
+}
+function lowResText(){
+ if(!photos.length)return '';
+ const edits=(p.photoEdits||[]).map((e,i)=>i===activePhoto?{zoom:p.zoom,rotation:p.rotation}:e);
+ return LumaPhoto.softNote(photos.map(q=>q.img),edits,d.lightWidth,d.lightHeight,p.photoLayout,'box warn')
+}
+const lowRes=()=>'<div id="lowRes">'+lowResText()+'</div>';
+const everythingButton=()=>globalThis.LumaSettings.everything();
+function diyFiles(){
+ const stl=globalThis.LumaSettings.slicer==='stl',rows=[['Picture',p.colour?'Separate colour file':'Included'],[d.tea?(p.frame?'Frame':'No frame'):'Housing, diffuser and rim',d.tea?'':(data?.parts?.length||'')+' parts'],['Stand',d.tea?'LED tea-light':(d.tube?plinths:feet)[p.stand]]];
+ return globalThis.LumaSettings.fileList(rows,stl?'ZIP with one STL per part and the build guide':bedInfo(p).large?'ZIP with one 3MF per part':'One ready 3MF project, one plate per part')
 }
 function toolbar(){
  $('return').hidden=mode===0;
  $('light').hidden=![0,1,4,6,7].includes(mode);
- $('views').innerHTML=previewViews(!!d.tea,d.tube).map(([i,name])=>'<button data-mode="'+i+'"'+active(mode===i)+'>'+name+'</button>').join('');
+ $('views').innerHTML=previewViews(!!d.tea,d.tube,!!d.fan).map(([i,name])=>'<button data-mode="'+i+'"'+active(mode===i)+'>'+name+'</button>').join('');
  $('tabs').innerHTML=settingTabs.map(([i,name])=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'"'+active(tab===i)+'>'+globalThis.LumaSettings.icon(globalThis.LumaSettings.sections[settingTabs.findIndex(([id])=>id===i)][0])+'<span>'+name+'</span></button>').join('');
- $('eyebrow').textContent='0'+(p.shape+1)+'   /   '+['RECTANGLE','CIRCLE','CYLINDER','SPHERE'][p.shape];
- $('family').textContent=families[p.shape]+'  ·  '+styles[p.style];
+ $('eyebrow').textContent='0'+(p.shape+1)+'   /   '+['RECTANGLE','CIRCLE','CYLINDER','SPHERE','FOLDING FAN'][p.shape];
+ $('family').textContent=families[p.shape]+'  ·  '+(d.fan?fanTips[d.fan.tip]:styles[p.style]);
  $('light').setAttribute('aria-pressed',String(lit));$('light').lastElementChild.textContent=lit?'Lamp on':'Lamp off';
  const size=bodySize();
  let text=[
@@ -269,9 +309,10 @@ function toolbar(){
   [(d.tube?plinths:feet)[p.stand]+(d.tube?' base':' stand'),standNote()+' Drag to rotate. Select Lamp to return.'],
  ][mode];
  if(d.tea&&mode!==7&&mode!==8)text=[mode===9?'LED tea-light '+(d.tube?'base':'stand'):(p.frame?'Open-frame picture':'Frameless picture'),(p.frame?'The open frame sits in its matching tea-light stand.':d.tube?'The sleeve sits in a ring seat around the lights.':'The picture stands in a 9 mm slot in front of the lights.')+' '+d.route.name+'. '+teaWarning];
- $('viewTitle').textContent=text[0];$('caption').textContent=text[1];$('metric').textContent=d.tea?picSize()+' mm':mode===9?'Fits '+size+' mm':(mode>=7?picSize():size)+' mm'
+ if(d.fan)text={0:['Folding fan',d.fan.n+' separate blades turn on one pin. No frame. Drag to rotate.'],1:['The picture side','Your photo runs across all blades. Neighbouring blades overlap a little, which shows as a fine darker line.'],6:['Fan parts','Blades, pin, snap-on cap, open-angle clip'+(d.fan.stand?' and stand':'')+', laid out beside each other.'],7:['Picture relief',lit?'Simulated light from behind the blades. Switch off to inspect the surface.':'Dark areas print thicker. Switch on the light to see the picture.']}[mode]||['Folding fan',''];
+ $('viewTitle').textContent=text[0];$('caption').textContent=text[1];$('metric').textContent=d.fan?'R '+d.fan.R+' mm · '+d.fan.n+' blades':d.tea?picSize()+' mm':mode===9?'Fits '+size+' mm':(mode>=7?picSize():size)+' mm'
 }
-function bodySize(){return (d.round?'Ø ':'')+[2*d.A,...(d.round?[]:[2*d.B]),d.tube?d.zt+3.75:d.F].map(rnd).join(' × ')}
+function bodySize(){if(d.fan)return [d.fan.width,d.fan.height,d.fan.thick].map(rnd).join(' × ');return (d.round?'Ø ':'')+[2*d.A,...(d.round?[]:[2*d.B]),d.tube?d.zt+3.75:d.F].map(rnd).join(' × ')}
 function picSize(){return (d.round?'Ø ':'')+d.w+(d.circle?'':' × '+d.h)}
 const button=(k,v,t)=>'<button data-key="'+k+'" data-val="'+v+'"'+active(p[k]===v)+'>'+t+'</button>';
 const seg=(k,options,fn=x=>x)=>'<div class="segment">'+options.map(x=>button(k,x,fn(x))).join('')+'</div>';
@@ -343,14 +384,62 @@ function meshControls(){
 }
 function picButton(){return globalThis.LumaSettings.slicer==='stl'&&!p.colour?'':down('photo3mf',p.colour?(globalThis.LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF'):'Monochrome picture 3MF',true)}
 function printSections(){return '<div class="printSections" role="group" aria-label="Print sections"><button id="printDownloads" aria-pressed="'+!printAssembly+'">Print files</button><button id="printAssembly" aria-pressed="'+printAssembly+'">Assembly</button></div>'}
+// Settings for the folding fan. It has no housing, frame or built-in light, so it gets its own plain panels.
+function shapeCards(fanIcon){
+ const svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>','<ellipse cx="23.5" cy="5" rx="9" ry="2.6"/><path d="M14.5 5C2 12 2 27 14.5 33c0 3.5 18 3.5 18 0C45 27 45 12 32.5 5M5.5 19c0 6 36 6 36 0"/>',fanIcon];
+ return heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder','Sphere','Folding fan'][i]+'</small>')).join('')+'</div><hr>'
+}
+function fanFiles(){
+ const f=d.fan,stl=globalThis.LumaSettings.slicer==='stl';
+ return globalThis.LumaSettings.fileList([['Blades',f.n+' · numbered'],['Pin, cap and clip','One plate'],['Stand',f.stand?'Fan stand':'No stand']],stl?'ZIP with one STL per plate and the build notes':'One ready 3MF project, one plate per group')
+}
+function lightPreview(){
+ return heading('Light preview')+'<div class="segment" role="group" aria-label="Light preview">'+[['Daylight',0],['Warm white',1],['Off',2]].map(([name,v])=>'<button data-glow="'+v+'"'+active(v===2?!lit:lit&&p.glow===v)+'>'+name+'</button>').join('')+'</div>'+note('The preview colour is an estimate. Your lamp or bulb decides the real colour.')
+}
+function fanScreen(){
+ const f=d.fan,slicer=globalThis.LumaSettings.slicer;
+ if(tab===0)return heading('Fan size')+pair(num('fanR','Fan radius'),num('fanBlades','Blades',''))+pair(num('fanAngle','Opening','°'),'<div>'+note('10–15 blades · 120–160°.')+'</div>')+
+  heading('Blade tip')+seg('fanTip',[0,1,2,3],i=>fanTips[i])+
+  '<div class="box">'+row('Open fan',rnd(f.W)+' × '+rnd(f.H)+' mm')+row('One blade',rnd(f.bladeW)+' × '+rnd(f.bladeL)+' mm')+row('Stack on the pin',rnd(f.S)+' mm')+row('Frame','None · frameless')+'</div>'+
+  note('The blades are the picture. They fold together on one pin and open again in the same order.')+bedWarning()+
+  heading('Stand','Edit stand ↗','standSettings')+note(f.stand?'Two-arm fan stand':'No stand')+'<hr>'+
+  heading('Your lithophane','Edit photo ↗','edit')+'<button class="upload full" id="pick">'+(custom?'Add photos':'Add your own photo')+'</button>';
+ if(tab===2)return heading('Frame')+note('The fan has no frame. A pivot pin, a snap-on cap and a snap-on clip hold the blades.')+'<hr>'+heading('Colours')+
+  '<div class="colors"><label><input id="col3" type="color" value="'+p.cols[3]+'">Blades</label><label><input id="col0" type="color" value="'+p.cols[0]+'">Pin, clip and stand</label></div>'+note('Use translucent white for the blades.');
+ if(tab===6)return heading('Stand')+seg('fanStand',[true,false],v=>v?'Fan stand':'No stand')+
+  note(f.stand?'A flat base with two slotted arms carries the two outer blades, so the open fan stands on its own. Base '+rnd(2*(f.ra+30))+' × '+rnd(f.depth)+' mm. Check that it stands firmly.':'No stand: lean the open fan safely or hold it against the light.');
+ if(tab===4)return lightPreview()+heading('Lighting')+note('The fan has no built-in light. Place it in front of a window or a lamp and use Lamp on to preview it.')+'<p class="note warn">Keep the fan away from candles, open flames and hot lamps.</p>'+range('dimmer','Preview brightness');
+ if(printAssembly)return printSections()+heading('Fan assembly')+
+  ['Print the fit test first: two plain blades, the pin and the cap.','Put the pin through blade 1 from the back. Add the blades in the order of their numbers, picture side towards you: even numbers to the right, odd numbers to the left.','Press the cap onto the split end of the pin until it snaps.','Open the fan and press the clip onto the pin head from the back. Pull it off to fold the fan.',...(f.stand?['Lower the open fan into the stand: the two outer blades sit in the two arms.']:[])].map((t,i)=>'<p><b>'+(i+1)+'.</b> '+t+'</p>').join('')+
+  '<p class="note warn">Keep the fan away from candles, open flames and hot lamps.</p><button id="fanNotes" class="link">Save the build notes ↓</button>';
+ return printSections()+globalThis.LumaSettings.exportCentre('project')+'<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+
+  heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+fanFiles()+bedWarning()+
+  down('fan',slicer==='stl'?'Fan STL kit + notes (ZIP)':'Fan kit 3MF',true)+down('fantest',slicer==='stl'?'Fit test STLs (ZIP)':'Fit test 3MF')+everythingButton()+
+  note('Monochrome · blades print flat with 0.10 mm layers and 100% infill. Select your installed printer and filament presets. No G-code.')+
+  note('These parts have not been test printed for your printer. Print the fit test first.')+'<button id="fanNotes" class="link">Save the build notes ↓</button>'
+}
+function fanPicture(res){
+ return heading('Picture',custom||waitingForPhoto?'Clear photos':'Reset edits','sample')+
+ '<button class="upload full" id="pick">'+(waitingForPhoto?'Choose original photo':custom?'Add photos':'Upload a photo')+'</button>'+
+ photoChoices()+'<canvas id="thumb" aria-label="Cropped image"></canvas><p>Drag to move the photo. Scroll to zoom in or out.</p><div class="segment"><button id="fitWholePhoto">Fit whole photo</button><button id="fillShapePhoto">Fill shape</button></div>'+
+ note('The shaded area lies outside the blades and is not printed. A wide photo fills the open fan best.')+lowRes()+'<hr>'+
+ heading('Crop','Reset crop','resetCrop')+range('zoom','Zoom')+range('dx','Horizontal')+range('dy','Vertical')+seg('rotation',choices.rotation,i=>i+'°')+
+ '<div class="two">'+['mirror','invert'].map((k,i)=>'<button data-key="'+k+'" data-val="'+(!p[k])+'"'+active(p[k])+'>'+['Mirror','Invert tones'][i]+'</button>').join('')+'</div>'+
+ heading('Image tones','Reset this photo','resetPhoto')+range('brightness','Brightness')+range('contrast','Contrast')+range('gamma','Gamma')+
+ '<hr>'+heading('Thickness')+pair(num('lo','Lightest'),num('hi','Darkest'))+note('Thinner blades keep the stack on the pin short. Dark pixels print thicker.')+
+ '<button id="review" class="primary full">Review print files →</button>'
+}
 function screen(reset=false){
  applyPhotoDefaults();
  const scroll=reset?0:panel.scrollTop,expand=reset?[]:[...panel.querySelectorAll('details[open] summary')].map(t=>t.textContent);toolbar();
  let res=resolution(p,false),c=palette(p);
  let text='';
- if(tab===0){
- let svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>','<ellipse cx="23.5" cy="5" rx="9" ry="2.6"/><path d="M14.5 5C2 12 2 27 14.5 33c0 3.5 18 3.5 18 0C45 27 45 12 32.5 5M5.5 19c0 6 36 6 36 0"/>'];
- text=(sync?'':heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder','Sphere'][i]+'</small>')).join('')+'</div><hr>')+
+ const fanIcon='<path d="M23.5 35 6 17a24 24 0 0 1 35 0Z"/><path d="M23.5 35 14 10M23.5 35V8M23.5 35 33 10"/>';
+ if(d.fan&&tab!==1){text=(tab===0&&!sync?shapeCards(fanIcon):'')+fanScreen()}
+ else if(d.fan){text=fanPicture(res)}
+ else if(tab===0){
+ let svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>','<ellipse cx="23.5" cy="5" rx="9" ry="2.6"/><path d="M14.5 5C2 12 2 27 14.5 33c0 3.5 18 3.5 18 0C45 27 45 12 32.5 5M5.5 19c0 6 36 6 36 0"/>',fanIcon];
+ text=(sync?'':heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder','Sphere','Folding fan'][i]+'</small>')).join('')+'</div><hr>')+
  heading('Lithophane size',!d.round?(p.lock?'Unlock ratio':'Lock ratio'):'', 'lock')+
  (d.tube?pair(num('diam','Edge diameter'),num('tall','Height')):d.circle?'<div class="two">'+num('d','Diameter')+'<div>'+note('The image crops to a circle.')+'</div></div>':pair(num('w','Width'),num('h','Height')))+
  (d.cutError?'<div class="box warn">'+d.cutError+' <button id="cutEdit" class="link">Edit light ↘</button></div>':'')+note('80–350 mm per picture dimension.'+(d.tea?'':' The bottom cable exit stays the same size.'))+
@@ -364,11 +453,11 @@ function screen(reset=false){
  }else if(tab===1){
  text=heading('Picture',custom||waitingForPhoto?'Clear photos':'Reset edits','sample')+
  '<button class="upload full" id="pick">'+(waitingForPhoto?'Choose original photo':custom?'Add photos':'Upload a photo')+'</button>'+
- photoChoices()+'<canvas id="thumb" aria-label="Cropped image"></canvas><p>Drag to move the photo. Scroll to zoom in or out.</p><div class="segment"><button id="fitWholePhoto">Fit whole photo</button><button id="fillShapePhoto">Fill shape</button></div>'+method()+illumination()+
+ photoChoices()+'<canvas id="thumb" aria-label="Cropped image"></canvas><p>Drag to move the photo. Scroll to zoom in or out.</p><div class="segment"><button id="fitWholePhoto">Fit whole photo</button><button id="fillShapePhoto">Fill shape</button></div>'+lowRes()+method()+illumination()+
  note((d.tube?'Use a panorama. Both sides meet at the back. The sleeve limits outward slopes to reduce overhangs. ':'')+(p.colour?'The crop shows the image inside the border.':'The fine line marks the border. Dark pixels print thicker.'))+precision(res)+'<hr>'+
  heading('Crop','Reset crop','resetCrop')+range('zoom','Zoom')+range('dx','Horizontal')+range('dy','Vertical')+seg('rotation',choices.rotation,i=>i+'°')+
  '<div class="two">'+['mirror','invert'].map((k,i)=>'<button data-key="'+k+'" data-val="'+(!p[k])+'"'+active(p[k])+'>'+['Mirror','Invert tones'][i]+'</button>').join('')+'</div>'+
- heading('Image tones')+(p.colour?range('blend','Colour dither')+note('Increase to soften colour bands. Reduce for smoother solid areas and smaller files.'):'')+range('brightness','Brightness')+range('contrast','Contrast')+range('gamma','Gamma')+
+ heading('Image tones','Reset this photo','resetPhoto')+(p.colour?range('blend','Colour dither')+note('Increase to soften colour bands. Reduce for smoother solid areas and smaller files.'):'')+range('brightness','Brightness')+range('contrast','Contrast')+range('gamma','Gamma')+
  '<hr>'+heading('Thickness and border')+pair(num('lo','Lightest'),num('hi','Darkest'))+pair(num('edge','Edge thickness'),num('band','Flat border'))+
  note(d.tea&&p.frame?'The open frame and stand follow the picture size. Reprint matching parts after changing the edge.':d.tea?'The stand seat follows the picture edge thickness. Reprint the stand after changing it.':'The seat follows the edge thickness. Regenerate the light housing and bezel after changing it. Keep the same edge size for interchangeable pictures.')+'<hr>'+prep();
  text+='<button id="review" class="primary full">Review print files →</button>'
@@ -398,14 +487,14 @@ function screen(reset=false){
  (!p.matchBase?select('standInk',[1,2,3],'Stand filament',i=>'Slot '+(i+1)+' · '+p.cols[i])+
  (p.standInk>=n&&p.standInk<3?'<label class="field">Stand colour<input type="color" id="col'+p.standInk+'" value="'+p.cols[p.standInk]+'"></label>':'')+note('Stand uses the selected slot. Shared accents use the same filament.'):'')+
  '<div class="box">'+row('Distinct filaments',new Set(c).size+' of 4')+row('Frame finish',styles[p.style])+'</div>'
- }else if(tab===4){text=ledControls()}else if(tab===3&&printAssembly){text=printSections()+buildPanel()}else{
+ }else if(tab===4){text=lightPreview()+ledControls()}else if(tab===3&&printAssembly){text=printSections()+buildPanel()}else{
  text=printSections()+globalThis.LumaSettings.exportCentre('project')+'<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
- qualityPanel()+((d.tube||p.vertical)&&p.colour?'<div class="box warn">'+LumaPhoto.warning+'</div>':'')+heading(p.colour?(d.tube||p.vertical?'Full colour · vertical':'Full colour · flat'):'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+picButton()+(globalThis.LumaSettings.slicer==='stl'?'':down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF',true)+(p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF')))+down('stl','Complete STL kit + guide',globalThis.LumaSettings.slicer==='stl')+
- (d.tea?'<button class="secondary full" data-dl="picture">Picture STL ↓</button>':pair('<button class="secondary" data-dl="picture">Picture STL ↓</button>','<button class="secondary" data-dl="test">Fit test ↓</button>'))+
+ qualityPanel()+((d.tube||p.vertical)&&p.colour?'<div class="box warn">'+LumaPhoto.warning+'</div>':'')+heading(p.colour?(d.tube||p.vertical?'Full colour · vertical':'Full colour · flat'):'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+diyFiles()+(globalThis.LumaSettings.slicer==='stl'?down('stl','Complete STL kit + guide',true):down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF',true))+everythingButton()+
+ heading('Single parts and tests')+picButton()+(globalThis.LumaSettings.slicer==='stl'?'<button class="secondary full" data-dl="picture">Picture STL ↓</button>':p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+(d.tea?'':down('test',globalThis.LumaSettings.slicer==='stl'?'Fit test STLs (ZIP)':'Fit test 3MF'))+
  (!d.tea&&p.style>=3?note(d.tube?'If slicing is slow, use Finish to smooth the cap or rear face.':p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
  (towerSupports(p)?note('The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.'):'')+
  (standSupports(p)?note('The Simple stand uses automatic '+(d.tube?'normal':'tree')+' supports in 3MF. Enable supports on the stand when using STL.'):'')+
- heading('Stand only')+(globalThis.LumaSettings.slicer==='stl'?'<button class="secondary full" data-dl="stand">Stand STL ↓</button>':pair('<button class="secondary" data-dl="standmf">Stand 3MF ↓</button>','<button class="secondary" data-dl="stand">Stand STL ↓</button>'))+
+ heading('Stand only')+(globalThis.LumaSettings.slicer==='stl'?'<button class="secondary full" data-dl="stand">Stand STL ↓</button>':'<button class="secondary full" data-dl="standmf">Stand 3MF ↓</button>')+
  note('Check sliced layers for gaps or floating areas. The starting profile uses 256 × 256 mm plates.'+(bedInfo(p).large?' Switch to a suitable printer before slicing. Keep the scale at 100%.':'')+' Select your installed printer and filament presets. Check the nozzle, bed, supports and purge tower space in your slicer. No G-code.')+
  (p.colour?note('Selected colour profile · '+looks[p.look]+'. The STL contains only the relief. For colour, open the picture 3MF as a project and keep all parts together. Check that the purge tower and its brim fit on the bed and clear the picture before printing. Slice plate → Preview → Filament. '+(d.tube||p.vertical?'For vertical colour, inspect every material path throughout the height. Thin colour regions may need nozzle and filament calibration.':'Check white at 0.10–0.20 mm, then colour where needed at 0.30–0.90 mm, then white relief.')+' The frame downloads separately.'):'')+
  note(d.tea&&p.frame?'Print the frame and stand, fit the inserts and test screw engagement. Check stability before use.':d.tea?'Print the stand and try the picture in its slot. Check stability before use.':'Test the USB lead, stand groove and selected fasteners with the fit samples. Check cable slack, stability and temperature before use.')+
@@ -416,7 +505,7 @@ function screen(reset=false){
    const reminder='<div class="box warn"><b>Design settings loaded</b><p>The preview uses a sample. Choose the original photo to restore the saved crop and tones.</p>'+(tab===1?'':'<button id="original" class="link">Choose original photo ↗</button>')+'</div>';
    text=reminder+text;
  }
- if(tab===2)text=heading('Frame')+seg('frame',[true,false],v=>v?'Frame':'Frameless')+note(p.frame===false?'Frameless uses LED tea lights. USB lights require a frame.':'The selected frame stays in place when you change lighting.')+'<hr>'+text;
+ if(tab===2&&!d.fan)text=heading('Frame')+seg('frame',[true,false],v=>v?'Frame':'Frameless')+note(p.frame===false?'Frameless uses LED tea lights. USB lights require a frame.':'The selected frame stays in place when you change lighting.')+'<hr>'+text;
  panel.innerHTML=text+globalThis.LumaSettings.stepNav(settingTabs,tab);
  for(const t of panel.querySelectorAll('details'))if(expand.includes(t.querySelector('summary')?.textContent))t.open=true;panel.scrollTop=scroll;showSource();if(tab===1){sample(true);bindPhotoCrop()}if(data||loading||err)status()
 }
@@ -513,13 +602,15 @@ function change(k,v){
   p[a]=Math.round(10*u)/10;v=Math.round(u/ratio*10)/10
  }
  if(k==='kit'&&v<2&&p.frame===false)return;
- p[k]=v;if(photoKeys.includes(k)){if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;keepPhotoEdit()}
+ const was=p[k];p[k]=v;if(photoKeys.includes(k)){if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;keepPhotoEdit()}
  if(k==='frame'&&v===false)p.kit=2;
  if(k==='nozzle'&&p.pitch!==.06)p.pitch=p.colour?(v===.2?.10:.20):(v===.2?.12:.2);
- if(k==='colour'){p.nozzle=.2;p.x1=true;p.hi=v?2.5:3.2;p.lo=1;p.edge=p.hi;p.pitch=Math.min(p.pitch,v?.10:.12);p.vertical=p.shape>=2||!v;p.brace=!v;if(mode!==7)mode=0;lit=true}
+ if(k==='colour'){p.nozzle=.2;p.x1=true;p.hi=v?2.5:3.2;p.lo=1;p.edge=p.hi;p.pitch=Math.min(p.pitch,v?.10:.12);p.vertical=tubeShape(p)||!v;p.brace=!v;if(mode!==7)mode=0;lit=true}
  if(k==='style')p.grain=0;
- if(k==='shape'){keepPhotoEdit();photoSession.active=activePhoto;}
- if(k==='shape'&&v>=2&&p.mounts>1)p.mounts=1;
+ if(k==='shape'){keepPhotoEdit();photoSession.active=activePhoto;
+  // Fan blades stack on one pin, so they use a thinner relief than a lit lamp picture.
+  if(v===4)Object.assign(p,{colour:0,lo:.6,hi:2.2});else if(was===4)Object.assign(p,{lo:1,hi:3.2,edge:3.2,vertical:true,brace:true})}
+ if(k==='shape'&&(v===2||v===3)&&p.mounts>1)p.mounts=1;
  if(k==='routing')mode=3;
  if(k==='shape'&&v<2&&p.band===5)p.band=2;
  if(k==='shape'&&p.colour)p.lo=1;
@@ -527,9 +618,9 @@ function change(k,v){
  if(k==='shape'||k==='stand'||k==='style')mode=mode===9?9:0;
  if(k==='shape'||k==='style')lit=true;
  if(k==='dimmer'){p.dimmer=Math.round(v);lit=true;toolbar();draw();return}
- if(![...photoKeys,'pitch','nozzle','lock','x1'].includes(k)){checks.fill(false);step=-1}
+ if(![...photoKeys,'pitch','nozzle','lock','x1','glow'].includes(k)){checks.fill(false);step=-1}
  update();screen();
- if([...photoKeys,'look','strongDots','compact','cluster','nozzle','pitch','wood','metal','marble','monoView','x1','lock'].includes(k))draw();else build()
+ if([...photoKeys,'look','strongDots','compact','cluster','nozzle','pitch','wood','metal','marble','monoView','x1','lock','glow'].includes(k))draw();else build()
 }
 let detailTask=null,magnification=1,detailData=null,layerPixels=null;
 const layerColours=[[255,255,255],[0,134,214],[236,0,140],[244,238,42]];
@@ -626,7 +717,7 @@ function go(m,power){
  if(mode===0&&m!==0)before=lit;
  if(m===7)lit=power===true;
  if(m===0&&mode!==0)lit=before;
- mode=validPreview(m,!!d.tea,d.tube);toolbar();draw(true)
+ mode=validPreview(m,!!d.tea,d.tube,!!d.fan);toolbar();draw(true)
 }
 root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.querySelector('dialog[open]')&&mode!==0)go(0)})
 
@@ -661,7 +752,7 @@ async function load(file,photo,original){
     if(k==='cols'&&Array.isArray(u)&&u.length===4&&u.every(x=>typeof x==='string'&&/^#[a-f0-9]{6}$/i.test(x)))v.cols=u
    }
    if(!Object.hasOwn(a.settings,'routing'))v.routing=1;
-   if(v.shape>=2&&v.mounts>1)v.mounts=1;
+   if(tubeShape(v)&&v.mounts>1)v.mounts=1;
    if(!Object.hasOwn(a.settings,'frame'))v.frame=v.kit!==2;
    if(!Object.hasOwn(a.settings,"fastener"))v.fastener=1;
    if(a.maker)throw Error('This older design has an embedded print file. Upload the original photo to make a new picture.');
@@ -687,7 +778,7 @@ $('project').onchange=e=>{
 let raf=0;
 panel.addEventListener('input',e=>{
  let t=e.target,k=t.id;
- if(t.type==='range'){p[k]=+t.value;if(photoKeys.includes(k)){if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;keepPhotoEdit()}$('o'+k).textContent=t.value;if(k==='zoom')showSource();if(k==='dimmer'){lit=true;if(![0,1,7].includes(mode))go(1);else toolbar()}}
+ if(t.type==='range'){p[k]=+t.value;if(k==='zoom'&&$('lowRes'))$('lowRes').innerHTML=lowResText();if(photoKeys.includes(k)){if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;keepPhotoEdit()}$('o'+k).textContent=t.value;if(k==='zoom')showSource();if(k==='dimmer'){lit=true;if(![0,1,7].includes(mode))go(1);else toolbar()}}
  else if(t.type==='color')p.cols[+k[3]]=t.value;
  else return;
  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>draw())
@@ -722,6 +813,7 @@ panel.addEventListener('change',e=>{
 root.addEventListener('click',e=>{
  let t=e.target.closest('button');if(!t||t.disabled)return;
  let b=t.dataset;
+ if(b.glow!==undefined){const v=+b.glow;if(v===2)lit=false;else{p.glow=v;lit=true}if(![0,1,7].includes(mode))go(mode===6?6:0);screen();toolbar();draw();return}
  if(b.photoLayout!==undefined){p.photoLayout=+b.photoLayout;photoSession.layout=p.photoLayout;photoSession.layoutAuto=false;screen();draw();return}
  if(b.photoAction){photoAction(b.photoAction);return}
  if(b.photoIndex!==undefined){keepPhotoEdit();activePhoto=+b.photoIndex;photoSession.active=activePhoto;source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit();screen();draw();return}
@@ -737,6 +829,7 @@ root.addEventListener('click',e=>{
  if(b.mode!==undefined){go(+b.mode===mode?0:+b.mode);if($('isolate'))$('isolate').textContent=mode===9?'Show lamp ↗':'Inspect stand ↗';return}
  if(b.slicer){globalThis.LumaSettings.setSlicer(b.slicer);screen(true);return}
  if(b.dl)return run(b.dl);
+ if(b.everything!==undefined)return everything();
  switch(t.id){
   case 'printDownloads':printAssembly=false;screen(true);break;
   case 'printAssembly':printAssembly=true;screen(true);break;
@@ -747,7 +840,9 @@ root.addEventListener('click',e=>{
   case 'cutEdit':tab=4;go(4);screen(true);break;
   case 'standSettings':tab=6;go(9);screen(true);break;
   case 'standFinish':tab=2;go(9);screen(true);break;
-  case 'reset':LumaPhoto.clearSession();photos=photoSession.photos;activePhoto=0;waitingForPhoto=false;checks.fill(false);step=-1;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
+  // Reset puts every setting back but keeps the photos; Clear photos is the separate way to drop them.
+  case 'reset':{const shape=p.shape;waitingForPhoto=false;checks.fill(false);step=-1;p=settings();p.shape=shape;if(shape===4)Object.assign(p,{lo:.6,hi:2.2});for(const q of photoSession.edits)Object.assign(q,LumaPhoto.fromDIY({auto:true}));photoSession.layoutAuto=true;mode=0;lit=true;tab=0;update();applyPhotoDefaults();screen(true);build();msg(photos.length?'Settings reset. Your photos are kept.':'Settings reset.');break}
+  case 'resetPhoto':resetImg();if(photoSession.edits[activePhoto])Object.assign(photoSession.edits[activePhoto],LumaPhoto.fromDIY({auto:true}));applyPhotoDefaults();screen();draw();msg(photos.length>1?'Photo '+(activePhoto+1)+' reset. Your other photos are unchanged.':'Photo edits reset.');break;
   case 'fitWholePhoto':case 'fillShapePhoto':const q=LumaPhoto.slots(photos.length||1,p.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0];if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;p.zoom=t.id==='fillShapePhoto'?1:LumaPhoto.fit(source,d.lightWidth*q.w,d.lightHeight*q.h,p.rotation);p.dx=p.dy=0;keepPhotoEdit();screen();draw();break;
   case 'inspectBtn':inspect();break;
   case 'closeImage':inspector.close();break;
@@ -773,6 +868,7 @@ root.addEventListener('click',e=>{
   case 'guide':case 'showGuide':tab=3;printAssembly=true;step=-1;go(6);screen(true);break;
   case 'close':$('manual').close();break;
   case 'notes':case 'notes2':extra('notes2');break;
+  case 'fanNotes':{const i18n=globalThis.I18n?.lang&&globalThis.I18n.lang!=='en'?globalThis.I18n:null,text=fanNotes(p);download('Fan_Build_Notes.txt',new Blob([i18n?i18n.doc(text):text],{type:'text/plain;charset=utf-8'}));break}
   case 'cancel':stop();msg('Cancelled');break
  }
 });

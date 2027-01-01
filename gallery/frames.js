@@ -20,9 +20,49 @@ function contour(s,u,t,d){
  if(s.i===14)return [x+(2*u-1)*d,(v-.5)*h+(t===1?d:t===0?-d:0)];
  return [x*(1+2*d/w),(v-.5)*(h+2*d)]
 }
-// Shapes whose lower edge rises from one lowest point or flat towards both sides.
-// Fan and Star rest on two separate points, so their stand slot stays level.
-const curvedBase=i=>[11,12,13,27,28,29].includes(i);
+// Height of the lower outline above its lowest point, X mm from the centre.
+// Read from the real boundary, so every outline gets a cradle that fits it:
+// one point (Heart, Diamond), a curve (Oval, Drop, Cloud) or two feet (Star).
+const edgeMemo={key:'',f:null};
+function lowerEdge(s,d){
+ const key=[s.i,s.w,s.h,s.r,s.sides,d].join('/');
+ if(edgeMemo.key===key)return edgeMemo.f;
+ const pts=boundaryOf(s,d,96),n=pts.length,N=1024,tab=new Float64Array(N+1).fill(Infinity);
+ let lo=Infinity,left=Infinity,right=-Infinity;
+ for(const [x,y] of pts){lo=Math.min(lo,y);left=Math.min(left,x);right=Math.max(right,x)}
+ const span=right-left;
+ for(let i=0;i<n;i++){
+  const a=pts[i],b=pts[(i+1)%n],from=Math.max(0,Math.ceil((Math.min(a[0],b[0])-left)/span*N-1e-9)),to=Math.min(N,Math.floor((Math.max(a[0],b[0])-left)/span*N+1e-9));
+  for(let k=from;k<=to;k++){
+   const x=left+span*k/N,t=Math.abs(b[0]-a[0])<1e-9?0:clamp((x-a[0])/(b[0]-a[0]),0,1);
+   tab[k]=Math.min(tab[k],a[1]+t*(b[1]-a[1]))
+  }
+  // A corner between two table cells still counts for both of them.
+  const q=clamp((a[0]-left)/span,0,1)*N,c=Math.min(N-1,Math.floor(q));
+  tab[c]=Math.min(tab[c],a[1]);tab[c+1]=Math.min(tab[c+1],a[1])
+ }
+ for(let k=1;k<=N;k++)if(tab[k]===Infinity)tab[k]=tab[k-1];
+ for(let k=N-1;k>=0;k--)if(tab[k]===Infinity)tab[k]=tab[k+1];
+ const f=x=>{const q=clamp((x-left)/span,0,1)*N,k=Math.min(N-1,Math.floor(q));return Math.min(tab[k],tab[k+1])-lo};
+ edgeMemo.key=key;edgeMemo.f=f;
+ return f
+}
+// The cradle climbs about a quarter of the height, enough to hold the piece
+// upright on both flanks while the foot below stays flat and wide.
+const cradleCap=g=>clamp(.26*g.H,11,52);
+// The stand is faceted every `reach` mm across. Taking the lowest outline
+// within one facet either side keeps every facet under the piece, even
+// beside a sharp foot, at the cost of at most `reach` mm of side play.
+function cradleRise(s,g,reach=1){
+ const f=lowerEdge(s,g.bare?0:s.gap+s.bezel),cap=cradleCap(g);
+ return x=>Math.min(cap,Math.max(0,Math.min(f(x-reach),f(x-reach/2),f(x),f(x+reach/2),f(x+reach))))
+}
+// True for every Photo art outline whose lower edge is not flat.
+function curvedBase(s){
+ if(!isArt(s)||s.i===9||s.i===26||s.i===BOOK||measured(s))return false;
+ const f=lowerEdge(s,!s.frame?0:s.gap+s.bezel),w=s.w;
+ return [-.3,-.15,0,.15,.3].some(k=>f(k*w)>.5)
+}
 function boundaryOf(s,d,N=160){
  const points=[];
  for(let e=0;e<4;e++)for(let j=0;j<N;j++){
@@ -87,9 +127,12 @@ const lampBases=[
  ['Line',12,[.96,.97,1,1,1,1,1]],
  ['Grove',58,[1,1,.95,.98,1,1,1]],
  ['Trunk',58,[1,1,.95,.98,1,1,1]],
- ['Minimal',12,[1,1,1,1,1,1,1]]
+ ['Minimal',12,[1,1,1,1,1,1,1]],
+ ['No stand',0,[1,1,1,1,1,1,1]]
 ];
 const deskLamp=s=>s.power<2&&([3,4,5,6].includes(s.i)||bedside(s.i));
+// A lamp may stand on its own rim: pedestal 8 prints and shows no stand.
+const deskStand=s=>deskLamp(s)&&s.pedestal!==8;
 function lampBase(s){
  const [name,foot,curve]=lampBases[s.pedestal||0];
  const w=s.i===3||s.i===5?s.w*1.04:Math.max(hardware(s).opening+12,s.w*Math.max(.7,s.r[0]));
@@ -162,12 +205,12 @@ const standMemo={key:'',tris:null};
 function standMesh(s){
  if(!isArt(s))return plainStand(s);
  const g=artSize(s),tea=s.stand===3,saddle=!tea&&s.stand===7;
- const bow=g.bow>0,cradle=curvedBase(s.i)&&!saddle;
+ const bow=g.bow>0,cradle=curvedBase(s)&&!saddle;
  if(!bow&&!cradle)return plainStand(s);
  const key=JSON.stringify(s);
  if(standMemo.key===key)return standMemo.tris;
  const arc=x=>tilePoint(s,clamp(x/s.w+.5,0,1),0)[2];
- const rise=x=>Math.max(0,Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2));
+ const rise=cradle?cradleRise(s,g,1):()=>0;
  const p=g.tea,seen=new Map();
  const move=q=>{
   let v=seen.get(q);
@@ -182,7 +225,7 @@ function standMesh(s){
  // Put one cut exactly on each end of the arc and on the lower corners of the Hex.
  // Facets get finer on a tight arc so the slot stays within 0.1 mm of it.
  const bendHalf=s.arc*Math.PI/360,fine=clamp(Math.sqrt(.32*s.w/Math.sin(bendHalf)*Math.cos(bendHalf)**3),1,5);
- const step=bow?s.w/2/Math.ceil(s.w/2/fine):s.i===12?g.W/4/Math.max(1,Math.round(g.W/8)):2;
+ const step=bow?s.w/2/Math.ceil(s.w/2/fine):s.i===12?g.W/4/Math.max(1,Math.round(g.W/4)):1;
  // Only the part that changes shape needs the finer facets.
  const region=bow?tea?q=>q[2]>-p.lip-s.setback-1e-6:()=>true:tea?q=>Math.abs(q[2])<p.lip+1e-6:q=>q[1]>-6.5-1e-6;
  const tris=sliceMesh(plainStand(s,cradle),step,region).map(t=>[move(t[0]),move(t[1]),move(t[2]),t[3]]);
@@ -194,15 +237,19 @@ function plainStand(s,level=false){
  const lamp=deskLamp(s),g=lamp?lampBase(s):artSize(s),obj=piece(),v=lamp?g.curve:s.foot,slot=g.slot/2,anchor=slot+5;
  const lift=lamp?g.foot:s.lift,minimal=lamp?s.pedestal===7:s.stand===7;
  const powered=s.power<2,n=30,m=8,tree=treeShape(s);
+ const saddle=minimal&&!lamp&&curvedBase(s),riseAt=!level&&!lamp&&curvedBase(s)?cradleRise(s,g,g.width/80+.05):null;
+ // Lowest corner or foot away from the centre, found on the outline itself.
+ let foot=0;
+ if(saddle){let best=Infinity;for(let x=5;x<g.width/2;x+=.25){const y=lowerEdge(s,g.bare?0:s.gap+s.bezel)(x);if(y<best-.02){best=y;foot=x}}if(s.i===12)foot=g.W/4;if(foot<=5.01)foot=0}
  let prev;
  for(let j=0;j<=n;j++){
   const t=j/n,u=Math.min(1,t/.8),w=Math.max(9,g.width*furnitureProfile(v,u)/2),d=anchor+(g.reach/2-anchor)*(1-u)**1.5;
   const normal=lamp?[-w,-w*.77,-4.5,-3.6,0,3.6,4.5,w*.77,w]:[-w,-w*.66,-4.5,-3.6,0,3.6,4.5,w*.66,w];
   // Sample the lower silhouette across the cradle. The slot stays straight
   // through its centre for the cable, even under the tip of a heart.
-  const saddle=minimal&&!lamp&&curvedBase(s.i);
-  const side=saddle?Array.from({length:24},(_,i)=>4.5+(w-4.5)*(i+1)/24):[];
-  if(saddle&&s.i===12&&w>g.W/4)side[Math.max(0,side.findIndex(x=>x>=g.W/4))]=g.W/4;
+  const side=saddle?Array.from({length:40},(_,i)=>4.5+(w-4.5)*(i+1)/40):[];
+  // Put one station exactly under a corner or a foot (Hex corners, Star tips).
+  if(saddle&&foot>4.5&&foot<w){const at=side.findIndex(x=>x>=foot);side[at>0&&foot-side[at-1]<side[at]-foot?at-1:Math.max(0,at)]=foot}
   const xs=saddle?[...side.map(x=>-x).reverse(),-4.5,-3.6,0,3.6,4.5,...side]:treeRow(s,g,j,w,normal);
   const last=xs.length-1;
   const zs=[-d,-slot-1.6,-slot,-slot+.2,0,slot-.95,slot,slot+1.6,d];
@@ -222,7 +269,7 @@ function plainStand(s,level=false){
     z*=ratio
    }
    // Rise only where the actual lower contour rises, with clearance.
-   const rise=!level&&curvedBase(s.i)?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2):0;
+   const rise=riseAt?riseAt(x):0;
    const top=channel?-6.5:rise+(lip?g.lip:0)-(saddle?.18:0);
    const arch=(lamp?s.pedestal===3:s.stand===2)?Math.max(0,1-(x/(.76*w))**2)*.57*(lift-7):0;
    const y=mix(-lift+arch,-8,Math.min(1,t/.8))+(top+8)*Math.max(0,(t-.8)/.2);
@@ -257,9 +304,9 @@ function plainStand(s,level=false){
  return obj.tris
 }
 function framePartSTL(s,kind){
- if(!(isArt(s)&&(s.frame||kind==='stand'&&s.stand)||kind==='stand'&&deskLamp(s))||fitIssue(s))throw Error('Check the frame and light first.');
+ if(!(isArt(s)&&(s.frame||kind==='stand'&&s.stand)||kind==='stand'&&deskStand(s))||fitIssue(s))throw Error('Check the frame and light first.');
  if(kind==='frame'&&measured(s))throw Error('The measured frame is for reference only.');
- if(kind==='stand'&&!s.stand&&!deskLamp(s))throw Error('Choose a stand.');
+ if(kind==='stand'&&!s.stand&&!deskStand(s))throw Error('Choose a stand.');
  const foot=kind==='stand',f=foot?standMesh(s):frameMesh(s),g=deskLamp(s)?lampBase(s):artSize(s);
  return binaryPart(f,([x,y,z])=>foot?[x,-z,y+g.foot]:[x,y,z+g.depth])
 }

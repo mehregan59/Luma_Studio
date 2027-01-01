@@ -2179,4 +2179,179 @@ Pleats|Plis|Falten
 Fold angle|Angle du pli|Falzwinkel
 Book stands on its own fold. Choose no frame, no stand and daylight.|Livre tient debout grâce à son pli. Choisissez sans cadre, sans support et la lumière du jour.|Buch steht durch seinen Falz von selbst. Wählen Sie keinen Rahmen, keinen Ständer und Tageslicht.
 Diamond rests on one point, which an LED tea-light stand cannot hold. Choose another stand and light.|Losange repose sur une pointe, qu’un support pour bougie LED ne peut pas tenir. Choisissez un autre support et un autre éclairage.|Raute ruht auf einer Spitze, die ein LED-Teelicht-Ständer nicht halten kann. Wählen Sie einen anderen Ständer und ein anderes Licht.
+FAN|ÉVENTAIL|FÄCHER
+FOLDING FAN|ÉVENTAIL PLIANT|FALTFÄCHER
+Folding lithophane fan without a frame.|Éventail lithophane pliant sans cadre.|Faltbarer Lithophan-Fächer ohne Rahmen.
+{} separate blades, radius {} mm, opening {}°, rounded blade tips.|{} lames séparées, rayon {} mm, ouverture {}°, extrémités des lames arrondies.|{} einzelne Blätter, Radius {} mm, Öffnung {}°, abgerundete Blattspitzen.
+{} separate blades, radius {} mm, opening {}°, flat blade tips.|{} lames séparées, rayon {} mm, ouverture {}°, extrémités des lames droites.|{} einzelne Blätter, Radius {} mm, Öffnung {}°, gerade Blattspitzen.
+{} separate blades, radius {} mm, opening {}°, lotus blade tips.|{} lames séparées, rayon {} mm, ouverture {}°, extrémités des lames en lotus.|{} einzelne Blätter, Radius {} mm, Öffnung {}°, Blattspitzen in Lotusform.
+{} separate blades, radius {} mm, opening {}°, pointed blade tips.|{} lames séparées, rayon {} mm, ouverture {}°, extrémités des lames pointues.|{} einzelne Blätter, Radius {} mm, Öffnung {}°, spitze Blattspitzen.
+Print the blades flat on their smooth back at 100% scale in millimetres, with 100% infill and 0.10 mm layers in a translucent white filament.|Imprimez les lames à plat sur leur dos lisse, à l’échelle 100 % en millimètres, avec 100 % de remplissage et des couches de 0,10 mm dans un filament blanc translucide.|Drucken Sie die Blätter flach auf ihrer glatten Rückseite im Maßstab 100 % in Millimetern, mit 100 % Füllung und 0,10-mm-Schichten in einem durchscheinenden weißen Filament.
+Each blade carries its number next to the pivot hole.|Chaque lame porte son numéro à côté du trou du pivot.|Jedes Blatt trägt seine Nummer neben dem Drehloch.
+Print the pin lying on its flat side.|Imprimez l’axe couché sur son côté plat.|Drucken Sie den Stift liegend auf seiner flachen Seite.
+Print the cap and the clip flat.|Imprimez le capuchon et le clip à plat.|Drucken Sie die Kappe und den Clip flach.
+Print the stand upright on its base plate.|Imprimez le support debout sur sa plaque de base.|Drucken Sie den Ständer aufrecht auf seiner Grundplatte.
+No supports are needed.|Aucun support d’impression n’est nécessaire.|Es sind keine Stützen nötig.
+Print the fit test first: two plain blades, the pin and the cap.|Imprimez d’abord le test d’ajustement : deux lames unies, l’axe et le capuchon.|Drucken Sie zuerst den Passtest: zwei glatte Blätter, den Stift und die Kappe.
+The blades must turn freely and the cap must snap on and hold.|Les lames doivent tourner librement et le capuchon doit s’enclencher et tenir.|Die Blätter müssen sich frei drehen und die Kappe muss einrasten und halten.
+Put the pin through blade 1 from the back, then add blades 2, 3, 4 and so on with the picture facing you.|Passez l’axe dans la lame 1 par l’arrière, puis ajoutez les lames 2, 3, 4 et ainsi de suite, l’image tournée vers vous.|Stecken Sie den Stift von hinten durch Blatt 1 und fügen Sie dann die Blätter 2, 3, 4 und so weiter hinzu, mit dem Bild zu Ihnen.
+Even numbers go to the right, odd numbers to the left of blade 1.|Les numéros pairs vont à droite, les numéros impairs à gauche de la lame 1.|Gerade Nummern kommen rechts, ungerade Nummern links von Blatt 1.
+Press the cap onto the split end of the pin until it snaps.|Pressez le capuchon sur l’extrémité fendue de l’axe jusqu’à ce qu’il s’enclenche.|Drücken Sie die Kappe auf das geschlitzte Ende des Stifts, bis sie einrastet.
+Open the fan and press the clip onto the pin head from the back.|Ouvrez l’éventail et pressez le clip sur la tête de l’axe par l’arrière.|Öffnen Sie den Fächer und drücken Sie den Clip von hinten auf den Stiftkopf.
+Each blade rests against one step of the clip.|Chaque lame s’appuie contre une marche du clip.|Jedes Blatt liegt an einer Stufe des Clips an.
+The two end lips snap over the outer blades.|Les deux lèvres d’extrémité s’enclenchent sur les lames extérieures.|Die beiden Endlippen rasten über den äußeren Blättern ein.
+Pull the clip off to fold the fan.|Retirez le clip pour replier l’éventail.|Ziehen Sie den Clip ab, um den Fächer zusammenzufalten.
+Lower the open fan into the stand so that the two outer blades sit in the two arms.|Posez l’éventail ouvert dans le support de sorte que les deux lames extérieures reposent dans les deux bras.|Setzen Sie den geöffneten Fächer so in den Ständer, dass die beiden äußeren Blätter in den beiden Armen liegen.
+Check that it stands firmly before leaving it.|Vérifiez qu’il tient fermement avant de le laisser.|Prüfen Sie, dass er fest steht, bevor Sie ihn stehen lassen.
+The fan has no built-in light.|L’éventail n’a pas d’éclairage intégré.|Der Fächer hat kein eingebautes Licht.
+Place it in front of a window or a lamp.|Placez-le devant une fenêtre ou une lampe.|Stellen Sie ihn vor ein Fenster oder eine Lampe.
+Keep it away from heat, candles and open flames.|Tenez-le éloigné de la chaleur, des bougies et des flammes nues.|Halten Sie ihn von Hitze, Kerzen und offenen Flammen fern.
+These parts have not been test printed for your printer.|Ces pièces n’ont pas été imprimées en test pour votre imprimante.|Diese Teile wurden nicht für Ihren Drucker probegedruckt.
+Check every fit before use.|Vérifiez chaque ajustement avant utilisation.|Prüfen Sie jede Passung vor der Verwendung.
+No stand was chosen.|Aucun support n’a été choisi.|Es wurde kein Ständer gewählt.
+Lean the open fan safely or hold it against the light.|Appuyez l’éventail ouvert en sécurité ou tenez-le à contre-jour.|Lehnen Sie den geöffneten Fächer sicher an oder halten Sie ihn gegen das Licht.
+No frame|Sans cadre|Kein Rahmen
+pivot pin, snap-on cap and snap-on clip|axe de pivot, capuchon à enclenchement et clip à enclenchement|Drehstift, Schnappkappe und Schnappclip
+COMPLETE DOWNLOAD|TÉLÉCHARGEMENT COMPLET|KOMPLETTER DOWNLOAD
+This ZIP holds everything needed to see and print exactly this design.|Ce ZIP contient tout ce qu’il faut pour voir et imprimer exactement ce design.|Dieses ZIP enthält alles, um genau dieses Design zu sehen und zu drucken.
+Print files: the files for your slicer.|Fichiers d’impression : les fichiers pour votre trancheur.|Druckdateien: die Dateien für Ihren Slicer.
+Design: the Luma design file with every setting and your photos.|Design : le fichier de design Luma avec chaque réglage et vos photos.|Design: die Luma-Designdatei mit jeder Einstellung und Ihren Fotos.
+Photos: your original photos.|Photos : vos photos d’origine.|Fotos: Ihre Originalfotos.
+To see exactly the same result, open Luma Studio, choose Open and select the design file from the Design folder.|Pour voir exactement le même résultat, ouvrez Luma Studio, choisissez Ouvrir et sélectionnez le fichier de design du dossier Design.|Um genau dasselbe Ergebnis zu sehen, öffnen Sie Luma Studio, wählen Sie Öffnen und dann die Designdatei aus dem Ordner Design.
+Luma Studio © Mehregan Ebrahimi.|Luma Studio © Mehregan Ebrahimi.|Luma Studio © Mehregan Ebrahimi.
+All rights reserved.|Tous droits réservés.|Alle Rechte vorbehalten.
+Personal, non-commercial use only.|Usage personnel et non commercial uniquement.|Nur für die private, nicht kommerzielle Nutzung.
+Copying, redistribution and commercial use are not permitted.|La copie, la redistribution et l’usage commercial ne sont pas autorisés.|Kopieren, Weitergabe und kommerzielle Nutzung sind nicht gestattet.
+Print files: this design has no printable file yet.|Fichiers d’impression : ce design n’a pas encore de fichier imprimable.|Druckdateien: Dieses Design hat noch keine druckbare Datei.
+Photos: no own photo was added, so the design uses a sample picture.|Photos : aucune photo personnelle n’a été ajoutée, le design utilise donc une image d’exemple.|Fotos: Es wurde kein eigenes Foto hinzugefügt, daher verwendet das Design ein Beispielbild.
+The stand follows this shape: the cradle rises under its lower outline and the foot stays flat and wide.|Le support suit cette forme : le berceau monte sous son contour inférieur et le pied reste plat et large.|Der Ständer folgt dieser Form: Die Mulde steigt unter der unteren Kontur an und der Fuß bleibt flach und breit.
+No stand: the shade rests on its own rim.|Sans support : l’abat-jour repose sur son propre bord.|Kein Ständer: Der Schirm steht auf seinem eigenen Rand.
+Give the light and its lead their own safe support, and check that the shade stands firmly.|Donnez à la lumière et à son câble un appui sûr, et vérifiez que l’abat-jour tient fermement.|Geben Sie dem Licht und seinem Kabel einen eigenen sicheren Halt und prüfen Sie, dass der Schirm fest steht.
+Reset this photo|Réinitialiser cette photo|Dieses Foto zurücksetzen
+Photo {} reset.|Photo {} réinitialisée.|Foto {} zurückgesetzt.
+Your other photos are unchanged.|Vos autres photos restent inchangées.|Ihre anderen Fotos bleiben unverändert.
+Photo edits reset.|Modifications de la photo réinitialisées.|Fotobearbeitung zurückgesetzt.
+This photo has too few pixels for this size and may print soft.|Cette photo a trop peu de pixels pour cette taille et peut s’imprimer floue.|Dieses Foto hat zu wenige Pixel für diese Größe und kann unscharf gedruckt werden.
+Photo {} has too few pixels for this size and may print soft.|La photo {} a trop peu de pixels pour cette taille et peut s’imprimer floue.|Foto {} hat zu wenige Pixel für diese Größe und kann unscharf gedruckt werden.
+Use a larger original, zoom out or make the design smaller.|Utilisez un original plus grand, dézoomez ou réduisez le design.|Verwenden Sie ein größeres Original, zoomen Sie heraus oder verkleinern Sie das Design.
+Light preview|Aperçu de la lumière|Lichtvorschau
+Warm white|Blanc chaud|Warmweiß
+Off|Éteint|Aus
+Compare lit and unlit|Comparer allumé et éteint|Beleuchtet und unbeleuchtet vergleichen
+Left half: light off.|Moitié gauche : lumière éteinte.|Linke Hälfte: Licht aus.
+Right half: light on.|Moitié droite : lumière allumée.|Rechte Hälfte: Licht an.
+The preview colour is an estimate.|La couleur de l’aperçu est une estimation.|Die Farbe der Vorschau ist eine Schätzung.
+Your lamp or bulb decides the real colour.|Votre lampe ou votre ampoule détermine la couleur réelle.|Ihre Lampe oder Ihr Leuchtmittel bestimmt die tatsächliche Farbe.
+In this download|Dans ce téléchargement|In diesem Download
+One STL per part|Un STL par pièce|Eine STL pro Teil
+One ready 3MF project, one plate per part|Un projet 3MF prêt, un plateau par pièce|Ein fertiges 3MF-Projekt, eine Platte pro Teil
+One ready 3MF project, one plate per group|Un projet 3MF prêt, un plateau par groupe|Ein fertiges 3MF-Projekt, eine Platte pro Gruppe
+Preview only|Aperçu seulement|Nur Vorschau
+This design has no printable file yet.|Ce design n’a pas encore de fichier imprimable.|Dieses Design hat noch keine druckbare Datei.
+The complete download keeps your settings and photos.|Le téléchargement complet conserve vos réglages et vos photos.|Der komplette Download behält Ihre Einstellungen und Fotos.
+Download everything|Tout télécharger|Alles herunterladen
+One ZIP with the print files, every setting and your photos.|Un ZIP avec les fichiers d’impression, chaque réglage et vos photos.|Ein ZIP mit den Druckdateien, jeder Einstellung und Ihren Fotos.
+Open its design file in Luma Studio to see exactly this result.|Ouvrez son fichier de design dans Luma Studio pour voir exactement ce résultat.|Öffnen Sie die darin enthaltene Designdatei in Luma Studio, um genau dieses Ergebnis zu sehen.
+Packing everything…|Assemblage du téléchargement complet…|Alles wird zusammengestellt…
+Packing everything|Assemblage du téléchargement complet|Alles wird zusammengestellt
+Complete download saved: print files, design file and photos.|Téléchargement complet enregistré : fichiers d’impression, fichier de design et photos.|Kompletter Download gespeichert: Druckdateien, Designdatei und Fotos.
+Unable to prepare the complete download.|Impossible de préparer le téléchargement complet.|Der komplette Download konnte nicht vorbereitet werden.
+The fan now lives in Simple DIY as a folding fan with separate blades.|L’éventail se trouve désormais dans Simple DIY, sous forme d’éventail pliant à lames séparées.|Der Fächer ist jetzt in Simple DIY zu finden, als Faltfächer mit einzelnen Blättern.
+Open Simple DIY for Halo, Orbit, Luna, Globe and the folding Fan, with monochrome and colour lithophanes, printable stands, assembly instructions and STL or 3MF downloads.|Ouvrez Simple DIY pour Halo, Orbit, Luna, Globe et l’éventail pliant, avec des lithophanies monochromes et en couleur, des supports imprimables, des instructions de montage et des téléchargements STL ou 3MF.|Öffnen Sie Simple DIY für Halo, Orbit, Luna, Globe und den Faltfächer, mit einfarbigen und farbigen Lithophanen, druckbaren Ständern, Montageanleitungen und STL- oder 3MF-Downloads.
+Fan parts ready|Pièces de l’éventail prêtes|Fächerteile bereit
+print the fit test first|imprimez d’abord le test d’ajustement|zuerst den Passtest drucken
+{} blades, one pin, one cap and one clip, plus the stand.|{} lames, un axe, un capuchon et un clip, plus le support.|{} Blätter, ein Stift, eine Kappe und ein Clip, dazu der Ständer.
+{} blades, one pin, one cap and one clip.|{} lames, un axe, un capuchon et un clip.|{} Blätter, ein Stift, eine Kappe und ein Clip.
+Print the fit test first: the blades must turn freely and the cap must snap on.|Imprimez d’abord le test d’ajustement : les lames doivent tourner librement et le capuchon doit s’enclencher.|Drucken Sie zuerst den Passtest: Die Blätter müssen sich frei drehen und die Kappe muss einrasten.
+{} separate blades turn on one pin.|{} lames séparées tournent sur un seul axe.|{} einzelne Blätter drehen sich auf einem Stift.
+The picture side|Le côté image|Die Bildseite
+Your photo runs across all blades.|Votre photo s’étend sur toutes les lames.|Ihr Foto verläuft über alle Blätter.
+Neighbouring blades overlap a little, which shows as a fine darker line.|Les lames voisines se chevauchent légèrement, ce qui apparaît comme une fine ligne plus sombre.|Benachbarte Blätter überlappen sich leicht, was als feine dunklere Linie sichtbar ist.
+Fan parts|Pièces de l’éventail|Fächerteile
+Blades, pin, snap-on cap, open-angle clip and stand, laid out beside each other.|Lames, axe, capuchon à enclenchement, clip d’ouverture et support, disposés côte à côte.|Blätter, Stift, Schnappkappe, Öffnungsclip und Ständer, nebeneinander ausgelegt.
+Blades, pin, snap-on cap, open-angle clip, laid out beside each other.|Lames, axe, capuchon à enclenchement et clip d’ouverture, disposés côte à côte.|Blätter, Stift, Schnappkappe und Öffnungsclip, nebeneinander ausgelegt.
+Simulated light from behind the blades.|Lumière simulée derrière les lames.|Simuliertes Licht hinter den Blättern.
+Dark areas print thicker.|Les zones sombres s’impriment plus épaisses.|Dunkle Bereiche werden dicker gedruckt.
+Switch on the light to see the picture.|Allumez la lumière pour voir l’image.|Schalten Sie das Licht ein, um das Bild zu sehen.
+R {} mm|R {} mm|R {} mm
+{} blades|{} lames|{} Blätter
+Fan size|Taille de l’éventail|Fächergröße
+Fan radius|Rayon de l’éventail|Fächerradius
+Blades|Lames|Blätter
+Opening|Ouverture|Öffnung
+Blade tip|Extrémité des lames|Blattspitze
+Rounded|Arrondie|Abgerundet
+Lotus|Lotus|Lotus
+Pointed|Pointue|Spitz
+Open fan|Éventail ouvert|Geöffneter Fächer
+One blade|Une lame|Ein Blatt
+Stack on the pin|Empilement sur l’axe|Stapel auf dem Stift
+The blades are the picture.|Les lames sont l’image.|Die Blätter sind das Bild.
+They fold together on one pin and open again in the same order.|Elles se replient sur un seul axe et se rouvrent dans le même ordre.|Sie falten sich auf einem Stift zusammen und öffnen sich wieder in derselben Reihenfolge.
+Two-arm fan stand|Support d’éventail à deux bras|Fächerständer mit zwei Armen
+The fan has no frame.|L’éventail n’a pas de cadre.|Der Fächer hat keinen Rahmen.
+A pivot pin, a snap-on cap and a snap-on clip hold the blades.|Un axe de pivot, un capuchon à enclenchement et un clip à enclenchement tiennent les lames.|Ein Drehstift, eine Schnappkappe und ein Schnappclip halten die Blätter.
+Colours|Couleurs|Farben
+Pin, clip and stand|Axe, clip et support|Stift, Clip und Ständer
+Use translucent white for the blades.|Utilisez du blanc translucide pour les lames.|Verwenden Sie durchscheinendes Weiß für die Blätter.
+Fan stand|Support d’éventail|Fächerständer
+A flat base with two slotted arms carries the two outer blades, so the open fan stands on its own.|Une base plate à deux bras fendus porte les deux lames extérieures, de sorte que l’éventail ouvert tient debout seul.|Eine flache Basis mit zwei geschlitzten Armen trägt die beiden äußeren Blätter, sodass der geöffnete Fächer von selbst steht.
+Base {} × {} mm.|Base {} × {} mm.|Basis {} × {} mm.
+Check that it stands firmly.|Vérifiez qu’il tient fermement.|Prüfen Sie, dass er fest steht.
+No stand: lean the open fan safely or hold it against the light.|Sans support : appuyez l’éventail ouvert en sécurité ou tenez-le à contre-jour.|Kein Ständer: Lehnen Sie den geöffneten Fächer sicher an oder halten Sie ihn gegen das Licht.
+Place it in front of a window or a lamp and use Lamp on to preview it.|Placez-le devant une fenêtre ou une lampe et utilisez Lampe allumée pour le prévisualiser.|Stellen Sie ihn vor ein Fenster oder eine Lampe und nutzen Sie Lampe an für die Vorschau.
+Keep the fan away from candles, open flames and hot lamps.|Tenez l’éventail éloigné des bougies, des flammes nues et des lampes chaudes.|Halten Sie den Fächer von Kerzen, offenen Flammen und heißen Lampen fern.
+Fan assembly|Montage de l’éventail|Fächermontage
+Put the pin through blade 1 from the back.|Passez l’axe dans la lame 1 par l’arrière.|Stecken Sie den Stift von hinten durch Blatt 1.
+Add the blades in the order of their numbers, picture side towards you: even numbers to the right, odd numbers to the left.|Ajoutez les lames dans l’ordre de leurs numéros, côté image vers vous : numéros pairs à droite, numéros impairs à gauche.|Fügen Sie die Blätter in der Reihenfolge ihrer Nummern hinzu, Bildseite zu Ihnen: gerade Nummern nach rechts, ungerade nach links.
+Lower the open fan into the stand: the two outer blades sit in the two arms.|Posez l’éventail ouvert dans le support : les deux lames extérieures reposent dans les deux bras.|Setzen Sie den geöffneten Fächer in den Ständer: Die beiden äußeren Blätter liegen in den beiden Armen.
+Fan STL kit + notes (ZIP)|Kit STL de l’éventail + notes (ZIP)|Fächer-STL-Kit + Hinweise (ZIP)
+Fan kit 3MF|Kit éventail 3MF|Fächer-Kit 3MF
+Fit test STLs (ZIP)|STL du test d’ajustement (ZIP)|Passtest-STLs (ZIP)
+Fit test 3MF|Test d’ajustement 3MF|Passtest 3MF
+blades print flat with 0.10 mm layers and 100% infill.|les lames s’impriment à plat avec des couches de 0,10 mm et 100 % de remplissage.|die Blätter werden flach mit 0,10-mm-Schichten und 100 % Füllung gedruckt.
+Print the fit test first.|Imprimez d’abord le test d’ajustement.|Drucken Sie zuerst den Passtest.
+numbered|numérotées|nummeriert
+Pin, cap and clip|Axe, capuchon et clip|Stift, Kappe und Clip
+One plate|Un plateau|Eine Platte
+ZIP with one STL per plate and the build notes|ZIP avec un STL par plateau et les notes de montage|ZIP mit einer STL pro Platte und den Bauhinweisen
+Separate colour file|Fichier couleur séparé|Separate Farbdatei
+Included|Inclus|Enthalten
+Housing, diffuser and rim|Boîtier, diffuseur et bord|Gehäuse, Diffusor und Rand
+{} parts|{} pièces|{} Teile
+ZIP with one STL per part and the build guide|ZIP avec un STL par pièce et le guide de montage|ZIP mit einer STL pro Teil und der Bauanleitung
+ZIP with one 3MF per part|ZIP avec un 3MF par pièce|ZIP mit einer 3MF pro Teil
+Single parts and tests|Pièces séparées et tests|Einzelteile und Tests
+The shaded area lies outside the blades and is not printed.|La zone ombrée se trouve hors des lames et n’est pas imprimée.|Der schattierte Bereich liegt außerhalb der Blätter und wird nicht gedruckt.
+A wide photo fills the open fan best.|Une photo large remplit au mieux l’éventail ouvert.|Ein breites Foto füllt den geöffneten Fächer am besten.
+Thinner blades keep the stack on the pin short.|Des lames plus fines gardent l’empilement sur l’axe court.|Dünnere Blätter halten den Stapel auf dem Stift kurz.
+Settings reset.|Réglages réinitialisés.|Einstellungen zurückgesetzt.
+Your photos are kept.|Vos photos sont conservées.|Ihre Fotos bleiben erhalten.
+Choose the original photo first.|Choisissez d’abord la photo d’origine.|Wählen Sie zuerst das Originalfoto.
+Check the layout before downloading everything.|Vérifiez la disposition avant de tout télécharger.|Prüfen Sie das Layout, bevor Sie alles herunterladen.
+Building fan blades|Création des lames de l’éventail|Fächerblätter werden erstellt
+A blade is longer than a 256 mm plate.|Une lame est plus longue qu’un plateau de 256 mm.|Ein Blatt ist länger als eine 256-mm-Platte.
+Reduce the fan radius.|Réduisez le rayon de l’éventail.|Verringern Sie den Fächerradius.
+folding, frameless|pliant, sans cadre|faltbar, rahmenlos
+10–15 blades|10 à 15 lames|10–15 Blätter
+Origami|Origami|Origami
+Polaroid|Polaroid|Polaroid
+Select your installed printer and filament.|Sélectionnez votre imprimante et votre filament installés.|Wählen Sie Ihren installierten Drucker und Ihr Filament.
+Keep the scale at 100%.|Conservez l’échelle à 100 %.|Behalten Sie den Maßstab 100 % bei.
+Print the picture with 100% infill and fine layers.|Imprimez l’image avec 100 % de remplissage et des couches fines.|Drucken Sie das Bild mit 100 % Füllung und feinen Schichten.
+inside view|vue intérieure|Innenansicht
+CONTINUOUS HELIX|HÉLICE CONTINUE|DURCHGEHENDE WENDEL
+groove to rear|rainure vers l’arrière|Nut nach hinten
+One piece|Une pièce|Ein Stück
+{} marked intervals|{} intervalles marqués|{} markierte Intervalle
+USB PUCK|GALET USB|USB-PUCK
+04 / SPHERE|04 / SPHÈRE|04 / KUGEL
+05 / FOLDING FAN|05 / ÉVENTAIL PLIANT|05 / FALTFÄCHER
+Pull it off to fold the fan.|Retirez-le pour replier l’éventail.|Ziehen Sie ihn ab, um den Fächer zusammenzufalten.
+Fan kit 3MF ↓|Kit éventail 3MF ↓|Fächer-Kit 3MF ↓
+Fit test 3MF ↓|Test d’ajustement 3MF ↓|Passtest 3MF ↓
+Fit test STLs (ZIP) ↓|STL du test d’ajustement (ZIP) ↓|Passtest-STLs (ZIP) ↓
+Fan STL kit + notes (ZIP) ↓|Kit STL de l’éventail + notes (ZIP) ↓|Fächer-STL-Kit + Hinweise (ZIP) ↓
+Select your installed printer and filament presets.|Sélectionnez vos préréglages d’imprimante et de filament installés.|Wählen Sie Ihre installierten Drucker- und Filament-Voreinstellungen.
+No G-code.|Pas de G-code.|Kein G-Code.
 `;

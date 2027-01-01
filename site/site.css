@@ -57,3 +57,5 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 /* Privacy policy, order terms and imprint */
 .legal{max-width:780px;margin:0 auto;padding:clamp(32px,5vw,64px) 20px 72px}.legal h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}.legal h2{font-size:1.35rem;margin:34px 0 8px}.legal p,.legal li{color:var(--soft);margin-top:10px}.legal ul{padding-left:22px;margin:0}.legal a{color:var(--ink)}.legal .stand{font-size:.88rem}.legal address{font-style:normal;white-space:pre-line;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;color:var(--ink)}
 .legal article,.tr>span{display:none}html:not([data-l]) .legal article[lang=en],html[data-l=fr] .legal article[lang=fr],html[data-l=de] .legal article[lang=de]{display:block}html:not([data-l]) .tr>[lang=en],html[data-l=fr] .tr>[lang=fr],html[data-l=de] .tr>[lang=de]{display:inline}
+
+.foot .rights{flex-basis:100%;opacity:.75;font-size:.8rem;margin-top:6px}

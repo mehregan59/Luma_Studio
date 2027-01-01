@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bash build.sh",
-    "test": "node ../tests/tour.cjs && node ../tests/gallery.cjs && node ../tests/stands.cjs && node ../tests/bedside.cjs && node ../tests/preview.cjs && node ../tests/colour.mjs && node ../tests/strip-length.cjs && node ../tests/routes.mjs && node ../tests/tea.mjs && node ../tests/diy-ui.mjs && node ../tests/unified-settings.mjs && node ../tests/photo-editing.mjs && node ../tests/photo-layouts.mjs && node ../tests/new-shapes.mjs && node arttest.mjs && node checks.mjs",
+    "test": "node ../tests/tour.cjs && node ../tests/gallery.cjs && node ../tests/stands.cjs && node ../tests/bedside.cjs && node ../tests/preview.cjs && node ../tests/colour.mjs && node ../tests/strip-length.cjs && node ../tests/routes.mjs && node ../tests/tea.mjs && node ../tests/diy-ui.mjs && node ../tests/unified-settings.mjs && node ../tests/photo-editing.mjs && node ../tests/photo-layouts.mjs && node ../tests/new-shapes.mjs && node ../tests/fan.mjs && node arttest.mjs && node checks.mjs",
     "test:all": "node ../tests/mounts.mjs"
   },
   "dependencies": {

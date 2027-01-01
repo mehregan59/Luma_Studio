@@ -70,6 +70,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 /* Privacy policy, order terms and imprint */
 .legal{max-width:780px;margin:0 auto;padding:clamp(32px,5vw,64px) 20px 72px}.legal h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}.legal h2{font-size:1.35rem;margin:34px 0 8px}.legal p,.legal li{color:var(--soft);margin-top:10px}.legal ul{padding-left:22px;margin:0}.legal a{color:var(--ink)}.legal .stand{font-size:.88rem}.legal address{font-style:normal;white-space:pre-line;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;color:var(--ink)}
 .legal article,.tr>span{display:none}html:not([data-l]) .legal article[lang=en],html[data-l=fr] .legal article[lang=fr],html[data-l=de] .legal article[lang=de]{display:block}html:not([data-l]) .tr>[lang=en],html[data-l=fr] .tr>[lang=fr],html[data-l=de] .tr>[lang=de]{display:inline}
+
+.foot .rights{flex-basis:100%;opacity:.75;font-size:.8rem;margin-top:6px}
 </style>
 <script>try{var t=localStorage.getItem('lumaTheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}if(location.hash==='#simple-diy')location.replace('studio/#simple-diy')</script>
 </head>
@@ -151,7 +153,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 </main>
 <footer class="foot">
  <div><b>Luma Studio</b><small data-t="footLine">Lithophane lamps and photo art for 3D printing.</small></div>
- <nav aria-label="More" data-ta="moreLabel"><a href="studio/" data-t="open">Open the studio</a><a href="https://github.com/mehregan59/Luma_Studio/raw/main/Luma_Studio.html" data-t="offline">Offline version</a><a href="https://github.com/mehregan59/Luma_Studio" data-t="source">Source on GitHub</a><a id="mail" hidden data-t="contact">Contact</a><a href="privacy.html" data-t="privacy">Privacy policy</a><a href="terms.html" data-t="terms">Order terms</a><a href="imprint.html" data-t="imprint">Imprint</a></nav>
+ <nav aria-label="More" data-ta="moreLabel"><a href="studio/" data-t="open">Open the studio</a><a id="mail" hidden data-t="contact">Contact</a><a href="privacy.html" data-t="privacy">Privacy policy</a><a href="terms.html" data-t="terms">Order terms</a><a href="imprint.html" data-t="imprint">Imprint</a><a href="licence.html" data-t="licence">Licence</a></nav>
+ <small class="rights" data-t="rights">© Mehregan Ebrahimi. All rights reserved. Personal, non-commercial use only.</small>
 </footer>
 <script>
 // Landing page: language, appearance and the public order settings. English is the source text in index.html.
@@ -190,7 +193,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
   q4:['Puis-je imprimer en couleur ?','Kann ich in Farbe drucken?'],a4:['Oui, pour les images plates : le studio sépare la photo en couches blanche, cyan, magenta et jaune pour une imprimante multi-matériaux à quatre emplacements. Les abat-jour courbes sont monochromes.','Ja, bei flachen Bildern: Das Studio trennt das Foto in weiße, cyanfarbene, magentafarbene und gelbe Schichten für einen Mehrmaterialdrucker mit vier Slots. Gewölbte Schirme sind einfarbig.'],
   q5:['Mon design est-il enregistré ?','Wird mein Design gespeichert?'],a5:['Le studio conserve votre design en cours sur cet appareil et propose de le reprendre la prochaine fois. Enregistrer le design télécharge aussi un fichier à rouvrir ou à partager.','Das Studio behält Ihr aktuelles Design auf diesem Gerät und bietet beim nächsten Mal an, es fortzusetzen. Design speichern lädt außerdem eine Datei herunter, die Sie erneut öffnen oder teilen können.'],
   q6:['Est-ce sûr à utiliser ?','Ist die Nutzung sicher?'],a6:['Utilisez uniquement des lumières LED et des bougies chauffe-plat LED sans flamme, jamais de bougie ni de flamme nue. Imprimez d’abord les tests d’ajustement. Les designs ne sont pas des produits certifiés : la fixation, la sécurité électrique et thermique restent à vérifier par vous.','Verwenden Sie nur LED-Leuchten und flammenlose LED-Teelichter, niemals eine Kerze oder offene Flamme. Drucken Sie zuerst die Passproben. Die Designs sind keine zertifizierten Produkte: Befestigung sowie elektrische und thermische Sicherheit müssen Sie selbst prüfen.'],
-  footLine:['Lampes lithophanes et art photo pour l’impression 3D.','Lithophan-Lampen und Fotokunst für den 3D-Druck.'],moreLabel:['Plus','Mehr'],offline:['Version hors ligne','Offline-Version'],source:['Code source sur GitHub','Quellcode auf GitHub'],contact:['Contact','Kontakt'],privacy:['Politique de confidentialité','Datenschutzerklärung'],terms:['Conditions de commande','Bestellbedingungen'],imprint:['Mentions légales','Impressum']
+  footLine:['Lampes lithophanes et art photo pour l’impression 3D.','Lithophan-Lampen und Fotokunst für den 3D-Druck.'],moreLabel:['Plus','Mehr'],licence:['Licence','Lizenz'],rights:['© Mehregan Ebrahimi. Tous droits réservés. Usage personnel et non commercial uniquement.','© Mehregan Ebrahimi. Alle Rechte vorbehalten. Nur für die private, nicht kommerzielle Nutzung.'],contact:['Contact','Kontakt'],privacy:['Politique de confidentialité','Datenschutzerklärung'],terms:['Conditions de commande','Bestellbedingungen'],imprint:['Mentions légales','Impressum']
  };
  const extra={
   title:['Luma Studio · Design photo lamps and lithophanes for 3D printing','Luma Studio · Créez des lampes photo et des lithophanes à imprimer en 3D','Luma Studio · Fotolampen und Lithophanien für den 3D-Druck gestalten'],

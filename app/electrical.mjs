@@ -10,7 +10,7 @@ export function quality(p){
  const heavy=n>3500000||ratio>2||p.pitch===.06;
  return {n,heavy,mem,ratio,optimum,mb:full*50/1e6,level:n>13000000?'Very large export':heavy?'Slow slicing likely':'Standard export'}
 }
-export const label=p=>[families[p.shape],(p.shape>=2?plinths:feet)[p.stand],styles[p.style]].join(' · ');
+export const label=p=>p.shape===4?'Fan · folding, frameless':[families[p.shape],(p.shape===2||p.shape===3?plinths:feet)[p.stand],styles[p.style]].join(' · ');
 export function csv(p){
  return '\ufeff'+[['Group','Quantity','Part','Specification'],...bill(p)].map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
 }

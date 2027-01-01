@@ -1,5 +1,6 @@
 import {software} from './software.mjs';
-import {transmission} from './optics.mjs';
+import {transmission,bladeLight} from './optics.mjs';
+import {fanAssembly} from './fan.mjs';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -59,7 +60,9 @@ export function viewer($){
   let mat;
   if(zone==='picture'){
    const on=lit&&view!==8;
-   const a=transmission(r,p,d,new T.Color('#ffffff'),on);
+   const a=r.th?bladeLight(r,p,new T.Color('#ffffff'),on):transmission(r,p,d,new T.Color('#ffffff'),on);
+   // Warm white bulb preview; daylight stays neutral.
+   if(on&&p.glow===1)for(let i=0;i<a.length;i+=3){a[i+1]*=.94;a[i+2]*=.8}
    g.setAttribute('color',new T.BufferAttribute(a,3));
    mat=new T.MeshStandardMaterial({vertexColors:true,color:on?0x313131:0xffffff,roughness:.84,metalness:0,envMapIntensity:on?.1:.22});
    mat.userData.flux=on?.15+.085*p.dimmer:0;
@@ -89,6 +92,19 @@ export function viewer($){
  function show(s,data,mode,on,img,change=true){
   p=s;d=layout(p);lit=on;view=mode;full=data;
   clear();
+  if(d.fan){
+   // The folding fan is drawn from its own parts: blades from the photo, then pin, cap, clip and stand.
+   root.rotation.x=0;scene.environmentIntensity=view===7&&!lit?.19:.46;
+   for(const q of fanAssembly(p,img,view===7?1.6:3.2)){
+    if(view===7&&q.zone!=='picture')continue;
+    for(const r of q.pieces){const o=append(r,q.zone,q.name);if(view===6){if(q.zone==='rear')o.position.z=-46;if(q.zone==='foot')o.position.y=-34}}
+   }
+   const box=new T.Box3().setFromObject(root,true);
+   curr={center:box.getCenter(vec()),size:box.getSize(vec())};
+   ground.visible=view===0||view===1;ground.position.set(curr.center.x,box.min.y-.4,curr.center.z);ground.scale.set(curr.size.x*1.3,Math.max(curr.size.z,60)*1.9,1);
+   if(change)home();else paint();
+   return
+  }
   root.rotation.x=(d.tube||view===8&&!upright(p))?-Math.PI/2:0;
   scene.environmentIntensity=(view===7&&!lit||view===8)?.19:.46;
   let zones=[null,null,null,['rear','foot','light'],d.tube?['light']:['rear'],null,null,['picture'],['picture'],['foot']][view];

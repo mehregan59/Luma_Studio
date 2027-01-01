@@ -48,7 +48,7 @@ _name=_html.escape(_settings.get('legalName','').strip())
 _address=_html.escape(_settings.get('legalAddress','').strip())
 _seller=(_name+'\n'+_address) if _name and _address else '[Seller name and postal address: to be added]'
 _shell=(site/'legal-shell.html').read_text().replace('<!--STYLE-->','<style>'+(site/'site.css').read_text()+'</style>')
-for _page,_title,_fr,_de in [('privacy','Privacy policy','Politique de confidentialité','Datenschutzerklärung'),('terms','Order terms','Conditions de commande','Bestellbedingungen'),('imprint','Imprint','Mentions légales','Impressum')]:
+for _page,_title,_fr,_de in [('privacy','Privacy policy','Politique de confidentialité','Datenschutzerklärung'),('terms','Order terms','Conditions de commande','Bestellbedingungen'),('imprint','Imprint','Mentions légales','Impressum'),('licence','Licence','Licence','Lizenz')]:
     _body=(site/(_page+'.html')).read_text().replace('{{SELLER}}',_seller).replace('{{EMAIL}}',_mail)
     (root/'docs'/(_page+'.html')).write_text(_shell.replace('{{TITLE_FR}}',_fr).replace('{{TITLE_DE}}',_de).replace('{{TITLE}}',_title).replace('<!--BODY-->',_body),encoding='utf-8')
 print('Legal pages built')

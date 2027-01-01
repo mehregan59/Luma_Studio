@@ -42,7 +42,8 @@ function check(s,label){
   assert.equal(fitIssue(s),'',label);
   const g=artSize(s),dy=-g.H/2;
   const stand=index(standMesh(s).map(t=>t.slice(0,3).map(([x,y,z])=>[x+.0137,y+dy,z+g.mid+.0071])));
-  const pts=[],top=dy+g.lip+2;
+  // Sample as high as the cradle climbs, so a deep V is checked along both flanks.
+  const pts=[],top=dy+g.lip+2+Math.min(52,Math.max(11,.26*g.H));
   if(s.frame)for(const [a,b,c] of frameMesh(s,.5)){
     // Sample across each facet. A flat Tile frame has corners only.
     if(Math.min(a[1],b[1],c[1])>=top)continue;

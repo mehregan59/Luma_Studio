@@ -9,7 +9,8 @@ import {construct} from './geometry.mjs';
 import {makeRelief} from './relief.mjs';
 import {scaffold,attach} from './scaffold.mjs';
 import {stl,kit,project,projects,colourSet,partsProject} from './print.mjs';
-import {unzipSync} from 'fflate';
+import {unzipSync,zipSync,strToU8} from 'fflate';
+import {fanPlates,fanNotes} from './fan.mjs';
 import {families,bedInfo,layout,feet,plinths} from './spec.mjs';
 onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slicer}})=>{
  globalThis.I18n.lang=lang||'en';globalThis.LumaTarget=slicer;
@@ -29,6 +30,27 @@ onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slice
    stage('Preparing 3MF project',20);
    const file=partsProject(p.parts,p.name,(status,k)=>stage(status,k==null?last:30+68*k));
    postMessage({file,name:named('Luma_'+p.file+'.3mf')});return
+  }
+  if(kind==='bundle'){
+   // Download everything: print files, design file and the original photos, stored as they are.
+   stage('Packing everything',40);
+   const out={};
+   for(const f of p.files)out[f.name]=[new Uint8Array(f.data),{level:0}];
+   (p.photos||[]).forEach((src,i)=>{const m=/^data:image\/(png|jpeg|webp);base64,(.*)$/i.exec(src);if(m)out['Photos/Photo_'+(i+1)+'.'+(m[1].toLowerCase()==='jpeg'?'jpg':m[1].toLowerCase())]=[Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0)),{level:0}]});
+   out['Read_me.txt']=strToU8(globalThis.I18n.doc(p.readme));
+   stage('Finalizing download',90);
+   postMessage({file:new Blob([zipSync(out)],{type:'application/zip'}),name:'Luma_'+p.title.replaceAll(' ','_')+'_Everything.zip'});return
+  }
+  if(kind==='fan'||kind==='fantest'){
+   // The folding fan uses the same project writer as every other design: one plate per group of parts.
+   const test=kind==='fantest';
+   stage('Building fan blades',14);
+   const plates=fanPlates(p,img,{test,tell:(status,k)=>stage(status,14+30*k)});
+   if(asProject){postMessage({file:partsProject(plates,test?'fan fit test':'fan',(status,k)=>stage(status,k==null?last:48+49*k)),name:named(test?'Fan_Fit_Test.3mf':'Fan_Kit.3mf')});return}
+   stage('Preparing print files',70);
+   const out={};for(const q of plates)out[q.name.replaceAll(',','').replaceAll(' ','_')+'.stl']=[q.data,{level:1}];
+   out['Build_notes.txt']=strToU8(globalThis.I18n.doc(fanNotes(p)));
+   postMessage({file:new Blob([zipSync(out)],{type:'application/zip'}),name:test?'Fan_Fit_Test_STLs.zip':'Fan_STLs.zip'});return
   }
   if(kind==='save'){
    stage('Serializing settings and photo',28);
@@ -79,6 +101,8 @@ onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slice
   stage('Preparing print files',48);
   const file=set?await colourSet(parts,p,tell):big?await projects(parts,p,tell):single?new Blob([stl(parts[0],k=>tell('Writing picture STL',k))]):standmf||frame||kind==='3mf'||pic?project(parts,{...p,separations:pic&&p.colour},tell):kit(parts,{...p,standOnly:stand,calibration:fit,lite:kind==='show'},tell);
   const name=families[p.shape]+(stand?'_'+(p.kit===2?'LED_Tea_Light':(p.shape>=2?plinths:feet)[p.stand]):fit?'':frame?'_Frame':p.compact?(p.cluster&&p.colour?'_Fast':'_Compact'):'')+(big?'_Full_Size_3MFs.zip':frame||standmf?'.3mf':stand?'_Stand_STLs.zip':single?'_Lithophane.stl':fit?'_Fit_Test.zip':pic?(set?'_Colour_Set.zip':p.colour?'_CMYW.3mf':'_Mono.3mf'):kind==='3mf'?(p.colour?'_Frame.3mf':'_Lamp.3mf'):'_STLs.zip');
+  // With Bambu Studio or OrcaSlicer chosen the fit test is a ready project too, like every other file.
+  if(fit&&asProject){postMessage({file:fromZip(new Uint8Array(await file.arrayBuffer()),families[p.shape]+' fit test'),name:named(families[p.shape]+'_Fit_Test.3mf')});return}
   stage('Finalizing download',99);postMessage({file,name:named(name)})
  }catch(e){postMessage({error:e.message||String(e)})}
 }
