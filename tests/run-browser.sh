@@ -11,6 +11,8 @@ sleep 1
 site="http://localhost:$port"
 python3 tests/landing.py "$site"
 for t in export order share phase1 phase1b; do python3 "tests/$t.py" "$site/studio/"; done
+python3 tests/photo-persistence.py "$site/studio/"
+python3 tests/new-shapes.py "$site/studio/"
 python3 tests/offline.py "$site"
 python3 tests/tour-scroll.py "$site/studio/"
 python3 tests/tour-scroll.py

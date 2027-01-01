@@ -1,3 +1,4 @@
+import {pigmentTransmission} from './colour.mjs';
 // Display approximation in linear light. The inputs are material thicknesses, not a photograph.
 // Small diffuse-light grid sampled from the installed strip centreline.
 export function irradiance(p,d){
@@ -28,16 +29,15 @@ export function transmission(r,p,d,tint,on){
  const v=r.v,a=new Float32Array(v.length),illum=on?irradiance(p,d):null;
  for(let i=0;i<v.length;i+=3){
   let x=v[i],y=v[i+1],z=v[i+2];
-  const th=d.tube?Math.hypot(x,y)-d.ri:z-d.D;
+  const th=d.tube?Math.hypot(x,y)-d.ri-d.bulge((z-d.zi)/d.h):z-d.D;
   const C=r.ink?.[i]||0,M=r.ink?.[i+1]||0,Y=r.ink?.[i+2]||0;
   if(on){
    // White attenuates throughout the remaining stack. CMY selectively attenuate the bands.
    const white=Math.max(.2,th-.1*(C+M+Y)),lambda=p.colour?2.16:1.55;
    const flux=illum(x,y,z)*Math.exp(-lambda*(white-1)-.132*(C+M+Y));
    const b=Math.max(.003,flux);
-   a[i]=.005+b*(.35+.82*tint.r)*Math.exp(-.30*C-.052*M-.028*Y);
-   a[i+1]=.004+b*(.3+.74*tint.g)*Math.exp(-.045*C-.55*M-.045*Y);
-   a[i+2]=.003+b*(.23+.664*tint.b)*Math.exp(-.035*C-.053*M-1.045*Y)
+   const rgb=pigmentTransmission(C,M,Y,b);
+   a.set(rgb,i)
   }else{
    const k=.74+.18*Math.max(0,Math.min(1,(p.hi-th)/(p.hi-p.lo)));
    a[i]=k*tint.r*Math.exp(-.06*C);a[i+1]=k*tint.g*Math.exp(-.06*M);a[i+2]=k*tint.b*Math.exp(-.06*Y)

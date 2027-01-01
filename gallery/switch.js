@@ -60,8 +60,8 @@
        root.append($('diy-source').content.cloneNode(true));
        diy=lumaTools.mount(root,sync)
      }
-     sync(diy.state())
-   }else{lockTools(false);refresh()}
+     diy.syncPhotos?.();sync(diy.state())
+   }else{globalThis.syncGalleryPhotos?.();lockTools(false);refresh()}
    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
  }
  const actions={save:'save',info:'guide',diyPrint:'printFiles',diyReset:'reset'};
@@ -85,7 +85,7 @@
  // Links from the landing page open a chosen design: ?design=Aura, ?design=heart or ?design=luna.
  const wanted=(new URLSearchParams(location.search).get('design')||'').toLowerCase();
  if(wanted){
-   const family=['halo','orbit','luna'].indexOf(wanted),n=gallery.findIndex((g,i)=>i!==6&&g[0].toLowerCase()===wanted);
+   const family=['halo','orbit','luna','globe'].indexOf(wanted),n=gallery.findIndex((g,i)=>i!==6&&g[0].toLowerCase()===wanted);
    if(family>=0){switchMode(true);diy.family(family)}
    else if(n>=0)select(n);
    else if(wanted==='photo-art')$('art').click();

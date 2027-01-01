@@ -1,6 +1,6 @@
 import '../gallery/route.js';
 export const defaults={photoLayout:0,...globalThis.Wind.options,frame:true,matchBase:true,standInk:1,kit:0,smoothBack:false,smoothCap:false,fastener:1,mounts:1,clipStep:40,clipLift:.32,grip:.38,baseWidth:92,baseDepth:68,baseRise:58,branch:65,stem:15,lean:12,flatW:6,flatH:12,bend:20,length:2000,look:0,cyan:1,magenta:1,yellow:1,strongDots:false,dimmer:10,manualCut:false,customCut:25,compact:true,cluster:false,shape:0,w:108,h:144,d:176,diam:184,tall:152,edge:3.2,band:2,lo:1,hi:3.2,gap:7.5,fit:.3,stand:11,style:0,pin:2,tide:3,wood:0,metal:0,marble:0,cols:['#293446','#f7f6f2','#8391a7','#ffffff'],pitch:.12,nozzle:.2,colour:0,x1:true,ink:1,blend:.78,exposure:1,scatter:.64,grain:0,texture:1,monoView:false,vertical:true,brace:true,zoom:1,dx:0,dy:0,brightness:0,contrast:1,gamma:1,rotation:0,mirror:false,invert:false,lock:false,cut:25,tape:8,ledH:1.5,teaCount:0,teaD:38,teaGap:12};
-export const families=['Halo','Orbit','Luna'],feet=['Simple','Blade','Arch','Tulip','Cross','Loop','Reed','Eclipse','Line','Grove','Trunk','Minimal'],styles=['Plain','Pinstripe','Tide','Wood','Metal','Marble'];
+export const families=['Halo','Orbit','Luna','Globe'],feet=['Simple','Blade','Arch','Tulip','Cross','Loop','Reed','Eclipse','Line','Grove','Trunk','Minimal'],styles=['Plain','Pinstripe','Tide','Wood','Metal','Marble'];
 export const plinths=['Simple','Blade','Arcade','Tulip','Lattice','Helix','Flute','Orrery','Line','Grove','Trunk','Minimal'];
 export const grains=[['Cathedral','Straight grain','Burls'],['Brushed','Rust pits','Matte'],['Veined','Rough stone','Slate']];
 export const materials=[[['Walnut','#96552f'],['Honey oak','#c6914f'],['Dark ash','#544031']],[['Steel','#a8b2bc'],['Brass','#c59b56'],['Copper','#bc7653']],[['Carrara','#e6e5e0'],['Nero','#282830'],['Verde','#20534a']]];
@@ -23,7 +23,7 @@ export function ledFrameSettings(p){
  return p.kit===2&&p.frame!==true?p:{...p,fastener:1}
 }
 export function layout(p){
- let tube=p.shape===2,circle=p.shape===1,round=tube||circle;
+ let tube=p.shape>=2,circle=p.shape===1,round=tube||circle;
  const w=tube?p.diam:circle?p.d:p.w,h=tube?p.tall:circle?w:p.h;
  const R=w/2,capA=R+9;
  // Keep the five mounting posts. A shallow cable tray takes the rear load.
@@ -37,15 +37,19 @@ export function layout(p){
  const tape=tube?p.tape:p.flatW,thick=tube?p.ledH:p.flatH;
  const dz=2.1+(p.kit||tube?8:Math.max(8,thick))+p.gap,D=dz+1,C=D+p.edge+.23,F=C+3.45;
  const zi=26+lift,zt=zi+h,ri=R-p.edge,rd=ri-1.6,rt=rd-1-p.gap-p.ledH;
+ // Globe: the picture sleeve swells into part of a sphere between two straight 8 mm collars,
+ // so it fits Luna's base and cap unchanged. The arc never leans out more than 35° for upright printing.
+ const span=h-16,arc=p.shape===3&&span>10?Math.max(Math.hypot(ri,span/2),.872*span):0,centre=arc?ri-Math.sqrt(arc*arc-span*span/4):0;
+ const bulge=v=>{if(!arc)return 0;const z=(v-.5)*h;return Math.abs(z)>=span/2?0:centre+Math.sqrt(arc*arc-z*z)-ri},swell=bulge(.5);
  const tea=p.kit===2?teaLight(p,tube?2*ri:w,tube?2*(ri-5):w):null;
  const route=tea?{puck:true,tea:true,name:tea.count+' × LED tea light'+(tea.count===1?'':'s')+(p.frame===true?' · framed':' · frameless'),points:[],total:0,error:tea.max<1?'Increase the size or reduce the LED diameter for an LED tea light.':''}:p.kit?{puck:true,name:'USB puck · Ø60 × 8 mm',points:[],total:0,error:tube&&rd-1<34?'Increase diameter for the puck and its cable.':''}:
  globalThis.Wind.flat({...p,w,h,kind:circle?'round':'rect',outline:circle?Array.from({length:180},(_,i)=>polar(R,2*i)):null,clearHeight:dz-2,radius:Math.min(w,h)/2-5-tape/2,core:tube?rt+.21:null,height:h-24,tape,thick,mounts:p.mounts,clipStep:p.clipStep,length:p.length,bend:p.bend,cut:p.cut});
- return {tea,latches,tape,thick,lift,route,w,h,A,B,X,R,capA,tube,circle,round,posts,dz,D,C,F,zi,zt,ri,rd,rt,total:route.total,cutError:route.error,lightWidth:tube?2*pi*ri:w,lightHeight:h}
+ return {tea,latches,tape,thick,lift,route,w,h,A,B,X,R,capA,tube,circle,round,posts,dz,D,C,F,zi,zt,ri,rd,rt,total:route.total,cutError:route.error,bulge,swell,lightWidth:tube?2*pi*(ri+.7*swell):w,lightHeight:h}
 }
 export function bedInfo(p,onlyPhoto=false){
  const l=layout(p),{tube,circle,A,B,w,h,zt}=l;
  const upright=!tube&&p.vertical;
- const size=tube?w:upright?Math.max(w,h+(circle&&p.brace?3:0)):Math.max(w,h);
+ const size=tube?w+2*(l.swell?l.swell+p.hi:0):upright?Math.max(w,h+(circle&&p.brace?3:0)):Math.max(w,h);
  const outer=tube?Math.max(2*A+(p.stand===7?20:p.stand===1?17:p.stand===6?12:8),zt-21-l.lift+.3):Math.max(2*A+(p.stand===7?(circle?16:24):0),2*B);
  const standMax=p.stand>=8&&p.stand!==11?(tube?2*(A+4+(p.baseWidth-72)*.32):Math.max(p.baseDepth,p.baseRise+8)):0;
  const span=Math.ceil(Math.max(size,onlyPhoto?0:Math.max(outer,standMax)));

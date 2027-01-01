@@ -533,7 +533,7 @@ export function construct(mod,p){
  if(!p.calibration){
   // Conservative volume for any image, with the rim at the chosen fixed thickness.
   let edge=tube?tubeR(ri,R,zi,zt):plate(0,D,D+p.edge,.001),
-  pic=tube?tubeR(ri,ri+p.hi,zi+p.band,zt-p.band):plate(-p.band,D,D+p.hi,.01);
+  swell=layout(p).swell,pic=tube?tubeR(ri,ri+swell+p.hi,zi+(swell?8:p.band),zt-(swell?8:p.band)):plate(-p.band,D,D+p.hi,.01);
   blocks.push({name:'Picture envelope',b:U(edge,pic)});
  }
  const tested=[...blocks,...refs.filter(r=>r.check)];

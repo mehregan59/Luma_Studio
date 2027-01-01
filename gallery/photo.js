@@ -53,16 +53,38 @@
  }
  function layoutControls(count,layout,active,group='segment'){
   if(!count)return '<p>Combine up to four different photos on one shape.</p>';
-  return '<p>Combine up to four different photos on one shape. Select a photo to adjust its own crop.</p>'+
+  return '<p>'+(count>1?'Your photos stay in place while you try other shapes and frames. Select a photo to adjust its own crop.':'Your photo stays in place while you try other shapes and frames. Add up to four photos on one shape.')+'</p>'+
    '<div class="'+group+'" style="flex-wrap:wrap" role="group" aria-label="Photos">'+Array.from({length:count},(_,i)=>'<button style="min-width:0;white-space:normal" class="'+(i===active?'active':'')+'" data-photo-index="'+i+'" aria-pressed="'+(i===active)+'">Photo '+(i+1)+'</button>').join('')+'</div>'+
-   '<div class="'+group+'" style="flex-wrap:wrap"><button style="flex:1 1 100%;white-space:normal" data-photo-action="remove">Remove selected photo</button><button style="flex:1 1 100%;white-space:normal" data-photo-action="earlier" '+(active===0?'disabled':'')+'>Move photo earlier</button><button style="flex:1 1 100%;white-space:normal" data-photo-action="later" '+(active===count-1?'disabled':'')+'>Move photo later</button></div>'+
+   '<div class="'+group+'"><button style="flex:1 1 100%;white-space:normal" data-photo-action="clear">Clear photos and start again</button></div>'+
    (count>1?'<h3>Photo layout</h3><div class="'+group+'" style="flex-wrap:wrap" role="group" aria-label="Photo layout">'+['Side by side','Top to bottom','Grid'].map((t,i)=>'<button style="min-width:0;white-space:normal" class="'+(i===readLayout(layout)?'active':'')+'" data-photo-layout="'+i+'" aria-pressed="'+(i===readLayout(layout))+'">'+t+'</button>').join('')+'</div><h3>Combined photos on shape</h3><canvas data-photo-overview aria-label="Combined photos on shape"></canvas>':'');
  }
  function outlineSelection(ctx,w,h,count,layout,active){const q=slots(count,layout)[active];ctx.save();ctx.strokeStyle='#c78024';ctx.lineWidth=Math.max(2,w/180);ctx.strokeRect(q.x*w+1,q.y*h+1,q.w*w-2,q.h*h-2);ctx.restore()}
  const warning='Non-flat colour prints stand vertically and can take much longer, with high filament and purge waste. Prefer monochrome unless you have an independent multi-nozzle or multi-tool printer. These printers reduce colour-change waste but normally use one tool at a time. Select your actual printer and inspect the sliced colour paths before printing.';
  function readEdits(list,gallery=false){
   if(list===undefined)return [];if(!Array.isArray(list)||list.length>4)throw Error('Invalid photo crops.');
-  return list.map(q=>{const out={};for(const [k,a,b,fallback] of gallery?[['zoom',.05,5,1],['offset',-100,100,0],['vertical',-100,100,0],['contrast',.5,1.7,1]]:[['zoom',.05,5,1],['dx',-1,1,0],['dy',-1,1,0],['brightness',-.5,.5,0],['contrast',.2,2.4,1],['gamma',.4,2.6,1]]){const v=q[k]??fallback;if(!Number.isFinite(v)||v<a||v>b)throw Error('Invalid photo crops.');out[k]=v}out.rotation=[0,90,180,270].includes(q.rotation)?q.rotation:0;out.mirror=q.mirror===true;out.invert=q.invert===true;return out});
+  return list.map(q=>{const out={};for(const [k,a,b,fallback] of gallery?[['zoom',.05,5,1],['offset',-100,100,0],['vertical',-100,100,0],['contrast',.5,1.7,1]]:[['zoom',.05,5,1],['dx',-1,1,0],['dy',-1,1,0],['brightness',-.5,.5,0],['contrast',.2,2.4,1],['gamma',.4,2.6,1]]){const v=q[k]??fallback;if(!Number.isFinite(v)||v<a||v>b)throw Error('Invalid photo crops.');out[k]=v}out.rotation=[0,90,180,270].includes(q.rotation)?q.rotation:0;out.mirror=q.mirror===true;out.invert=q.invert===true;out.auto=q.auto===true;return out});
  }
- globalThis.LumaPhoto={placement,draw,fit,bind,warning,readEdits,checkCount,readLayout,slots,slotAt,compose,layoutControls,outlineSelection,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
+ // The gallery and the bundled DIY engine each contain this module. Keep one
+ // session on globalThis so bundling cannot split the user's photo library.
+ const session=globalThis.__lumaPhotoSession||(globalThis.__lumaPhotoSession={photos:[],edits:[],layout:0,active:0,layoutAuto:true});
+ const freshEdit=()=>({zoom:1,x:0,y:0,rotation:0,mirror:false,contrast:1,brightness:0,gamma:1,invert:false,auto:true});
+ function fromGallery(q={}){return {...freshEdit(),zoom:q.zoom??1,x:(q.offset??0)/100,y:(q.vertical??0)/100,rotation:q.rotation??0,mirror:q.mirror===true,contrast:q.contrast??1,auto:q.auto===true}}
+ function fromDIY(q={}){return {...freshEdit(),zoom:q.zoom??1,x:q.dx??0,y:q.dy??0,rotation:q.rotation??0,mirror:q.mirror===true,brightness:q.brightness??0,contrast:q.contrast??1,gamma:q.gamma??1,invert:q.invert===true,auto:q.auto===true}}
+ function toGallery(q){return {zoom:q.zoom,offset:q.x*100,vertical:q.y*100,contrast:q.contrast,rotation:q.rotation,mirror:q.mirror,auto:q.auto===true}}
+ function toDIY(q){return {zoom:q.zoom,dx:q.x,dy:q.y,brightness:q.brightness,contrast:q.contrast,gamma:q.gamma,invert:q.invert,rotation:q.rotation,mirror:q.mirror,auto:q.auto===true}}
+ function clearSession(){session.photos.splice(0);session.edits=[];session.layout=0;session.active=0;session.layoutAuto=true}
+ function autoLayout(images,w,h){if(images.length<2)return 0;if(images.length===2)return w>=h?0:1;return 2}
+ // Recalculate only automatic crops. A crop the user touched is never reset
+ // when they try another frame, shape or workspace.
+ function adapt(w,h){
+  const set=session.photos;if(!set.length)return;
+  if(session.layoutAuto)session.layout=autoLayout(set.map(q=>q.img),w,h);
+  const list=slots(set.length,session.layout);
+  session.edits=Array.from({length:set.length},(_,i)=>{
+   const q=session.edits[i]||freshEdit();
+   if(q.auto){q.zoom=fit(set[i].img,w*list[i].w,h*list[i].h,q.rotation);q.x=q.y=0}
+   return q;
+  });
+ }
+ globalThis.LumaPhoto={placement,draw,fit,bind,warning,readEdits,checkCount,readLayout,slots,slotAt,compose,layoutControls,outlineSelection,session,fromGallery,fromDIY,toGallery,toDIY,clearSession,adapt,autoLayout,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
 })();

@@ -6,8 +6,8 @@
  const icon=name=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
  const colourDefaults={look:0,ink:1,cyan:1,magenta:1,yellow:1,blend:.78,strongDots:false,cluster:false,pitch:.2,nozzle:.2};
  const colourBounds={look:[0,2,1],ink:[.45,1.8,.05],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],blend:[0,1,.02],pitch:[.06,.42,.02],nozzle:[.2,.4,.2]};
- const supportsColour=s=>Number.isInteger(s.i)&&s.i>=0&&s.i<=17;
- const flatColour=s=>s.i===5||(s.i>=8&&s.i<=14&&s.i!==9);
+ const supportsColour=s=>Number.isInteger(s.i)&&s.i>=0&&s.i<=32;
+ const flatColour=s=>s.i===5||(s.i>=8&&s.i<=14&&s.i!==9)||(s.i>=26&&s.i<=31);
  function readColour(a,v){
   for(const [k,[min,max,step]] of Object.entries(colourBounds)){
    const x=Object.hasOwn(a,k)?a[k]:colourDefaults[k];
@@ -18,7 +18,10 @@
   v.colour=supportsColour(v)&&a.colour===true;
  }
  function colourControls(s,{heading,segments,range,checkbox,note,proof,spacing}){
-  return heading('Backlit colour')+segments('look',[['Classic',0],['Balanced',1],['Rich',2]])+
+  return heading('Bambu CMYK lithophane')+
+   note('Use Bambu PLA Basic Cyan, Magenta, Yellow and White. No black filament: the white relief creates shadows.')+
+   note('Neutral-white backlight estimate, not a calibrated Bambu preview. Actual colours depend on filament, layer height and lighting. Print a small colour test first.')+
+   segments('look',[['Classic',0],['Balanced',1],['Rich',2]])+
    note(['Original colour separation.','Moderate colour boost for natural skin tones.','Stronger colour for pale prints. Check a small sample under your lamp.'][s.look])+range('ink','Colour dose')+
    '<details><summary>Filament balance</summary>'+range('cyan','Cyan')+range('magenta','Magenta')+range('yellow','Yellow')+
    note('Start at 1.00. Change one channel by 0.05 at a time. If the print looks too red, raise cyan. For green, raise magenta. For blue, raise yellow. Check light and neutral areas.')+checkbox('strongDots','Use wider colour patches')+'</details>'+

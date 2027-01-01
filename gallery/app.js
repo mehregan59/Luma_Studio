@@ -25,53 +25,107 @@ const render=makeRenderer($('model'));
 const sheet=new Image(),tex=document.createElement('canvas'),tc=tex.getContext('2d',{willReadFrequently:true});
 let section=false;
 let image,raf=0,timer,toastTimer,working=false;
-const selectedPictures=new Map(),photoSets=new Map();let activePhoto=0;
+const selectedPictures=new Map();let activePhoto=0;
+const photoSession=LumaPhoto.session;
 const cropKeys=["zoom","offset","vertical","contrast","rotation","mirror"];
-function keepCrop(){if(s.photos?.[activePhoto])for(const k of cropKeys)s.photos[activePhoto][k]=s[k]??(k==="mirror"?false:k==="rotation"?0:1)}
+function keepCrop(){
+ if(s.photos?.[activePhoto]){
+  for(const k of cropKeys)s.photos[activePhoto][k]=s[k]??(k==="mirror"?false:k==="rotation"?0:1);
+  photoSession.edits[activePhoto]=LumaPhoto.fromGallery(s.photos[activePhoto]);
+ }
+ photoSession.active=activePhoto;if(s.photoLayout!==undefined)photoSession.layout=s.photoLayout;
+}
 function restoreCrop(){if(s.photos?.[activePhoto])Object.assign(s,s.photos[activePhoto])}
-function galleryPhotos(){return photoSets.get(s.i)||[]}
+function galleryPhotos(){return photoSession.photos}
+function adoptGalleryPhotos(){
+ const set=galleryPhotos();if(!set.length)return false;
+ activePhoto=Math.min(photoSession.active,set.length-1);s.picture=7;s.photoLayout=photoSession.layout;
+ s.photos=photoSession.edits.map(LumaPhoto.toGallery);personal=set[activePhoto].img;selectedPictures.set(s.i,personal);needsPhoto=false;restoreCrop();return true;
+}
+function syncGalleryPhotos(){
+ if(!adoptGalleryPhotos()){if(s.picture!==7)return;forgetPhotos()}
+ menu();controls(false);texture();view(true);
+}
 sheet.onload=()=>{texture();draw();paintCards()};sheet.src=sampleArt;
-const cards=new Map();
+const cards=new Map();let cardSet='',cardJob=0;
+// Every card shows the visitor's own photos once they add any, and the samples otherwise.
+function photoSetKey(){return galleryPhotos().map(q=>q.src?.length+':'+q.img.naturalWidth+'x'+q.img.naturalHeight).join('|')}
+function showOwnPhoto(){
+ const set=galleryPhotos(),box=$('options');box.classList.toggle('ownPhoto',!!set.length);
+ if(!set.length){box.style.removeProperty('--own');return}
+ const img=set[0].img,k=Math.min(1,260/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ box.style.setProperty('--own','url("'+c.toDataURL('image/jpeg',.82)+'")')
+}
 // Draw each lamp card with the same geometry and image crop as the large view.
 function paintCards(){
  if(!sheet.naturalWidth)return;
+ const key=photoSetKey(),own=galleryPhotos();
+ if(key!==cardSet){cardSet=key;cards.clear()}
+ const job=++cardJob,todo=[];
  for(const node of document.querySelectorAll('.tile.lamp')){
+   const i=+node.dataset.design;
+   if(cards.has(i))node.style.setProperty('--thumb','url("'+cards.get(i)+'")');else todo.push(node)
+ }
+ const paint=node=>{
    const i=+node.dataset.design;
    if(!cards.has(i)){
     const c=document.createElement('canvas'),out=document.createElement('canvas'),state=start(i);
-    const frame=sampleTexture(state,null,c,c.getContext('2d'));
-    makeRenderer(out,{width:212,height:176})(state,frame,{yaw:[.14,-.12,.08,-.52,.08,-.22,.04,.05][i]??-.18,tilt:i===4?.23:.08,zoom:1.15},true,false);
+    if(own.length){state.picture=7;state.repeats=1;state.photos=own.map(()=>({zoom:1,offset:0,vertical:0,contrast:1,rotation:0,mirror:false}));state.photoLayout=LumaPhoto.autoLayout(own,panel(state)?state.w:LumaPhoto.wrapWidth(state),state.h)}
+    const frame=sampleTexture(state,own.length?own[0].img:null,c,c.getContext('2d',{willReadFrequently:true}));
+    makeRenderer(out,{width:212,height:176})(state,frame,{yaw:[.14,-.12,.08,-.52,.08,-.22,.04,.05][i]??-.18,tilt:i===4?.23:.08,zoom:1.15},true,!!own.length);
     cards.set(i,out.toDataURL('image/webp',.94))
    }
    node.style.setProperty('--thumb','url("'+cards.get(i)+'")')
- }
+ };
+ // The sample cards are drawn at once. Cards for a new photo follow one per frame so the page stays responsive.
+ if(!own.length){todo.forEach(paint);return}
+ const next=()=>{if(job!==cardJob)return;const node=todo.shift();if(!node)return;if(node.isConnected)paint(node);setTimeout(next,90)};
+ setTimeout(next,90)
 }
 function sampleTexture(s,personal,tex,tc){
  const own=s.picture===7&&personal,src=own?personal:sheet;if(!src.naturalWidth)return;
  const k=s.picture===7?6:s.picture,pan=k===6;
  const sw=src.naturalWidth/(own||pan?1:3)-(own?0:8),sh=src.naturalHeight/(own?1:3)-(own?0:8);
  const aw=own?-4:k%3*src.naturalWidth/3,ah=own?-4:pan?0:(k<3?1:2)*src.naturalHeight/3;
- const sources=s.picture===7?photoSets.get(s.i)||[]:[],multi=sources.length>1;
+ const sources=s.picture===7?galleryPhotos():[],multi=sources.length>1;
  const width=panel(s)?s.w:LumaPhoto.wrapWidth(s),count=multi?1:s.repeats;
- const ratio=width/s.h/(panel(s)?1:count),partW=Math.max(32,Math.round(720*Math.min(1,ratio))),partH=Math.max(32,Math.round(720*Math.min(1,1/ratio)));
+ const ratio=width/s.h/(panel(s)?1:count);let partW=Math.max(32,Math.round(720*Math.min(1,ratio))),partH=Math.max(32,Math.round(720*Math.min(1,1/ratio)));
  tex.width=partW;tex.height=partH;tc.fillStyle='#fff';tc.fillRect(0,0,tex.width,tex.height);
- if(multi){
-  LumaPhoto.compose(tc,sources.map(q=>q.img),s.photos,partW,partH,s.photoLayout,true);
-  const pixels=tc.getImageData(0,0,partW,partH),a=pixels.data;
-  for(let y=0;y<partH;y++)for(let x=0;x<partW;x++){const i=4*(y*partW+x),edit=s.photos[LumaPhoto.slotAt(sources.length,s.photoLayout,x/partW,y/partH)];for(let k=0;k<3;k++)a[i+k]=clamp((a[i+k]-127.5)*edit.contrast+127.5,0,255)}
-  tc.putImageData(pixels,0,0);
- }else LumaPhoto.draw(tc,src,partW,partH,{zoom:s.zoom,x:s.offset/100,y:s.vertical/100,rotation:s.rotation||0,mirror:s.mirror},own?null:{x:aw+4,y:ah+4,w:sw,h:sh});
+ // An instant-photo tile keeps a white border: the photos fill its window only.
+ const win=LumaGallerySurface.photoWindow(s),whole=tc,fullW=partW,fullH=partH;
+ if(win){
+  const part=document.createElement('canvas');part.width=Math.max(8,Math.round(fullW*win.w));part.height=Math.max(8,Math.round(fullH*win.h));
+  tc=part.getContext('2d',{willReadFrequently:true});tc.fillStyle='#fff';tc.fillRect(0,0,part.width,part.height);
+  const full=[partW,partH];[partW,partH]=[part.width,part.height];
+  paintPhotos();whole.drawImage(part,Math.round(win.x*full[0]),Math.round(win.y*full[1]));tc=whole
+ }else paintPhotos();
+ function paintPhotos(){
+  if(multi){
+   LumaPhoto.compose(tc,sources.map(q=>q.img),s.photos,partW,partH,s.photoLayout,true);
+   const pixels=tc.getImageData(0,0,partW,partH),a=pixels.data;
+   for(let y=0;y<partH;y++)for(let x=0;x<partW;x++){const i=4*(y*partW+x),edit=s.photos[LumaPhoto.slotAt(sources.length,s.photoLayout,x/partW,y/partH)];for(let k=0;k<3;k++)a[i+k]=clamp((a[i+k]-127.5)*edit.contrast+127.5,0,255)}
+   tc.putImageData(pixels,0,0);
+  }else LumaPhoto.draw(tc,src,partW,partH,{zoom:s.zoom,x:s.offset/100,y:s.vertical/100,rotation:s.rotation||0,mirror:s.mirror},own?null:{x:aw+4,y:ah+4,w:sw,h:sh});
+ }
 
  return {rgba:tc.getImageData(0,0,tex.width,tex.height).data,w:tex.width,h:tex.height}
 }
+// Part of the shape the photos fill, as fractions measured from the top left.
+function photoArea(){return LumaGallerySurface.photoWindow(s)||{x:0,y:0,w:1,h:1}}
 function texture(){
+ if(s.picture===7&&galleryPhotos().length){
+  const width=panel(s)?s.w:LumaPhoto.wrapWidth(s),count=galleryPhotos().length>1?1:s.repeats;
+  const area=photoArea();LumaPhoto.adapt(width/(panel(s)?1:count)*area.w,s.h*area.h);s.photoLayout=photoSession.layout;s.photos=photoSession.edits.map(LumaPhoto.toGallery);restoreCrop();
+ }
  image=sampleTexture(s,personal,tex,tc);if(!image)return;
  if($('crop')){
-  const a=$('crop'),count=s.picture===7?galleryPhotos().length||1:1,q=LumaPhoto.slots(count,s.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0],w=Math.round(tex.width*q.w),h=Math.round(tex.height*q.h);
-  a.width=w;a.height=h;a.style.filter=count>1?'none':'contrast('+s.contrast+')';const c=a.getContext('2d');c.drawImage(tex,q.x*tex.width,q.y*tex.height,w,h,0,0,w,h);
-  const overview=$('controls').querySelector('[data-photo-overview]');if(overview){overview.width=tex.width;overview.height=tex.height;overview.style.cssText='width:100%;max-height:260px;object-fit:contain';const g=overview.getContext('2d');g.drawImage(tex,0,0);if(panel(s)){g.globalCompositeOperation='destination-in';g.beginPath();LumaPhoto.outline(s).forEach(([x,y],i)=>i?g.lineTo((x/s.w+.5)*tex.width,(.5-y/s.h)*tex.height):g.moveTo((x/s.w+.5)*tex.width,(.5-y/s.h)*tex.height));g.closePath();g.fill();g.globalCompositeOperation='source-over'}LumaPhoto.outlineSelection(g,tex.width,tex.height,count,s.photoLayout,activePhoto)}
+  const area=photoArea(),W0=tex.width*area.w,H0=tex.height*area.h,X0=tex.width*area.x,Y0=tex.height*area.y;
+  const a=$('crop'),count=s.picture===7?galleryPhotos().length||1:1,q=LumaPhoto.slots(count,s.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0],w=Math.round(W0*q.w),h=Math.round(H0*q.h);
+  a.width=w;a.height=h;a.style.filter=count>1?'none':'contrast('+s.contrast+')';const c=a.getContext('2d');c.drawImage(tex,X0+q.x*W0,Y0+q.y*H0,w,h,0,0,w,h);
+  const overview=$('controls').querySelector('[data-photo-overview]');if(overview){overview.width=tex.width;overview.height=tex.height;overview.style.cssText='width:100%;max-height:260px;object-fit:contain';const g=overview.getContext('2d');g.drawImage(tex,0,0);if(panel(s)){g.globalCompositeOperation='destination-in';g.beginPath();LumaPhoto.outline(s).forEach(([x,y],i)=>i?g.lineTo((x/s.w+.5)*tex.width,(.5-y/s.h)*tex.height):g.moveTo((x/s.w+.5)*tex.width,(.5-y/s.h)*tex.height));g.closePath();g.fill();g.globalCompositeOperation='source-over'}g.save();g.translate(X0,Y0);LumaPhoto.outlineSelection(g,W0,H0,count,s.photoLayout,activePhoto);g.restore()}
   if(panel(s)&&count===1){c.globalCompositeOperation='destination-in';c.beginPath();const points=LumaPhoto.outline(s);points.forEach(([x,y],i)=>i?c.lineTo((x/s.w+.5)*w,(.5-y/s.h)*a.height):c.moveTo((x/s.w+.5)*w,(.5-y/s.h)*a.height));c.closePath();c.fill();c.globalCompositeOperation='source-over'}
-  LumaPhoto.bind(a,()=>({zoom:s.zoom,xOffset:s.offset/100,yOffset:s.vertical/100}),q=>{if(q.x!==undefined)s.offset=clamp(q.x*100,-100,100);if(q.y!==undefined)s.vertical=clamp(q.y*100,-100,100);if(q.zoom!==undefined)s.zoom=clamp(q.zoom,.05,5);keepCrop();for(const k of ['zoom','offset','vertical']){const input=$('controls').querySelector('[data-param="'+k+'"]');if(input)input.value=s[k];if($('out_'+k))$('out_'+k).textContent=s[k].toFixed(2)+({zoom:'×',offset:'%',vertical:'%'}[k])}texture();draw(true)});
+  LumaPhoto.bind(a,()=>({zoom:s.zoom,xOffset:s.offset/100,yOffset:s.vertical/100}),q=>{if(s.photos?.[activePhoto])s.photos[activePhoto].auto=false;if(q.x!==undefined)s.offset=clamp(q.x*100,-100,100);if(q.y!==undefined)s.vertical=clamp(q.y*100,-100,100);if(q.zoom!==undefined)s.zoom=clamp(q.zoom,.05,5);keepCrop();for(const k of ['zoom','offset','vertical']){const input=$('controls').querySelector('[data-param="'+k+'"]');if(input)input.value=s[k];if($('out_'+k))$('out_'+k).textContent=s[k].toFixed(2)+({zoom:'×',offset:'%',vertical:'%'}[k])}texture();draw(true)});
  }
 }
 function draw(fast=false){
@@ -137,12 +191,12 @@ function toggleLive(){
 }
 let lastLamp=0,lastArt=9;
 function menu(){
- const art=isArt(s),list=art?[8,9,10,11,12,13,14]:[0,1,7,15,16,17,4,2,3,5];
+ const art=isArt(s),list=art?[8,9,10,11,12,13,27,28,29,30,26,31,32,14]:[0,1,7,15,16,17,20,23,22,21,18,19,24,25,4,2,3,5];
  $('options').innerHTML=list.map(i=>{
-  let [name,label]=gallery[i],pic=samples[i];if(bedside(i))label='Bedside · '+gallery[i][2];
+  let [name,label]=gallery[i],pic=samples[i];if(bedside(i))label=gallery[i][1]+' · '+gallery[i][2];
   return `<button class="tile ${art?'gift g'+i:'lamp'}" data-design="${i}"${!art&&cardNotes[i]?' title="'+cardNotes[i]+'"':''} aria-pressed="${s.i===i}"><span class="art" style="${art?pos(pic,true):''}"></span><span>${name}</span><small>${label}</small>${!art&&cardNotes[i]?'<small class="why">'+cardNotes[i]+'</small>':''}</button>`
  }).join('')+(!art?'<button id="freeBedside" class="custom bedsideFree">'+icon('pen')+'Free bedside design</button>':'');
- paintCards();
+ showOwnPhoto();paintCards();
  press($('lamps'),!art);press($('art'),art);press($('create'),s.i===6);
  $('create').innerHTML=icon('pen')+(s.i===6?'Custom shade':'Create shade');
  $('create').hidden=art;
@@ -164,10 +218,30 @@ function toggleDesignShelf(){
  $('toggleDesigns').setAttribute('aria-expanded',String(!hidden));
  requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
 }
-function select(n,mode=false){
- section=false;s=defaults[n];syncInsert(s);tab=0;lit=true;activePhoto=0;personal=selectedPictures.get(n)||null;restoreCrop();needsPhoto=s.picture===7&&!personal;
+// Choices a visitor changed stay with them on the next shape of the same kind.
+const carriedArt=['frame','bezel','depth','gap','lip','finish','mould','stand','foot','lift','spread','reach','baseFinish','power','teaStyle','teaCount','teaD','teaH','teaBase','setback','plan','low','high','colour'];
+const carriedLamp=['power','holder','pedestal','baseFinish','finish','matchBase','low','high','colour'];
+const settingsNotice='Some of your settings do not fit this shape. Its own settings are shown instead.';
+// Returns true when the earlier choices had to be dropped because the new shape cannot use them.
+function carrySettings(from,to){
+ if(from===to||from.i===6||to.i===6)return false;
+ const same=isArt(from)===isArt(to),keys=(same?isArt(to)?carriedArt:carriedLamp:['colour']).filter(k=>JSON.stringify(from[k])!==JSON.stringify(start(from.i)[k])&&JSON.stringify(from[k])!==JSON.stringify(to[k]));
+ if(!keys.length)return false;
+ const before={};for(const k of keys){before[k]=structuredClone(to[k]);to[k]=structuredClone(from[k])}
+ if(isArt(to)&&to.power<2&&to.frame===1)to.depth=Math.max(to.depth,Math.ceil(minTray(to,to.power)));
+ const issue=(measured(to)&&to.i!==8)||!allowed(to.i).includes(to.power)||(to.colour&&!LumaSettings.supportsColour(to))||fitIssue(to);
+ if(!issue)return false;
+ Object.assign(to,before);return true
+}
+function select(n,mode=false,useShared=true){
+ if(useShared)keepCrop();else LumaPhoto.clearSession();
+ const dropped=useShared&&carrySettings(s,defaults[n]);
+ section=false;s=defaults[n];syncInsert(s);tab=0;lit=true;activePhoto=0;personal=null;
+ if(useShared&&galleryPhotos().length)adoptGalleryPhotos();
+ else{personal=selectedPictures.get(n)||null;restoreCrop();needsPhoto=s.picture===7&&!personal}
  if(isArt(s))lastArt=n;else lastLamp=n;
  menu();texture();reset();view(mode);controls();
+ if(dropped)notify(settingsNotice)
 }
 function range(k,title,min,max,unit='',step=1){
  return `<label class="field"><span class="data">${title}<output id="out_${k}">${Number(s[k].toFixed(2))}${unit}</output></span><input type="range" min="${min}" max="${max}" step="${step}" value="${s[k]}" data-param="${k}" data-unit="${unit}" aria-label="${title}"></label>`
@@ -186,7 +260,7 @@ function shapeControls(){
  '<div class="note" id="checkForm"></div><h3>Relief thickness</h3>'+range('low','Highlights',.8,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+
  '<button class="primary wide" id="export">'+icon('cube')+'Export test STL</button><p class="sub">Monochrome shell only. The base and light holder are separate design work.</p>';
  if(bedside(s.i))return title(gallery[s.i][2],'Reset')+'<p>'+gallery[s.i][10]+'</p>'+powerRow(s.power,true)+'<div id="fitAlert" hidden></div><hr><h3>Dimensions</h3>'+sizes()+
- (s.i===17?range('ribs','Flutes',0,16)+range('twist','Twist',-100,100,'°'):'')+
+ ([17,19].includes(s.i)?range('ribs','Flutes',0,16)+range('twist','Twist',-100,100,'°'):s.i===18?range('ribs','Pleats',6,20)+range('twist','Twist',-100,100,'°'):s.i===25?range('sides','Facets',4,12):'')+
  '<h3 class="spaced">Relief thickness</h3>'+range('low','Highlights',.8,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+
  '<button class="custom wide spaced" data-switch="1">'+icon('photo')+'Choose picture</button><button id="remix" class="custom wide spaced">'+icon('pen')+'Edit as a free bedside design</button><button id="export" class="primary wide spaced">'+icon('cube')+'Export shade test STL</button><p class="sub">Shade and stand are separate test prints. The light holder, retention, stability and heat must be checked before use.</p>';
  let options=[range('sides','Facets',4,12),range('twist','Twist',-100,100,'°'),'','',range('ribs','Petals',5,14),'','',range('ribs','Flutes',4,16)][s.i];
@@ -198,8 +272,7 @@ function pictureControls(){
  '<button class="primary wide" id="addPhoto" style="margin-top:14px">'+icon('upload')+(needsPhoto?'Restore original photo':personal?'Add photos':'Choose a photo')+'</button>'+
  (needsPhoto?'<div class="note warn">Reopen the original image to restore this crop.</div>':'')+
  '<div class="sub">JPG, PNG or WebP · Stays on this device</div>'+
- '<div class="samples"><button class="sample panorama" title="Alpine lake panorama" data-pic="6" aria-pressed="'+(s.picture===6)+'"><span>Alpine lake · Panorama</span></button>'+['Peony','Crane','Lemon courtyard','Hummingbird','Owlets','Horse'].map((l,n)=>`<button class="sample" title="${l}" aria-label="${l}" data-pic="${n}" style="${pos(n,true)}" aria-pressed="${s.picture===n}"></button>`).join('')+'</div>'+
- (personal&&s.picture!==7?'<button class="link" data-pic="7">Use my photo</button>':'')+
+ (galleryPhotos().length?'':'<div class="samples"><button class="sample panorama" title="Alpine lake panorama" data-pic="6" aria-pressed="'+(s.picture===6)+'"><span>Alpine lake · Panorama</span></button>'+['Peony','Crane','Lemon courtyard','Hummingbird','Owlets','Horse'].map((l,n)=>`<button class="sample" title="${l}" aria-label="${l}" data-pic="${n}" style="${pos(n,true)}" aria-pressed="${s.picture===n}"></button>`).join('')+'</div>')+
  photoSelector()+'<h3>Photo crop</h3><canvas id="crop" aria-label="Adjust photo crop"></canvas><p class="sub">Drag to move the photo. Scroll to zoom in or out.</p><div class="segments" style="flex-wrap:wrap"><button style="min-width:0;white-space:normal" id="fitPhoto">Fit whole photo</button><button style="min-width:0;white-space:normal" id="fillPhoto">Fill shape</button><button style="min-width:0;white-space:normal" id="rotatePhoto">Rotate photo</button></div>'+range('zoom','Zoom',.05,5,'×',.05)+range('offset','Horizontal',-100,100,'%')+range('vertical','Vertical',-100,100,'%')+
  (galleryPhotos().length||isArt(s)||s.i===2||s.i===5||s.i===3?'':range('repeats','Images around shade',1,6))+
  range('contrast','Contrast',.5,1.7,'×',.05)+pictureType()+
@@ -281,7 +354,7 @@ function initProfile(){
  };drawProfile()
 }
 function galleryJSON(includePhotos=false){
- keepCrop();return JSON.stringify({lumaGallery:8,shape:s,hardware:hardware(s),fitWarning:fitIssue(s)||undefined,...(includePhotos?{photoFiles:galleryPhotos().map(q=>q.src)}:{})},null,2)
+ keepCrop();return JSON.stringify({lumaGallery:8,shape:s,photoActive:activePhoto,hardware:hardware(s),fitWarning:fitIssue(s)||undefined,...(includePhotos?{photoFiles:galleryPhotos().map(q=>q.src)}:{})},null,2)
 }
 // With Bambu Studio or OrcaSlicer chosen, every part download is a ready 3MF project instead of an STL.
 const wantsProject=()=>LumaSettings.slicer!=='stl';
@@ -337,7 +410,7 @@ function saveShape(){
 }
 function choosePicture(n,restore=false){
  if(!restore){s.zoom=1;s.offset=s.vertical=0;s.contrast=1}
- section=false;s.picture=n;activePhoto=n===7?activePhoto:0;if(n===6&&s.i!==3)s.repeats=1;needsPhoto=false;controls(false);view(true)
+ section=false;s.picture=n;activePhoto=n===7?activePhoto:0;if(n===6&&s.i!==3)s.repeats=1;needsPhoto=false;texture();controls(false);view(true)
 }
 $('controls').addEventListener('input',e=>{
  let t=e.target,k=t.dataset.param;
@@ -353,7 +426,7 @@ $('controls').addEventListener('input',e=>{
  if(!k)return;
  s[k]=+t.value;if(s.colour&&k==='low')s.high=Math.max(s.high,s.low+.4);if(s.colour&&k==='high')s.high=Math.max(s.high,s.low+.4);if((k==="tape"||k==="tapeH")&&isArt(s)&&s.power===0&&!measured(s))s.depth=Math.max(s.depth,Math.ceil(minTray(s)));$('out_'+k).textContent=t.value+t.dataset.unit;
  if(k==='brightness'){section=false;lit=true;view(true,true);return}
- if(cropKeys.includes(k))keepCrop();if(['w','h',...cropKeys,'repeats'].includes(k))texture();
+ if(cropKeys.includes(k)){if(s.photos?.[activePhoto])s.photos[activePhoto].auto=false;keepCrop()}if(['w','h',...cropKeys,'repeats'].includes(k))texture();
  dimensionsUI();toggleLive();
 });
 $('controls').addEventListener('focusout',e=>{
@@ -364,11 +437,11 @@ $('controls').addEventListener('focusout',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
- if(d.photoLayout!==undefined){s.photoLayout=+d.photoLayout;controls(false);texture();view(true);return}
+ if(d.photoLayout!==undefined){s.photoLayout=+d.photoLayout;photoSession.layout=s.photoLayout;photoSession.layoutAuto=false;controls(false);texture();view(true);return}
  if(d.photoAction){photoAction(d.photoAction);return}
- if(d.photoIndex!==undefined){keepCrop();activePhoto=+d.photoIndex;personal=galleryPhotos()[activePhoto].img;selectedPictures.set(s.i,personal);restoreCrop();controls(false);texture();view(true);return}
- if(b.id==='fitPhoto'||b.id==='fillPhoto'){const src=personal||sheet;const q=LumaPhoto.slots(galleryPhotos().length||1,s.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0];s.zoom=b.id==='fillPhoto'?1:LumaPhoto.fit(src,(panel(s)?s.w:LumaPhoto.wrapWidth(s))*q.w,s.h*q.h,s.rotation||0);s.offset=s.vertical=0;keepCrop();controls(false);texture();view(true);return}
- if(b.id==='rotatePhoto'){s.rotation=((s.rotation||0)+90)%360;keepCrop();controls(false);texture();view(true);return}
+ if(d.photoIndex!==undefined){keepCrop();activePhoto=+d.photoIndex;photoSession.active=activePhoto;personal=galleryPhotos()[activePhoto].img;selectedPictures.set(s.i,personal);restoreCrop();controls(false);texture();view(true);return}
+ if(b.id==='fitPhoto'||b.id==='fillPhoto'){const src=personal||sheet;const q=LumaPhoto.slots(galleryPhotos().length||1,s.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0];if(s.photos?.[activePhoto])s.photos[activePhoto].auto=false;s.zoom=b.id==='fillPhoto'?1:LumaPhoto.fit(src,(panel(s)?s.w:LumaPhoto.wrapWidth(s))*q.w*photoArea().w,s.h*q.h*photoArea().h,s.rotation||0);s.offset=s.vertical=0;keepCrop();controls(false);texture();view(true);return}
+ if(b.id==='rotatePhoto'){if(s.photos?.[activePhoto])s.photos[activePhoto].auto=false;s.rotation=((s.rotation||0)+90)%360;keepCrop();controls(false);texture();view(true);return}
  if(d.resetColour!==undefined){Object.assign(s,LumaSettings.colourDefaults);controls(false);view(true);return}
  if(d.colourExport!==undefined){prepareColour(b);return}
  if(d.projectExport!==undefined){completeProject(b);return}
@@ -419,7 +492,7 @@ document.addEventListener('click',e=>{
   }
   case 'remix':{
    const fresh=customShade(s);
-   if(personal){selectedPictures.set(6,personal);photoSets.set(6,galleryPhotos());fresh.photos=structuredClone(s.photos||[]);fresh.photoLayout=s.photoLayout}else{selectedPictures.delete(6);photoSets.delete(6)}defaults[6]=fresh;select(6,true);break
+   if(personal){selectedPictures.set(6,personal);fresh.photos=structuredClone(s.photos||[]);fresh.photoLayout=s.photoLayout}else selectedPictures.delete(6);defaults[6]=fresh;select(6,true);break
   }
   case 'straight':s.r.fill(1);controls(false);view(true);break;
   case 'undo':{
@@ -462,17 +535,25 @@ document.addEventListener('click',e=>{
  }
 });
 function photoSelector(){return LumaPhoto.layoutControls(galleryPhotos().length,s.photoLayout,activePhoto,'segments')}
+// Forget every uploaded photo and put the sample pictures back on all designs.
+function forgetPhotos(){
+ LumaPhoto.clearSession();selectedPictures.clear();activePhoto=0;personal=null;needsPhoto=false;
+ for(const q of defaults)if(q.picture===7){const fresh=start(q.i);Object.assign(q,{picture:fresh.picture,repeats:fresh.repeats,zoom:1,offset:0,vertical:0,contrast:1,rotation:0,mirror:false,photos:[],photoLayout:0})}
+}
 function photoAction(action){
- const set=galleryPhotos();if(!set.length)return;keepCrop();
- if(action==='remove'){set.splice(activePhoto,1);s.photos.splice(activePhoto,1);activePhoto=Math.min(activePhoto,set.length-1)}
- else{const next=activePhoto+(action==='earlier'?-1:1);if(next<0||next>=set.length)return;[set[next],set[activePhoto]]=[set[activePhoto],set[next]];[s.photos[next],s.photos[activePhoto]]=[s.photos[activePhoto],s.photos[next]];activePhoto=next}
- if(!set.length){activePhoto=0;personal=null;selectedPictures.delete(s.i);photoSets.delete(s.i);s.picture=6;s.repeats=1}
- else{personal=set[activePhoto].img;selectedPictures.set(s.i,personal);restoreCrop()}
+ const set=galleryPhotos();if(!set.length)return;
+ if(action==='clear'){forgetPhotos();menu();controls(false);texture();view(true);notify('Photos cleared. Add new photos to start again.');return}
+ keepCrop();
+ if(action==='remove'){set.splice(activePhoto,1);photoSession.edits.splice(activePhoto,1);activePhoto=Math.min(activePhoto,set.length-1)}
+ else{const next=activePhoto+(action==='earlier'?-1:1);if(next<0||next>=set.length)return;[set[next],set[activePhoto]]=[set[activePhoto],set[next]];[photoSession.edits[next],photoSession.edits[activePhoto]]=[photoSession.edits[activePhoto],photoSession.edits[next]];activePhoto=next}
+ photoSession.active=activePhoto;
+ if(!set.length){LumaPhoto.clearSession();activePhoto=0;personal=null;selectedPictures.delete(s.i);s.photos=[];s.picture=6;s.repeats=1}
+ else{s.photos=photoSession.edits.map(LumaPhoto.toGallery);personal=set[activePhoto].img;selectedPictures.set(s.i,personal);restoreCrop()}
  controls(false);texture();view(true);
 }
 $('picture').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';if(files.length)loadPictures(files)};
-async function loadPictures(files){
- const existing=needsPhoto?[]:galleryPhotos();try{LumaPhoto.checkCount(existing.length+files.length)}catch(e){notify(e.message);return}
+async function loadPictures(files,restoreIndex=null){
+ const existing=needsPhoto?[]:galleryPhotos(),existingCount=existing.length;try{LumaPhoto.checkCount(existingCount+files.length)}catch(e){notify(e.message);return}
  keepCrop();
  LumaBusy.stage('Reading your photo…');
  try{
@@ -482,10 +563,11 @@ async function loadPictures(files){
    const img=new Image(),url=URL.createObjectURL(f);try{img.src=url;await img.decode();if(img.width<10||img.height<10)throw Error('Could not read the image. Choose a larger JPG, PNG or WebP.')}finally{URL.revokeObjectURL(url)}
    const src=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(f)});set.push({img,file:f,src});
   }
-  const restore=needsPhoto,all=[...existing,...set];photoSets.set(s.i,all);activePhoto=existing.length;personal=all[activePhoto].img;selectedPictures.set(s.i,personal);
-  const fresh=()=>({zoom:1,offset:0,vertical:0,contrast:1,rotation:0,mirror:false});
-  if(!restore)s.photos=[...(s.photos||[]).slice(0,existing.length),...set.map(fresh)];else if(s.photos?.length!==all.length)s.photos=all.map(fresh);
-  restoreCrop();s.repeats=1;choosePicture(7,true);texture();view(true);for(const q of all)globalThis.LumaDraft?.photo(q.file,q.img);
+  const restore=needsPhoto,all=[...existing,...set],saved=restore&&s.photos?.length?s.photos.map(LumaPhoto.fromGallery):photoSession.edits.slice(0,existing.length);
+  photoSession.photos.splice(0,photoSession.photos.length,...all);activePhoto=restore&&Number.isInteger(restoreIndex)?Math.max(0,Math.min(restoreIndex,all.length-1)):existingCount;photoSession.active=activePhoto;personal=all[activePhoto].img;selectedPictures.set(s.i,personal);
+  const fresh=()=>LumaPhoto.fromGallery({auto:true});
+  photoSession.edits=restore&&saved.length===all.length?saved:[...saved.slice(0,existingCount),...set.map(fresh)];
+  s.photos=photoSession.edits.map(LumaPhoto.toGallery);s.photoLayout=photoSession.layout;restoreCrop();s.repeats=1;choosePicture(7,true);texture();view(true);showOwnPhoto();paintCards();for(const q of all)globalThis.LumaDraft?.photo(q.file,q.img);
  }catch(error){notify(error.message)}finally{LumaBusy.stage('')}
 }
 async function loadPicture(f){return loadPictures([f])}
@@ -544,14 +626,15 @@ $('project').onchange=async e=>{
   readFurniture(v,a,file.lumaGallery);if(treeShape(v)&&isArt(v)&&v.lift<40)throw Error();if(file.lumaGallery<6&&isArt(v)&&v.power<2&&!measured(v))v.depth=Math.max(v.depth,Math.ceil(minTray(v)));
   let replacement=false;
   if(fitIssue(v)&&v.power===0&&[4].includes(v.origin)){v.power=1;replacement=true}
-  selectedPictures.delete(v.i);photoSets.delete(v.i);
-  openGallery();defaults[v.i]=v;select(v.i,true);
+  selectedPictures.delete(v.i);
+  openGallery();defaults[v.i]=v;select(v.i,true,false);
   if(needsPhoto)handleTab(1);
-  if(photo){await loadPictures(photos);return}
-  if(Array.isArray(file.photoFiles)&&file.photoFiles.length){LumaPhoto.checkCount(file.photoFiles.length);const embedded=[];for(const src of file.photoFiles){if(typeof src!=='string'||!/^data:image\/(png|jpeg|webp);base64,/.test(src))throw Error();const blob=await fetch(src).then(r=>r.blob());embedded.push(new File([blob],'photo',{type:blob.type}))}await loadPictures(embedded);return}
+  if(photo){await loadPictures(photos,file.photoActive);return}
+  if(Array.isArray(file.photoFiles)&&file.photoFiles.length){LumaPhoto.checkCount(file.photoFiles.length);const embedded=[];for(const src of file.photoFiles){if(typeof src!=='string'||!/^data:image\/(png|jpeg|webp);base64,/.test(src))throw Error();const blob=await fetch(src).then(r=>r.blob());embedded.push(new File([blob],'photo',{type:blob.type}))}await loadPictures(embedded,file.photoActive);return}
   notify(replacement?'Bloom excludes strips. Restored with the USB puck.':needsPhoto?'Choose the original photo to restore the saved crop.':legacy?'Older design restored. Review the updated light and photos.':'Design restored.')
  }catch{notify('Choose a design JSON saved in this gallery.')}
 };
+globalThis.syncGalleryPhotos=syncGalleryPhotos;
 const pointers=new Map();
 const distance=()=>{const [a,b]=Array.from(pointers.values());return Math.hypot(a.x-b.x,a.y-b.y)};
 const el=$('model');

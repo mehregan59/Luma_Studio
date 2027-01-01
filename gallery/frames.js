@@ -20,6 +20,9 @@ function contour(s,u,t,d){
  if(s.i===14)return [x+(2*u-1)*d,(v-.5)*h+(t===1?d:t===0?-d:0)];
  return [x*(1+2*d/w),(v-.5)*(h+2*d)]
 }
+// Shapes whose lower edge rises from one lowest point or flat towards both sides.
+// Fan and Star rest on two separate points, so their stand slot stays level.
+const curvedBase=i=>[11,12,13,27,28,29].includes(i);
 function boundaryOf(s,d,N=160){
  const points=[];
  for(let e=0;e<4;e++)for(let j=0;j<N;j++){
@@ -159,7 +162,7 @@ const standMemo={key:'',tris:null};
 function standMesh(s){
  if(!isArt(s))return plainStand(s);
  const g=artSize(s),tea=s.stand===3,saddle=!tea&&s.stand===7;
- const bow=g.bow>0,cradle=[11,12,13].includes(s.i)&&!saddle;
+ const bow=g.bow>0,cradle=curvedBase(s.i)&&!saddle;
  if(!bow&&!cradle)return plainStand(s);
  const key=JSON.stringify(s);
  if(standMemo.key===key)return standMemo.tris;
@@ -197,7 +200,7 @@ function plainStand(s,level=false){
   const normal=lamp?[-w,-w*.77,-4.5,-3.6,0,3.6,4.5,w*.77,w]:[-w,-w*.66,-4.5,-3.6,0,3.6,4.5,w*.66,w];
   // Sample the lower silhouette across the cradle. The slot stays straight
   // through its centre for the cable, even under the tip of a heart.
-  const saddle=minimal&&!lamp&&[11,12,13].includes(s.i);
+  const saddle=minimal&&!lamp&&curvedBase(s.i);
   const side=saddle?Array.from({length:24},(_,i)=>4.5+(w-4.5)*(i+1)/24):[];
   if(saddle&&s.i===12&&w>g.W/4)side[Math.max(0,side.findIndex(x=>x>=g.W/4))]=g.W/4;
   const xs=saddle?[...side.map(x=>-x).reverse(),-4.5,-3.6,0,3.6,4.5,...side]:treeRow(s,g,j,w,normal);
@@ -219,7 +222,7 @@ function plainStand(s,level=false){
     z*=ratio
    }
    // Rise only where the actual lower contour rises, with clearance.
-   const rise=!level&&(s.i===11||s.i===13||s.i===12)?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2):0;
+   const rise=!level&&curvedBase(s.i)?Math.min(11,contour(s,clamp(x/g.W+.5,0,1),0,g.bare?0:s.gap+s.bezel)[1]+g.H/2):0;
    const top=channel?-6.5:rise+(lip?g.lip:0)-(saddle?.18:0);
    const arch=(lamp?s.pedestal===3:s.stand===2)?Math.max(0,1-(x/(.76*w))**2)*.57*(lift-7):0;
    const y=mix(-lift+arch,-8,Math.min(1,t/.8))+(top+8)*Math.max(0,(t-.8)/.2);

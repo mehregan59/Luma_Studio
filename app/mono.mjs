@@ -47,7 +47,7 @@ function tubeMono(p,d,m,n,thick){
  for(let i=0;i<m;i++){
   const angle=2*Math.PI*(i/m-.5),x=Math.sin(angle),y=-Math.cos(angle);
   for(let j=0;j<=n;j++)if(keep[i*N+j]){
-   const r=ri+z[i*N+j];v[c++]=r*x;v[c++]=r*y;v[c++]=zi+h*j/n
+   const r=ri+d.bulge(j/n)+z[i*N+j];v[c++]=r*x;v[c++]=r*y;v[c++]=zi+h*j/n
   }
   for(let j=0;j<2;j++){let q=3*(count+i+m*j);v[q]=ri*x;v[q+1]=ri*y;v[q+2]=zi+j*h}
  }

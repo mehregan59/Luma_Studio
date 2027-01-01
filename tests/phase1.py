@@ -66,18 +66,18 @@ async def main():
   await start(page);await resume.get_by_role('button',name='Continue',exact=True).click()
   await page.wait_for_function("s.picture===7&&!!personal&&!needsPhoto&&gallery[s.i][0]==='Heart'")
   print('PASS an uploaded Photo art picture returns with the design')
-  # 5b Two designs with different photos: the kept photo belongs to the design shown last
+  # 5b The uploaded photo follows the user when trying another design
   options=page.locator('#options')
   await options.get_by_role('button',name='Oval',exact=False).first.click();await page.wait_for_function("gallery[s.i][0]==='Oval'")
   await page.locator('#picture').set_input_files(str(PHOTO_B));await page.wait_for_function("s.picture===7&&!!personal&&personal.width===280")
-  await options.get_by_role('button',name='Heart',exact=False).first.click();await page.wait_for_function("gallery[s.i][0]==='Heart'&&!!personal&&personal.width===320")
+  await options.get_by_role('button',name='Heart',exact=False).first.click();await page.wait_for_function("gallery[s.i][0]==='Heart'&&!!personal&&personal.width===280")
   await page.get_by_role('button',name='Frame',exact=True).click()
   await page.wait_for_function("()=>{const d=JSON.parse(localStorage.getItem('lumaDraft')||'null');return d&&d.photo&&d.title.startsWith('Heart')}")
   await page.wait_for_function("new Promise(r=>setTimeout(()=>r(true),400))")
   await start(page);await resume.get_by_role('button',name='Continue',exact=True).click()
   await page.wait_for_function("s.picture===7&&!!personal&&!needsPhoto&&gallery[s.i][0]==='Heart'")
-  size=await page.evaluate("[personal.width,personal.height]");assert size==[320,240],size
-  print('PASS with photos on two designs, Continue restores the photo of the design shown last')
+  size=await page.evaluate("[personal.width,personal.height]");assert size==[280,340],size
+  print('PASS the uploaded photo follows design changes and Continue restores it')
   assert not errors,errors;await ctx.close()
   # 6 Simple DIY: steps, autosave with photo
   ctx,page,errors=await fresh(color_scheme='light');await start(page)

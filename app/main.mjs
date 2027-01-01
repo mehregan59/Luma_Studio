@@ -66,22 +66,39 @@ async function extra(k){
 }
 const $=s=>root.getElementById(s),panel=$('panel'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),selected=v=>v?' selected':'',active=v=>v?' class="active" aria-pressed="true"':' aria-pressed="false"';
 const copy=o=>JSON.parse(JSON.stringify(o)),settings=()=>copy(defaults);
-let waitingForPhoto=false;let photos=[],activePhoto=0;
-function keepPhotoEdit(){if(p.photoEdits?.[activePhoto])for(const k of photoKeys)p.photoEdits[activePhoto][k]=p[k]}
+let waitingForPhoto=false;const photoSession=LumaPhoto.session;let photos=photoSession.photos,activePhoto=photoSession.active;
+function keepPhotoEdit(){
+ if(p.photoEdits?.[activePhoto]){
+  for(const k of photoKeys)p.photoEdits[activePhoto][k]=p[k];
+  photoSession.edits[activePhoto]=LumaPhoto.fromDIY(p.photoEdits[activePhoto]);
+ }
+ photoSession.active=activePhoto;photoSession.layout=p.photoLayout;
+}
 function restorePhotoEdit(){if(p.photoEdits?.[activePhoto])Object.assign(p,p.photoEdits[activePhoto])}
+function syncSharedPhotos(){
+ photos=photoSession.photos;activePhoto=Math.min(photoSession.active,Math.max(0,photos.length-1));p.photoLayout=photoSession.layout;p.photoEdits=photoSession.edits.map(LumaPhoto.toDIY);
+ if(photos.length){source=photos[activePhoto].img;custom=photos[activePhoto].src;waitingForPhoto=false;restorePhotoEdit()}
+}
+function applyPhotoDefaults(){
+ if(!photos.length||!d)return;
+ LumaPhoto.adapt(d.lightWidth,d.lightHeight);p.photoLayout=photoSession.layout;p.photoEdits=photoSession.edits.map(LumaPhoto.toDIY);activePhoto=Math.min(photoSession.active,photos.length-1);source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit();
+}
 function photoChoices(){return LumaPhoto.layoutControls(photos.length,p.photoLayout,activePhoto)}
 function photoAction(action){
- if(!photos.length)return;keepPhotoEdit();
- if(action==='remove'){photos.splice(activePhoto,1);p.photoEdits.splice(activePhoto,1);activePhoto=Math.min(activePhoto,photos.length-1)}
- else{const next=activePhoto+(action==='earlier'?-1:1);if(next<0||next>=photos.length)return;[photos[next],photos[activePhoto]]=[photos[activePhoto],photos[next]];[p.photoEdits[next],p.photoEdits[activePhoto]]=[p.photoEdits[activePhoto],p.photoEdits[next]];activePhoto=next}
- if(!photos.length){activePhoto=0;custom='';resetImg()}else{source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit()}
+ if(!photos.length)return;
+ if(action==='clear'){LumaPhoto.clearSession();photos=photoSession.photos;activePhoto=0;p.photoEdits=[];waitingForPhoto=false;custom='';resetImg();screen();draw();return}
+ keepPhotoEdit();
+ if(action==='remove'){photos.splice(activePhoto,1);photoSession.edits.splice(activePhoto,1);activePhoto=Math.min(activePhoto,photos.length-1)}
+ else{const next=activePhoto+(action==='earlier'?-1:1);if(next<0||next>=photos.length)return;[photos[next],photos[activePhoto]]=[photos[activePhoto],photos[next]];[photoSession.edits[next],photoSession.edits[activePhoto]]=[photoSession.edits[activePhoto],photoSession.edits[next]];activePhoto=next}
+ photoSession.active=activePhoto;
+ if(!photos.length){LumaPhoto.clearSession();activePhoto=0;custom='';resetImg()}else{p.photoEdits=photoSession.edits.map(LumaPhoto.toDIY);source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit()}
  screen();draw();
 }
 
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
 try{display=viewer($)}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
 const bounds={...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),...globalThis.Wind.stripLimits,teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],bend:[12,100,.5],length:[50,10000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[.05,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02]};
-const choices={photoLayout:[0,1,2],standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],cut:[10,25,50]};
+const choices={photoLayout:[0,1,2],standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2,3],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],cut:[10,25,50]};
 const photoKeys=['brightness','contrast','gamma','invert','mirror','rotation','dx','dy','zoom'];
 const presets=[['Graphite','#293446','#f7f6f2','#8391a7','#ffffff'],['Porcelain','#f7f6f2','#293446','#8391a7','#ffffff'],['Jade','#14343a','#e8b974','#448c82','#fbf7eb'],['Clay','#583d40','#f5b889','#be6751','#fffaf1'],['Linen','#e1d6c1','#203b45','#b56b38','#ffffff'],['Night','#1c2036','#80dbc7','#465190','#fafaff'],['Plum','#392337','#edbc86','#985173','#fff7f2'],['Ink','#242728','#a9b5b8','#585d5e','#f8f6ec']];
 function msg(text,busy=false){
@@ -108,16 +125,16 @@ function update(){
  p=ledFrameSettings(p);
  if(p.manualCut)p.cut=rnd(p.customCut);
  if(!p.compact)p.cluster=false;
- if(p.shape===2)p.band=Math.max(5,p.band);
- if(p.shape===2)p.vertical=true;
+ if(p.shape>=2)p.band=Math.max(5,p.band);
+ if(p.shape>=2)p.vertical=true;
  if(p.colour)p.brace=false;
  p.pitch=Math.max(.06,p.pitch);
- if(p.colour){p.lo=Math.max(p.lo,p.shape===2?1.5:1);p.edge=Math.max(p.edge,p.lo);p.hi=Math.max(p.lo+.4,p.hi)}
+ if(p.colour){p.lo=Math.max(p.lo,p.shape>=2?1.5:1);p.edge=Math.max(p.edge,p.lo);p.hi=Math.max(p.lo+.4,p.hi)}
  p.hi=Math.max(p.hi,p.lo+.25);
  d=layout(p);
  mode=validPreview(mode,!!d.tea,d.tube);
 }
-function sample(preview){const parts=sampleTiles(preview);let t;do{t=parts.next()}while(!t.done);return t.value}
+function sample(preview){applyPhotoDefaults();const parts=sampleTiles(preview);let t;do{t=parts.next()}while(!t.done);return t.value}
 // Select a distinct photographic sample for each aspect ratio.
 const samplePhoto=new Image();
 samplePhoto.onload=()=>{
@@ -133,7 +150,7 @@ function* sampleTiles(preview){
  const {m,n}=p.colour?grid(p,preview):resolution(p,preview),w=m+1,h=n+1;
  let rgb=p.colour?new Uint8Array(3*w*h):null;
  if(!custom){
-  let key=String(p.shape);if(!demo[key])demo[key]=artwork(...[[109,153],[165,165],[545,156]][p.shape],null).image;
+  let key=String(p.shape);if(!demo[key])demo[key]=artwork(...[[109,153],[165,165],[545,156],[545,156]][p.shape],null).image;
   source=demo[key]
  }
  let tmp=document.createElement('canvas'),v=new Uint8Array(w*h),show=preview&&tab===1&&$('thumb'),buf;
@@ -235,7 +252,7 @@ function toolbar(){
  $('light').hidden=![0,1,4,6,7].includes(mode);
  $('views').innerHTML=previewViews(!!d.tea,d.tube).map(([i,name])=>'<button data-mode="'+i+'"'+active(mode===i)+'>'+name+'</button>').join('');
  $('tabs').innerHTML=settingTabs.map(([i,name])=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'"'+active(tab===i)+'>'+globalThis.LumaSettings.icon(globalThis.LumaSettings.sections[settingTabs.findIndex(([id])=>id===i)][0])+'<span>'+name+'</span></button>').join('');
- $('eyebrow').textContent='0'+(p.shape+1)+'   /   '+['RECTANGLE','CIRCLE','CYLINDER'][p.shape];
+ $('eyebrow').textContent='0'+(p.shape+1)+'   /   '+['RECTANGLE','CIRCLE','CYLINDER','SPHERE'][p.shape];
  $('family').textContent=families[p.shape]+'  ·  '+styles[p.style];
  $('light').setAttribute('aria-pressed',String(lit));$('light').lastElementChild.textContent=lit?'Lamp on':'Lamp off';
  const size=bodySize();
@@ -327,12 +344,13 @@ function meshControls(){
 function picButton(){return globalThis.LumaSettings.slicer==='stl'&&!p.colour?'':down('photo3mf',p.colour?(globalThis.LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF'):'Monochrome picture 3MF',true)}
 function printSections(){return '<div class="printSections" role="group" aria-label="Print sections"><button id="printDownloads" aria-pressed="'+!printAssembly+'">Print files</button><button id="printAssembly" aria-pressed="'+printAssembly+'">Assembly</button></div>'}
 function screen(reset=false){
+ applyPhotoDefaults();
  const scroll=reset?0:panel.scrollTop,expand=reset?[]:[...panel.querySelectorAll('details[open] summary')].map(t=>t.textContent);toolbar();
  let res=resolution(p,false),c=palette(p);
  let text='';
  if(tab===0){
- let svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>'];
- text=(sync?'':heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder'][i]+'</small>')).join('')+'</div><hr>')+
+ let svg=['<rect x="11" y="3" width="25" height="32" rx="4"/><rect x="15" y="7" width="17" height="24" rx="1"/>','<circle cx="23.5" cy="19" r="16"/><circle cx="23.5" cy="19" r="12"/>','<ellipse cx="23.5" cy="7" rx="13" ry="4"/><path d="M10.5 7v24c0 6 26 6 26 0V7M10.5 26c0 6 26 6 26 0"/>','<ellipse cx="23.5" cy="5" rx="9" ry="2.6"/><path d="M14.5 5C2 12 2 27 14.5 33c0 3.5 18 3.5 18 0C45 27 45 12 32.5 5M5.5 19c0 6 36 6 36 0"/>'];
+ text=(sync?'':heading('Lamp shape')+'<div class="cards">'+families.map((name,i)=>button('shape',i,'<svg viewBox="0 0 47 41" fill="none" stroke="currentColor" stroke-width="1.7">'+svg[i]+'<path d="M12 38h23" stroke-width="2" stroke-linecap="round"/></svg>'+name+'<small>'+['Rectangle','Circle','Cylinder','Sphere'][i]+'</small>')).join('')+'</div><hr>')+
  heading('Lithophane size',!d.round?(p.lock?'Unlock ratio':'Lock ratio'):'', 'lock')+
  (d.tube?pair(num('diam','Edge diameter'),num('tall','Height')):d.circle?'<div class="two">'+num('d','Diameter')+'<div>'+note('The image crops to a circle.')+'</div></div>':pair(num('w','Width'),num('h','Height')))+
  (d.cutError?'<div class="box warn">'+d.cutError+' <button id="cutEdit" class="link">Edit light ↘</button></div>':'')+note('80–350 mm per picture dimension.'+(d.tea?'':' The bottom cable exit stays the same size.'))+
@@ -344,7 +362,7 @@ function screen(reset=false){
  heading('Your lithophane','Edit photo ↗','edit')+'<button class="upload full" id="pick">'+(custom?'Add photos':'Add your own photo')+'</button>'+
  (d.tea?'':'<details><summary>Light and cable fit</summary>'+ledControls()+'</details>')
  }else if(tab===1){
- text=heading('Picture',custom||waitingForPhoto?'Use sample':'Reset edits','sample')+
+ text=heading('Picture',custom||waitingForPhoto?'Clear photos':'Reset edits','sample')+
  '<button class="upload full" id="pick">'+(waitingForPhoto?'Choose original photo':custom?'Add photos':'Upload a photo')+'</button>'+
  photoChoices()+'<canvas id="thumb" aria-label="Cropped image"></canvas><p>Drag to move the photo. Scroll to zoom in or out.</p><div class="segment"><button id="fitWholePhoto">Fit whole photo</button><button id="fillShapePhoto">Fill shape</button></div>'+method()+illumination()+
  note((d.tube?'Use a panorama. Both sides meet at the back. The sleeve limits outward slopes to reduce overhangs. ':'')+(p.colour?'The crop shows the image inside the border.':'The fine line marks the border. Dark pixels print thicker.'))+precision(res)+'<hr>'+
@@ -402,7 +420,7 @@ function screen(reset=false){
  panel.innerHTML=text+globalThis.LumaSettings.stepNav(settingTabs,tab);
  for(const t of panel.querySelectorAll('details'))if(expand.includes(t.querySelector('summary')?.textContent))t.open=true;panel.scrollTop=scroll;showSource();if(tab===1){sample(true);bindPhotoCrop()}if(data||loading||err)status()
 }
-function bindPhotoCrop(){const c=$('thumb');if(!c)return;LumaPhoto.bind(c,()=>({zoom:p.zoom,xOffset:p.dx,yOffset:p.dy}),q=>{if(q.x!==undefined)p.dx=clamp(q.x,-1,1);if(q.y!==undefined)p.dy=clamp(q.y,-1,1);if(q.zoom!==undefined)p.zoom=clamp(q.zoom,.05,5);keepPhotoEdit();for(const k of ['zoom','dx','dy']){if($(k))$(k).value=p[k];if($('o'+k))$('o'+k).textContent=p[k].toFixed(2)}draw()})}
+function bindPhotoCrop(){const c=$('thumb');if(!c)return;LumaPhoto.bind(c,()=>({zoom:p.zoom,xOffset:p.dx,yOffset:p.dy}),q=>{if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;if(q.x!==undefined)p.dx=clamp(q.x,-1,1);if(q.y!==undefined)p.dy=clamp(q.y,-1,1);if(q.zoom!==undefined)p.zoom=clamp(q.zoom,.05,5);keepPhotoEdit();for(const k of ['zoom','dx','dy']){if($(k))$(k).value=p[k];if($('o'+k))$('o'+k).textContent=p[k].toFixed(2)}draw()})}
 function showSource(){
  const t=$('sourceNote');if(!t)return;
  const r=resolution(p);
@@ -495,15 +513,15 @@ function change(k,v){
   p[a]=Math.round(10*u)/10;v=Math.round(u/ratio*10)/10
  }
  if(k==='kit'&&v<2&&p.frame===false)return;
- p[k]=v;if(photoKeys.includes(k))keepPhotoEdit();
+ p[k]=v;if(photoKeys.includes(k)){if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;keepPhotoEdit()}
  if(k==='frame'&&v===false)p.kit=2;
  if(k==='nozzle'&&p.pitch!==.06)p.pitch=p.colour?(v===.2?.10:.20):(v===.2?.12:.2);
- if(k==='colour'){p.nozzle=.2;p.x1=true;p.hi=v?2.5:3.2;p.lo=1;p.edge=p.hi;p.pitch=Math.min(p.pitch,v?.10:.12);p.vertical=p.shape===2||!v;p.brace=!v;if(mode!==7)mode=0;lit=true}
+ if(k==='colour'){p.nozzle=.2;p.x1=true;p.hi=v?2.5:3.2;p.lo=1;p.edge=p.hi;p.pitch=Math.min(p.pitch,v?.10:.12);p.vertical=p.shape>=2||!v;p.brace=!v;if(mode!==7)mode=0;lit=true}
  if(k==='style')p.grain=0;
- if(k==='shape'){activePhoto=0;if(photos.length){source=photos[0].img;custom=photos[0].src;restorePhotoEdit()}}
- if(k==='shape'&&v===2&&p.mounts>1)p.mounts=1;
+ if(k==='shape'){keepPhotoEdit();photoSession.active=activePhoto;}
+ if(k==='shape'&&v>=2&&p.mounts>1)p.mounts=1;
  if(k==='routing')mode=3;
- if(k==='shape'&&v!==2&&p.band===5)p.band=2;
+ if(k==='shape'&&v<2&&p.band===5)p.band=2;
  if(k==='shape'&&p.colour)p.lo=1;
  if(k==='wood'||k==='metal'||k==='marble')p.monoView=false;
  if(k==='shape'||k==='stand'||k==='style')mode=mode===9?9:0;
@@ -624,10 +642,12 @@ async function load(file,photo,original){
  if(!file)return;
  try{
   if(photo){
-   const files=Array.isArray(file)?file:[file],existing=waitingForPhoto?[]:photos;LumaPhoto.checkCount(existing.length+files.length);keepPhotoEdit();
-   const set=[];for(const f of files){const src=await read(f),img=await image(src);set.push({src,img})}photos=[...existing,...set];activePhoto=existing.length;source=photos[activePhoto].img;custom=photos[activePhoto].src;
-   const fresh=()=>Object.fromEntries(photoKeys.map(k=>[k,defaults[k]]));
-   if(!waitingForPhoto)p.photoEdits=[...(p.photoEdits||[]).slice(0,existing.length),...set.map(fresh)];else if(p.photoEdits?.length!==photos.length)p.photoEdits=photos.map(fresh);restorePhotoEdit();
+   const files=Array.isArray(file)?file:[file],existing=waitingForPhoto?[]:photos,existingCount=existing.length;LumaPhoto.checkCount(existingCount+files.length);keepPhotoEdit();
+   const set=[];for(const f of files){const src=await read(f),img=await image(src);set.push({src,img})}
+   const restore=waitingForPhoto,saved=restore&&p.photoEdits?.length?p.photoEdits.map(LumaPhoto.fromDIY):photoSession.edits.slice(0,existing.length);
+   photos.splice(0,photos.length,...existing,...set);photoSession.photos=photos;activePhoto=existingCount;photoSession.active=activePhoto;source=photos[activePhoto].img;custom=photos[activePhoto].src;
+   const fresh=()=>LumaPhoto.fromDIY({auto:true});
+   photoSession.edits=restore&&saved.length===photos.length?saved:[...saved.slice(0,existingCount),...set.map(fresh)];p.photoEdits=photoSession.edits.map(LumaPhoto.toDIY);p.photoLayout=photoSession.layout;restorePhotoEdit();
    checks.fill(false);step=-1;waitingForPhoto=false;tab=1;mode=0;lit=true;screen(true);draw(true)
   }else{
    const a=JSON.parse(await file.text());if(a.luma!==1||!a.settings)throw Error('Choose a Luma design JSON file.');
@@ -641,7 +661,7 @@ async function load(file,photo,original){
     if(k==='cols'&&Array.isArray(u)&&u.length===4&&u.every(x=>typeof x==='string'&&/^#[a-f0-9]{6}$/i.test(x)))v.cols=u
    }
    if(!Object.hasOwn(a.settings,'routing'))v.routing=1;
-   if(v.shape===2&&v.mounts>1)v.mounts=1;
+   if(v.shape>=2&&v.mounts>1)v.mounts=1;
    if(!Object.hasOwn(a.settings,'frame'))v.frame=v.kit!==2;
    if(!Object.hasOwn(a.settings,"fastener"))v.fastener=1;
    if(a.maker)throw Error('This older design has an embedded print file. Upload the original photo to make a new picture.');
@@ -649,10 +669,11 @@ async function load(file,photo,original){
    if(original&&!quote)throw Error('Choose a Luma settings JSON and the original photo, or open a saved project on its own.');
    v.photoEdits=LumaPhoto.readEdits(a.settings.photoEdits);
    const picture=quote?(original?await read(original):''):(a.photo||'');
-   photos=[];activePhoto=0;if(!quote&&Array.isArray(a.photos)&&a.photos.length){LumaPhoto.checkCount(a.photos.length);for(const src of a.photos)photos.push({src,img:await image(src)});source=photos[0].img}else if(picture){source=await image(picture);photos=[{src:picture,img:source}]}
+   LumaPhoto.clearSession();photos=photoSession.photos;activePhoto=0;if(!quote&&Array.isArray(a.photos)&&a.photos.length){LumaPhoto.checkCount(a.photos.length);for(const src of a.photos)photos.push({src,img:await image(src)});source=photos[0].img}else if(picture){source=await image(picture);photos.push({src:picture,img:source})}
+   photoSession.photos=photos;photoSession.layout=v.photoLayout??0;photoSession.layoutAuto=false;photoSession.edits=photos.length?(v.photoEdits.length===photos.length?v.photoEdits.map(LumaPhoto.fromDIY):photos.map(()=>LumaPhoto.fromDIY({auto:true}))):[];
    if(photos.length&&v.photoEdits.length!==photos.length)v.photoEdits=photos.map(()=>Object.fromEntries(photoKeys.map(k=>[k,v[k]])));
    waitingForPhoto=quote&&!picture;
-   checks=Array.from({length:10},(_,i)=>!quote&&a.version>=13&&a.checks?.[i]===true);step=-1;custom=photos[0]?.src||picture;p=v;restorePhotoEdit();tab=quote?1:0;mode=0;lit=true;update();screen(true);build()
+   checks=Array.from({length:10},(_,i)=>!quote&&a.version>=13&&a.checks?.[i]===true);step=-1;custom=photos[0]?.src||picture;p=v;p.photoEdits=photoSession.edits.map(LumaPhoto.toDIY);p.photoLayout=photoSession.layout;restorePhotoEdit();tab=quote?1:0;mode=0;lit=true;update();screen(true);build()
   }
  }catch(e){msg(e.message)}
 }
@@ -666,7 +687,7 @@ $('project').onchange=e=>{
 let raf=0;
 panel.addEventListener('input',e=>{
  let t=e.target,k=t.id;
- if(t.type==='range'){p[k]=+t.value;if(photoKeys.includes(k))keepPhotoEdit();$('o'+k).textContent=t.value;if(k==='zoom')showSource();if(k==='dimmer'){lit=true;if(![0,1,7].includes(mode))go(1);else toolbar()}}
+ if(t.type==='range'){p[k]=+t.value;if(photoKeys.includes(k)){if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;keepPhotoEdit()}$('o'+k).textContent=t.value;if(k==='zoom')showSource();if(k==='dimmer'){lit=true;if(![0,1,7].includes(mode))go(1);else toolbar()}}
  else if(t.type==='color')p.cols[+k[3]]=t.value;
  else return;
  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>draw())
@@ -701,9 +722,9 @@ panel.addEventListener('change',e=>{
 root.addEventListener('click',e=>{
  let t=e.target.closest('button');if(!t||t.disabled)return;
  let b=t.dataset;
- if(b.photoLayout!==undefined){p.photoLayout=+b.photoLayout;screen();draw();return}
+ if(b.photoLayout!==undefined){p.photoLayout=+b.photoLayout;photoSession.layout=p.photoLayout;photoSession.layoutAuto=false;screen();draw();return}
  if(b.photoAction){photoAction(b.photoAction);return}
- if(b.photoIndex!==undefined){keepPhotoEdit();activePhoto=+b.photoIndex;source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit();screen();draw();return}
+ if(b.photoIndex!==undefined){keepPhotoEdit();activePhoto=+b.photoIndex;photoSession.active=activePhoto;source=photos[activePhoto].img;custom=photos[activePhoto].src;restorePhotoEdit();screen();draw();return}
  if(b.key==='colour'&&+b.val===p.colour)return;
  if(b.key)return change(b.key,b.val==='true'?true:b.val==='false'?false:+b.val);
  if(b.tab!==undefined){
@@ -726,8 +747,8 @@ root.addEventListener('click',e=>{
   case 'cutEdit':tab=4;go(4);screen(true);break;
   case 'standSettings':tab=6;go(9);screen(true);break;
   case 'standFinish':tab=2;go(9);screen(true);break;
-  case 'reset':photos=[];activePhoto=0;waitingForPhoto=false;checks.fill(false);step=-1;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
-  case 'fitWholePhoto':case 'fillShapePhoto':const q=LumaPhoto.slots(photos.length||1,p.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0];p.zoom=t.id==='fillShapePhoto'?1:LumaPhoto.fit(source,d.lightWidth*q.w,d.lightHeight*q.h,p.rotation);p.dx=p.dy=0;keepPhotoEdit();screen();draw();break;
+  case 'reset':LumaPhoto.clearSession();photos=photoSession.photos;activePhoto=0;waitingForPhoto=false;checks.fill(false);step=-1;p=settings();custom='';mode=0;lit=true;tab=0;update();screen(true);build();break;
+  case 'fitWholePhoto':case 'fillShapePhoto':const q=LumaPhoto.slots(photos.length||1,p.photoLayout)[activePhoto]||LumaPhoto.slots(1)[0];if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;p.zoom=t.id==='fillShapePhoto'?1:LumaPhoto.fit(source,d.lightWidth*q.w,d.lightHeight*q.h,p.rotation);p.dx=p.dy=0;keepPhotoEdit();screen();draw();break;
   case 'inspectBtn':inspect();break;
   case 'closeImage':inspector.close();break;
   case 'fitImage':scaleDetail(0);break;
@@ -735,8 +756,8 @@ root.addEventListener('click',e=>{
   case 'twiceSize':scaleDetail(2);break;
   case 'load':$('project').click();break;
   case 'save':run('save');break;
-  case 'sample':photos=[];activePhoto=0;p.photoEdits=[];waitingForPhoto=false;if(custom)custom='';resetImg();screen();draw();break;
-  case 'resetCrop':for(let k of ['zoom','rotation','dx','dy','mirror'])p[k]=defaults[k];keepPhotoEdit();screen();draw();break;
+  case 'sample':LumaPhoto.clearSession();photos=photoSession.photos;activePhoto=0;p.photoEdits=[];waitingForPhoto=false;if(custom)custom='';resetImg();screen();draw();break;
+  case 'resetCrop':if(p.photoEdits?.[activePhoto])p.photoEdits[activePhoto].auto=false;for(let k of ['zoom','rotation','dx','dy','mirror'])p[k]=defaults[k];keepPhotoEdit();screen();draw();break;
   case 'edit':tab=1;screen(true);go(0);break;
   case 'review':case 'printFiles':case 'check':tab=3;printAssembly=false;screen(true);$('tabs').scrollIntoView({block:'nearest'});break;
   case 'original':case 'pick':$('photo').click();break;
@@ -759,7 +780,7 @@ for(let b of root.querySelectorAll('header .action'))b.insertAdjacentHTML('after
 update();screen();build();
 
 
- return {load,photos:()=>photos.map(q=>q.src),saved:()=>JSON.stringify({luma:1,version:14,settings:p,photos:photos.map(q=>q.src),photo:custom,checks}),action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>{if(!custom)return '';if(photos.length<2)return custom;const c=document.createElement('canvas');c.width=1200;c.height=Math.round(1200*d.lightHeight/d.lightWidth);const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);LumaPhoto.compose(g,photos.map(q=>q.img),p.photoEdits,c.width,c.height,p.photoLayout);return c.toDataURL('image/png')}};
+ return {load,syncPhotos:()=>{syncSharedPhotos();update();screen(true);draw(true)},photos:()=>photos.map(q=>q.src),saved:()=>JSON.stringify({luma:1,version:14,settings:p,photos:photos.map(q=>q.src),photo:custom,checks}),action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>{if(!custom)return '';if(photos.length<2)return custom;const c=document.createElement('canvas');c.width=1200;c.height=Math.round(1200*d.lightHeight/d.lightWidth);const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);LumaPhoto.compose(g,photos.map(q=>q.img),p.photoEdits,c.width,c.height,p.photoLayout);return c.toDataURL('image/png')}};
 
 }
 if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI,designFile,colourSample:galleryColourSample};

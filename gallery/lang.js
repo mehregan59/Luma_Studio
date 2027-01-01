@@ -1,4 +1,7 @@
 globalThis.LUMA_LANG=String.raw`
+Bambu CMYK lithophane|Lithophanie CMYK Bambu|Bambu-CMYK-Lithophanie
+Use Bambu PLA Basic Cyan, Magenta, Yellow and White. No black filament: the white relief creates shadows.|Utilisez les filaments Bambu PLA Basic cyan, magenta, jaune et blanc. Pas de filament noir : le relief blanc crée les ombres.|Verwenden Sie Bambu PLA Basic in Cyan, Magenta, Gelb und Weiß. Kein schwarzes Filament: Das weiße Relief erzeugt die Schatten.
+Neutral-white backlight estimate, not a calibrated Bambu preview. Actual colours depend on filament, layer height and lighting. Print a small colour test first.|Estimation sous rétroéclairage blanc neutre, et non un aperçu Bambu étalonné. Les couleurs réelles dépendent du filament, de la hauteur de couche et de l’éclairage. Imprimez d’abord un petit test couleur.|Schätzung mit neutralweißer Hinterleuchtung, keine kalibrierte Bambu-Vorschau. Die tatsächlichen Farben hängen von Filament, Schichthöhe und Beleuchtung ab. Drucken Sie zuerst einen kleinen Farbtest.
 Share|Partager|Teilen
 Share and my designs|Partager et mes designs|Teilen und meine Designs
 Share and keep|Partager et conserver|Teilen und behalten
@@ -2122,4 +2125,58 @@ Grid|Grille|Raster
 Combined photos on shape|Photos combinées sur la forme|Kombinierte Fotos auf der Form
 Choose up to four photos.|Choisissez jusqu’à quatre photos.|Wählen Sie bis zu vier Fotos.
 Saved design with all photos.|Design enregistré avec toutes les photos.|Design mit allen Fotos gespeichert.
+Moon|Lune|Mond
+Pagoda|Pagode|Pagode japonaise
+Hourglass|Sablier|Sanduhr
+Dome|Dôme|Kuppel
+Cone|Cône|Kegel
+Lantern|Lanterne|Laterne
+Fan|Éventail|Fächer
+Diamond|Losange|Raute
+Drop|Goutte|Tropfen
+Cloud|Nuage|Wolke
+Star|Étoile|Stern
+Book|Livre|Buch
+Globe|Globe lumineux|Globus
+Sphere|Sphère|Kugel
+Folded|Pliée|Gefaltet
+Pleated lantern|Lanterne plissée|Plissierte Laterne
+Rippled lantern|Lanterne ondulée|Gewellte Laterne
+Globe lamp|Lampe globe|Kugellampe
+Tiered lantern|Lanterne à étages|Stufenlaterne
+Waisted lamp|Lampe cintrée|Taillierte Lampe
+Dome night light|Veilleuse dôme|Kuppel-Nachtlicht
+Tapered shade|Abat-jour conique|Konischer Schirm
+Hexagon lantern|Lanterne hexagonale|Sechseck-Laterne
+Folding fan|Éventail pliant|Faltfächer
+Diamond tile|Plaque losange|Rauten-Platte
+Teardrop|Goutte d’eau|Tropfenform
+Five-point star|Étoile à cinq branches|Fünfzackiger Stern
+Instant photo|Photo instantanée|Sofortbild
+Folding diptych|Diptyque pliant|Klapp-Diptychon
+Crisp zigzag pleats catch the light on alternating faces. Bold, simple photos read best across the folds.|Des plis nets en zigzag accrochent la lumière sur des faces alternées. Les photos simples et contrastées ressortent le mieux sur les plis.|Klare Zickzackfalten fangen das Licht auf wechselnden Flächen ein. Kräftige, einfache Fotos wirken über die Falten am besten.
+Soft flutes sway from side to side as they rise. Try a calm landscape or a botanical photo.|De douces cannelures ondulent d’un côté à l’autre en montant. Essayez un paysage calme ou une photo botanique.|Sanfte Kanneluren schwingen beim Aufsteigen von Seite zu Seite. Probieren Sie eine ruhige Landschaft oder ein Pflanzenfoto.
+A round globe on a short neck. Wrap one panorama around it or combine up to four photos.|Un globe rond sur un col court. Enroulez un panorama autour ou combinez jusqu’à quatre photos.|Eine runde Kugel auf kurzem Hals. Legen Sie ein Panorama darum oder kombinieren Sie bis zu vier Fotos.
+Three stepped tiers narrow towards the top. Place the main subject on the widest tier.|Trois étages se resserrent vers le haut. Placez le sujet principal sur l’étage le plus large.|Drei Stufen verjüngen sich nach oben. Setzen Sie das Hauptmotiv auf die breiteste Stufe.
+A pinched waist between a wide base and a wide rim. A tall portrait follows the curve well.|Une taille resserrée entre une base large et un bord large. Un portrait en hauteur suit bien la courbe.|Eine schmale Taille zwischen breitem Fuß und breitem Rand. Ein hohes Porträt folgt der Kurve gut.
+A rounded dome with a flat base and a small open top. A close-up works well on the curve.|Un dôme arrondi à base plate avec une petite ouverture en haut. Un gros plan convient bien à la courbe.|Eine runde Kuppel mit flachem Fuß und kleiner Öffnung oben. Eine Nahaufnahme passt gut zur Wölbung.
+A classic tapered shade that wraps your photo evenly from base to rim.|Un abat-jour conique classique qui enroule votre photo régulièrement de la base au bord.|Ein klassischer konischer Schirm, der Ihr Foto gleichmäßig vom Fuß bis zum Rand umhüllt.
+Six flat faces around one light. Combine up to four photos or wrap one panorama.|Six faces planes autour d’une lumière. Combinez jusqu’à quatre photos ou enroulez un panorama.|Sechs flache Seiten um ein Licht. Kombinieren Sie bis zu vier Fotos oder legen Sie ein Panorama darum.
+An open fan with a curved top edge. A wide photo or a landscape fills it best.|Un éventail ouvert au bord supérieur courbe. Une photo large ou un paysage le remplit le mieux.|Ein offener Fächer mit gebogener Oberkante. Ein breites Foto oder eine Landschaft füllt ihn am besten.
+A square turned on its point. Keep the main subject near the centre.|Un carré posé sur sa pointe. Gardez le sujet principal près du centre.|Ein auf die Spitze gestelltes Quadrat. Halten Sie das Hauptmotiv nahe der Mitte.
+A soft drop with a pointed top for portraits or botanical photos.|Une goutte douce à sommet pointu pour les portraits ou les photos botaniques.|Ein weicher Tropfen mit spitzem Oberteil für Porträts oder Pflanzenfotos.
+A rounded cloud outline for nursery and family photos.|Un contour de nuage arrondi pour les photos d’enfants et de famille.|Ein runder Wolkenumriss für Kinderzimmer- und Familienfotos.
+A five-point star. Keep faces in the centre, away from the points.|Une étoile à cinq branches. Gardez les visages au centre, loin des pointes.|Ein fünfzackiger Stern. Halten Sie Gesichter in der Mitte, weg von den Zacken.
+A photo window with a white border and a wider strip below, like an instant print.|Une fenêtre photo avec une bordure blanche et une bande plus large en bas, comme un tirage instantané.|Ein Fotofenster mit weißem Rand und breiterem Streifen unten, wie ein Sofortbild.
+Two panels meet at a centre fold and stand on their own. Use two photos side by side or one wide photo across the fold.|Deux panneaux se rejoignent par un pli central et tiennent debout seuls. Utilisez deux photos côte à côte ou une photo large sur le pli.|Zwei Tafeln treffen sich an einem Mittelfalz und stehen von selbst. Verwenden Sie zwei Fotos nebeneinander oder ein breites Foto über den Falz.
+Your photos stay in place while you try other shapes and frames. Select a photo to adjust its own crop.|Vos photos restent en place pendant que vous essayez d’autres formes et cadres. Sélectionnez une photo pour ajuster son propre cadrage.|Ihre Fotos bleiben erhalten, während Sie andere Formen und Rahmen ausprobieren. Wählen Sie ein Foto, um seinen eigenen Ausschnitt anzupassen.
+Your photo stays in place while you try other shapes and frames. Add up to four photos on one shape.|Votre photo reste en place pendant que vous essayez d’autres formes et cadres. Ajoutez jusqu’à quatre photos sur une forme.|Ihr Foto bleibt erhalten, während Sie andere Formen und Rahmen ausprobieren. Fügen Sie bis zu vier Fotos auf einer Form hinzu.
+Clear photos and start again|Effacer les photos et recommencer|Fotos löschen und neu beginnen
+Clear photos|Effacer les photos|Fotos löschen
+Photos cleared. Add new photos to start again.|Photos effacées. Ajoutez de nouvelles photos pour recommencer.|Fotos gelöscht. Fügen Sie neue Fotos hinzu, um neu zu beginnen.
+Some of your settings do not fit this shape. Its own settings are shown instead.|Certains de vos réglages ne conviennent pas à cette forme. Ses propres réglages sont affichés à la place.|Einige Ihrer Einstellungen passen nicht zu dieser Form. Stattdessen werden ihre eigenen Einstellungen angezeigt.
+Pleats|Plis|Falten
+Fold angle|Angle du pli|Falzwinkel
+Book stands on its own fold. Choose no frame, no stand and daylight.|Livre tient debout grâce à son pli. Choisissez sans cadre, sans support et la lumière du jour.|Buch steht durch seinen Falz von selbst. Wählen Sie keinen Rahmen, keinen Ständer und Tageslicht.
+Diamond rests on one point, which an LED tea-light stand cannot hold. Choose another stand and light.|Losange repose sur une pointe, qu’un support pour bougie LED ne peut pas tenir. Choisissez un autre support et un autre éclairage.|Raute ruht auf einer Spitze, die ein LED-Teelicht-Ständer nicht halten kann. Wählen Sie einen anderen Ständer und ein anderes Licht.
 `;

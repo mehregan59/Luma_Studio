@@ -3,13 +3,13 @@ import '../gallery/shape.js';
 import '../gallery/photo.js';
 import {warpMesh,combine} from './surface-colour.mjs';
 import {defaults,layout} from './spec.mjs';
-import {mixer} from './colour.mjs';
+import {mixer,pigmentTransmission,displayChannel} from './colour.mjs';
 import {makeRelief} from './relief.mjs';
 import {project,colourSet,slicerTarget,meshFromSTL} from './print.mjs';
 // The CMY stack is the same seven 0.10 mm pigment steps as Simple DIY.
 export function galleryColourSample(s,r,g,b,light){
  const code=mixer(s)(r,g,b,.5),C=code&7,M=code>>3&7,Y=code>>6;
- return [280*light*Math.exp(-.30*C-.052*M-.028*Y),269*light*Math.exp(-.045*C-.55*M-.045*Y),252*light*Math.exp(-.035*C-.053*M-1.045*Y)];
+ return pigmentTransmission(C,M,Y,light).map(displayChannel);
 }
 export function galleryColourParams(s){
  if(!globalThis.LumaSettings.supportsColour(s))throw Error('Colour needs a flat print. Choose a flat Photo art shape or Portal.');
@@ -32,7 +32,7 @@ export function galleryColourPart(mod,s,outline,img){
   const rgb=new Uint8Array(img.w*img.h*3),multi=s.picture===7&&s.photos?.length>1;
   for(let y=0;y<img.h;y++)for(let x=0;x<img.w;x++){let u=2/width+x/(img.w-1)*(1-4/width),v=2/s.h+y/(img.h-1)*(1-4/s.h);if(wrap&&!multi)u=((.5+(u-.5)*s.repeats)%1+1)%1;const k=4*(Math.round(u*(img.w-1))+img.w*Math.round(v*(img.h-1)));rgb.set(img.rgba.subarray(k,k+3),3*(x+y*img.w))}
   const q=makeRelief(flat,{w:img.w,h:img.h,rgb},false,true),D=layout(flat).D;
-  const map=(x,y,z)=>{const u=x/width+.5,t=y/s.h+.5,depth=z-D;if(wrap){const a=surface.photoAngle(s,u,.5)+s.twist*Math.PI/180*(t-.5),r=surface.radius(s,a,t)-s.high+depth;return [r*Math.sin(a),-r*Math.cos(a),t*s.h]}if(s.i===9){const a=(2*u-1)*Math.sin(s.arc*Math.PI/360),R=s.w/(2*Math.sin(s.arc*Math.PI/360));return [x,y,R*Math.sqrt(1-a*a)-R*Math.cos(s.arc*Math.PI/360)+depth]}const a=(u-.5)*1.45,R=s.w/(2*Math.sin(.725));return [Math.sin(a)*R,y,R*(Math.cos(a)-.86)+depth]};
+  const map=(x,y,z)=>{const u=x/width+.5,t=y/s.h+.5,depth=z-D;if(wrap){const a=surface.photoAngle(s,u,.5)+s.twist*Math.PI/180*(t-.5),r=surface.radius(s,a,t)-s.high+depth;return [r*Math.sin(a),-r*Math.cos(a),t*s.h]}if(s.i===9){const a=(2*u-1)*Math.sin(s.arc*Math.PI/360),R=s.w/(2*Math.sin(s.arc*Math.PI/360));return [x,y,R*Math.sqrt(1-a*a)-R*Math.cos(s.arc*Math.PI/360)+depth]}if(s.i===surface.BOOK)return [x,y,Math.abs(x)*Math.tan(s.arc*Math.PI/360)+depth];const a=(u-.5)*1.45,R=s.w/(2*Math.sin(.725));return [Math.sin(a)*R,y,R*(Math.cos(a)-.86)+depth]};
   const pieces=q.pieces.map(r=>warpMesh(r,map,{seamWidth:wrap?width:0}));
   return {p:{...p,vertical:!wrap,shape:wrap?2:0},q:{...q,name:'Gallery lithophane',orient:wrap?'z':'up',pieces,mono:combine(pieces)}};
  }

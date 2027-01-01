@@ -20,7 +20,7 @@ async def main():
   await tabs.get_by_role('button',name='Print',exact=True).click();await expect(ready.locator('li').first).to_have_class('ok');await expect(ready.locator('li').first).to_have_text('✓Your photo is in place.')
   print('PASS Photo art Print shows the export centre and a checklist that follows the photo')
   await pick.get_by_role('button',name='OrcaSlicer',exact=True).click()
-  await expect(centre.locator('ol li').first).to_contain_text('opens in OrcaSlicer')
+  await expect(centre.locator('ol li').first).to_contain_text('prepared for OrcaSlicer')
   await page.reload(wait_until='domcontentloaded');await page.get_by_role('button',name='Skip tour',exact=True).click()
   await page.get_by_role('button',name='Simple DIY',exact=True).click();ws=page.locator('#simpleWorkspace')
   await expect(ws.locator('#sceneWait')).to_be_hidden(timeout=120000)

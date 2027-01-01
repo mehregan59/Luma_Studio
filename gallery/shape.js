@@ -32,12 +32,35 @@ const gallery=[
  ['Freeform','Custom','Custom photo art',150,175,0,0,0,3,1,'Drag the handles to design a mirrored outline. Your photo stays in proportion as you trim the edges.'],
  ['Aura','Bedside','Soft capsule',148,174,0,0,0,1,1,'A softly rounded capsule wraps your photo in a calm bedside glow. Start with a portrait or a quiet landscape.'],
  ['Pebble','Bedside','Sculpted pebble',174,138,0,0,0,1,1,'A low, sculpted silhouette with a full belly and a gently tapered crown. A wide photo follows the curved surface.'],
- ['Reed','Bedside','Fluted lantern',128,192,0,18,12,1,1,'A slender lantern with fine turning flutes. Try a botanical photo or a simple high-contrast image.']
+ ['Reed','Bedside','Fluted lantern',128,192,0,18,12,1,1,'A slender lantern with fine turning flutes. Try a botanical photo or a simple high-contrast image.'],
+ ['Origami','Table','Pleated lantern',150,180,0,40,12,1,1,'Crisp zigzag pleats catch the light on alternating faces. Bold, simple photos read best across the folds.'],
+ ['Wave','Table','Rippled lantern',150,185,0,0,10,1,1,'Soft flutes sway from side to side as they rise. Try a calm landscape or a botanical photo.'],
+ ['Moon','Bedside','Globe lamp',170,147,0,0,0,1,1,'A round globe on a short neck. Wrap one panorama around it or combine up to four photos.'],
+ ['Pagoda','Table','Tiered lantern',180,200,0,0,0,1,1,'Three stepped tiers narrow towards the top. Place the main subject on the widest tier.'],
+ ['Hourglass','Table','Waisted lamp',170,200,0,0,0,1,1,'A pinched waist between a wide base and a wide rim. A tall portrait follows the curve well.'],
+ ['Dome','Bedside','Dome night light',170,140,0,0,0,1,1,'A rounded dome with a flat base and a small open top. A close-up works well on the curve.'],
+ ['Cone','Table','Tapered shade',170,180,0,0,0,1,1,'A classic tapered shade that wraps your photo evenly from base to rim.'],
+ ['Lantern','Table','Hexagon lantern',150,180,6,0,0,1,1,'Six flat faces around one light. Combine up to four photos or wrap one panorama.'],
+ ['Fan','Flat','Folding fan',230,108,0,0,0,3,1,'An open fan with a curved top edge. A wide photo or a landscape fills it best.'],
+ ['Diamond','Flat','Diamond tile',140,180,0,0,0,3,1,'A square turned on its point. Keep the main subject near the centre.'],
+ ['Drop','Flat','Teardrop',124,160,0,0,0,3,1,'A soft drop with a pointed top for portraits or botanical photos.'],
+ ['Cloud','Flat','Cloud',200,130,0,0,0,3,1,'A rounded cloud outline for nursery and family photos.'],
+ ['Star','Flat','Five-point star',180,171,0,0,0,3,1,'A five-point star. Keep faces in the centre, away from the points.'],
+ ['Polaroid','Flat','Instant photo',110,132,0,0,0,3,1,'A photo window with a white border and a wider strip below, like an instant print.'],
+ ['Book','Folded','Folding diptych',220,150,0,0,0,3,1,'Two panels meet at a centre fold and stand on their own. Use two photos side by side or one wide photo across the fold.']
 ];
 const bedsideProfiles=[
  [.76,.90,1,.98,.95,.88,.78],
  [.76,.93,1,.95,.84,.70,.57],
- [.90,.93,.96,1,.97,.93,.90]
+ [.90,.93,.96,1,.97,.93,.90],
+ [.82,.92,.98,1,.98,.92,.82],
+ [.9,.94,.98,1,.98,.94,.9],
+ [.5,.745,.943,1,.943,.745,.5],
+ [1,.72,.86,.6,.72,.46,.5],
+ [1,.82,.64,.56,.64,.82,1],
+ [1,.985,.94,.86,.74,.56,.3],
+ [1,.9,.8,.7,.6,.5,.4],
+ [1,1,1,1,1,1,1]
 ];
 // One-line card explanations, written with AI from each preset's dimensions, profile, relief wall and default light.
 // tests/bedside.cjs checks them against the preset data. Regenerate when a preset's defaults change.
@@ -53,17 +76,19 @@ const cardNotes={
  4:'194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
  5:'142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm'
 };
-const bedside=i=>i>=15&&i<=17;
-const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3,5,6,1];
-const isArt=s=>s.i>=8&&s.i<=14;
+// Printable shade presets: the three bedside lamps and the shapes added after them.
+const bedside=i=>i>=15&&i<=25;
+const BOOK=32,STAR=30,POLAROID=31;
+const samples=[2,3,6,4,0,5,6,6,2,6,5,4,0,1,3,5,6,1,3,0,6,5,2,4,6,6,6,0,3,4,5,1,6];
+const isArt=s=>s.i>=8&&s.i<=14||s.i>=26&&s.i<=32;
 const panel=s=>isArt(s)||s.i===2||s.i===5;
 const allowed=i=>isArt({i})?[3,0,1,4]:i===6?[0,1,2]:[0,1,7].includes(i)?[2]:[0,1];
 function start(i){
  const [, , ,w,h,sides,twist,ribs,power,repeats]=gallery[i];
  return {...globalThis.Wind.options,...(globalThis.LumaSettings?.colourDefaults||{}),matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(bedside(i)?bedsideProfiles[i-15]:profiles[i]||profiles[3]).slice(),low:1,high:2.8,
-    photoLayout:0,picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:80,brightness:100,origin:i,
-    frame:1,fastener:1,bezel:i===11?22:i===12?16:12,depth:12,gap:.3,lip:2.4,finish:6,mould:[.12,.34,.25,.95,.8,.36,.15],
-    stand:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
+    photoLayout:0,picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:i===BOOK?60:80,brightness:100,origin:i,
+    frame:i===BOOK?0:1,fastener:1,bezel:[11,27,30].includes(i)?22:[12,26,28,29].includes(i)?16:12,depth:12,gap:.3,lip:2.4,finish:6,mould:[.12,.34,.25,.95,.8,.36,.15],
+    stand:i===BOOK?0:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
     recessW:150,recessH:100,sightW:144,sightH:94,stockDepth:10,stockW:174,stockH:124,stockT:16,teaStyle:0,teaCount:0,teaD:38,teaH:35,teaBase:10,setback:12,plan:teaDesigns[0][1].slice()}
 }
 // Remix keeps the photo, light and base choices while moving to the editable shell.
@@ -166,7 +191,7 @@ function artSize(s){
  const mid=(front-(bare?0:bow)-depth-ease)/2;
  const slim=stand&&s.stand===7;
  // A bare insert stands in a closer, deeper slot than a framed one.
- const width=slim?W*(s.i===13||s.i===11?.69:.98):W*s.spread/100,slot=hold+(bare&&s.stand!==3?.5:.8)+ease,lip=bare&&s.stand!==3?9:5;
+ const width=slim?W*([11,13,27,28,30].includes(s.i)?.69:.98):W*s.spread/100,slot=hold+(bare&&s.stand!==3?.5:.8)+ease,lip=bare&&s.stand!==3?9:5;
  const reach=slim?Math.max(slot+(bare?26:10),H*.28):slot+s.reach,foot=stand?s.lift:0;
  const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand,lip,bare,bow,mid};
  if(stand&&s.stand===3){
@@ -256,6 +281,8 @@ function throat(s){
 }
 function fitIssue(s){
  if(!allowed(s.i).includes(s.power))return 'This light is incompatible with the selected shape.';
+ if(s.i===BOOK&&(s.frame||s.stand||s.power!==3))return bookOnly;
+ if(s.i===27&&s.stand===3)return pointOnly;
  if(frameIssue(s))return frameIssue(s);
  if(isArt(s)&&((s.power===4)!==(s.stand===3)))return 'Choose a compatible stand and light.';
  if(s.power===4){
@@ -284,6 +311,8 @@ function fitIssue(s){
  }
  return ''
 }
+const pointOnly='Diamond rests on one point, which an LED tea-light stand cannot hold. Choose another stand and light.';
+const bookOnly='Book stands on its own fold. Choose no frame, no stand and daylight.';
 const frameless='USB lights need a frame. A frameless picture uses daylight or an LED tea light.';
 function withLight(s,power){
  const config={...s,power};
@@ -300,6 +329,7 @@ function withLight(s,power){
 }
 function choiceIssue(s,p){
  if(!allowed(s.i).includes(p))return 'Unavailable for this shape.';
+ if(s.i===BOOK&&p!==3)return bookOnly;
  if(p===3||p===2)return '';
  if(isArt(s)&&!s.frame&&p<2)return frameless;
  const next=withLight(s,p);
@@ -317,9 +347,31 @@ function border(s,t){
 function wall(s,t,lum){
  return mix(4,mix(s.high,s.low,lum),border(s,t))
 }
+// Five-point star. The unit square maps to the star around its centre, so the
+// four square edges follow the outline and the picture grid stays well formed.
+function starRadius(th){
+ const step=TAU/5,d=mod(th-Math.PI/2,step),f=d<=step/2?d:step-d,x=.55*Math.cos(step/2),y=.55*Math.sin(step/2);
+ return y/(Math.cos(f)*y-Math.sin(f)*(x-1))
+}
+function starPoint(s,u,t){
+ const px=2*u-1,py=2*t-1,m=Math.max(Math.abs(px),Math.abs(py));
+ if(m<1e-9)return [0,.809017/1.809017,0];
+ // The four corners of the square sit on four points of the star and the fifth
+ // point sits mid-way along the top edge, so every corner of the outline lies on a grid line.
+ // Easing the angle towards each corner keeps the cells beside a point from folding over.
+ const k=Math.PI/5,ease=q=>1.5*q-.5*q*q*q;
+ const th=Math.abs(px)>=Math.abs(py)?(px>0?-.1:1.1)*Math.PI+k*ease(py/px):py>0?.5*Math.PI-2*k*ease(px/py):1.5*Math.PI-k*ease(px/py),r=m*starRadius(th);
+ return [r*Math.cos(th)/.9510565*s.w/2,(r*Math.sin(th)+.809017)/1.809017,0]
+}
+// Photo window of the instant-photo tile as fractions of the tile, measured from the top left.
+function photoWindow(s){
+ if(s.i!==POLAROID)return null;
+ const m=.06*s.w;return {x:m/s.w,y:m/s.h,w:1-2*m/s.w,h:1-m/s.h-.22}
+}
 function tilePoint(s,u,t){
  const a=2*u-1,v=Math.abs(a),q=Math.min(.99999,v);
  if(s.i===14)return [(u-.5)*s.w*profile(s,t),t,0];
+ if(s.i===STAR)return starPoint(s,u,t);
  let lo=0,hi=1,z=0;
  if(s.i===9){
   const half=s.arc*Math.PI/360,R=s.w/(2*Math.sin(half));
@@ -328,6 +380,19 @@ function tilePoint(s,u,t){
  else if(s.i===11){lo=.66*q**1.25;hi=.66+.34*Math.sqrt(1-(2*q-1)**2)}
  else if(s.i===12){lo=Math.max(0,q-.5);hi=1-lo}
  else if(s.i===13){lo=.5-.5*Math.sqrt(1-q*q);hi=1-lo}
+ else if(s.i===26){
+  // Open fan: 140° between the two straight sides, inner radius 35% of the outer one.
+  const x=q*.9396926,y=x<=.3288924?Math.sqrt(.1225-x*x):x/2.7474774;
+  lo=(y-.119707)/.880293;hi=(Math.sqrt(1-x*x)-.119707)/.880293
+ }
+ else if(s.i===27){lo=.5*q;hi=1-lo}
+ else if(s.i===28){lo=.5-.5*Math.sqrt(1-q*q);hi=.5+.5*(1-q)**1.25}
+ else if(s.i===29){
+  const side=q>=.1?.36*Math.sqrt(Math.max(0,1-((q-.55)/.45)**2)):-1;
+  hi=Math.max(q<.52?.55+.45*Math.sqrt(1-(q/.52)**2):0,side<0?0:.36+side);
+  lo=q>.55?.36-side:0
+ }
+ else if(s.i===BOOK)z=v*s.w*.5*Math.tan(s.arc*Math.PI/360);
  // Truncate sub-millimetre tips to leave a usable edge.
  const pad=Math.max(0,1.2/s.h-(hi-lo))*.5;
  return [(u-.5)*s.w,mix(lo-pad,hi+pad,t),z]
@@ -335,7 +400,7 @@ function tilePoint(s,u,t){
 // Monotone cubic interpolation through seven editable radii. All sections stay star-shaped.
 function profile(s,t){
  const v=clamp(6*t,0,6),n=Math.min(5,Math.floor(v)),u=v-n,a=s.r[n],b=s.r[n+1];
- if(s.i===0||s.i===3)return mix(a,b,u);
+ if(s.i===0||s.i===3||s.i===21)return mix(a,b,u);
  const m=(x,y)=>x*y>0?2*x*y/(x+y):0;
  const l=n===0?b-a:m(a-s.r[n-1],b-a),r=n===5?b-a:m(b-a,s.r[n+2]-b);
  return a+u*(l+u*(3*(b-a)-2*l-r+u*(l+r-2*(b-a))))
@@ -355,7 +420,11 @@ function radius(s,theta,t){
   if(s.i===1)m=mix(1,m,.72);
   a*=m
  }
- if(s.ribs)a*=1-.045*(1-Math.cos(s.ribs*angle));
+ if(s.ribs){
+  // Origami folds are straight pleats. Wave sways its flutes from side to side with height.
+  const turn=s.ribs*(angle+(s.i===19?.3*Math.sin(TAU*t):0));
+  a*=s.i===18?1-.2*Math.abs(frac(turn/TAU)-.5):1-(s.i===19?.07:.045)*(1-Math.cos(turn))
+ }
  if(s.i!==3&&(s.power===0||s.power===1||s.power===2))a=mix(shadeOpening(s)/2+4,a,border(s,t));
  return a
 }
@@ -451,7 +520,7 @@ function testSTL(s,pic){
  if(pos!==b.byteLength)throw Error('Incomplete file.');
  return b
 }
-if(typeof module!=='undefined')module.exports={routeFor,lightCircle,teaSizing,artSize,frameIssue,withLight,choiceIssue,minTray,syncInsert,throat,start,analyse,testSTL,dimensions,hardware,fitIssue,allowed,tilePoint,radius,wall};
+if(typeof module!=='undefined')module.exports={photoWindow,bedside,isArt,gallery,lightCircle,teaSizing,artSize,frameIssue,withLight,choiceIssue,minTray,syncInsert,throat,start,analyse,testSTL,dimensions,hardware,fitIssue,allowed,tilePoint,radius,wall};
 
 // Surface coordinates shared by crop fitting and colour exports.
 function wrapWidth(s){
@@ -463,7 +532,7 @@ function photoOutline(s){
  const points=[],at=(u,t)=>{if(s.i===5){const k=Math.min(s.w*.5,s.h*.59);return [(u-.5)*s.w,t*(s.h-k+k*Math.sqrt(Math.max(0,1-(2*u-1)**2)))-s.h/2]}if(s.i===2)return [(u-.5)*s.w,(t-.5)*s.h+.061*s.h*Math.sin(TAU*u)];const [x,v]=tilePoint(s,u,t);return [x,(v-.5)*s.h]};
  for(let edge=0;edge<4;edge++)for(let j=0;j<128;j++){const k=j/128;points.push(at(edge===0?k:edge===1?1:edge===2?1-k:0,edge===0?0:edge===1?k:edge===2?1:1-k))}return points;
 }
-globalThis.LumaGallerySurface={wrapWidth,outline:photoOutline,radius,panel,tilePoint,isArt};
+globalThis.LumaGallerySurface={wrapWidth,outline:photoOutline,radius,panel,tilePoint,isArt,photoWindow,BOOK};
 
 const photoSurfaceMemo=new WeakMap();
 function photoSurface(s){

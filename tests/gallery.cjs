@@ -11,7 +11,7 @@ assert.match(read('gallery/picture-sheet.js'), /scenes\.webp/);
 const src = ['route','shape','frames'].map(n=>read('gallery/'+n+'.js')).join('\n');
 const model = vm.runInNewContext(src+'\n;({start,withLight,artSize,fitIssue,choiceIssue,framePartSTL,teaSizing,teaDesigns,syncInsert,gallery})');
 const {start,withLight,artSize,fitIssue,framePartSTL,teaSizing,teaDesigns,syncInsert}=model;
-assert.equal(model.gallery.length,18);
+assert.equal(model.gallery.length,33);
 for(const i of [8,9,10,11,12,13,14])assert.equal(start(i).fastener,1,'New Photo art frame should start with M3 screws: '+model.gallery[i][0]);
 for(let i=8;i<=14;i++)for(const power of [0,1])assert.equal(withLight({...start(i),fastener:0},power).fastener,1,'LED-lit frame requires M3 screws');
 assert.match(fitIssue({...start(4),power:0}), /Bloom/);

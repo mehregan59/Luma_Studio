@@ -1,4 +1,4 @@
-import {colourPlan} from './colour.mjs';
+import {colourPlan,bambuFilaments} from './colour.mjs';
 import {csv,safety,product} from './electrical.mjs';
 import {grid} from './pigments.mjs';
 import {Zip, ZipDeflate, strToU8} from 'fflate';
@@ -8,11 +8,11 @@ import {resolution} from './relief.mjs';
 export function standSupports(p){
  if(p.kit===2||p.stand!==0)return '';
  if(p.shape===1||(p.shape===0&&p.style===5&&p.grain===2))return 'tree(auto)';
- if(p.shape===2&&p.style===5&&p.grain>0)return 'normal(auto)';
+ if(p.shape>=2&&p.style===5&&p.grain>0)return 'normal(auto)';
  return ''
 }
 export function towerSupports(p){
- return p.shape===2&&!p.kit&&!!p.mounts&&!p.calibration
+ return p.shape>=2&&!p.kit&&!!p.mounts&&!p.calibration
 }
 const number=x=>Math.round(x*1e6)/1e6;
 const slug=s=>s.toLowerCase().replaceAll(' ','_');
@@ -85,7 +85,7 @@ ${p.kit?'Check puck and cable fit.':l.tape+' mm strip, '+l.thick+' mm thick. Ver
 
 1    Print and dry-fit
 STLs are single-material solids. The lamp 3MF keeps the frame colours on separate plates by part. In colour picture mode, export a separate CMY + white 3MF for the image to stay within four spools per project. A picture STL only retains the surface shape. ${bedInfo(p).large?'LARGE DESIGN. One full-size 3MF per part in the ZIP. Some parts can exceed 256 mm. Select a printer with enough XY and Z travel, centre each object at 100% and check for errors. No panel splitting.':'The layout assumes 256 × 256 mm plates.'} ${p.x1&&p.nozzle===.2?"The selected profile requests X1 Carbon, a 0.2 mm nozzle and Bambu PLA Basic.":"The project requests X1 Carbon with the selected nozzle and Generic PLA."} Select your installed printer and filament presets in Bambu Studio. Confirm the nozzle, build plate, filament mapping and purge tower location. Slice the plate and check Preview by filament before printing. No print speeds or G-code are supplied. Wood, metal and marble use physical relief on the rim, exterior walls, rear and stand. Fit surfaces are protected. Their appearance depends on filament. Use a translucent neutral material for both image and diffuser.
-${p.style>=3?(p.smoothBack?'The outside rear face is smooth for faster slicing. ':'If slicing is slow, enable Smooth rear face in Finish. ')+(p.shape===2&&p.smoothCap?'The outside cap face is smooth. ':'')+'The 3MF sets a 45° bridge angle on any textured rim, cap or cover face. For STL, set this angle on those parts in the slicer. ':''}${standSupports(p)?'The Simple stand requests '+(p.shape===2?'normal':'tree')+' supports in the 3MF. For STL, enable supports on this stand. ':''}${towerSupports(p)?'The light tower requests normal supports under the clip pairs. Remove supports carefully and check each lip before installing the strip. ':''}Print the rear housing and lighting part open side up, the plain rim or cap face down and the stand on its feet. Check the stand for bridges and overhangs. Loop, Helix, Orrery and other open designs may need local supports. Keep supports clear of the seats and check stability before fitting the lamp. For textured parts including the back, review the first-layer lands and bridges or orient the textured face up with local support under the rim. Check the latch windows and lead guides. ${p.colour&&(l.tube||p.vertical)?globalThis.LumaPhoto?.warning||'Vertical colour printing can take much longer and waste substantial filament. Prefer monochrome unless using an independent multi-nozzle or multi-tool printer.':''} ${l.tube?'Print both sleeves upright. The model limits outward relief growth to 0.92 mm per mm of height, which can soften sharp tonal changes. Use a brim if needed. The image joins at the back.':p.colour&&p.vertical?'For vertical colour, inspect every material path throughout the height. Thin colour regions may need nozzle and filament calibration.':p.colour?'Print the CMY + white picture flat. In the sliced filament preview, look for white up to 0.20 mm, pigment only between 0.20 and 0.90 mm, and white relief above 0.90 mm. Individual pigment layers depend on the picture. Use white in slot 1 and C, M, Y in slots 2, 3, 4. The colour zones are quantized at 0.10 mm. With a 0.2 nozzle inspect the 0.04 layer override above 1 mm in Bambu Studio.':p.vertical?'Print upright along the bed Y axis. '+(p.brace?'Four sacrificial side ribs are included. Keep aligned as one assembly. Remove ribs and any arc cradle after cooling and trim the contact points before fitting.':'Add slicer supports for the upright plate.'):'Print flat with the relief up.'} Check 100% infill on the picture. CMY + white is a simulated colour separation. Local photo conversion uses a 0.2 mm white foundation, up to seven 0.1 mm pigment steps and white relief. Keep all colour inserts assembled in the white relief. Check the actual sliced paths and use a test image to calibrate the colour dose. For upright monochrome use 0.12 mm layers. Inspect the sliced preview and test exposure with your filament. Deburr all mating surfaces and check snap flex before installing the strip.
+${p.style>=3?(p.smoothBack?'The outside rear face is smooth for faster slicing. ':'If slicing is slow, enable Smooth rear face in Finish. ')+(p.shape>=2&&p.smoothCap?'The outside cap face is smooth. ':'')+'The 3MF sets a 45° bridge angle on any textured rim, cap or cover face. For STL, set this angle on those parts in the slicer. ':''}${standSupports(p)?'The Simple stand requests '+(p.shape>=2?'normal':'tree')+' supports in the 3MF. For STL, enable supports on this stand. ':''}${towerSupports(p)?'The light tower requests normal supports under the clip pairs. Remove supports carefully and check each lip before installing the strip. ':''}Print the rear housing and lighting part open side up, the plain rim or cap face down and the stand on its feet. Check the stand for bridges and overhangs. Loop, Helix, Orrery and other open designs may need local supports. Keep supports clear of the seats and check stability before fitting the lamp. For textured parts including the back, review the first-layer lands and bridges or orient the textured face up with local support under the rim. Check the latch windows and lead guides. ${p.colour&&(l.tube||p.vertical)?globalThis.LumaPhoto?.warning||'Vertical colour printing can take much longer and waste substantial filament. Prefer monochrome unless using an independent multi-nozzle or multi-tool printer.':''} ${l.tube?'Print both sleeves upright. The model limits outward relief growth to 0.92 mm per mm of height, which can soften sharp tonal changes. Use a brim if needed. The image joins at the back.':p.colour&&p.vertical?'For vertical colour, inspect every material path throughout the height. Thin colour regions may need nozzle and filament calibration.':p.colour?'Print the CMY + white picture flat. In the sliced filament preview, look for white up to 0.20 mm, pigment only between 0.20 and 0.90 mm, and white relief above 0.90 mm. Individual pigment layers depend on the picture. Use white in slot 1 and C, M, Y in slots 2, 3, 4. The colour zones are quantized at 0.10 mm. With a 0.2 nozzle inspect the 0.04 layer override above 1 mm in Bambu Studio.':p.vertical?'Print upright along the bed Y axis. '+(p.brace?'Four sacrificial side ribs are included. Keep aligned as one assembly. Remove ribs and any arc cradle after cooling and trim the contact points before fitting.':'Add slicer supports for the upright plate.'):'Print flat with the relief up.'} Check 100% infill on the picture. CMY + white is a simulated colour separation. Local photo conversion uses a 0.2 mm white foundation, up to seven 0.1 mm pigment steps and white relief. Keep all colour inserts assembled in the white relief. Check the actual sliced paths and use a test image to calibrate the colour dose. For upright monochrome use 0.12 mm layers. Inspect the sliced preview and test exposure with your filament. Deburr all mating surfaces and check snap flex before installing the strip.
 
 2    Install the lighting
 ${p.fastener?'Check the five 4 mm insert bores and 5.6 mm depth before fitting. Test your inserts first.':'Try the rear latch and release-window samples. The printed tabs flex inward during assembly. Check the latch for damage after release.'}
@@ -218,7 +218,7 @@ const generator=()=>slicerTarget()==='orca'?'OrcaSlicer-2.3.0':'BambuStudio-02.0
 // p.standard writes a plain 3MF (core specification, named colours, no slicer settings) for any slicer.
 // p.eachPiece(piece, vertices, name, slot) receives every mesh as it is written.
 export function project(parts,p,tell){
- let z=archive(),cols=p.separations?['#FFFFFF','#0086D6','#EC008C','#F4EE2A']:palette(p);
+ let z=archive(),cols=p.separations?bambuFilaments:palette(p);
  let ranges='',pic=parts.find(q=>q.zone==='picture');
  let used=[...new Set(parts.flatMap(q=>q.pieces.map(a=>a.idx)))].sort(),fil=p.separations?cols:[...new Set(used.map(i=>cols[i].toUpperCase()))],no=i=>fil.indexOf(cols[i].toUpperCase())+1;
  z.add('[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="application/octet-stream"/></Types>');
@@ -266,7 +266,7 @@ export function project(parts,p,tell){
   let options='';
   // Per-object settings follow parts into stand-only and large-design
   // archives. Avoid bridge direction searches across tiny texture islands.
-  if(p.style>=3&&!p.calibration&&((q.zone==='rim'&&!(p.shape===2&&p.smoothCap))||(q.zone==='rear'&&!p.smoothBack)))
+  if(p.style>=3&&!p.calibration&&((q.zone==='rim'&&!(p.shape>=2&&p.smoothCap))||(q.zone==='rear'&&!p.smoothBack)))
    options+=md('bridge_angle','45');
   if(q.zone==='foot'&&standSupports(p))
    options+=md('enable_support','1')+md('support_type',standSupports(p));
@@ -275,10 +275,10 @@ export function project(parts,p,tell){
   if(q.zone==='light'&&towerSupports(p))
    options+=md('enable_support','1')+md('support_type','normal(auto)');
   if(q.zone==='picture'){
-   const tall=p.shape===2||q.orient==='up';
-   options=md('layer_height',tall?'0.12':'0.1')+md('sparse_infill_density','100%')+md('sparse_infill_pattern','zig-zag')+md('seam_position',p.separations&&p.shape!==2?'aligned':'back')+md('enable_support','0');
+   const tall=p.shape>=2||q.orient==='up';
+   options=md('layer_height',tall?'0.12':'0.1')+md('sparse_infill_density','100%')+md('sparse_infill_pattern','zig-zag')+md('seam_position',p.separations&&p.shape<2?'aligned':'back')+md('enable_support','0');
    if(q.orient==='up'&&p.brace)options+=md('brim_type','no_brim');
-   if(p.separations&&p.shape!==2&&q.orient!=='up'&&p.nozzle===.2){
+   if(p.separations&&p.shape<2&&q.orient!=='up'&&p.nozzle===.2){
     ranges+='<object id="'+(i+1)+'"><range min_z="1" max_z="'+Math.max(p.hi,p.edge)+'"><option opt_key="extruder">1</option><option opt_key="layer_height">0.04</option></range></object>'
    }
   }
@@ -334,7 +334,7 @@ Check the sliced layers and the purge tower before printing. No print settings o
 export async function colourSet(parts,p,tell){
  const zip=archive(),seen={};
  const warning=globalThis.LumaPhoto?.warning||'Vertical colour printing can take much longer and waste substantial filament. Prefer monochrome unless using an independent multi-nozzle or multi-tool printer.';
- const notes=p.shape===2||p.vertical?setNotes.replace('Print flat with the smooth side on the bed at 100% scale, in millimetres. 0.10 mm layers, 100% infill. Slot 1 white, 2 cyan, 3 magenta, 4 yellow. The first two layers are white, colour sits in layers 3 to 9, the white relief is above.','Print vertically at 100% scale in millimetres, with 100% infill. Assign white, cyan, magenta and yellow. Inspect every material path; thin radial colour features may need calibration. '+warning):setNotes;
+ const notes=p.shape>=2||p.vertical?setNotes.replace('Print flat with the smooth side on the bed at 100% scale, in millimetres. 0.10 mm layers, 100% infill. Slot 1 white, 2 cyan, 3 magenta, 4 yellow. The first two layers are white, colour sits in layers 3 to 9, the white relief is above.','Print vertically at 100% scale in millimetres, with 100% infill. Assign white, cyan, magenta and yellow. Inspect every material path; thin radial colour features may need calibration. '+warning):setNotes;
  zip.add('Read_me.txt',globalThis.I18n?globalThis.I18n.doc(notes):notes);
  const eachPiece=(r,v,name,slot)=>{
   const t=r.t,ink=['White','Cyan','Magenta','Yellow'][slot-1],base=slot+'_'+ink+(name===ink?'':'_'+slug(name));

@@ -79,8 +79,10 @@ function check(s,label){
   assert.ok(held>=3&&loose<=Math.max(1,.35*held),'Slot does not hold the insert: '+label+' ('+held+' held, '+loose+' loose)');
 }
 let fits=0;
-for(let i=8;i<=14;i++)for(const frame of [0,1])for(const stand of [1,2,3,4,5,6,7]){
+for(const i of [8,9,10,11,12,13,14,26,27,28,29,30,31])for(const frame of [0,1])for(const stand of [1,2,3,4,5,6,7]){
   const s={...start(i),frame,stand,power:stand===3?4:3},label=gallery[i][0]+(frame?' framed':' frameless')+' in '+names[stand];
+  // A Diamond rests on one point, so the LED tea-light stand is refused for it.
+  if(i===27&&stand===3){assert.match(fitIssue(s),/one point/);continue}
   check(s,label);closed(s,label);fits++
 }
 // A frameless Bend keeps a close slot at every curve angle and size.

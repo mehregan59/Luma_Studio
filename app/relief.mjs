@@ -16,13 +16,13 @@ export function resolution(p,preview=false){
 }
 // The printed and illuminated views are sampled from the same thickness field.
 export function makeRelief(p,img,preview=false,separateOutput=true){
- let {h,w,R,ri,D,zi,circle,tube}=layout(p),{m,n}=resolution(p,preview);
+ let {h,w,R,ri,D,zi,circle,tube,bulge}=layout(p),{m,n}=resolution(p,preview);
  let pts,tri,c=0,f=0;
  const color=!!p.colour;
  if(color&&!preview){
   if(tube){
    const l=layout(p),flat={...p,shape:0,w:l.lightWidth,h:l.h,vertical:false,lazy:false},q=makeRelief(flat,img,false,separateOutput),D=layout(flat).D;
-   const map=(x,y,z)=>{const a=2*pi*x/l.lightWidth,r=l.ri+z-D;return [r*Math.sin(a),-r*Math.cos(a),l.zi+y+l.h/2]};
+   const map=(x,y,z)=>{const a=2*pi*x/l.lightWidth,r=l.ri+l.bulge(y/l.h+.5)+z-D;return [r*Math.sin(a),-r*Math.cos(a),l.zi+y+l.h/2]};
    const pieces=q.pieces.map(r=>warpMesh(r,map,{seamWidth:l.lightWidth}));return {...q,orient:'z',pieces,mono:combine(pieces)};
   }
   const field=separate(p,img);
@@ -59,7 +59,7 @@ export function makeRelief(p,img,preview=false,separateOutput=true){
     const raw=thick(u,v,h*Math.min(v,1-v)),upper=Math.max(0,h*(1-v)-p.band);
     let next=j?Math.min(prevT[i]+.92*h/n,Math.max(raw,p.edge-.92*upper)):p.edge;
     prevT[i]=next;
-    let a=2*pi*(u-.5),r=ri+next;
+    let a=2*pi*(u-.5),r=ri+bulge(v)+next;
     vertex(r*Math.sin(a),-r*Math.cos(a),zi+v*h)
    }else vertex((u-.5)*w,(v-.5)*h,D+thick(u,v,Math.min(w*Math.min(u,1-u),h*Math.min(v,1-v))));
    if(j<n&&i<m){

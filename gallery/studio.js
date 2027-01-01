@@ -32,7 +32,7 @@ function artShape(){
  (s.i===14?'<div id="profile"></div><div class="row"><small id="diamHint">Bottom to top</small><button class="link" id="straight">Straighten</button></div>':'')+
  (measured(s)?'<p>Tile dimensions follow your measured recess.</p><button class="link" data-switch="3">Edit frame measurements ↗</button>':sizes()+
  '<div class="row slim"><button class="link" id="matchImage">Match photo ratio</button><button class="link" id="existing">Fit my frame ↗</button></div>')+
- (s.i===9?range('arc','Curve angle',20,135,'°'):'')+
+ (s.i===9?range('arc','Curve angle',20,135,'°'):s.i===32?range('arc','Fold angle',20,120,'°'):'')+
  '<h3 class="spaced">Relief thickness</h3>'+range('low','Highlights',.8,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+
  '<button class="custom wide" data-switch="1">'+icon('photo')+'Choose picture</button><button class="primary wide spaced" id="export">'+icon('cube')+'Export insert STL</button>'
 }
@@ -76,7 +76,7 @@ const bareStand='No frame · the picture sits directly in a 9 mm deep slot. Test
 const fittedStand='The stand follows this shape: ';
 function standFit(){
  const g=artSize(s);
- return g.bow?'<p class="note">'+fittedStand+'the slot curves with the picture.</p>':[11,12,13].includes(s.i)?'<p class="note">'+fittedStand+'the cradle rises under its lower outline.</p>':''
+ return g.bow?'<p class="note">'+fittedStand+'the slot curves with the picture.</p>':curvedBase(s.i)?'<p class="note">'+fittedStand+'the cradle rises under its lower outline.</p>':''
 }
 function standControls(){
  const head=title('Design a stand')+segments('stand',[['None',0],['Pedestal',1],['Arch',2]])+
@@ -341,7 +341,7 @@ function teaSelector(){
 }
 function teaPanel(){
  return '<p class="note warn teaNotice">'+teaWarning+'</p>'+segments('frame',[['With frame',1],['Stand only',0]])+
- (s.frame?'':'<p class="sub">The picture insert sits directly in the stand slot, without a frame. LED tea lights are the only artificial light for a frameless picture.'+(s.i===11||s.i===13?' This shape has a rounded or pointed base, so test that it stands firmly.':'')+'</p>')+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
+ (s.frame?'':'<p class="sub">The picture insert sits directly in the stand slot, without a frame. LED tea lights are the only artificial light for a frameless picture.'+([11,13,26,27,28,30].includes(s.i)?' This shape has a rounded or pointed base, so test that it stands firmly.':'')+'</p>')+teaSelector()+'<div class="teaPick">'+teaDesigns.map(([name],i)=>`<button data-tea="${i}" aria-pressed="${s.teaStyle===i}">${teaIcon(i)}${name}</button>`).join('')+'</div>'+
  '<div class="row"><h3>Draw the base</h3><button class="link" id="rearCam">See LED ↗</button></div><div class="sub">Drag any dot sideways. The recess stays fixed. The front slot follows the frame thickness.</div>'+
  '<div id="planEditor"></div><div class="row slim"><small>Top view · front at bottom</small><button class="link" id="resetTea">Reset outline</button></div>'+
  '<div class="row spaced"><h3>Base finish</h3><small>'+materials[s.baseFinish][0]+'</small></div>'+colourLink()+

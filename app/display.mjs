@@ -59,7 +59,7 @@ export function viewer($){
   let mat;
   if(zone==='picture'){
    const on=lit&&view!==8;
-   const a=transmission(r,p,d,new T.Color(p.colour?'#fffdf9':c[3]),on);
+   const a=transmission(r,p,d,new T.Color('#ffffff'),on);
    g.setAttribute('color',new T.BufferAttribute(a,3));
    mat=new T.MeshStandardMaterial({vertexColors:true,color:on?0x313131:0xffffff,roughness:.84,metalness:0,envMapIntensity:on?.1:.22});
    mat.userData.flux=on?.15+.085*p.dimmer:0;

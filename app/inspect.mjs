@@ -1,6 +1,7 @@
 import {separate} from './pigments.mjs';
 import {layout} from './spec.mjs';
 import {irradiance} from './optics.mjs';
+import {pigmentTransmission} from './colour.mjs';
 // Evaluate individual colour cells, including the surrounding illumination.
 // A small separable scatter kernel is applied in linear light.
 export function fullPreview(p,img){
@@ -17,9 +18,7 @@ export function fullPreview(p,img){
    const k=i+y*(m+1),t=(z[k]+z[k+1]+z[k+m+1]+z[k+m+2])*.25;
    const a=3*(i+y*m),C=doses[a],M=doses[a+1],Y=doses[a+2],x=u*((i+.5)/m-.5);
    const b=ill(x,h,d.D)*Math.exp(-2.16*(t-.1*(C+M+Y)-1)-.132*(C+M+Y));
-   line[3*i]=.005+b*1.17*Math.exp(-.30*C-.052*M-.028*Y);
-   line[3*i+1]=.004+b*1.027*Math.exp(-.045*C-.55*M-.045*Y);
-   line[3*i+2]=.003+b*.858*Math.exp(-.035*C-.053*M-1.045*Y)
+   line.set(pigmentTransmission(C,M,Y,b),3*i)
   }
   for(let k=0;k<3;k++){
    let x=0;

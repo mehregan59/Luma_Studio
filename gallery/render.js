@@ -70,7 +70,7 @@ function makeRenderer(canvas,viewport){
    const point=(u,t,delta=0)=>{
     let a=(u-.5)*TAU,R=ra-delta;
     if(square)R/=Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)));
-    if(white){let v=208+24*Math.cos(a+rot+.6);return projection(Math.sin(a)*R,y+t*h,Math.cos(a)*R,v,v-6,v-20)}
+    if(white){let v=208+24*Math.cos(a+rot+.6);return projection(Math.sin(a)*R,y+t*h,Math.cos(a)*R,v,v,v)}
     return paint(Math.sin(a)*R,y+t*h,Math.cos(a)*R,a,gold)
    };
    grid(96,1,(u,t)=>point(u,t));
@@ -82,6 +82,7 @@ function makeRenderer(canvas,viewport){
    if(isArt(s)){
     const p=tilePoint(s,u,t);x=p[0];y=(p[1]-.5)*H;z=p[2];t=p[1];u=clamp(x/W+.5,0,1);
     if(s.i===9){nx=(2*u-1)*Math.sin(s.arc*Math.PI/360);nz=Math.sqrt(1-nx*nx)}
+    if(s.i===32){nx=-Math.sign(2*u-1)*Math.sin(s.arc*Math.PI/360);nz=Math.sqrt(1-nx*nx)}
    }else if(s.i===2){
     a=(u-.5)*1.45;const R=W/(2*Math.sin(.725));
     x=Math.sin(a)*R;z=R*(Math.cos(a)-.86);y+=.061*H*Math.sin(TAU*u);
@@ -130,17 +131,16 @@ function makeRenderer(canvas,viewport){
     }
     const l=transmission*light*lightField*(isArt(s)?1.09:wrap?1.54:1.04);
     if(s.colour){
-     [A,B,C]=globalThis.lumaTools?.colourSample?globalThis.lumaTools.colourSample(s,...LumaSettings.adjustedRgb([col[idx],col[idx+1],col[idx+2]],contrast),l):[240*l,230*l,206*l]
+     [A,B,C]=globalThis.lumaTools?.colourSample?globalThis.lumaTools.colourSample(s,...LumaSettings.adjustedRgb([col[idx],col[idx+1],col[idx+2]],contrast),l):[255*l,255*l,255*l]
     }else{
-     const warm=s.power===3?.15:s.power===0?.68:1;
-     A=280*l;B=269*l*(1-.18*warm);C=252*l*(1-.45*warm)+Math.pow(value,2)*18
+     A=B=C=255*l
     }
    }else{
     const diff=idx>4?((col[idx]-col[idx-4])+(col[idx+1]-col[idx-3]))/510:0;
     const l=.71+.23*shine+.075*value+diff*.42;
-    A=247*l;B=244*l;C=232*l;
+    A=B=C=247*l;
    }
-   if(wrap&&facing<0){A*=.77;B*=.74;C*=.7}
+   if(wrap&&facing<0){A*=.77;B*=.77;C*=.77}
    return projection(x,y,z,A,B,C)
   }
   const wrap=!isArt(s)&&!panel(s);
@@ -161,7 +161,7 @@ function makeRenderer(canvas,viewport){
   grid(n,m,surface);
   if(isArt(s)){
    const back=(u,v)=>{const [x,t,z]=tilePoint(s,u,v);return projection(x,(t-.5)*H,z,194,184,158)};
-   grid(n,s.i===14?m:1,back);
+   grid(n,s.i===14||s.i===30?m:1,back);
    for(let end of [0,1]){
     grid(n,1,(u,k)=>k?surface(u,end):back(u,end));
     grid(1,m,(k,t)=>k?surface(end,t):back(end,t))
