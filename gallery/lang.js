@@ -1,4 +1,12 @@
 globalThis.LUMA_LANG=String.raw`
+Cozylady|Cozylady|Cozylady
+Amazon.de https://www.amazon.de/dp/B0G8ZHQ8XF|Amazon.de https://www.amazon.de/dp/B0G8ZHQ8XF|Amazon.de https://www.amazon.de/dp/B0G8ZHQ8XF
+Cozylady · 5 × 12 mm|Cozylady · 5 × 12 mm|Cozylady · 5 × 12 mm
+Cozylady · 5 × 12 mm · Amazon.de|Cozylady · 5 × 12 mm · Amazon.de|Cozylady · 5 × 12 mm · Amazon.de
+Check side bending, minimum radius and cut marks on your reel.|Vérifiez la flexion latérale, le rayon minimum et les repères de coupe du ruban.|Prüfe seitliche Biegbarkeit, Mindestradius und Schnittmarken am Streifen.
+20 mm centres require a 10 mm centreline radius. Use only if your strip allows this bend. Check the actual pitch below.|Un entraxe de 20 mm exige un rayon de 10 mm à l’axe. Vérifiez que le ruban le permet et contrôlez l’entraxe obtenu ci-dessous.|20 mm Achsabstand erfordern 10 mm Radius an der Mittellinie. Nur verwenden, wenn dein Streifen diese Biegung zulässt. Prüfe unten den tatsächlichen Abstand.
+My strip allows R10 · use 20 mm centres|Mon ruban accepte R10 · entraxe 20 mm|Mein Streifen erlaubt R10 · 20 mm Abstand
+Choose a bend count or leave it on Auto for the most turns. The strip radius and clip clearance set the minimum spacing.|Choisissez le nombre de virages ou laissez Auto pour en placer le maximum. Le rayon du ruban et les clips limitent l’entraxe minimal.|Wähle die Anzahl der Bögen oder Auto für die maximale Anzahl. Biegeradius und Platz für die Clips bestimmen den Mindestabstand.
 Original photos · optional|Photos originales · facultatif|Originalfotos · optional
 Download selected originals + settings ↓|Télécharger les originaux sélectionnés et les réglages ↓|Ausgewählte Originale und Einstellungen herunterladen ↓
 No photos selected. Choose one to send online or several for an email ZIP.|Aucune photo sélectionnée. Choisissez une photo pour le formulaire ou plusieurs pour un fichier ZIP par e-mail.|Keine Fotos ausgewählt. Wähle ein Foto für das Formular oder mehrere für eine ZIP-Datei per E-Mail.

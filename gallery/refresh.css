@@ -116,3 +116,8 @@ body>header,body>footer{padding-inline:clamp(10px,1.2vw,22px)}
  #viewerBar #modes svg {display:none}
 }
 #viewerBar #modes button[aria-pressed=true]:hover {background:white;color:#172e2c}
+
+.stripChoices{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}
+.stripChoices button{flex:1 1 115px}
+button[data-diy-strip],button[data-art-strip]{display:block;max-width:100%;padding:9px 10px;white-space:normal;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+button[data-diy-strip]:hover,button[data-art-strip]:hover{background:rgba(95,154,144,.16)}

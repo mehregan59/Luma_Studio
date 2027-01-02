@@ -98,7 +98,7 @@ function photoAction(action){
 
 let p=settings(),tab=0,mode=0,lit=true,data=null,d,display,source,custom='',demo={},err='',loading=false,previewTask,dlTask,stamp,notice,wait=0;
 try{display=viewer($)}catch(e){$('alert').textContent='The 3D preview could not start in this browser. File exports still work.';$('alert').hidden=false;console.warn(e)}
-const bounds={globeBase:[35,80,1],...fanLimits,...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),...globalThis.Wind.stripLimits,teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],bend:[12,100,.5],length:[50,10000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[.05,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02]};
+const bounds={globeBase:[35,80,1],...fanLimits,...Object.fromEntries(Object.entries(globalThis.Wind.limits).filter(([,v])=>v.length===3)),...globalThis.Wind.stripLimits,teaD:[30,48,.1],teaGap:[8,44,1],clipStep:[24,90,1],clipLift:[.15,1.2,.01],grip:[.1,.65,.01],baseWidth:[72,100,1],baseDepth:[50,120,1],baseRise:[40,95,1],branch:[30,90,1],stem:[10,23,1],lean:[-24,24,1],bend:[10,100,.5],length:[50,10000,1],cyan:[.5,1.6,.05],magenta:[.5,1.6,.05],yellow:[.5,1.6,.05],dimmer:[1,10,1],customCut:[.01,350,.01],blend:[0,1,.02],exposure:[.45,1.65,.05],scatter:[0,1,.02],w:[80,350,.1],h:[80,350,.1],d:[80,350,.1],diam:[80,350,.1],tall:[80,350,.1],lo:[.5,1.65,.05],hi:[1.5,4,.05],edge:[1.15,3.8,.05],band:[2,12,.1],ink:[.45,1.8,.05],texture:[.6,1.35,.05],fit:[.22,.4,.01],zoom:[.05,5,.05],dx:[-1,1,.01],dy:[-1,1,.01],brightness:[-.5,.5,.01],contrast:[.2,2.4,.02],gamma:[.4,2.6,.02]};
 const choices={lunaTop:[0,1],lunaPhoto:[0,1,2,3],glow:[0,1],photoLayout:[0,1,2],standInk:[1,2,3],routing:[0,1,2,3,4],axis:[0,1,2],wireHold:[0,1,2],join:[0,1],fastener:[0,1],mounts:[0,1,2,3],kit:[0,1,2],teaCount:[0,1,2,3,4],look:[0,1,2],shape:[0,1,2,3,4],fanTip:[0,1,2,3],stand:[0,1,2,3,4,5,6,7,8,9,10,11],grain:[0,1,2],colour:[0,1],style:[0,1,2,3,4,5],pin:[2,3,4],tide:[2,3,4],wood:[0,1,2],metal:[0,1,2],marble:[0,1,2],rotation:[0,90,180,270],gap:[6,7.5],pitch:[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42],nozzle:[.2,.4],cut:[10,25,50]};
 const photoKeys=['brightness','contrast','gamma','invert','mirror','rotation','dx','dy','zoom'];
 const presets=[['Graphite','#293446','#f7f6f2','#8391a7','#ffffff'],['Porcelain','#f7f6f2','#293446','#8391a7','#ffffff'],['Jade','#14343a','#e8b974','#448c82','#fbf7eb'],['Clay','#583d40','#f5b889','#be6751','#fffaf1'],['Linen','#e1d6c1','#203b45','#b56b38','#ffffff'],['Night','#1c2036','#80dbc7','#465190','#fafaff'],['Plum','#392337','#edbc86','#985173','#fff7f2'],['Ink','#242728','#a9b5b8','#585d5e','#f8f6ec']];
@@ -613,7 +613,7 @@ function layoutControls(){
  const W=globalThis.Wind,q=d.route;
  return heading('LED layout')+select('routing',choices.routing,'Route',i=>W.layouts[i])+
  note('Auto tries continuous layouts first. Select Cut & Join only if your strip permits reconnection.')+
- (p.routing===0||p.routing>=3?select('axis',choices.axis,'Direction',i=>['Auto','Vertical','Horizontal'][i])+num('spacing','Target row spacing'):'')+
+ (p.routing===0||p.routing>=3?select('axis',choices.axis,'Direction',i=>['Auto','Vertical','Horizontal'][i])+num('spacing','Target row spacing')+(p.routing===3?W.stripButtons(true,true):''):'')+
  num('margin','Top / bottom clearance')+num('sideMargin','Left / right clearance')+
  (p.routing===4?heading('Electrical connection')+seg('join',[0,1],i=>i?'Solderless':'Solder wires')+
  note('Unplug and check polarity. '+W.alt)+
@@ -630,16 +630,16 @@ function mounting(){
 }
 function turnControls(){
  if(!d.tube&&p.routing===4)return '';
- return heading('Turn count')+seg('turnCount',[0,p.turnCount||3],i=>i?'Choose count':'Auto count')+
+ return heading('Turn count')+seg('turnCount',[0,p.turnCount||(!d.tube&&p.routing===3?Math.max(1,d.route.turns||1):3)],i=>i?'Choose count':'Auto count')+
  (p.turnCount?num('turnCount','Selected turns',''):'')+
- note('Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.');
+ note(!d.tube&&p.routing===3?'Choose a bend count or leave it on Auto for the most turns. The strip radius and clip clearance set the minimum spacing.':'Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.');
 }
 function ledControls(){return d.tea?teaControls():heading('USB lighting','See inside ↗','inside')+kitPicker()+
  note('8.5 mm rear cover · Place the lead in the bottom notch, then follow the groove to the back of the stand. The teal guide represents a 3 mm cable.')+
  (p.kit?'<div class="box"><b>USB LED · Ø60 × 8 mm</b><p>Fixed 60.7 mm locating seat. Check the actual light, cord attachment and temperature. A single puck may give uneven light on a large picture.</p><a class="link" href="https://www.amazon.de/dp/B0FKBWM7K1" target="_blank" rel="noopener noreferrer">LED 001 style on Amazon.de ↗</a></div>'+range('dimmer','Preview brightness')+num('fit','Fit per side')+select('gap',choices.gap,'Light gap',i=>i+' mm'):
  '<div class="box"><b>'+product(d.tube)+'</b>'+globalThis.Wind.supplies(d.tube).map(([url,title,info])=>'<p><a class="link" href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a><br>'+info+'</p>').join('')+'</div>'+
  range('dimmer','Preview level · 1–10')+note('The slider simulates the light. Use the inline dimmer on the actual strip.')+
- reelAlert()+pair(num(d.tube?'tape':'flatW','Strip width'),num(d.tube?'ledH':'flatH','Mounted height'))+num('fit','Fit per side')+
+ reelAlert()+(d.tube?'':globalThis.Wind.stripButtons(true))+pair(num(d.tube?'tape':'flatW','Strip width'),num(d.tube?'ledH':'flatH','Mounted height'))+num('fit','Fit per side')+
  intervals()+select('gap',choices.gap,'Minimum light gap',i=>i+' mm')+
  pair(num('length','Available strip'),num('bend','Min. bend radius'))+layoutControls()+turnControls()+mounting()+down('test','Print a small fit test')+
  '<div class="box">'+row(d.route.joins?.length?'Total cut length':'One continuous piece',d.cutError?'Check fit':d.total+' mm')+row('Full intervals',Math.round(d.total/p.cut))+row('Mounts',d.route.clips.length)+row('Turns',d.route.turns)+row('Pitch',d.route.pitch+' mm')+row('Unused',rnd(p.length-d.total)+' mm')+(d.tube?'':row('Actual clearance to diffuser',rnd(d.dz-2.1-d.thick)+' mm'))+'</div>'+
@@ -867,6 +867,10 @@ panel.addEventListener('change',e=>{
 root.addEventListener('click',e=>{
  let t=e.target.closest('button');if(!t||t.disabled)return;
  let b=t.dataset;
+ if(b.diyStrip&&!d.tube&&p.kit===0){
+  Object.assign(p,globalThis.Wind.stripPreset(p,b.diyStrip,true));
+  change('routing',p.routing);return
+ }
  if(b.glow!==undefined){const v=+b.glow;if(v===2)lit=false;else{p.glow=v;lit=true}if(![0,1,7].includes(mode))go(mode===6?6:0);screen();toolbar();draw();return}
  if(b.photoLayout!==undefined){p.photoLayout=+b.photoLayout;photoSession.layout=p.photoLayout;photoSession.layoutAuto=false;screen();draw();return}
  if(b.photoAction){photoAction(b.photoAction);return}

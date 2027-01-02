@@ -28,16 +28,16 @@ function diagram(){
 const safetyNote='Unpowered prototype only. Have a qualified professional check the suspension, socket, bulb clearance, heat and electrical safety before use. The printed shell must never support the fixture.';
 function turnControls(){
  if(panel(s)&&s.routing===4)return '';
- return '<h3 class="spaced">Turn count</h3>'+segments('turnCount',[['Auto count',0],['Choose count',s.turnCount||3]])+
+ return '<h3 class="spaced">Turn count</h3>'+segments('turnCount',[['Auto count',0],['Choose count',s.turnCount||(panel(s)&&s.routing===3?Math.max(1,routeFor(s).turns||1):3)]])+
  (s.turnCount?range('turnCount','Selected turns',1,30,'',1):'')+
- '<p class="sub">Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.</p>';
+ (panel(s)&&s.routing===3?'<p class="sub">Choose a bend count or leave it on Auto for the most turns. The strip radius and clip clearance set the minimum spacing.</p>':'<p class="sub">Spiral and tower layouts count full wraps. Serpentine counts back-and-forth bends. The selected count must fit the strip and the design.</p>');
 }
 function routeControls(){
  const modes=Wind.layouts.map((n,i)=>[n,i]);
  const size=(k,title)=>range(k,title,...Wind.limits[k].slice(0,2),' mm',Wind.limits[k][2]);
  return '<h3 class="spaced">LED layout</h3><div class="routeChoices">'+segments('routing',modes)+'</div>'+
  '<p class="sub">Auto tries continuous routes first. Cut &amp; Join is optional and requires a reconnectable strip.</p>'+
- (s.routing!==1&&s.routing!==2?segments('axis',[['Auto direction',0],['Vertical',1],['Horizontal',2]])+size('spacing','Target row spacing'):'')+size('margin','Top / bottom clearance')+size('sideMargin','Left / right clearance')+
+ (s.routing!==1&&s.routing!==2?segments('axis',[['Auto direction',0],['Vertical',1],['Horizontal',2]])+size('spacing','Target row spacing')+(s.routing===3?Wind.stripButtons(false,true):''):'')+size('margin','Top / bottom clearance')+size('sideMargin','Left / right clearance')+
  (s.routing===4?'<h3 class="spaced">Electrical connection</h3>'+segments('join',[['Solder wires',0],['Solderless',1]])+
  '<p class="note warn">Unplug first. Use only a strip approved for reconnection. Cut on marks and match polarity. '+Wind.alt+'</p>'+
  (s.join?size('plugW','Connector width')+size('plugL','Connector length')+size('plugH','Connector height'):'')+
@@ -75,7 +75,7 @@ function lightSettings(){
  '<p>5 V · Keep the lead and inline dimmer outside the lamp. '+globalThis.Wind.caution+'</p>'+
  range('brightness','Brightness',10,100,'%',10)+
  '<button id="fullPower" class="link">Full brightness</button><p class="sub">The view simulates ten levels. Use the inline dimmer on the strip to set the actual brightness.</p>'+
- '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+stripRange('tape','Strip width')+stripRange('tapeH','Mounted height')+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,10000,' mm',5)+range('bend','Min. bend radius',12,100,' mm',.5)+
+ '<h3 class="spaced">Strip references</h3>'+buy(0)+'<h3 class="spaced">Strip dimensions</h3><p class="sub">Set these to the markings on your strip.</p>'+(panel(s)?Wind.stripButtons(false):'')+stripRange('tape','Strip width')+stripRange('tapeH','Mounted height')+'<label class="num">Marked interval (mm)<input type="number" step=".01" min=".01" max="350" inputmode="decimal" aria-label="Marked cut interval" value="'+s.cut+'" data-size="cut"></label>'+range('length','Available strip',50,10000,' mm',5)+range('bend','Min. bend radius',10,100,' mm',.5)+
  (panel(s)?routeControls():'')+turnControls()+
  '<h3 class="spaced">Strip mounting</h3><div class="routeChoices">'+segments('mounts',panel(s)?[1,2,3,0].map(i=>[Wind.mountNames[i],i]):[['Clips + adhesive',1],['Adhesive only',0]])+'</div>'+
  (panel(s)&&(s.mounts||s.routing===4)?range('slack','Print clearance',.2,.6,' mm',.01):'')+

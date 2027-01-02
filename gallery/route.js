@@ -165,7 +165,11 @@ globalThis.Wind=(()=>{
    const keep=Math.max(tape/2+(p.mounts===2?4:p.mounts?2.45:.5),cutMode&&join?plugW/2+2:0);
    const pad=keep+(horizontal?margin:p.sideMargin),endPad=keep+(horizontal?p.sideMargin:margin);
    const service=cutMode?(join?plugL:0)+Math.max(8,p.wireD+5+(p.wireHold===2?1.5:0)):0;
-   const room=2*(W-pad-1),dist=Math.max(spacing,cutMode?Math.max(16,2*keep+3):2*bend);
+   const room=2*(W-pad-1);
+   // Spacing is centre to centre. A semicircle needs a diameter of 2R.
+   // For an explicit count, reduce the target only as far as the physical limit.
+   const minimum=cutMode?Math.max(16,2*keep+3):Math.max(2*bend,2*keep+1);
+   const dist=Math.max(minimum,!cutMode&&p.turnCount?Math.min(spacing,room/p.turnCount):spacing);
    if(room<dist)return;
    const spans=new Map();
    function station(x){
@@ -192,10 +196,10 @@ globalThis.Wind=(()=>{
    }
    const point=(x,y,a=0)=>horizontal?[y,-x,0,a-Math.PI/2,a-Math.PI/2]:[x,y,0,a,a];
    const available=Math.min(10000,length);
-   const chosen=!cutMode&&p.turnCount?p.turnCount+1:0,maxRows=Math.floor(room/dist)+1;
+   const chosen=!cutMode&&p.turnCount?p.turnCount+1:0,maxRows=Math.floor(room/dist+1e-8)+1;
    if(chosen>maxRows)return;
    for(let n=chosen||maxRows;n>=(chosen||2);n--){
-    const pitch=Math.min(room/(n-1),dist*1.17),R=pitch/2;
+    const pitch=cutMode?Math.min(room/(n-1),dist*1.17):dist,R=pitch/2;
     const cols=Array.from({length:n},(_,i)=>{
       const x=(n-1-2*i)*R,[lo,hi]=space(x,x);
       return {x,lo,hi}
@@ -223,7 +227,8 @@ globalThis.Wind=(()=>{
      if(failed)continue;
      capacity=lengthOf(path);
      const mm=precision(Math.floor((Math.min(available,capacity)+1e-7)/cut)*cut);
-     if(chosen?mm<lastBend+4:mm<Math.max(20,capacity*.56)||n>2&&available<capacity*.92)continue;
+     // Do not report a U-turn that was trimmed off by the last cut mark.
+     if(mm<lastBend+4||(!chosen&&(mm<Math.max(20,capacity*.56)||n>2&&available<capacity*.92)))continue;
      runs=[{points:trim(path,mm),mm}]
     }else{
      if(join&&p.plugH>p.clearHeight-.5)return;
@@ -333,12 +338,16 @@ globalThis.Wind=(()=>{
   const order=p.routing?[p.routing]:[...new Set([prefer,3,1])];
   for(const style of order){
    const axes=p.axis?[p.axis===2]:[p.w>p.h*1.25,p.w<=p.h*1.25];
+   let best;
    for(const axis of style<3?[false]:axes){
     const q=style<3?spiral(style===2):lanes(p,style===4,axis);
     if(!q)continue;
     q.style=style;
-    return finish(p,q)
+    if(style!==3||p.routing!==3||p.axis)return finish(p,q);
+    // Compare both orientations before settling on a sparse route.
+    if(!best||q.turns>best.turns||q.turns===best.turns&&Math.abs(q.pitch-p.spacing)<Math.abs(best.pitch-p.spacing))best=q
    }
+   if(best)return finish(p,best)
   }
   return {points:[],runs:[],joins:[],clips:[],capacity:0,outer:0,total:0,error:
     p.turnCount&&p.routing!==4?'Selected turns do not fit the size, available strip, cut interval and bend radius. Enlarge the design or reduce the turn count.':
@@ -366,7 +375,7 @@ globalThis.Wind=(()=>{
   if(q.error||q.puck)return q.error||q.name;
   return q.name+' · '+q.total+' mm'+(q.joins?.length?' · '+q.runs.length+' sections':' in one piece')+
     (q.rows?' · '+q.rows+(q.horizontal?' rows':' columns'):' · '+q.turns+' turns')+
-    ' · '+q.pitch+' mm pitch'+(q.clips.length?' · '+q.clips.length+' mounts':' · adhesive only')
+    (q.style===3?' · '+q.turns+' turns':'')+' · '+q.pitch+' mm pitch'+(q.clips.length?' · '+q.clips.length+' mounts':' · adhesive only')
  }
  function fitting(p,q){
   const cut=q?.joins?.length;
@@ -398,6 +407,7 @@ globalThis.Wind=(()=>{
  }
  const note='With power disconnected, trim only at a manufacturer cut mark. Keep the USB end. Never kink the strip, overlap turns or pack loose excess inside. Check the actual bend limit, adhesive, heat and diffusion before use.';
  const hardware={
+   cozy:'https://www.amazon.de/dp/B0G8ZHQ8XF',
    strip:'https://www.amazon.de/s?k=KISUFU+USB+Neon+LED+Strip+5V+2835+120+6X12MM+weiss',
    dimmer:'https://www.amazon.de/s?k=sourcing+map+USB+LED+Dimmer+5V+3A+Drehschalter',
    tower:'https://www.amazon.de/s?k=USB+5V+LED+Streifen+8mm+dimmbar+4000K+2m+COB',
@@ -405,7 +415,8 @@ globalThis.Wind=(()=>{
  };
  function supplies(tower){
   return tower?[[hardware.tower,'5 V dimmable wrap tape · Amazon.de search','Choose adhesive tape that wraps a tower and emits outwards.']]:
-   [[hardware.reference,'XSTRON N5V-02 · size reference','5 V USB dimmer kit · 6 × 12 mm · 25 mm marks. Verify the bend direction and radius.'],
+   [[hardware.cozy,'Cozylady · 5 × 12 mm · Amazon.de','Check side bending, minimum radius and cut marks on your reel.'],
+    [hardware.reference,'XSTRON N5V-02 · size reference','5 V USB dimmer kit · 6 × 12 mm · 25 mm marks. Verify the bend direction and radius.'],
     [hardware.strip,'KISUFU Neon Flex · Amazon.de search','Candidate only. Confirm flat side bending, adhesive, cut marks and dimming for your exact variant.'],
     [hardware.dimmer,'USB inline dimmer · Amazon.de search','Only for compatible bare 5 V strips within the current rating. Use one controller only.']]
  }
@@ -416,5 +427,19 @@ globalThis.Wind=(()=>{
    const g=width/2+.38,z=.1+height+lift;
    return [[g,0],[g,z],[g-.38-grip,z+.38+grip],[g-.38-grip,z+.63+grip],[g+.08,z+1.80]].map(([x,h])=>[x,g+1.35,h])
  }
- return {flux,options,limits,stripLimits,layouts,mountNames,wireNames,details,diagram,alt,flat,plan,stripPoly,label,note,hardware,supplies,guide,caution,tab,fitting}
+ // The product dimensions alone do not establish its permitted bend radius.
+ const presets={
+   cozy:{width:5,height:12},standard:{width:6,height:12}
+ };
+ function stripPreset(p,key,diy=false){
+  if(key==='dense')return {routing:3,spacing:20,bend:10,turnCount:0};
+  const v=presets[key];
+  return diy?{flatW:v.width,flatH:v.height}:{tape:v.width,tapeH:v.height}
+ }
+ function stripButtons(diy,tight=false){
+  const button=(key,title)=>'<button type="button" class="custom wide" data-'+(diy?'diy-strip':'art-strip')+'="'+key+'">'+title+'</button>';
+  return tight?'<p class="sub">20 mm centres require a 10 mm centreline radius. Use only if your strip allows this bend. Check the actual pitch below.</p>'+button('dense','My strip allows R10 · use 20 mm centres'):
+   '<div class="stripChoices">'+button('cozy','Cozylady · 5 × 12 mm')+button('standard','6 × 12 mm')+'</div>'
+ }
+ return {stripPreset,stripButtons,flux,options,limits,stripLimits,layouts,mountNames,wireNames,details,diagram,alt,flat,plan,stripPoly,label,note,hardware,supplies,guide,caution,tab,fitting}
 })();

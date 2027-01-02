@@ -44,6 +44,28 @@ function inspect(q,p){
  assert.doesNotMatch(Wind.diagram(q,p.flatW||p.tape),/NaN|undefined|Infinity/)
 }
 let count=0;
+const cozy={...Wind.stripPreset(defaults,'cozy',true),...Wind.stripPreset(defaults,'dense',true)};
+assert.equal(Wind.stripPreset(defaults,'cozy',true).bend,undefined);
+assert.equal(layout({...defaults,...cozy,bend:20}).route.pitch,40);
+assert.ok(layout({...defaults,...cozy,turnCount:10}).cutError);
+for(const mounts of [0,1,2,3]){
+ const p={...defaults,...cozy,mounts};
+ const q=layout(p).route;inspect(q,p);
+ assert.equal(q.pitch,20);assert.ok(q.turns>=5);assert.equal(q.runs.length,1);
+ for(const axis of [1,2]){
+  const exact=layout({...p,turnCount:4,axis}).route;
+  inspect(exact,p);assert.equal(exact.pitch,20);assert.equal(exact.turns,4)
+ }
+ const {parts,issues}=construct(mod,{...p,lite:true});assert.deepEqual(issues,[]);
+ for(const part of parts.filter(r=>['rear','locks'].includes(r.zone)))solid(stl(part));
+ console.log('PASS',mounts,q.turns,q.pitch)
+}
+for(const i of [8,10,11,13]){
+ const s=gallery.withLight({...gallery.start(i),...Wind.stripPreset({},'cozy'),...Wind.stripPreset({},'dense')},0);
+ const q=gallery.routeFor(s);inspect(q,s);assert.equal(q.pitch,20);
+ const files=unzipSync(artArchive(mod,gallery.pairedInput(s)));
+ solid(files['Rear_plate.stl']);console.log('PASS',i,q.turns,q.pitch)
+}
 for(const routing of [0,1,2,3,4])for(const axis of [1,2])for(const mounts of [0,1,2,3]){
  const p={...defaults,routing,axis,mounts,shape:routing===1?1:0,join:axis-1,wireHold:mounts%3,matchBase:false,cut:16.67};
  const d=layout(p),q=d.route;inspect(q,p);

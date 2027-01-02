@@ -166,6 +166,11 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
 #sceneWait{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:#0b1c19c7;color:#fff;font-size:14px;font-weight:600;pointer-events:none;white-space:nowrap;animation:waitIn .2s .3s both}
 #sceneWait[hidden]{display:none}
 #sceneWait i{width:15px;height:15px;border-radius:50%;border:2px solid #fff;border-right-color:transparent;animation:waitSpin .8s linear infinite}
+
+.stripChoices{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}
+.stripChoices button{flex:1 1 115px}
+button[data-diy-strip],button[data-art-strip]{display:block;max-width:100%;padding:9px 10px;white-space:normal;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+button[data-diy-strip]:hover,button[data-art-strip]:hover{background:rgba(95,154,144,.16)}
 </style></head>
 <body><main>
 <header>
