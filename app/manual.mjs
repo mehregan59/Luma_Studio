@@ -20,7 +20,7 @@ export function steps(p){
  ['Mount the light',4,p.kit?'Seat the puck with the cable at the bottom. Check adhesive and fit.':d.tube?'Feed the free end up through the base slot. Wind from the powered end at the base to the free end at the top.':globalThis.Wind.fitting(p,d.route)],
  ['Route the lead',3,'Lay the cord in the open lower notch. Align the stand groove and leave slack.'],
  ['Close the cover',5,!p.fastener?'Align the cable opening. Press the edges in sequence and verify all '+d.latches.length+' tabs click into their windows. To open, press the tabs inwards one at a time.':'Use five M3 × 10 screws. Check engagement. Keep the plug and any inline control outside.'],
- ['Fit the picture',6,d.tube?'Fit both sleeves and seat the top cap.':'Seat the diffuser, align the image and snap on the rim.'],
+ ['Fit the picture',6,d.globe?'Seat the opal sleeve. Lower the globe over it into the outer groove.':p.shape===2&&p.lunaTop?'Fit both sleeves. Seat the ring, then lower the top photo in relief up.':d.tube?'Fit both sleeves and seat the top cap.':'Seat the diffuser, align the image and snap on the rim.'],
  ['Check the assembled lamp',0,'Check stability and cable slack before connecting a suitable 5 V USB supply. Test brightness and heat.']]
 }
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

@@ -4,7 +4,7 @@ import {layout,rad,polar,pi,rnd,styles,feet,plinths} from './spec.mjs';
 export const teaParts=['LED tea-light stand','LED tea-light base'];
 export function construct(mod,p){
  const M=mod.Manifold;
- const {latches,tape,thick,lift,A,B,w,h,R,round,tube,circle,posts,dz,D,C,F,zi,zt,ri,rd,rt,route,capA}=layout(p);
+ const {globe,towerH,latches,tape,thick,lift,A,B,w,h,R,round,tube,circle,posts,dz,D,C,F,zi,zt,ri,rd,rt,route,capA}=layout(p);
  const move=(m,x,y,z)=>m.translate([x,y,z]),turn=(m,a)=>m.rotate([0,0,a]);
  const U=(...a)=>M.union(a.flat()),cut=(a,...b)=>M.difference([a,...b.flat()]),I=(a,b)=>a.intersect(b);
  const box=(x,y,z,a,b,c)=>move(M.cube([a,b,c],true),x,y,z);
@@ -28,7 +28,7 @@ export function construct(mod,p){
  const put=(name,m,zone,idx=0,paint=[],orient='z')=>{terms.push({name,m,zone,idx,paint,orient})};
  const count=p.style===1?p.pin:p.style===2?p.tide:1;
  // Open entry accommodates an attached plug and inline dimmer outside.
- const base=2;
+ const base=3.6;
  // Outward spring hooks with a lead-in bevel and a short retaining shoulder.
  // The slot opens through the side so the tab can be released without prying.
  function rearHook(){
@@ -37,7 +37,7 @@ export function construct(mod,p){
  function rearSocket(){
    return U(slab(-1.16,1.22+cf,-3.2-cf,3.2+cf,8.27,12.85),slab(-.2,7.3,-3.2-cf,3.2+cf,10.09,12.85))
  }
- let rear=cut(outline(0,0,21+lift),outline(-2,2,23+lift)),join=[],tools=[];
+ let rear=cut(outline(0,0,21+lift),outline(-3.2,base,23+lift)),join=[],tools=[];
  if(!p.fastener)join.push(...latches.map(a=>loc(rearHook(),...a)));
  for(let [x,y] of posts){
   join.push(disk(4.6,1.8,20.98+lift,x,y,48));
@@ -45,18 +45,22 @@ export function construct(mod,p){
  }
  // Open at the seam so the factory plug and dimmer stay outside.
  const cableY=tube?-A+9:-B-3.55;
- tools.push(tube?slab(-3.6,3.6,-A-2,-A+12,-1,6.65):slab(-3.6,3.6,-B-2,-B+5,2,10));
+ tools.push(tube?slab(-3.6,3.6,-A-2,-A+12,-1,7):slab(-3.6,3.6,-B-2,-B+5,2,11));
  const run=(y0,y1,z)=>move(disk(1.5,y0,y1,0,0,20).rotate([-90,0,0]),0,0,z);
  const lightY=p.kit?-31.8:tube?-rt-4:route.lead?.at(-1)[1]??-route.outer-tape/2-.4;
  if(!route.error){
-   const wire=tube?U(run(-A-17,cableY+.2,-2.36),disk(1.5,-2.45,4.7,0,cableY),run(cableY-.1,lightY+.1,4.7),disk(1.5,4.6,zi+8,0,lightY)):
+   const wire=tube?U(run(-A-17,cableY+.2,-2.36),disk(1.5,-2.45,5.35,0,cableY),run(cableY-.1,lightY+.1,5.35),disk(1.5,5.25,zi+8,0,lightY)):
     U(disk(1.5,-Math.max(33,.25*h),5.35,0,cableY),run(cableY-.1,lightY,5.25));
    addRef('Cable rear',wire,0x33c6c2,true)
  }
+ // Overlap the joint inside the receiving shelf. Leave the screw shoulders unchanged.
+ const seam=21+lift;
+ join.push(cut(outline(-1.6,seam-.2,seam+1.6),outline(-2.9,seam-.4,seam+2)));
  if(!tube)for(const x of [-4.6,4.6])join.push(box(x,-B+7,4.5,1.8,11,5.3));
  rear=cut(U(rear,join),tools);
  if(tube)put('USB cable cover',rear,'rear');
  const rearCuts=p.fastener?posts.map(([x,y])=>disk(2,20.83+lift,26.6+lift,x,y,40)):latches.map(a=>loc(rearSocket(),...a));
+ rearCuts.push(cut(outline(-1.6+cf,seam-.2,seam+1.85),outline(-2.9-cf,seam-.4,seam+2)));
  // Snap arms and receiver windows. Local positive X points outward.
  function hook(x,y,a,T,width=7.6){
   const z=T;
@@ -132,7 +136,7 @@ export function construct(mod,p){
     rear=U(rear,holder);
     addRef('LED tape',disk(30,base+.1,base+8.1),0xffbd55)
   }else if(route.points.length){
-    const m=retainers(mod,{...p,tape,tapeH:thick},route);
+    const m=retainers(mod,{...p,tape,tapeH:thick},route,base);
     if(m.feet.length)rear=U(rear,m.feet);
     if(m.shown.length){
       addRef('Lock covers',M.union(m.shown),0x92a6bd);
@@ -158,7 +162,7 @@ export function construct(mod,p){
  }else{
   // LUNA uses a one-piece spine and light well with open ring channels.
   // Lower shoulder: the two locking channels start above the screw inserts.
-  const Df=rd-1, Q=zt+.3,loZ=zi+4;
+  const Df=rd-1, Q=zi+towerH+.3,loZ=zi+4;
   let lower=A>capA+.01?U(outline(0,21+lift,28.28+lift),disk(capA,28+lift,loZ,0,0,192)):outline(0,21+lift,loZ);
   lower=cut(lower,tubeR(ri-cf,R+cf,zi,loZ+.2),tubeR(Df-cf,rd+cf,zi,loZ+.2),
    ...(p.kit?[]:[disk(rt-2.25,23.05+lift,loZ+.3,0,0,192)]),rearCuts);
@@ -166,9 +170,10 @@ export function construct(mod,p){
   lower=cut(lower,slab(-6.3,6.3,lightY-3.1,lightY+2.8,20.6+lift,loZ+.2));
   const tip=rt;
   let spine=cut(disk(tip,23.9+lift,Q-.28,0,0,192),disk(rt-2.22,23.6+lift,Q+.05,0,0,192));
-  const snaps=[0,90,180,270].map(a=>[...polar(rt-3.94,a),a]);
+  const photo=p.shape===2&&p.lunaTop;
+  const snaps=globe||photo?[]:[0,90,180,270].map(a=>[...polar(rt-3.94,a),a]);
   let top=U(disk(capA,Q,Q+3.45,0,0,192),tubeR(R+cf,capA,Q-4.1,Q+.15),tubeR(rd+cf,ri-cf,Q-3.2,Q+.2),tubeR(tip+.46,Df-cf,Q-3.55,Q+.15),snaps.map(s=>hook(...s,Q)));
-  spine=cut(spine,snaps.map(s=>socket(...s,Q)));
+  if(snaps.length)spine=cut(spine,snaps.map(s=>socket(...s,Q)));
   // Windows stop short of the end. The tower is joined at its foot to the lower shelf.
   if(p.kit){
     top=U(disk(capA,Q,Q+3.45,0,0,192),tubeR(R+cf,capA,Q-4.1,Q+.15),tubeR(rd+cf,ri-cf,Q-3.2,Q+.2));
@@ -196,10 +201,14 @@ export function construct(mod,p){
     }
     lower=U(lower,spine,clips)
   }
-  const styled=styling(top,Q+3.45);
+  if(photo){
+   // A drop-in disc seats on a 3 mm shelf and clears the light tower.
+   top=cut(top,disk(R-7,Q-5,Q+4,0,0,192),disk(R-4+cf,Q+1.4,Q+4,0,0,192))
+  }
+  const styled=globe?null:styling(top,Q+3.45);
   put('Light tower',lower,'light');
-  put('Opal sleeve',tubeR(Df,rd,zi,zt),'diffuser',3);
-  put(p.kit?'Lift-off cap':'Snap cap',styled.frame,'rim',0,styled.paint,'flip');
+  put('Opal sleeve',tubeR(Df,rd,zi,zi+towerH),'diffuser',3);
+  if(!globe)put(photo?'Photo top ring':p.kit?'Lift-off cap':'Snap cap',styled.frame,'rim',0,styled.paint,'flip');
  }
  // Eight different load paths. The actual outline cuts the seat on all flat lamps.
  const style=p.stand;
@@ -470,7 +479,7 @@ export function construct(mod,p){
  if(p.kit===2&&!p.calibration){
   // Frameless: the picture stands in a deep slot. Flameless LED tea lights sit in recesses behind it.
   terms.length=0;refs.length=0;
-  const {r,centres}=layout(p).tea,lights=[],framed=p.frame===true;
+  const {r,centres}=layout(p).tea,lights=[],framed=!globe&&p.frame===true;
   const T=Math.max(p.edge,p.hi);
   if(framed){
    if(tube){
@@ -534,7 +543,13 @@ export function construct(mod,p){
   // Conservative volume for any image, with the rim at the chosen fixed thickness.
   let edge=tube?tubeR(ri,R,zi,zt):plate(0,D,D+p.edge,.001),
   swell=layout(p).swell,pic=tube?tubeR(ri,ri+swell+p.hi,zi+(swell?8:p.band),zt-(swell?8:p.band)):plate(-p.band,D,D+p.hi,.01);
+  if(globe){
+   edge=tubeR(ri,R,zi,zi+7.5);
+   pic=U(tubeR(ri,w/2,zi+7.5,zi+towerH+.2),disk(w/2,zi+towerH+.1,zt,0,0,192))
+  }
   blocks.push({name:'Picture envelope',b:U(edge,pic)});
+  if(p.shape===2&&p.lunaTop&&p.kit!==2)
+   blocks.push({name:'Top photo',b:disk(R-4,zt+1.7,zt+1.7+Math.max(1.75,p.hi),0,0,192)});
  }
  const tested=[...blocks,...refs.filter(r=>r.check)];
  let checks=0;

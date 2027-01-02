@@ -96,7 +96,7 @@ function frameMesh(s,quality=1){
   const mid=stock?[X*s.recessW/2,Y*s.recessH/2]:contour(s,u,t,s.gap);
   const outer=stock?[X*g.W/2,Y*g.H/2]:contour(s,u,t,s.gap+s.bezel);
   const z=x=>s.i===9?tilePoint(s,clamp(x/s.w+.5,0,1),t)[2]:0;
-  const cut=lit&&edge===0&&Math.abs(mid[0])<3.601?6.5:0;
+  const cut=lit&&edge===0&&Math.abs(mid[0])<3.601?7.5:0;
   const line=[[...inner,z(inner[0])+rear]];
   if(stock)line.push([...inner,g.front],[...outer,g.front]);
   else{
@@ -225,7 +225,7 @@ function standMesh(s){
  // Put one cut exactly on each end of the arc and on the lower corners of the Hex.
  // Facets get finer on a tight arc so the slot stays within 0.1 mm of it.
  const bendHalf=s.arc*Math.PI/360,fine=clamp(Math.sqrt(.32*s.w/Math.sin(bendHalf)*Math.cos(bendHalf)**3),1,5);
- const step=bow?s.w/2/Math.ceil(s.w/2/fine):s.i===12?g.W/4/Math.max(1,Math.round(g.W/4)):1;
+ const step=s.i===BOOK?Math.max(s.w,g.width):bow?s.w/2/Math.ceil(s.w/2/fine):s.i===12?g.W/4/Math.max(1,Math.round(g.W/4)):1;
  // Only the part that changes shape needs the finer facets.
  const region=bow?tea?q=>q[2]>-p.lip-s.setback-1e-6:()=>true:tea?q=>Math.abs(q[2])<p.lip+1e-6:q=>q[1]>-6.5-1e-6;
  const tris=sliceMesh(plainStand(s,cradle),step,region).map(t=>[move(t[0]),move(t[1]),move(t[2]),t[3]]);

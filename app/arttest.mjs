@@ -8,7 +8,7 @@ const src=['route','shape','frames'].map(n=>readFileSync(new URL('../gallery/'+n
 const {start,withLight,pairedInput}=runInNewContext(src+'\n;({start,withLight,pairedInput})');
 const mod=await M();mod.setup();
 let cases=0;
-for(let i=8;i<=14;i++)for(const power of [0,1])for(const fastener of [0,1]){
+for(const i of [8,9,10,11,12,13,14,26,27,28,29,30,31])for(const power of [0,1])for(const fastener of (i<26?[0,1]:[1])){
  const s={...withLight(start(i),power),fastener};
  assert.equal(start(i).fastener,1,'Every new Photo art frame defaults to screws');
  try{
@@ -30,5 +30,5 @@ for(let i=8;i<=14;i++)for(const power of [0,1])for(const fastener of [0,1]){
   cases++
  }catch(err){console.log(i,power,fastener,String(err).slice(0,200));if(!cases)console.log(err.stack.slice(0,250))}
 }
-assert.equal(cases,28);
+assert.equal(cases,40);
 console.log('PASS',cases,'paired Photo art kits, frame/plate interference and STL edge checks.');

@@ -39,7 +39,7 @@ export function transmission(r,p,d,tint,on){
  const v=r.v,a=new Float32Array(v.length),illum=on?irradiance(p,d):null;
  for(let i=0;i<v.length;i+=3){
   let x=v[i],y=v[i+1],z=v[i+2];
-  const th=d.tube?Math.hypot(x,y)-d.ri-d.bulge((z-d.zi)/d.h):z-d.D;
+  const th=d.globe?Math.hypot(x,y,z-d.zi-d.towerH)-d.orb:d.tube?Math.hypot(x,y)-d.ri-d.bulge((z-d.zi)/d.h):z-d.D;
   const C=r.ink?.[i]||0,M=r.ink?.[i+1]||0,Y=r.ink?.[i+2]||0;
   if(on){
    // White attenuates throughout the remaining stack. CMY selectively attenuate the bands.

@@ -7,7 +7,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {palette,layout} from './spec.mjs';
 import {wood,steel,stone} from './surface.mjs';
 import {upright} from './scaffold.mjs';
-import {makeRelief} from './relief.mjs';
+import {makeRelief,topRelief} from './relief.mjs';
 
 const vec=(...a)=>new T.Vector3(...a);
 const vectors=[[.49,.18,1],[0,0,1],[-.44,.2,-1],[-.49,.37,1],[.22,.21,1],[.26,-.97,-.32],[-1,.32,.54],[.44,.19,1]];
@@ -113,7 +113,13 @@ export function viewer($){
    if(q.zone==='locks'||zones&&!zones.includes(q.zone))continue;
    for(let r of q.pieces)append(r,q.zone,q.name)
   }
-  if(!zones||zones.includes('picture'))append(makeRelief(p,img,true).mono,'picture','Lithophane');
+  if(!zones||zones.includes('picture')){
+   append(makeRelief(p,img,true).mono,'picture','Lithophane');
+   if(p.shape===2&&p.lunaTop&&!d.tea&&view!==8){
+    const top=append(topRelief(p,img.top,true).mono,'picture','Top photo');
+    top.userData.top=true
+   }
+  }
   if(view===8&&upright(p))for(let r of data.ribs||[])append(r,'rib',r.name,{color:0xe49d48,metalness:.1});
   for(let r of data.refs){
    const led=r.name==='LED tape';
@@ -133,7 +139,7 @@ export function viewer($){
    }else{
     o.position.z={foot:-67,rear:-30,kit:-30,light:10,strip:10,picture:10,diffuser:10,rim:63}[z];
     if(z==='diffuser')o.position.x=d.A*2.35;
-    if(z==='picture')o.position.x=d.A*4.64
+    if(o.userData.top)o.position.z=105;else if(z==='picture')o.position.x=Math.max(d.A*4.64,d.A*3.55+d.w/2)
    }
   }
   let bb=new T.Box3().setFromObject(root,true);

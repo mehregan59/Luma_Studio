@@ -1,3 +1,4 @@
+import {globeRelief} from './globe.mjs';
 import {warpMesh,combine} from './surface-colour.mjs';
 import {highMono} from './mono.mjs';
 import {detailedWhite} from './detail.mjs';
@@ -17,6 +18,7 @@ export function resolution(p,preview=false){
 // The printed and illuminated views are sampled from the same thickness field.
 export function makeRelief(p,img,preview=false,separateOutput=true){
  let {h,w,R,ri,D,zi,circle,tube,bulge}=layout(p),{m,n}=resolution(p,preview);
+ if(p.shape===3)return globeRelief(p,layout(p),img,preview,separateOutput,{m,n});
  let pts,tri,c=0,f=0;
  const color=!!p.colour;
  if(color&&!preview){
@@ -118,5 +120,22 @@ export function makeRelief(p,img,preview=false,separateOutput=true){
  }
  if(c!==pts.length||f!==tri.length)throw Error('Incorrect relief topology');
  const mono={v:pts,t:tri,ink},q={name:'Lithophane',idx:3,zone:'picture',orient:'z',mono,pieces:[{idx:3,v:pts,t:tri}]};
+ return q
+}
+
+// Luna's top prints separately, flat side down. Its annular seat is below
+// the upper edge of the lift-off ring. The side photo can still use CMYW.
+export function topSettings(p){
+ return {...p,shape:1,d:p.diam-8,edge:1.75,band:3,colour:0,vertical:false,brace:false}
+}
+export function topRelief(p,img,preview=false){
+ const flat=topSettings(p),q=makeRelief(flat,img,preview),z=layout(flat).D;
+ const seat=layout(p).zt+1.7,{v}=q.mono,th=preview?new Float32Array(v.length/3):null;
+ for(let i=2;i<v.length;i+=3){
+  if(th)th[(i-2)/3]=v[i]-z;
+  v[i]+=seat-z
+ }
+ if(th)q.mono.th=th;
+ q.name='Top photo';
  return q
 }

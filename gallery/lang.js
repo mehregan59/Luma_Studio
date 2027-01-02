@@ -2138,6 +2138,35 @@ Cloud|Nuage|Wolke
 Star|Étoile|Stern
 Book|Livre|Buch
 Globe|Globe lumineux|Globus
+Use opaque filament and solid infill for the 3.6 mm rear skin.|Utilisez un filament opaque et un remplissage plein pour le dos de 3,6 mm.|Verwenden Sie für die 3,6 mm starke Rückwand undurchsichtiges Filament und volle Füllung.
+Seat the overlapping edge fully before tightening.|Emboîtez complètement le rebord avant de serrer.|Den Falz vor dem Festziehen vollständig einsetzen.
+Top|Dessus|Oberseite
+solid cap|couvercle plein|geschlossener Deckel
+CMY + white, upright|CMJ + blanc, vertical|CMY + Weiß, hochkant
+Closed globe · opening down|Globe fermé · ouverture vers le bas|Geschlossene Kugel · Öffnung nach unten
+Photo top ring|Anneau du dessus|Oberer Fotoring
+White · relief up|Blanc · relief vers le haut|Weiß · Relief nach oben
+white photo disc|disque photo blanc|weiße Fotoscheibe
+One continuous shell rests in the bottom seat. Lift the globe straight up to access the light.|La sphère repose sur la base. Soulevez-la verticalement pour accéder à la lumière.|Die Kugel ruht auf dem Sockel. Heben Sie sie gerade nach oben ab, um an die Leuchte zu gelangen.
+The photo disc rests in the top ring. Lift it out before moving the lamp.|Le disque photo repose dans l’anneau du dessus. Retirez-le avant de déplacer la lampe.|Die Fotoscheibe liegt im oberen Ring. Nehmen Sie sie heraus, bevor Sie die Lampe bewegen.
+The round top prints separately in white. Add a second photo for a different top.|Imprimez le disque séparément en blanc. Ajoutez une deuxième photo pour le dessus.|Die runde Scheibe wird separat in Weiß gedruckt. Fügen Sie ein zweites Foto für die Oberseite hinzu.
+The round top prints separately in white. The selected photo goes on top. The others wrap the side.|Le disque est imprimé séparément en blanc. La photo choisie va sur le dessus, les autres sur le côté.|Die Scheibe wird separat in Weiß gedruckt. Das gewählte Foto kommt nach oben, die anderen auf die Seitenfläche.
+Keep faces near the equator. The photo narrows towards the crown.|Gardez les visages près de l’équateur. La photo se rétrécit vers le haut.|Gesichter nahe am Äquator platzieren. Das Foto verjüngt sich nach oben.
+Book uses daylight and a frameless fold. Add a matching folded stand if desired.|Le livre est plié sans cadre et utilise la lumière du jour. Ajoutez un support plié assorti si vous le souhaitez.|Das Buch wird ohne Rahmen bei Tageslicht verwendet. Ein passender gefalteter Ständer ist optional.
+Globe diameter|Diamètre du globe|Kugeldurchmesser
+Base opening · % of globe|Ouverture · % du globe|Öffnung · % der Kugel
+Globe seat|Support du globe|Kugelaufnahme
+Frameless globe|Globe sans cadre|Kugel ohne Rahmen
+Base and diffuser|Base et diffuseur|Sockel und Diffusor
+Cylinder top|Dessus du cylindre|Zylinderdeckel
+Solid cap|Couvercle plein|Geschlossener Deckel
+Photo disc|Disque photo|Fotoscheibe
+Top photo|Photo du dessus|Foto oben
+White disc · included|Disque blanc inclus|Weiße Scheibe inklusive
+Folded picture|Photo pliée|Gefaltetes Bild
+The shell closes at the crown and lifts out of its base.|La sphère est fermée en haut et se retire de son socle.|Die Kugel ist oben geschlossen und lässt sich vom Sockel abheben.
+Book stands on its fold or in a matching daylight stand. Change the fold angle under Size to adjust both together.|Le livre tient sur son pli ou sur le socle assorti. Modifiez l’angle du pli sous Taille pour ajuster les deux.|Das Buch steht auf seiner Falte oder im passenden Ständer. Der Faltwinkel unter Größe passt beide Teile an.
+Print the 3.6 mm back in opaque filament with solid infill. Align the overlapping edge and keep the cable in the exit.|Imprimez le dos de 3,6 mm en filament opaque avec un remplissage plein. Alignez le rebord et laissez le câble dans sa sortie.|Die 3,6 mm dicke Rückwand mit blickdichtem Filament und voller Füllung drucken. Den Falz ausrichten und das Kabel in der Aussparung lassen.
 Sphere|Sphère|Kugel
 Folded|Pliée|Gefaltet
 Pleated lantern|Lanterne plissée|Plissierte Laterne

@@ -51,10 +51,11 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,route}){
  let front=mesh();
  if(front.volume()<0){ids.reverse();front=mesh()}
  const outline=new C([inner],'EvenOdd').offset(-.32,'Miter',2);
- const seat=outline.extrude(2);
- const rim=outline.subtract(outline.offset(-1.22,'Miter',2)).extrude(s.depth-2.08).translate([0,0,1.88])
+ // A shallow flange covers the gap around the slide-in carrier.
+ const seat=outline.extrude(3.6).add(outline.offset(1.95,'Round').extrude(1.4));
+ const rim=outline.subtract(outline.offset(-1.9,'Miter',2)).extrude(s.depth-2.08).translate([0,0,1.88])
   .subtract(cube(9,390,s.depth+1,-4.5,-390,0));
- const parts=[seat,rim],tools=[],drills=[];
+ const parts=[seat,rim],tools=[outline.offset(2.27,"Round").extrude(1.95).translate([0,0,-.35])],drills=[];
  const hook=xz([[0,1.8],[1.22,1.8],[1.22,10.36],[1.94,10.53],[1.94,11.02],[1.22,12.37],[0,12.37]],6.4).translate([3,0,0]);
  const socket=slot(1.84,4.52,7,1.95,12.85).add(slot(2.8,400,7,10.09,12.85));
  for(const {x,y,reach} of stations(inner,outer))for(const side of [-1,1]){
@@ -70,10 +71,10 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,route}){
  }
  let mounts;
  if(s.power===1){
-  parts.push(disk(31.55,1.84,5.4,0,cy).subtract(disk(30.35,1.6,5.6,0,cy))
-   .subtract(cube(9,6,6,-4.5,cy-34,1)));
+  parts.push(disk(31.85,3.44,7,0,cy).subtract(disk(30.35,3.2,7.2,0,cy))
+   .subtract(cube(9,6,7,-4.5,cy-34,1)));
  }else{
-  mounts=retainers(mod,s,route);
+  mounts=retainers(mod,s,route,3.6);
   parts.push(...mounts.feet)
  }
  front=M.difference([front,...tools]);
@@ -99,6 +100,7 @@ export function artArchive(mod,p){
  'Luma Studio · Photo art · test fit in millimetres',
  'Use these two parts together. The separate open frame has no fastener sockets.',
  'Export your picture insert and optional stand separately with the same measurements.',
+ 'Use opaque filament and solid infill for the 3.6 mm rear skin. Seat the overlapping flange fully.',
  'Print flat backs down. Review bridges, overhangs and the release windows in your slicer. Keep supports clear of the snap fingers.',
  'Try the fit unpowered. Check insert clearance, tab flexibility and cable space before installation.',
  s.fastener?'Use four M3 heat-set inserts for 4 mm bores (5.6 mm deep). Confirm the insert maker’s dimensions first. Fit M3 × 7 mm pan heads from behind. Check the screw length before tightening.':'Press the four tabs into their windows. To open, gently depress the tabs through the side windows, one side at a time.',
@@ -129,8 +131,8 @@ export function sampleArchive(mod,p){
  let body,caps;
  if(small)[body,caps]=coupon(mod,s,s.routing===4);
  else{
-  const mounts=retainers(mod,s,route);
-  const plate=new mod.CrossSection([outline],'EvenOdd').offset(-.8,'Round').extrude(2);
+  const mounts=retainers(mod,s,route,3.6);
+  const plate=new mod.CrossSection([outline],'EvenOdd').offset(-.8,'Round').extrude(3.6);
   body=mod.Manifold.union([plate,...mounts.feet]);
   caps=mounts.rack()
  }

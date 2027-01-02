@@ -3,7 +3,7 @@ import {packInk} from './compact.mjs';
 import {layout} from './spec.mjs';
 // Image spacing and extrusion width are separate settings.
 export function grid(p,preview=false){
- const d=layout(p),u=(d.tube?d.lightWidth:d.w)-2*p.band,v=d.h-2*p.band;
+ const d=layout(p),u=(d.tube?d.lightWidth:d.w)-2*p.band,v=d.lightHeight-2*p.band;
  const gap=Math.max(.06,p.pitch,preview?Math.sqrt(u*v/750000):0);
  return {u,v,m:Math.max(4,2*Math.floor(u/(2*gap)+1e-6)),n:Math.max(4,2*Math.floor(v/(2*gap)+1e-6))}
 }

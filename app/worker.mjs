@@ -6,7 +6,7 @@ import {proof} from './proof.mjs';
 import {fullPreview} from './inspect.mjs';
 import M from 'manifold-3d';
 import {construct} from './geometry.mjs';
-import {makeRelief} from './relief.mjs';
+import {makeRelief,topRelief} from './relief.mjs';
 import {scaffold,attach} from './scaffold.mjs';
 import {stl,kit,project,projects,colourSet,partsProject} from './print.mjs';
 import {unzipSync,zipSync,strToU8} from 'fflate';
@@ -98,6 +98,7 @@ onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slice
    stage(p.colour?'Separating colour and building relief':'Building full resolution relief',31);
    const q=makeRelief({...p,lazy:pic&&!!p.colour},img,false,pic&&p.colour);parts.push(attach(q,p,mod))
   }
+  if(!one&&!stand&&!fit&&p.shape===2&&p.lunaTop&&p.kit!==2)parts.push(topRelief(p,img.top));
   stage('Preparing print files',48);
   const file=set?await colourSet(parts,p,tell):big?await projects(parts,p,tell):single?new Blob([stl(parts[0],k=>tell('Writing picture STL',k))]):standmf||frame||kind==='3mf'||pic?project(parts,{...p,separations:pic&&p.colour},tell):kit(parts,{...p,standOnly:stand,calibration:fit,lite:kind==='show'},tell);
   const name=families[p.shape]+(stand?'_'+(p.kit===2?'LED_Tea_Light':(p.shape>=2?plinths:feet)[p.stand]):fit?'':frame?'_Frame':p.compact?(p.cluster&&p.colour?'_Fast':'_Compact'):'')+(big?'_Full_Size_3MFs.zip':frame||standmf?'.3mf':stand?'_Stand_STLs.zip':single?'_Lithophane.stl':fit?'_Fit_Test.zip':pic?(set?'_Colour_Set.zip':p.colour?'_CMYW.3mf':'_Mono.3mf'):kind==='3mf'?(p.colour?'_Frame.3mf':'_Lamp.3mf'):'_STLs.zip');

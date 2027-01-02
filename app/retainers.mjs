@@ -1,7 +1,7 @@
 // Millimetres, Z=2 is the adhesive surface. Local X crosses the strip.
 // Caps are shown assembled, but nested together flat side down on their
 // own print plate. No electrical contacts are represented by printed parts.
-export function retainers(mod,p,q){
+export function retainers(mod,p,q,floor=2){
  const M=mod.Manifold,feet=[],caps=[],shown=[],hardware=[];
  const pos=(m,x,y,a)=>m.rotate([0,0,a*180/Math.PI]).translate([x,y,0]);
  const box=(x,y,z,w,l,h)=>M.cube([w,l,h],true).translate([x,y,z]);
@@ -54,7 +54,8 @@ export function retainers(mod,p,q){
   });
   return M.union(flat)
  }
- return {feet,shown,hardware,rack}
+ const lift=items=>items.map(m=>floor===2?m:m.translate([0,0,floor-2]));
+ return {feet:lift(feet),shown:lift(shown),hardware:lift(hardware),rack}
 }
 export function coupon(mod,p,withWire){
  const q={clips:p.mounts===3?[[-14,-5,0],[-14,5,0]]:[[-14,0,0]],joins:withWire?[{mid:[3,0,0],sockets:p.join?[[24,0,0]]:[]}]:[]};

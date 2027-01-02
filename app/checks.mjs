@@ -92,7 +92,7 @@ for(let i=8;i<=14;i++)for(const type of [0,1]){
  const opt=f.withLight(f.start(i),type);
  assert.ok(!f.fitIssue(opt));
  const points=triangles(new Uint8Array(f.framePartSTL(opt,'frame')));
- for(const x of [-3.6,3.6])assert.ok(points.some(v=>Math.abs(v[0]-x)<.001&&v[1]<0&&Math.abs(v[2]-6.5-(i===9?f.bendBack(opt)(x):0))<.001));
+ for(const x of [-3.6,3.6])assert.ok(points.some(v=>Math.abs(v[0]-x)<.001&&v[1]<0&&Math.abs(v[2]-7.5-(i===9?f.bendBack(opt)(x):0))<.001));
  if(i===9)assert.ok(Math.max(...points.filter(v=>Math.abs(v[0])<1).map(v=>v[2]))>f.artSize(opt).curve);
  if([10,11,12,13,14].includes(i))assert.ok(!points.some(([x,y])=>x>f.artSize(opt).W/2-.2&&y>f.artSize(opt).H/2-.2));
  for(const [,stand,lift,spread,reach,foot] of f.standPresets){
@@ -227,7 +227,7 @@ for(const fastener of [0,1])for(const shape of [0,1,2])for(const size of [0,80,3
   const pts=triangles(stl(rear));
   for(const x of [-3.6,3.6])assert.ok(pts.some(v=>Math.abs(v[0]-x)<.001&&v[1]<-d.B+12.1));
     assert.equal(pts.filter(v=>Math.abs(v[1])>d.B-.2).reduce((a,v)=>Math.max(a,v[2]),0),8.5);
-  if(!shape)assert.equal(+d.F.toFixed(2),kitType?25.48:29.48);
+  if(!shape)assert.equal(+d.F.toFixed(2),kitType?27.08:31.08);
   for(const q of data.parts.filter(q=>['light','foot'].includes(q.zone)))triangles(stl(q));
   assert.equal(steps(p).length,10);
   for(const t of [manual(p,guide(p),[]),guide(p),csv(p),summary(describe(p,d,100),estimate(cost||rates,p,d)),designFile(p)]){

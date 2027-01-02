@@ -191,7 +191,7 @@ function makeRenderer(canvas,viewport){
     if(!issue&&s.power<2){
      const depth=box.depth,backZ=bendBack(s);
      grid(120,72,(u,t)=>{const [x,v]=tilePoint(s,u,t);return projection(x,(v-.5)*H,backZ(x)-depth+.05,...materials[s.finish].slice(1).map(v=>v*.8))});
-     cord(0,-box.H/2-3.2,backZ(0)-depth+3.25,backZ(0)+(box.stand?box.slot/2+12:16));
+     cord(0,-box.H/2-3.2,backZ(0)-depth+5.3,backZ(0)+(box.stand?box.slot/2+12:16));
 
     }
    }

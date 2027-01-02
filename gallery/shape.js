@@ -88,7 +88,7 @@ function start(i){
  return {...globalThis.Wind.options,...(globalThis.LumaSettings?.colourDefaults||{}),matchBase:1,i,w,h,sides,twist,ribs,power,repeats,r:i===14?[.67,.88,1,.85,.66,.84,.68]:(bedside(i)?bedsideProfiles[i-15]:profiles[i]||profiles[3]).slice(),low:1,high:2.8,
     photoLayout:0,picture:samples[i],zoom:1,offset:0,vertical:0,contrast:1,tone:0,gamma:1,invert:false,glow:0,colour:i===5,holder:14,mounts:1,clipStep:40,clipLift:.32,grip:.38,tape:panel({i})?6:8,tapeH:panel({i})?12:1.5,pedestal:7,bough:65,treeLean:12,treeRise:58,treeStem:16,bend:20,length:2000,cut:25,arc:i===BOOK?60:80,brightness:100,origin:i,
     frame:i===BOOK?0:1,fastener:1,bezel:[11,27,30].includes(i)?22:[12,26,28,29].includes(i)?16:12,depth:12,gap:.3,lip:2.4,finish:6,mould:[.12,.34,.25,.95,.8,.36,.15],
-    stand:i===BOOK?0:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
+    stand:7,foot:[1,1,1,1,1,1,1],lift:12,spread:88,reach:38,baseFinish:6,
     recessW:150,recessH:100,sightW:144,sightH:94,stockDepth:10,stockW:174,stockH:124,stockT:16,teaStyle:0,teaCount:0,teaD:38,teaH:35,teaBase:10,setback:12,plan:teaDesigns[0][1].slice()}
 }
 // Remix keeps the photo, light and base choices while moving to the editable shell.
@@ -184,14 +184,14 @@ function artSize(s){
  const front=bare?s.high:stock?s.stockT-depth:curve+s.high+2.35+4*Math.max(...s.mould);
  const seat=depth+front,stand=!!s.stand;
  // An open Bend keeps one thickness along its arc, so its stand slot follows the arc.
- const bow=s.i===9&&s.power>=2?curve:0,hold=seat-(bare?0:bow);
+ const bow=s.i===BOOK?s.w*.5*Math.tan(s.arc*Math.PI/360):s.i===9&&s.power>=2?curve:0,hold=seat-(bare?0:bow);
  // The rear facets of a curved frame span its border width and sag behind
  // the arc. Give the rear wall that much extra room on a tight arc.
  const half=s.arc*Math.PI/360,ease=bow&&!bare?Math.min(8,s.bezel**2*Math.sin(half)/(4*s.w*Math.cos(half)**3)):0;
  const mid=(front-(bare?0:bow)-depth-ease)/2;
  const slim=stand&&s.stand===7;
  // A bare insert stands in a closer, deeper slot than a framed one.
- const width=slim?W*([11,13,27,28,30].includes(s.i)?.69:.98):W*s.spread/100,slot=hold+(bare&&s.stand!==3?.5:.8)+ease,lip=bare&&s.stand!==3?9:5;
+ const width=slim?W*([11,13,27,28,30].includes(s.i)?.69:.98):W*s.spread/100,slot=hold+(s.i===BOOK?.5/Math.cos(half):bare&&s.stand!==3?.5:.8)+ease,lip=bare&&s.stand!==3?9:5;
  const reach=slim?Math.max(slot+(bare?26:10),H*([11,27,30].includes(s.i)?.34:.28)):slot+s.reach,foot=stand?s.lift:0;
  const geom={W,H,curve,depth,front,seat,width,reach,slot,foot,stand,lip,bare,bow,mid};
  if(stand&&s.stand===3){
@@ -202,7 +202,7 @@ function artSize(s){
 }
 function minTray(s,p=s.power){
  // Rear skin, tape or puck, air gap and diffuser.
- return p===0?2+Math.max(8,s.tapeH)+6+1.5:p===1?2+8+6+1.5:5
+ return p===0?3.6+Math.max(8,s.tapeH)+6+1.5:p===1?3.6+8+6+1.5:5
 }
 function frameIssue(s){
  if(!isArt(s))return '';
@@ -261,7 +261,7 @@ function routeFor(s){
  const core=panel(s)?null:Math.max(s.bend,clamp(s.w*.166,21,35));
  const kind=s.i===13?(Math.abs(s.w-s.h)<2?'round':'oval'):'rect';
  const outline=panel(s)?carrierOutline(s):null;
- const value=globalThis.Wind.flat({...s,kind,outline,clearHeight:(isArt(s)?artSize(s).depth:minTray(s))-2,radius:r-5-s.tape/2,cy,core,height:s.h-22,tape:s.tape,thick:s.tapeH,length:s.length,cut:s.cut,bend:s.bend,mounts:s.mounts,clipStep:s.clipStep});
+ const value=globalThis.Wind.flat({...s,kind,outline,clearHeight:(isArt(s)?artSize(s).depth:minTray(s))-3.6,radius:r-5-s.tape/2,cy,core,height:s.h-22,tape:s.tape,thick:s.tapeH,length:s.length,cut:s.cut,bend:s.bend,mounts:s.mounts,clipStep:s.clipStep});
  routeMemo.set(s,{key,value});return value
 }
 const bloomBlock='Bloom has a narrow, flared throat. An LED strip tower and its wiring cannot be installed in this design. Choose the USB puck.';
@@ -281,7 +281,7 @@ function throat(s){
 }
 function fitIssue(s){
  if(!allowed(s.i).includes(s.power))return 'This light is incompatible with the selected shape.';
- if(s.i===BOOK&&(s.frame||s.stand||s.power!==3))return bookOnly;
+ if(s.i===BOOK&&(s.frame||s.power!==3))return bookOnly;
  if(s.i===27&&s.stand===3)return pointOnly;
  if(frameIssue(s))return frameIssue(s);
  if(isArt(s)&&((s.power===4)!==(s.stand===3)))return 'Choose a compatible stand and light.';
@@ -312,7 +312,7 @@ function fitIssue(s){
  return ''
 }
 const pointOnly='Diamond rests on one point, which an LED tea-light stand cannot hold. Choose another stand and light.';
-const bookOnly='Book stands on its own fold. Choose no frame, no stand and daylight.';
+const bookOnly='Book uses daylight and a frameless fold. Add a matching folded stand if desired.';
 const frameless='USB lights need a frame. A frameless picture uses daylight or an LED tea light.';
 function withLight(s,power){
  const config={...s,power};
@@ -323,6 +323,8 @@ function withLight(s,power){
  }
  if(isArt(s)&&config.stand===3)config.stand=7;
  if(isArt(s)&&power!==3&&s.frame===1){
+  // The tapered edges need wider screw lands than the daylight defaults.
+  if(power<2&&[26,28].includes(s.i)&&s.bezel===16)config.bezel=22;
   config.depth=Math.max(s.depth,Math.ceil(minTray(s,power)))
  }
  return config

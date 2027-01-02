@@ -41,6 +41,7 @@ function profilePanel(key,labels){
  <div id="drawCurve" data-key="${key}"></div><div class="row slim"><small>${key==='foot'?'Base → cradle':'Inside → outside'}</small><small id="controlValue">Drag the dots</small></div>`
 }
 function frameControls(){
+ if(s.i===32)return title('Folded picture')+'<p>Book stands on its fold or in a matching daylight stand. Change the fold angle under Size to adjust both together.</p><div id="frameReadout" class="note"></div>'+artIssue;
  const head=title('Photo frame')+segments('frame',[['Bare',0],['Design',1],['Fit my frame',2]]);
  if(!s.frame)return head+'<p>No frame. The picture can sit directly in a stand, in daylight or in front of LED tea lights. USB lights need a frame.</p><div id="frameReadout" class="note"></div>'+artIssue+
  '<button class="custom wide spaced" data-switch="4">Design stand ↗</button><button class="custom wide spaced" data-switch="2">Choose light ↗</button><button class="custom wide spaced" data-choice="frame" data-val="1">Create a frame</button>';

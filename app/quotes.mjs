@@ -120,7 +120,7 @@ export function describe(p,d,bodySize){
     const f=d.fan,title='Fan · '+Math.round(f.W)+' × '+Math.round(f.H)+' mm',stand=f.stand?'Fan stand':'';
     return {title,stand,colours:[palette(p)[0]],finish:'Frameless',picture:'Monochrome',lines:['Picture – '+title+', Monochrome',f.n+' separate blades, radius '+f.R+' mm, opening '+Math.round(f.A*180/Math.PI)+'°, '+['rounded','flat','lotus','pointed'][f.tip]+' blade tips.','No frame – pivot pin, snap-on cap and snap-on clip','Stand – '+(stand||'No stand'),'Relief – '+p.lo+'–'+p.hi+' mm, '+p.pitch+' mm sampling, '+p.nozzle+' mm nozzle']};
   }
-  const size=d.tube?'Ø '+d.w+' × '+d.h:d.circle?'Ø '+d.w:d.w+' × '+d.h;
+  const size=d.tube?'Ø '+d.w+' × '+(+d.h.toFixed(1)):d.circle?'Ø '+d.w:d.w+' × '+d.h;
   const title=families[p.shape]+' · '+size+' mm';
   const picture=p.colour?'Full colour · '+looks[p.look]:'Monochrome';
   const stand=d.tea?'LED tea-light':(d.tube?plinths:feet)[p.stand];
@@ -129,7 +129,7 @@ export function describe(p,d,bodySize){
   if(p.style>=3){
     finish.push(grains[p.style-3][p.grain]);
     if(p.smoothBack)finish.push('Smooth rear face');
-    if((p.shape===2||p.shape===3)&&p.smoothCap)finish.push('Smooth cap face');
+    if(p.shape===2&&p.smoothCap)finish.push('Smooth cap face');
     if(!p.monoView)finish.push(materials[p.style-3][[p.wood,p.metal,p.marble][p.style-3]][0]);
   }
   const lines=[
@@ -143,6 +143,8 @@ export function describe(p,d,bodySize){
     'Relief – '+p.lo+'–'+p.hi+' mm, '+p.pitch+' mm sampling, '+p.nozzle+' mm nozzle'
   ];
   if(d.tea)lines.splice(1,lines.length-2,p.frame?'Open M3 frame in an LED tea-light stand':'Frameless picture in an LED tea-light stand','Stand colour – '+palette(p)[p.matchBase?0:p.standInk],d.route.name+', Ø'+p.teaD+' mm, '+(d.tube?'lights inside the ring':p.teaGap+' mm behind the picture'));
+  if(d.globe)lines.push('Frameless globe · seat Ø '+(2*d.R).toFixed(1)+' mm');
+  if(p.shape===2&&!d.tea)lines.push(p.lunaTop?'Top – white photo disc':'Top – solid cap');
   return {title,stand,colours,finish:d.tea?(p.frame?'Open M3 frame':'Frameless'):finish.join(' · '),picture,lines};
 }
 export function summary(design,price,offer=''){
