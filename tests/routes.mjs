@@ -44,6 +44,11 @@ function inspect(q,p){
  assert.doesNotMatch(Wind.diagram(q,p.flatW||p.tape),/NaN|undefined|Infinity/)
 }
 let count=0;
+// The last 25 mm mark on this Heart used to land inside its final U-turn.
+const heart=gallery.withLight({...gallery.start(11),tape:5,routing:3,spacing:42,turnCount:3},0);
+const route=gallery.routeFor(heart);inspect(route,heart);
+assert.equal(route.turns,3);assert.equal(route.total,325);
+assert.ok(Math.hypot(...route.points.at(-1).slice(0,2).map((x,i)=>x-route.points.at(-2)[i]))>3.99);
 const cozy={...Wind.stripPreset(defaults,'cozy',true),...Wind.stripPreset(defaults,'dense',true)};
 assert.equal(Wind.stripPreset(defaults,'cozy',true).bend,undefined);
 assert.equal(layout({...defaults,...cozy,bend:20}).route.pitch,40);

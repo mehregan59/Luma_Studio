@@ -228,7 +228,17 @@ globalThis.Wind=(()=>{
      capacity=lengthOf(path);
      const mm=precision(Math.floor((Math.min(available,capacity)+1e-7)/cut)*cut);
      // Do not report a U-turn that was trimmed off by the last cut mark.
-     if(mm<lastBend+4||(!chosen&&(mm<Math.max(20,capacity*.56)||n>2&&available<capacity*.92)))continue;
+     // If the cut lands in the last bend, move the USB end forward along
+     // the first straight. Keep a 4 mm straight at each end. All bends and
+     // their clearances stay exactly where the outline solver placed them.
+     const trimStart=Math.max(0,lastBend+4-mm);
+     if(trimStart>0){
+      const offset=horizontal?0:1;
+      if(trimStart>path[1][offset]-path[0][offset]-4)continue;
+      path[0][offset]+=trimStart;
+      capacity-=trimStart
+     }
+     if((!chosen&&(mm<Math.max(20,capacity*.56)||n>2&&available<capacity*.92)))continue;
      runs=[{points:trim(path,mm),mm}]
     }else{
      if(join&&p.plugH>p.clearHeight-.5)return;
@@ -375,7 +385,7 @@ globalThis.Wind=(()=>{
   if(q.error||q.puck)return q.error||q.name;
   return q.name+' · '+q.total+' mm'+(q.joins?.length?' · '+q.runs.length+' sections':' in one piece')+
     (q.rows?' · '+q.rows+(q.horizontal?' rows':' columns'):' · '+q.turns+' turns')+
-    (q.style===3?' · '+q.turns+' turns':'')+' · '+q.pitch+' mm pitch'+(q.clips.length?' · '+q.clips.length+' mounts':' · adhesive only')
+    (q.style===3?' · '+q.turns+(q.turns===1?' turn':' turns'):'')+' · '+q.pitch+' mm pitch'+(q.clips.length?' · '+q.clips.length+' mounts':' · adhesive only')
  }
  function fitting(p,q){
   const cut=q?.joins?.length;
