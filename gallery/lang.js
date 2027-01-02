@@ -1,4 +1,32 @@
 globalThis.LUMA_LANG=String.raw`
+Original photos · optional|Photos originales · facultatif|Originalfotos · optional
+Download selected originals + settings ↓|Télécharger les originaux sélectionnés et les réglages ↓|Ausgewählte Originale und Einstellungen herunterladen ↓
+No photos selected. Choose one to send online or several for an email ZIP.|Aucune photo sélectionnée. Choisissez une photo pour le formulaire ou plusieurs pour un fichier ZIP par e-mail.|Keine Fotos ausgewählt. Wähle ein Foto für das Formular oder mehrere für eine ZIP-Datei per E-Mail.
+The selected original will be sent with your request, including any embedded metadata.|L’original sélectionné sera envoyé avec votre demande, y compris les métadonnées intégrées.|Das ausgewählte Original wird mit deiner Anfrage gesendet, einschließlich eingebetteter Metadaten.
+Download the ZIP and attach it to the email draft. The online form accepts one photo up to 8 MB.|Téléchargez le ZIP et joignez-le au brouillon d’e-mail. Le formulaire accepte une photo de 8 Mo maximum.|Lade die ZIP-Datei herunter und hänge sie an den E-Mail-Entwurf an. Das Formular akzeptiert ein Foto bis 8 MB.
+Use the email draft below for the selected files. Add any 3MF separately.|Utilisez le brouillon ci-dessous pour les fichiers sélectionnés. Ajoutez le 3MF séparément.|Nutze den E-Mail-Entwurf unten für die ausgewählten Dateien. Füge eine 3MF-Datei separat hinzu.
+Attach Luma_Originals.zip to your email. Only selected photos are included.|Joignez Luma_Originals.zip à votre e-mail. Seules les photos sélectionnées sont incluses.|Hänge Luma_Originals.zip an deine E-Mail an. Nur ausgewählte Fotos sind enthalten.
+Could not pack originals. Attach your files manually.|Impossible de créer le ZIP. Joignez vos fichiers manuellement.|ZIP-Datei konnte nicht erstellt werden. Füge die Dateien manuell hinzu.
+Attach the settings and original photos|Joignez les réglages et les photos originales|Einstellungen und Originalfotos anhängen
+Choose all original photos with the design JSON.|Sélectionnez toutes les photos originales avec le fichier JSON du design.|Wähle alle Originalfotos zusammen mit der JSON-Datei aus.
+Side + top|Côté et dessus|Seite und Oberseite
+Side|Côté|Seite
+{} × Additional photo setup|{} × Préparation d’une photo supplémentaire|{} × Weiteres Foto einrichten
+{} × Luna photo disc|{} × Disque photo Luna|{} × Luna-Fotoscheibe
+{} × Additional finish colour|{} × Couleur de finition supplémentaire|{} × Zusätzliche Gehäusefarbe
+{} × LED join assembly|{} × Montage de la jonction LED|{} × Montage einer LED-Verbindung
+{} × two-wire link|{} × Liaison à deux fils|{} × Zweiadrige Verbindung
+{} × connector end|{} × Embout de connexion|{} × Steckverbinder
+Please confirm which files you received (design JSON and any original photos).|Merci de confirmer les fichiers reçus (JSON du design et photos originales éventuelles).|Bitte bestätigen Sie, welche Dateien Sie erhalten haben (Design-JSON und ggf. Originalfotos).
+Print a calibration strip|Imprimer une bande de calibrage|Kalibrierstreifen drucken
+60 × 30 mm · Print flat with the smooth side down, 100% infill and 0.10 mm layers. Use your lamp’s light and diffuser.|60 × 30 mm · Imprimez à plat, face lisse vers le bas, remplissage à 100 % et couches de 0,10 mm. Utilisez la lumière et le diffuseur de votre lampe.|60 × 30 mm · Flach mit der glatten Seite nach unten, 100 % Füllung und 0,10 mm Schichthöhe drucken. Verwende Licht und Diffusor deiner Lampe.
+White steps from left to right in mm|Épaisseurs du blanc de gauche à droite en mm|Weiße Stufen von links nach rechts in mm
+Find the brightest step with detail and the darkest step that still transmits light. Use these as your minimum and maximum thickness.|Repérez le palier le plus clair avec des détails et le plus sombre qui laisse encore passer la lumière. Utilisez ces épaisseurs comme minimum et maximum.|Suche die hellste Stufe mit Details und die dunkelste, die noch Licht durchlässt. Verwende diese Werte als minimale und maximale Dicke.
+White steps · STL ↓|Paliers de blanc · STL ↓|Weiße Stufen · STL ↓
+The colour test adds cyan, magenta, yellow, brown, green and blue above the steps. Use white, cyan, magenta and yellow in slots 1–4. Compare under the same light after changing your colour settings.|Le test ajoute du cyan, du magenta, du jaune, du brun, du vert et du bleu au-dessus des paliers. Placez le blanc, le cyan, le magenta et le jaune dans les emplacements 1 à 4. Comparez sous le même éclairage après chaque réglage.|Der Farbtest ergänzt Cyan, Magenta, Gelb, Braun, Grün und Blau über den Stufen. Verwende Weiß, Cyan, Magenta und Gelb in den Plätzen 1–4. Vergleiche nach jeder Farbänderung unter demselben Licht.
+Colour + white · 3MF ↓|Couleur et blanc · 3MF ↓|Farbe und Weiß · 3MF ↓
+Preparing test…|Préparation du test…|Test wird vorbereitet…
+Unable to prepare test.|Impossible de préparer le test.|Test konnte nicht vorbereitet werden.
 Bambu CMYK lithophane|Lithophanie CMYK Bambu|Bambu-CMYK-Lithophanie
 Use Bambu PLA Basic Cyan, Magenta, Yellow and White. No black filament: the white relief creates shadows.|Utilisez les filaments Bambu PLA Basic cyan, magenta, jaune et blanc. Pas de filament noir : le relief blanc crée les ombres.|Verwenden Sie Bambu PLA Basic in Cyan, Magenta, Gelb und Weiß. Kein schwarzes Filament: Das weiße Relief erzeugt die Schatten.
 Neutral-white backlight estimate, not a calibrated Bambu preview. Actual colours depend on filament, layer height and lighting. Print a small colour test first.|Estimation sous rétroéclairage blanc neutre, et non un aperçu Bambu étalonné. Les couleurs réelles dépendent du filament, de la hauteur de couche et de l’éclairage. Imprimez d’abord un petit test couleur.|Schätzung mit neutralweißer Hinterleuchtung, keine kalibrierte Bambu-Vorschau. Die tatsächlichen Farben hängen von Filament, Schichthöhe und Beleuchtung ab. Drucken Sie zuerst einen kleinen Farbtest.
@@ -475,12 +503,17 @@ Direction|Sens|Richtung
 Target row spacing|Espacement visé des rangées|Gewünschter Reihenabstand
 How it fits|Assemblage|Montage
 Rear joints|Fixations arrière|Befestigungen hinten
-Exploded|Vue éclatée|Explosionsansicht
 Assembled|Monté|Montiert
 Lamp connection|Fixation de la lampe|Lampenbefestigung
 Includes the matching mounting parts on separate plates.|Les pièces de fixation sont sur des plateaux séparés.|Passende Befestigungsteile liegen auf separaten Druckplatten.
 Press four M3 inserts into the housing from behind. Fit the LED, route its wire down and seat the REVO back inside the stepped rim. Fit four M3 × 7 mm screws from behind. Place the picture relief outwards, then press the bezel until all four hooks engage the side windows.|Posez quatre inserts M3 au dos du boîtier. Installez la LED avec le câble vers le bas. Emboîtez le dos REVO dans le rebord et fixez-le avec quatre vis M3 × 7 mm. Posez la photo en relief vers vous et enclenchez les quatre crochets du cadre.|Vier M3-Einsätze hinten ins Gehäuse einsetzen. LED montieren, Kabel nach unten führen und die REVO-Rückwand in den Absatz setzen. Vier M3 × 7 mm von hinten einschrauben. Bild mit Relief nach außen einlegen und die vier Haken der Blende einrasten lassen.
-Fit the LED to the seat and route the wire out below. Seat the shade flange, then slide the two collar halves around the neck. Install four M3 inserts in the collar and four M3 × 8 mm screws from below. The stand supports the assembly by gravity.|Installez la LED et faites sortir le câble par le bas. Posez la collerette, puis faites glisser les deux demi-bagues autour du col. Utilisez quatre inserts M3 et quatre vis M3 × 8 mm par le bas. La lampe repose sur son socle.|LED montieren und das Kabel unten herausführen. Den Schirm aufsetzen und die beiden Halbringe um den Hals schieben. Vier M3-Einsätze in die Halbringe einsetzen und vier M3 × 8 mm von unten einschrauben. Die Lampe ruht auf dem Ständer.
+Rear|Dos|Rückseite
+Bottom|Dessous|Unterseite
+Daylight keeps the back open. Choose a USB puck or strip for a screw-mounted REVO back.|Le cadre reste ouvert en lumière naturelle. Choisissez un spot ou un ruban USB pour un dos REVO vissé.|Bei Tageslicht bleibt die Rückseite offen. Wähle einen USB-Puck oder LED-Streifen für eine verschraubte REVO-Rückwand.
+Snap bezel · housing · stepped LED back|Cadre à clips · boîtier · dos LED à rebord|Schnappblende · Gehäuse · LED-Rückwand mit Absatz
+Split collar · LED seat · base|Collier en deux parties · support LED · socle|Geteilter Ring · LED-Aufnahme · Sockel
+Fit the light, align the rear cable channel and slide the split collar around the shade flange. Fit four M3 inserts in the collar. Nest the seat inside the stand lip. Fit four M3 × 12 mm screws through the stand and LED seat from below.|Installez la lumière, alignez la rainure arrière du câble et placez les demi-colliers autour du rebord. Posez quatre inserts M3. Emboîtez le support dans le socle. Vissez par dessous avec quatre vis M3 × 12 mm à travers le socle et le support LED.|Leuchte einsetzen, hintere Kabelnut ausrichten und die beiden Ringhälften um den Schirmflansch legen. Vier M3-Einsätze in den Ring setzen. LED-Aufnahme in den Sockelrand setzen und von unten mit vier M3 × 12 mm Schrauben durch Sockel und LED-Aufnahme befestigen.
+Fit the light, align the rear cable channel and slide the split collar around the shade flange. Fit four M3 inserts in the collar. Without a stand, fit four M3 × 8 mm screws from below.|Installez la lumière, alignez la rainure arrière du câble et placez les demi-colliers autour du rebord. Posez quatre inserts M3. Sans socle, vissez par dessous avec quatre vis M3 × 8 mm.|Leuchte einsetzen, hintere Kabelnut ausrichten und die beiden Ringhälften um den Schirmflansch legen. Vier M3-Einsätze in den Ring setzen. Ohne Sockel von unten mit vier M3 × 8 mm Schrauben befestigen.
 Top / bottom clearance|Marge en haut et en bas|Abstand oben und unten
 Left / right clearance|Marge à gauche et à droite|Abstand links und rechts
 Edge clearance|Marge au bord|Randabstand

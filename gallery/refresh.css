@@ -108,3 +108,11 @@ body>header,body>footer{padding-inline:clamp(10px,1.2vw,22px)}
 
 /* Simple DIY folding fan tile: an open fan without a frame. */
 #diyFamilies [data-family="4"] .art:before{border:0;border-radius:0;inset:12% 4% 16%;background-position:50% 30%;clip-path:polygon(50% 100%,0 34%,9% 20%,22% 9%,36% 2%,50% 0,64% 2%,78% 9%,91% 20%,100% 34%);box-shadow:none}
+#modes {flex-wrap:wrap;justify-content:center}
+#viewerBar #modes button {padding-inline:10px}
+@media(max-width:650px){
+ #viewerBar #modes {border-radius:16px;max-width:calc(100% - 46px)}
+ #viewerBar #modes button {font-size:12px;padding:4px 7px;min-height:30px}
+ #viewerBar #modes svg {display:none}
+}
+#viewerBar #modes button[aria-pressed=true]:hover {background:white;color:#172e2c}

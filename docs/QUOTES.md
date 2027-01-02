@@ -12,16 +12,20 @@ Edit [settings.json](settings.json) on the published branch. A fresh page load r
 | `puckAtCost` | €8 | USB LED puck |
 | `cordAtCost` | €10 | E14 or E27 cord set |
 | `teaAtCost` | €2 | Each flameless LED tea light that fits the stand |
-| `wireLinkAtCost` | On request | Each two-wire link between cut sections |
-| `connectorAtCost` | On request | Each solderless end, two per link when selected |
+| `wireLinkAtCost` | €0.30 | Each two-wire link between cut sections |
+| `connectorAtCost` | €0.50 | Each solderless end, two per link when selected |
+| `joinLabour` | €0.50 | Each join between cut sections, including soldered links |
+| `extraPhoto` | €1.50 | Each additional photo after the first. Repeating one image is free. |
+| `photoDisc` | €4 | Printed Luna photo disc, even when reusing one image |
+| `extraFinish` | €1 | Each additional distinct frame or stand colour. The picture uses its own colour fee. |
 | Daylight | €0 | No light kit |
 
 ## Discount, minimum and rounding
 
 | Setting | Initial value | Effect |
 | --- | ---: | --- |
-| `discountPercent` | 0 | Percentage off printing and assembly. Light hardware is not discounted. |
-| `minimumPrice` | 0 | Raises a lower total to this amount in euros. |
+| `discountPercent` | 15 | Percentage off printing and assembly. Light hardware is not discounted. |
+| `minimumPrice` | 25 | Raises a lower total to this amount in euros. |
 | `roundTo90` | `false` | Rounds the total **up** to the next price ending in .90. This can cancel part of a discount. |
 
 The studio labels every total as a rough estimate. The final cost follows after the design file and original photo have been checked. A customer may add a suggested price, which is included in the email draft. These settings are public, so keep private costs and limits out of them.
@@ -39,13 +43,15 @@ The longer dimension of the selected picture or shade determines the first match
 - For Lamps the shade and assembly use the tier amount remaining after the stand allocation. A suspension cord is separate.
 - The calculation rounds each allocation to cents and assigns the remainder to the picture or shade. A full tier with both printed parts is charged only once.
 
-For example, the default 108 × 144 mm Halo with a stand costs €24.90 for printing and assembly plus €12 for the USB strip kit, giving a rough €36.90 total before shipping.
+For example, the default 108 × 144 mm Halo with a stand costs €24.90 for printing and assembly minus a €3.74 discount plus €12 for the USB strip kit, giving a rough €33.16 total before shipping.
 
 ## Contact
 
 The contact is kontakt@revo3dprint.com. Choose `quote` for email drafts, `off` to hide estimates or `shop` with a valid HTTPS `shopUrl` for an external shop. Live estimates stay hidden if the settings cannot be loaded or validated.
 
-The quote export excludes the image. Ask the customer to attach the settings JSON and the original photo in their own mail app. The studio never sends emails or receives payments.
+The settings JSON contains no image. Photos are opt-in. The online service accepts one original up to 8 MB. For more photos or larger files, select the originals, download Luma_Originals.zip, and attach it to the email draft. The archive keeps the original bytes and metadata, numbered by slot. Photos.txt lists missing selections. To restore a complete set, extract the ZIP and open the JSON and all numbered photos together in Studio. Attach any 3MF separately.
+
+Printing extras are discounted along with assembly. Wire and connector hardware is charged at the listed rates. A missing rate marked `null` displays an incomplete subtotal and leaves the online estimate field blank. These are starting estimates, not measured production costs. Check them against actual parts, labour and filament before quoting. The studio never sends emails or receives payments.
 
 ## Online order form
 

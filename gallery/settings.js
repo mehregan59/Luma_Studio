@@ -51,10 +51,20 @@
  };
  // One export flow for every workspace and shape: the slicer choice decides every file, the steps are the same everywhere.
  exportSteps.parts=exportSteps.project;
+ const testPanel=`<details class="referencePrint"><summary>Print a calibration strip</summary>
+ <p>60 × 30 mm · Print flat with the smooth side down, 100% infill and 0.10 mm layers. Use your lamp’s light and diffuser.</p>
+ <div class="stepsChart" aria-hidden="true"></div>
+ <p>White steps from left to right in mm</p>
+ <div class="stepsValues"><span>1.0</span><span>1.4</span><span>1.8</span><span>2.2</span><span>2.6</span><span>3.0</span></div>
+ <p>Find the brightest step with detail and the darkest step that still transmits light. Use these as your minimum and maximum thickness.</p>
+ <button type="button" data-calibrate="mono">White steps · STL ↓</button>
+ <p>The colour test adds cyan, magenta, yellow, brown, green and blue above the steps. Use white, cyan, magenta and yellow in slots 1–4. Compare under the same light after changing your colour settings.</p>
+ <button type="button" data-calibrate="colour">Colour + white · 3MF ↓</button>
+ <p role="status"></p></details>`;
  function exportCentre(kind){
   return '<section class="exportCentre" aria-label="Export centre"><h3>Export centre</h3><p class="sub">Choose your slicer. The steps and the main download follow it.</p><div class="slicerPick" role="group" aria-label="Slicer">'+
    slicers.map(([k,name])=>'<button data-slicer="'+k+'" aria-pressed="'+(k===slicer)+'">'+name+'</button>').join('')+'</div><ol class="slicerSteps">'+
-   exportSteps[kind][slicer].map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(slicer==='orca'?'<p class="sub">Checked with OrcaSlicer 2.4.2. No G-code is included.</p>':'')+'</section>';
+   exportSteps[kind][slicer].map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(slicer==='orca'?'<p class="sub">Checked with OrcaSlicer 2.4.2. No G-code is included.</p>':'')+testPanel+'</section>';
  }
  // items: [[ok,text],…] shown before the downloads.
  const checklist=items=>'<ul class="readyList" aria-label="Before you download">'+items.map(([ok,text])=>'<li class="'+(ok?'ok':'todo')+'"><span aria-hidden="true">'+(ok?'✓':'!')+'</span>'+text+'</li>').join('')+'</ul>';

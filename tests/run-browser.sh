@@ -10,6 +10,9 @@ trap 'kill $server' EXIT
 sleep 1
 site="http://localhost:$port"
 python3 tests/landing.py "$site"
+python3 tests/fittings.py "$site"
+python3 tests/consent.py "$site"
+python3 tests/quote_ui.py "$site"
 for t in export order share phase1 phase1b; do python3 "tests/$t.py" "$site/studio/"; done
 python3 tests/photo-persistence.py "$site/studio/"
 python3 tests/new-shapes.py "$site/studio/"

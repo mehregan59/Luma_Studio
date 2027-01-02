@@ -1,144 +1,74 @@
-"""Offline and hosted quote paths. Run with the same Playwright setup as browser.py."""
-import json
+"""Integration checks with Playwright, serving docs/ on localhost:8766."""
+import asyncio, json, re, sys, zipfile
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs
-from browser import setup, ready, num, key, tab, root, sync_playwright, snap
-
-with sync_playwright() as pw:
-    browser, page = setup(pw)
-    try:
-        errors = []
-        page.on('pageerror', lambda error: errors.append(str(error)))
-        page.set_default_timeout(12000)
-        raw = json.loads((root/'docs/settings.json').read_text())
-        ready(page)
-        if raw['mode'] == 'quote' and raw.get('contactEmail'):
-            page.locator('#maker [data-estimate]').click()
-            assert page.locator('#quote').is_visible()
-            draft = urlparse(page.get_attribute('#makeContact','href'))
-            assert draft.scheme == 'mailto' and draft.path == raw['contactEmail']
-            assert '108 × 144' in parse_qs(draft.query)['body'][0]
-            snap(page,'estimate')
-            page.keyboard.press('Escape')
-            assert page.locator('#quote').is_hidden()
-            page.locator('#freeFiles').click()
-            page.locator('#printChoice').click()
-            page.locator('#requestDetails summary').click()
-            with page.expect_download() as save:
-                page.locator('#saveQuote').click()
-            assert save.value.path().read_text() == page.locator('#quoteText').text_content()
-            page.locator('#backPrint').click()
-            assert page.locator('[data-dl="stl"]').is_visible()
-            page.locator('#foldMaker').click()
-            page.locator('#miniMaker').click()
-            page.locator('#exitQuote').click()
-            print('PASS offline estimate, email recipient, summary download and both DIY paths.')
-
-        site='https://luma.test/Studio/'
-        config={'mode':'quote','contactEmail':'hello@example.org','electronicsAtCost':20,
-                'tiers':[{'upToMm':120,'printAndAssembly':19.90,'colourExtra':5},
-                         {'upToMm':150,'printAndAssembly':24.90,'colourExtra':5}]}
-        settings=[config]
-        other=[]
-        def serve(route):
-            url=route.request.url
-            if url == site:
-                route.fulfill(path=root/'docs/studio/index.html',content_type='text/html')
-            elif url==site+'settings.json':
-                route.fulfill(body=json.dumps(settings[0]),content_type='application/json')
-            elif url.startswith('https:'):
-                other.append(url)
-                route.abort()
-            else:
-                route.continue_()
-        page.route('**/*',serve)
-        page.goto(site)
-        page.wait_for_selector('#maker')
-        assert page.inner_text('#maker [data-price]') == '€44.90'
-        num(page,'w',120)
-        num(page,'h',120)
-        ready(page)
-        assert page.inner_text('#maker [data-price]') == '€39.90'
-        page.set_viewport_size(dict(width=390,height=844))
-        snap(page,'small')
-        page.locator('#maker [data-estimate]').click()
-        assert page.inner_text('#printingFee')=='€19.90' and page.inner_text('#partsFee')=='€20.00'
-        assert page.inner_text('#grandTotal')=='€39.90'
-        snap(page,'small_estimate')
-        for width in [320,360,390,540,650,815,920,1280]:
-            page.set_viewport_size(dict(width=width,height=800))
-            assert page.evaluate('document.documentElement.scrollWidth')<=width,width
-            assert page.locator('#quote').evaluate('e=>e.scrollWidth<=e.clientWidth'),width
-        page.locator('#backEdit').click()
-        page.locator('#photo').set_input_files(str(root/'assets/app.png'))
-        page.wait_for_selector('[data-key="colour"]')
-        key(page,'colour',1)
-        ready(page)
-        page.locator('#maker [data-estimate]').click()
-        assert page.inner_text('#grandTotal')=='€44.90'
-        draft=urlparse(page.get_attribute('#makeContact','href'))
-        assert draft.path=='hello@example.org'
-        body=parse_qs(draft.query)['body'][0]
-        assert 'Full colour' in body and '120 × 120' in body and '€44.90' in body
-        assert 'data:' not in body and 'app.png' not in body
-        # Rebuild a custom design from the two separate files, with no reset of the photo edits.
-        page.locator('#exitQuote').click()
-        key(page,'rotation',90)
-        page.locator('#zoom').evaluate("e=>{e.value='1.4';e.dispatchEvent(new Event('input',{bubbles:true}))}")
-        page.locator('#brightness').evaluate("e=>{e.value='0.1';e.dispatchEvent(new Event('input',{bubbles:true}))}")
-        page.locator('#maker [data-estimate]').click()
-        assert 'two files' in page.inner_text('.attachments')
-        with page.expect_download() as job:
-            page.locator('#exportSettings').click()
-        payload=job.value.path().read_bytes()
-        doc=json.loads(payload)
-        assert set(doc)=={'luma','purpose','version','settings'} and doc['purpose']=='quote'
-        assert len(payload)<4096 and b'data:' not in payload and b'app.png' not in payload
-        assert doc['settings']['rotation']==90 and doc['settings']['zoom']==1.4 and doc['settings']['brightness']==0.1
-        settings_json=dict(name=job.value.suggested_filename,mimeType='application/json',buffer=payload)
-        photo=dict(name='original.png',mimeType='image/png',buffer=(root/'assets/app.png').read_bytes())
-        page.locator('#exitQuote').click()
-        def verify_crop():
-            page.wait_for_function("document.getElementById('pick')?.textContent==='Change photo'")
-            assert page.input_value('#zoom')=='1.4' and page.input_value('#brightness')=='0.1'
-            assert page.get_attribute('[data-key="rotation"][data-val="90"]','aria-pressed')=='true'
-            assert page.get_attribute('[data-key="colour"][data-val="1"]','aria-pressed')=='true'
-            return page.locator('#thumb').evaluate('e=>e.toDataURL()')
-        cropped=verify_crop()
-        page.locator('#reset').click()
-        page.locator('#project').set_input_files(settings_json)
-        page.wait_for_selector('text=Design settings loaded')
-        tab(page,3)
-        ready(page)
-        assert page.locator('[data-dl="photo3mf"]').is_disabled()
-        page.locator('#photo').set_input_files(photo)
-        assert verify_crop()==cropped
-        page.locator('#reset').click()
-        page.locator('#project').set_input_files([photo,settings_json])
-        assert verify_crop()==cropped
-        print('PASS JSON excludes photo and filename. Both separate and simultaneous imports restore the same cropped pixels.')
-        tab(page,0)
-        key(page,'shape',1)
-        page.locator('#maker [data-estimate]').click()
-        assert page.locator('#breakdown').is_hidden() and 'Orbit' in page.inner_text('#quoteWhy')
-        assert '€' not in page.inner_text('#quoteText')
-        assert not other,other
-        print('PASS hosted pricing, size and colour changes, responsive layout and photo-free drafts.')
-
-        for cfg in [{'mode':'off'},{**config,'contactEmail':'test@a.com?bcc=x@y.com'},None]:
-            settings[0]=cfg
-            page.reload()
-            ready(page)
-            assert page.locator('#maker').is_hidden()
-            page.locator('#printFiles').click()
-            assert page.locator('#printChoice').is_hidden()
-            assert page.locator('[data-dl="stl"]').is_enabled()
-        settings[0]={**config,'mode':'shop','shopUrl':'https://example.org/store'}
-        page.reload()
-        page.locator('#maker [data-estimate]').click()
-        assert page.get_attribute('#makeContact','href')=='https://example.org/store'
-        assert not other,other
-        assert not errors,errors
-        print('PASS disabled or invalid settings preserve DIY. External shop does not receive design parameters.')
-    finally:
-        browser.close()
+from playwright.async_api import async_playwright,expect
+ROOT=Path(__file__).resolve().parents[1]
+PHOTOS=[ROOT/'tests'/ 'fixtures'/n for n in ('photo.png','photo-b.png')]
+URL=(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8766').rstrip('/')+'/studio/'
+async def main():
+ async with async_playwright() as pw:
+  browser=await pw.chromium.launch()
+  page=await browser.new_page(viewport={'width':1280,'height':880},locale='en-GB')
+  page.set_default_timeout(60000)
+  errors=[]
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  # No orders are sent. The mocked service is never contacted.
+  settings=json.loads((ROOT/'docs/settings.json').read_text())
+  settings.update(orderEndpoint='https://orders.test/api/public/order-requests',photoDisc=4,extraPhoto=1.5)
+  await page.route('**/settings.json',lambda r:r.fulfill(json=settings))
+  await page.route('https://orders.test/**',lambda r:r.abort())
+  await page.goto(URL+'?design=Dune')
+  await page.locator('#tourSkip').click()
+  await page.wait_for_function('cards.size>0')
+  count=await page.evaluate('cards.size')
+  assert count<await page.locator('.tile.lamp').count(),count
+  last=page.locator('.tile.lamp').last
+  await last.scroll_into_view_if_needed()
+  await expect(last).to_have_attribute('style',re.compile('.*--thumb.*'))
+  print('PASS deferred design cards and scrolling')
+  await page.locator('#art').click()
+  await page.locator('[data-design="8"]').click()
+  await page.locator('body > #picture').set_input_files(PHOTOS)
+  await page.wait_for_function('s.picture===7&&galleryPhotos().length===2')
+  async def check_zip(roles):
+   await page.locator('#priceButton').click()
+   form=page.locator('#quote')
+   for id in ['orderPhoto','orderPhoto2']:
+    box=form.locator('#'+id);await expect(box).not_to_be_checked();await box.check()
+   for id in ['agreeTerms','agreePrivacy']:await form.locator('#'+id).check()
+   await expect(form.locator('#orderSend')).to_be_disabled()
+   assert (await form.locator('#makeContact').get_attribute('href')).startswith('mailto:')
+   async with page.expect_download() as save:await form.locator('#photoZip').click()
+   z=zipfile.ZipFile(await (await save.value).path())
+   names=json.loads(z.read('Luma_Design.json'))['originalSlots']
+   for i,role in enumerate(roles):
+    assert role in names[i],names
+    assert z.read(names[i])==PHOTOS[i].read_bytes()
+   await form.locator('#exitQuote').click()
+   return z
+  await check_zip(['Picture','Picture'])
+  print('PASS opt-in ZIP preserves both photos byte for byte')
+  await page.evaluate('()=>{tab=5;controls()}')
+  await page.locator('#controls .referencePrint summary').click()
+  for kind in ['mono','colour']:
+   async with page.expect_download() as out:await page.locator('#controls [data-calibrate="'+kind+'"]').click()
+   file=await out.value
+   assert file.suggested_filename.endswith('.stl' if kind=='mono' else '.3mf')
+   if kind=='colour':assert zipfile.ZipFile(await file.path()).testzip() is None
+  print('PASS calibration downloads')
+  await page.locator('#diyTab').click()
+  await page.locator('[data-family="2"]').click()
+  await page.wait_for_function('lumaDIY().state().p.shape===2&&!lumaDIY().state().busy')
+  await page.evaluate("""async()=>{const a=JSON.parse(lumaDIY().saved());a.settings.kit=1;a.settings.lunaTop=1;a.settings.lunaPhoto=1;
+   await lumaDIY().load(new File([JSON.stringify(a)],'Luna.json'))}""")
+  await page.wait_for_function('lumaDIY().state().p.lunaTop===1&&lumaDIY().state().size!==null')
+  z=await check_zip(['Side','Top'])
+  names=json.loads(z.read('Luma_Design.json'))['originalSlots']
+  await page.locator('body > #project').set_input_files([{'name':k,'mimeType':'image/png' if k.endswith('.png') else 'application/json','buffer':z.read(k)} for k in ['Luma_Design.json',*reversed(names)]])
+  await page.wait_for_function('lumaDIY().state().p.lunaTop===1&&lumaDIY().photos().length===2')
+  await page.wait_for_function('lumaDIY().originals().every(p=>!!p.file)')
+  assert await page.evaluate('lumaDIY().photos().map(src=>atob(src.split(",")[1]).length)')==[p.stat().st_size for p in PHOTOS]
+  assert not errors,errors
+  print('PASS Luna side and top round trip')
+  await browser.close()
+asyncio.run(main())

@@ -1,3 +1,4 @@
+import {orderOriginals,originalsZip} from './originals.mjs';
 import bundled from '../docs/settings.json' with {type:'json'};
 import {readSettings,estimate,priceParts,euros,describe,summary,draftLink,designFile} from './quotes.mjs';
 
@@ -84,7 +85,7 @@ export function orderUI(state,download){
     $('orderForm').hidden=!online||sent;$('orderDone').hidden=!online||!sent;
     dialog.querySelector('.attachments').hidden=online||!!price.blocked;
     link.classList.toggle('quiet',online);
-    if(online)preparePhoto();
+    if(!dialog.open)preparePhotos(online,shop||price.blocked);
     const href=shop?config.shopUrl:draftLink(config,design,body);
     link.hidden=!href;
     // Sending is possible only after the customer accepted the privacy policy and the order terms.
@@ -92,20 +93,20 @@ export function orderUI(state,download){
     const box=$('consentBox');box.hidden=!needs;
     if(needs){const before=online?$('orderSend'):link;if(box.nextElementSibling!==before)before.before(box)}
     $('consentHint').hidden=ok;
-    $('orderSend').disabled=sending||!ok;
+    $('orderSend').disabled=sending||!ok||mailOnly;
     link.setAttribute('aria-disabled',String(!ok));
     if(href&&ok)link.href=href;else link.removeAttribute('href');
     if(shop)link.target='_blank';else link.removeAttribute('target');
-    $('attachmentTitle').textContent=shop||!href?'Two files for your custom lamp':'Please attach two files to your email';
+    $('attachmentTitle').textContent=shop||!href?'Two files for your custom lamp':'Attach the settings and original photos';
     link.textContent=shop?'Visit external shop ↗':online?'Or use an email draft ↗':'Request a quote by email ↗';
     $('howTo').textContent=shop?
       'The shop opens separately. Copy the details below to share your design. No photo or settings are transferred.':
       online?'The email draft opens in your mail program. Add your files yourself.':
-      href?'Opens an email draft to '+config.contactEmail+'. Add both files yourself. Nothing is attached or sent automatically.':
+      href?'Opens an email draft to '+config.contactEmail+'. Add your files yourself. Nothing is attached or sent automatically.':
       'Email requests are paused. Keep a copy of the details for later. Your photo stays on this device.';
   }
   // Online order request: the design travels with the form; the photo only when the customer ticks the box.
-  let sent=false,sending=false,photoBlob=null,photoOffered=false,projectFile=null;
+  let sent=false,sending=false,projectFile=null;
   const agreed=()=>$('agreePrivacy').checked&&$('agreeTerms').checked;
   for(const a of dialog.querySelectorAll('[data-legal]'))a.href=legalBase+a.dataset.legal;
   function showProject(){
@@ -124,18 +125,46 @@ export function orderUI(state,download){
   });
   $('orderProjectRemove').addEventListener('click',()=>{projectFile=null;showProject();$('orderProject').focus()});
   const MAX_PHOTO=8*1024*1024;
-  async function preparePhoto(){
-    let blob=null;
-    try{blob=await globalThis.LumaDraft?.currentPhoto?.()||null}catch{}
-    photoBlob=blob&&blob.size<=MAX_PHOTO?blob:null;
-    $('orderPhotoRow').hidden=!photoBlob;
-    // The photo is attached by default the first time it is offered; the customer may untick it.
-    if(!photoBlob){$('orderPhoto').checked=false;photoOffered=false}
-    else if(!photoOffered){$('orderPhoto').checked=true;photoOffered=true}
+  let photos=[],selected=[],mailOnly=false,onlineForm=false;
+  function choices(){
+    selected=photos.filter((_,i)=>$('photoList').children[i].querySelector('input').checked);
+    mailOnly=selected.length>1||selected.some(p=>p.size>MAX_PHOTO);
+    $('photoZip').disabled=!selected.length;
+    $('photoInstructions').textContent=!onlineForm||mailOnly?
+      'Download the ZIP and attach it to the email draft. The online form accepts one photo up to 8 MB.':
+      selected.length?'The selected original will be sent with your request, including any embedded metadata.':
+      'No photos selected. Choose one to send online or several for an email ZIP.';
+    $('orderPhotoRow').textContent=mailOnly?'Use the email draft below for the selected files. Add any 3MF separately.':
+      selected.length?'✓ '+selected[0].name:'';
+    $('orderPhotoRow').hidden=!selected.length;
+    $('orderSend').disabled=mailOnly||sending||!agreed();
   }
+  function preparePhotos(online,hidden){
+    onlineForm=online;
+    photos=hidden?[]:orderOriginals(globalThis.LumaDraft?.originals?.()||[]);
+    $('originals').hidden=!photos.length;
+    if(online)$('orderPhotoRow').before($('originals'));else $('orderForm').before($('originals'));
+    $('photoList').replaceChildren(...photos.map((p,i)=>{
+      const label=document.createElement('label'),box=document.createElement('input');
+      box.type='checkbox';box.id=i?'orderPhoto'+(i+1):'orderPhoto';box.onchange=choices;box.disabled=!p.size;
+      const title=document.createElement('span');title.textContent=p.role;
+      label.append(box,title,' '+(i+1)+' · '+p.label+' · '+(p.size?(p.size/1048576).toFixed(2)+' MB':'Unavailable'));
+      return label
+    }));
+    choices()
+  }
+  $('photoZip').onclick=async()=>{
+    const s=state(),button=$('photoZip');button.disabled=true;
+    try{
+      const data=await originalsZip(s.spec?s.json():designFile(s.p),photos,selected);
+      download('Luma_Originals.zip',data);
+      $('photoInstructions').textContent='Attach Luma_Originals.zip to your email. Only selected photos are included.';
+    }catch{$('photoInstructions').textContent='Could not pack originals. Attach your files manually.'}
+    finally{button.disabled=!selected.length}
+  };
   async function sendRequest(e){
     e.preventDefault();
-    if(sending||!config?.orderEndpoint||!agreed())return;
+    if(sending||mailOnly||!config?.orderEndpoint||!agreed())return;
     const status=$('orderStatus'),name=$('orderName').value.trim(),email=$('orderEmail').value.trim();
     if(!name){status.textContent='Please enter your name.';$('orderName').focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){status.textContent='Please enter a valid email address.';$('orderEmail').focus();return}
@@ -144,11 +173,12 @@ export function orderUI(state,download){
     body.set('name',name);body.set('email',email);body.set('message',$('orderMessage').value.trim());
     body.set('offer',$('offer').value.trim());body.set('language',globalThis.I18n?.lang||'en');
     body.set('designTitle',design.title);body.set('summary',summary(design,price,$('offer').value));
-    body.set('estimateTotal',price.reason?'':(price.total/100).toFixed(2));
+    if(price.blocked)return;
+    body.set('estimateTotal',price.reason||price.incomplete?'':(price.total/100).toFixed(2));
     body.set('design',s.spec?s.json():designFile(s.p));body.set('sourceUrl',location.origin+location.pathname);
     body.set('trap',$('orderTrap').value);
     body.set('privacy','yes');body.set('terms','yes');body.set('policyVersion',POLICY_VERSION);
-    if($('orderPhoto').checked&&photoBlob)body.set('photo',photoBlob,'photo');
+    if(selected.length)body.set('photo',selected[0].blob(),selected[0].name);
     if(projectFile)body.set('project',projectFile,projectFile.name);
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),projectFile?180000:45000),button=$('orderSend');
     sending=true;button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='';
@@ -161,7 +191,7 @@ export function orderUI(state,download){
     }catch{
       status.textContent='We could not send the request. Please try again, or use the email draft below.';
     }finally{
-      clearTimeout(timer);sending=false;button.disabled=!agreed();button.removeAttribute('aria-busy');
+      clearTimeout(timer);sending=false;button.disabled=mailOnly||!agreed();button.removeAttribute('aria-busy');
     }
   }
   $('orderForm').addEventListener('submit',sendRequest);
@@ -183,7 +213,8 @@ export function orderUI(state,download){
   }
   function open(){
     if(!config||state().busy)return;
-    sent=false;photoOffered=false;$('orderStatus').textContent='';showProject();
+    if(sending)return;
+    projectFile=null;sent=false;for(const id of ['agreePrivacy','agreeTerms'])$(id).checked=false;$('orderStatus').textContent='';showProject();
     const s=state();paint(s,priceOf(s));
     $('fileStatus').textContent='';$('requestDetails').open=false;$('quoteStatus').textContent='';
     dialog.showModal();dialog.scrollTop=0;

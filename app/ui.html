@@ -125,6 +125,8 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
 #inkChips i{border-radius:50%;width:13px;height:13px;border:1px solid var(--c-132d3230,#132d3230)}
 #breakdown,#byRequest{margin-top:16px}.costRow{margin-top:11px;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}.costRow small{display:block;font-size:12px;margin-top:1px}.costTotal{padding-top:12px;border-top:1px solid var(--edge);font-size:17px;color:var(--green)}#grandTotal{font-size:21px}
 #quote p{font-size:12px}#offerField{display:block;font-size:12px;margin:10px 0}#offerField input{display:block;width:100%;margin-top:4px}#quote .terms{margin:6px 0 14px}
+#orderForm #originals label{display:flex;align-items:center;gap:8px;font-size:13px;overflow-wrap:anywhere;padding:6px 0}
+#originals input{width:18px;height:18px;flex:none}#photoZip{white-space:normal;max-width:100%}#photoInstructions{margin:8px 0;line-height:1.45}
 #orderForm{border:1px solid var(--edge);border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:10px}#orderForm[hidden],#orderDone[hidden]{display:none}
 #orderForm h3,#orderDone h3{margin:0}#orderForm label{display:grid;gap:4px;font-size:12px}#orderForm input:not([type=checkbox]),#orderForm textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--edge);border-radius:9px;background:var(--c-ffffff,#ffffff);color:inherit}
 #orderForm textarea{resize:vertical}#orderForm .orderCheck{display:flex;gap:8px;align-items:center;font-size:13px}.orderTrap{position:absolute!important;left:-9999px;width:1px!important;height:1px;opacity:0}
@@ -231,6 +233,12 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
       <div class="fileRow"><span>2</span><div><b>Original photo</b><small>Use the full-size JPG, PNG or WebP from your device.</small></div></div>
       <div id="fileStatus" role="status"></div>
     </div>
+    <fieldset id="originals" class="attached" hidden>
+      <legend>Original photos · optional</legend>
+      <div id="photoList"></div>
+      <p id="photoInstructions" role="status"></p>
+      <button id="photoZip" type="button" class="secondary">Download selected originals + settings ↓</button>
+    </fieldset>
     <form id="orderForm" hidden novalidate>
       <h3>Send your order request</h3>
       <label>Your name<input id="orderName" autocomplete="name" maxlength="120" required></label>
@@ -238,7 +246,7 @@ footer{padding:14px 2px;gap:12px}.warn{color:var(--c-8e5016,#8e5016);background:
       <label>Message (optional)<textarea id="orderMessage" maxlength="2000" rows="3"></textarea></label>
       <fieldset class="attached"><legend>Attached to this request</legend>
         <div class="attRow"><span aria-hidden="true">✓</span><div><b>Your design settings</b><small>Attached automatically.</small></div></div>
-        <label class="attRow" id="orderPhotoRow" hidden><input type="checkbox" id="orderPhoto"><div><b>Your original photo</b><small>Attached. Untick to keep it on your device.</small></div></label>
+        <div id="orderPhotoRow" hidden></div>
         <div class="attRow"><span id="orderProjectMark" aria-hidden="true">+</span><div><b>Bambu Studio project (.3mf)</b><small id="orderProjectNote">Optional. Download it in the Print step, then add it here.</small><small id="orderProjectName" hidden></small></div><label class="fileAdd" id="orderProjectAdd"><span>Add file</span><input type="file" id="orderProject" accept=".3mf"></label><button type="button" id="orderProjectRemove" class="link" hidden>Remove file</button></div>
       </fieldset>
       <input id="orderTrap" class="orderTrap" tabindex="-1" autocomplete="off" aria-hidden="true">

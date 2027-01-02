@@ -136,7 +136,8 @@ const deskStand=s=>deskLamp(s)&&s.pedestal!==8;
 function lampBase(s){
  const [name,foot,curve]=lampBases[s.pedestal||0];
  const w=s.i===3||s.i===5?s.w*1.04:Math.max(hardware(s).opening+12,s.w*Math.max(.7,s.r[0]));
- const width=w/curve[6],reach=s.i===5&&s.pedestal===7?Math.max(minTray(s)+12,.28*s.h):s.i===5?Math.max(58,s.w*.38):width;
+ // Keep the full Ø seat and locating lip supported, even on a narrow shade.
+ const width=s.i===5?w/curve[6]:Math.max(w,shadeOpening(s)+48)/curve[6],reach=s.i===5&&s.pedestal===7?Math.max(minTray(s)+12,.28*s.h):s.i===5?Math.max(58,s.w*.38):width;
  return {name,foot:s.pedestal>=5&&s.pedestal<7?s.treeRise:foot,curve,width,reach,slot:reach-10,W:width,H:s.h,stand:true}
 }
 // Build the whole tree on one grid. Two openings run through the
@@ -405,6 +406,6 @@ function mountInput(s,preview=false){
   if(!isArt(s))Object.assign(p,{depth:Math.ceil(minTray(s)),bezel:16});
   args.panel=pairedInput(p);
  }else if(kind==='collar')args.lamp={s,opening:shadeOpening(s),q:s.power===0?routeFor(s):null};
- if(kind!=="panel"&&!preview&&(isArt(s)&&s.stand||deskStand(s)))args.stand=framePartSTL(s,'stand');
+ if(kind!=="panel"&&(isArt(s)&&s.stand||deskStand(s)))args.stand=framePartSTL(s,'stand');
  return args
 }

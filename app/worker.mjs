@@ -3,6 +3,7 @@ import '../gallery/lang.js';
 import '../gallery/i18n.js';
 import {fittings} from './gallery-kit.mjs';
 import {artArchive,sampleArchive} from './artback.mjs';
+import {calibrationFile} from './calibration.mjs';
 import {proof} from './proof.mjs';
 import {fullPreview} from './inspect.mjs';
 import M from 'manifold-3d';
@@ -28,6 +29,10 @@ onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slice
   // Bambu Studio and OrcaSlicer receive a project instead of loose STL files.
   const asProject=slicer==='bambu'||slicer==='orca';
   const fromZip=(zip,title)=>partsProject(Object.entries(unzipSync(zip)).filter(([n])=>n.toLowerCase().endsWith('.stl')).map(([n,data])=>({name:n.slice(0,-4).replaceAll('_',' '),zone:'part',data})),title,(status,k)=>stage(status,k==null?last:48+49*k));
+  if(kind==='reference'){
+   const file=calibrationFile(p,photo,()=>{});
+   postMessage({file,name:named('Luma_Calibration_'+(photo?'CMYW.3mf':'White.stl'))});return
+  }
   if(kind==='galleryProject'){
    stage('Preparing 3MF project',20);
    const file=partsProject(p.parts,p.name,(status,k)=>stage(status,k==null?last:30+68*k));

@@ -30,3 +30,9 @@
 .fileList li:first-child{border-top:0}.fileList li span{text-align:right;opacity:.8}.fileList .sub{margin:8px 0 0}
 button.everything{width:100%;min-height:44px;margin-top:10px;font-weight:650}
 .everythingNote{margin:6px 0 12px}
+.referencePrint{border-top:1px solid var(--edge);margin-top:12px;padding-top:10px;font-size:13px;line-height:1.5}
+.referencePrint summary{font-weight:650;cursor:pointer}
+.referencePrint button{width:100%;margin:5px 0;white-space:normal}
+.referencePrint p{margin:8px 0;overflow-wrap:anywhere}
+.stepsChart{height:22px;border-radius:6px;border:1px solid var(--c-88888866,#8886);background:linear-gradient(to right,rgb(255 255 255) 16.666%,rgb(221 221 221) 16.666% 33.333%,rgb(187 187 187) 33.333% 50%,rgb(136 136 136) 50% 66.667%,rgb(85 85 85) 66.667% 83.333%,rgb(34 34 34) 83.333%)}
+.stepsValues{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-variant-numeric:tabular-nums}

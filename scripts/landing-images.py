@@ -61,7 +61,11 @@ def render(browser, url, work):
             if design == 'Dune':
                 # Capture a real session including the current design thumbnails.
                 page.wait_for_function("""[...document.querySelectorAll('.tile.lamp')]
-                  .every(el=>el.style.getPropertyValue('--thumb'))""")
+                  .every(el=>{
+                    const r=el.getBoundingClientRect(),box=document.getElementById('options').getBoundingClientRect();
+                    return r.bottom<=Math.max(0,box.top)||r.top>=Math.min(innerHeight,box.bottom)||
+                      r.right<=Math.max(0,box.left)||r.left>=Math.min(innerWidth,box.right)||el.style.getPropertyValue('--thumb')
+                  })""")
                 page.screenshot(path=work / 'studio.png', animations='disabled')
                 page.set_viewport_size({'width': 1200, 'height': 630})
                 page.screenshot(path=work / 'share.jpg', quality=91, animations='disabled')

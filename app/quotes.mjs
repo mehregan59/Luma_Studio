@@ -25,6 +25,10 @@ export function readSettings(value){
     config[key]=value[key]??null;
     if(config[key]!==null&&!amount(config[key]))return null;
   }
+  for(const key of ['extraPhoto','photoDisc','extraFinish','joinLabour']){
+    config[key]=value[key]===undefined?0:value[key];
+    if(config[key]!==null&&!amount(config[key]))return null;
+  }
   const {framePercent=30,standPercent=15}=value;
   if(!amount(framePercent)||!amount(standPercent)||framePercent+standPercent>100)return null;
   Object.assign(config,{framePercent,standPercent});
@@ -74,7 +78,14 @@ export function priceParts(config,spec){
   if(frame&&!shade)item('Printed frame',frameFee,frame);
   if(stand)item(stand+' stand',standFee);
   if(colour)item('Full-colour lithophane',cents(tier.colourExtra));
-  const printing=items.reduce((sum,i)=>sum+i.value,0);
+  const extra=(label,rate,n)=>{
+    if(n>0&&config[rate]!==undefined&&config[rate]!==0)item(n+' × '+label,config[rate]===null?null:n*cents(config[rate]));
+  };
+  extra('Additional photo setup','extraPhoto',(spec.photoCount??1)-1);
+  extra('Luna photo disc','photoDisc',spec.disc?1:0);
+  extra('Additional finish colour','extraFinish',(spec.finishes??1)-1);
+  if(power===0)extra('LED join assembly','joinLabour',spec.route?.joins?.length);
+  const printing=items.reduce((sum,i)=>sum+(i.value??0),0);
   const hardware=(label,unit,count=1,note='')=>item(label,unit===null?null:count*cents(unit),note);
   if(power===0){
     const qty=Math.max(1,Math.ceil(total/2000));
@@ -106,9 +117,13 @@ export function priceParts(config,spec){
 }
 
 export function estimate(config,p,d,fitIssue=false,size){
+  const photoCount=p.photoEdits?.length||0;
   // Folding fan: blades, pin, cap and clip, no light kit; the stand is optional.
-  if(d.fan)return priceParts(config,{size,w:d.w,h:d.h,power:3,colour:0,stand:d.fan.stand?'Fan':'',frame:'Pin, cap and clip',problem:''});
+  if(d.fan)return priceParts(config,{size,photoCount,w:d.w,h:d.h,power:3,colour:0,stand:d.fan.stand?'Fan':'',frame:'Pin, cap and clip',problem:''});
+  const inks=palette(p);
+  const finishes=new Set([...(d.tea&&!p.frame?[]:inks.slice(0,p.style===1?p.pin:p.style===2?p.tide:1)),inks[p.matchBase?0:p.standInk]]).size;
   return priceParts(config,{
+    photoCount,finishes,disc:p.shape===2&&!!p.lunaTop&&!d.tea,
     size,w:d.w,h:d.h,power:d.tea?4:p.kit?1:0,teaCount:d.tea?.count,total:d.total,route:d.route,colour:p.colour,
     stand:d.tea?'LED tea-light':(d.tube?plinths:feet)[p.stand],frame:d.tea?(p.frame?'Open M3 frame':''):'Diffuser and '+(p.fastener?'M3 hardware':'snap-in back'),
     problem:d.cutError||(fitIssue?'The fit or LED layout needs a check before pricing.':'')
@@ -154,7 +169,7 @@ export function summary(design,price,offer=''){
   ];
   return ['Hello,','Could you check my files and confirm the final cost, delivery cost and lead time for this Luma design?','',
     ...design.lines,'',...cost,'',
-    ...(Number(offer)>0?['My suggested price – '+euros(cents(Number(offer)))+' excluding shipping','']:[]),'For my custom design, please confirm you received both files (design JSON and original photo).'].join('\n');
+    ...(Number(offer)>0?['My suggested price – '+euros(cents(Number(offer)))+' excluding shipping','']:[]),'Please confirm which files you received (design JSON and any original photos).'].join('\n');
 }
 export function draftLink(config,design,body){
   if(!config?.contactEmail||config.mode!=='quote'||!emailOK(config.contactEmail))return '';
@@ -165,5 +180,7 @@ export function draftLink(config,design,body){
 export function designFile(p){
   // Only copy public parameters supported by this version of the designer.
   const settings=Object.fromEntries(Object.keys(defaults).map(key=>[key,p[key]]));
+  if(p.photoEdits?.length)settings.photoEdits=p.photoEdits.map(e=>Object.fromEntries(
+    ['zoom','dx','dy','brightness','contrast','gamma','invert','rotation','mirror','auto'].filter(k=>typeof e[k]==='boolean'||Number.isFinite(e[k])).map(k=>[k,e[k]])));
   return JSON.stringify({luma:1,version:14,purpose:'quote',settings},null,2);
 }

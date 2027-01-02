@@ -58,12 +58,12 @@
  }
  $('resumeYes').onclick=resume;
  $('resumeNo').onclick=()=>{close();forget()};
- // The photo on the design being shown, for an order request the customer chooses to send.
- async function currentPhoto(){
-  if(simple()){const url=globalThis.lumaDIY?.()?.photo();return url?await fetch(url).then(r=>r.blob()):null}
-  if(s.picture===7&&galleryPhotos().length>1){texture();return await new Promise(ok=>tex.toBlob(ok,'image/png'))}return s.picture===7&&personal?sources.get(personal)||null:null
+ // Expose only files used in the active design. Never rasterise a preview for an order.
+ function originals(){
+  if(simple())return globalThis.lumaDIY?.()?.originals()||[];
+  return s.picture===7&&personal?galleryPhotos().map(({src,file})=>({src,file,role:'Picture'})):[]
  }
- globalThis.LumaDraft={snapshot,currentPhoto,photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
+ globalThis.LumaDraft={snapshot,originals,photo:(f,img)=>{sources.set(img,f);clearTimeout(timer);timer=setTimeout(save,900)},read,forget};
  const draft=read();
  if(draft){offering=true;$('resumeTitle').textContent=draft.title;banner.hidden=false}
 })();

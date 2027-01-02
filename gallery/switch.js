@@ -33,7 +33,7 @@
    const colours=art?[...(frame?[s.finish]:[]),...(stand?[s.baseFinish]:[])].map(i=>'rgb('+materials[i].slice(1).join(',')+')'):[];
    const lines=[picture+' – '+title,finish,stand?'Stand – '+stand:'No stand','Lighting – '+light.name];
    if(s.power===0)lines.push(Wind.label(routeFor(s)),Wind.details(routeFor(s)));
-   return {spec:{size:orderSize(),w:s.w,h:s.h,stand,frame,shade:!art,colour:s.colour,power:s.power,holder:s.holder,
+   return {spec:{photoCount:s.picture===7?galleryPhotos().length:0,finishes:new Set(colours).size,size:orderSize(),w:s.w,h:s.h,stand,frame,shade:!art,colour:s.colour,power:s.power,holder:s.holder,
       teaCount:light.count,total:light.total,route:s.power===0?routeFor(s):null,problem},design:{title,picture,stand,finish,colours,lines},json:galleryJSON}
  }
  const refresh=lumaTools.orderUI(()=>active?{...lastDIY,print:()=>diy.action('printFiles')}:galleryState(),
@@ -64,6 +64,26 @@
    }else{globalThis.syncGalleryPhotos?.();lockTools(false);refresh()}
    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
  }
+ // Only device and pigment settings are passed to the reference print.
+ document.addEventListener('click',e=>{
+   const button=e.composedPath().find(node=>node.dataset?.calibrate);
+   if(!button||button.disabled)return;
+   const source=active?diy.state().p:s,options={};
+   for(const k of ['nozzle','look','cyan','magenta','yellow','ink','strongDots','blend','cluster','x1'])options[k]=source[k];
+   const status=button.closest('details').querySelector('[role=status]');
+   const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
+   const worker=new Worker(url);
+   button.disabled=true;status.textContent='Preparing test…';
+   const done=msg=>{status.textContent=msg;button.disabled=false;worker.terminate();URL.revokeObjectURL(url)};
+   worker.onerror=()=>done('Unable to prepare test.');
+   worker.onmessage=({data})=>{
+     if(data.status)return;
+     if(data.error){done(data.error);return}
+     const a=document.createElement('a');a.download=data.name;a.href=URL.createObjectURL(data.file);
+     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);done(data.name)
+   };
+   worker.postMessage({kind:'reference',p:options,photo:button.dataset.calibrate==='colour',slicer:LumaSettings.slicer})
+ },true);
  const actions={save:'save',info:'guide',diyPrint:'printFiles',diyReset:'reset'};
  document.addEventListener('click',e=>{
    const b=e.target.closest('button');

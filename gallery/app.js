@@ -19,7 +19,11 @@ const icons={frame:'M3 3h18v18H3zM7 7h10v10H7zM3 3l4 4m10 10 4 4M3 21l4-4M17 7l4
 const icon=name=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)));
 const pos=(n,photo=false)=>'--x:'+([.4,50,99.6][n%3])+'%;--y:'+(photo?(n<3?50:99.2):(n<3?.35:90.5))+'%';
-const defaults=gallery.map((_,i)=>({...start(i),...LumaSettings.colourDefaults}));let s=defaults[0],tab=0,live=false,lit=true,personal=null,needsPhoto=false;
+function studioPreset(i){
+ const p={...start(i),...LumaSettings.colourDefaults};
+ return isArt(p)&&p.frame===1&&i!==26?withLight(p,1):p
+}
+const defaults=gallery.map((_,i)=>studioPreset(i));let s=defaults[0],tab=0,live=false,lit=true,personal=null,needsPhoto=false;
 const cam={yaw:0,tilt:.1,zoom:1};
 const render=makeRenderer($('model'));
 const sheet=new Image(),tex=document.createElement('canvas'),tc=tex.getContext('2d',{willReadFrequently:true});
@@ -48,9 +52,10 @@ function syncGalleryPhotos(){
  menu();controls(false);texture();view(true);
 }
 sheet.onload=()=>{texture();draw();paintCards()};sheet.src=sampleArt;
-const cards=new Map();let cardSet='',cardJob=0;
+const cards=new Map();let cardSet='',cardJob=0,cardObserver;
+const photoIds=new WeakMap();let photoId=0;
 // Every card shows the visitor's own photos once they add any, and the samples otherwise.
-function photoSetKey(){return galleryPhotos().map(q=>q.src?.length+':'+q.img.naturalWidth+'x'+q.img.naturalHeight).join('|')}
+function photoSetKey(){return galleryPhotos().map(q=>{if(!photoIds.has(q.img))photoIds.set(q.img,++photoId);return photoIds.get(q.img)}).join('|')}
 function showOwnPhoto(){
  const set=galleryPhotos(),box=$('options');box.classList.toggle('ownPhoto',!!set.length);
  if(!set.length){box.style.removeProperty('--own');return}
@@ -63,10 +68,11 @@ function paintCards(){
  if(!sheet.naturalWidth)return;
  const key=photoSetKey(),own=galleryPhotos();
  if(key!==cardSet){cardSet=key;cards.clear()}
+ cardObserver?.disconnect();
  const job=++cardJob,todo=[];
  for(const node of document.querySelectorAll('.tile.lamp')){
    const i=+node.dataset.design;
-   if(cards.has(i))node.style.setProperty('--thumb','url("'+cards.get(i)+'")');else todo.push(node)
+   if(cards.has(i))node.style.setProperty('--thumb','url("'+cards.get(i)+'")');else{node.style.removeProperty('--thumb');todo.push(node)}
  }
  const paint=node=>{
    const i=+node.dataset.design;
@@ -79,10 +85,31 @@ function paintCards(){
    }
    node.style.setProperty('--thumb','url("'+cards.get(i)+'")')
  };
- // The sample cards are drawn at once. Cards for a new photo follow one per frame so the page stays responsive.
- if(!own.length){todo.forEach(paint);return}
- const next=()=>{if(job!==cardJob)return;const node=todo.shift();if(!node)return;if(node.isConnected)paint(node);setTimeout(next,90)};
- setTimeout(next,90)
+ // Never queue invisible cards. Yield between renders, including the samples.
+ if(typeof IntersectionObserver==='undefined'){todo.forEach(paint);return}
+ const visible=new Set();
+ let scheduled=false;
+ const schedule=()=>{
+   if(scheduled||!visible.size||job!==cardJob)return;
+   scheduled=true;
+   const run=()=>{
+     scheduled=false;
+     if(job!==cardJob||!visible.size)return;
+     const node=visible.values().next().value;
+     visible.delete(node);cardObserver.unobserve(node);
+     if(node.isConnected&&node.getClientRects().length)paint(node);
+     schedule()
+   };
+   if(window.requestIdleCallback)requestIdleCallback(run,{timeout:150});else setTimeout(run,24)
+ };
+ cardObserver=new IntersectionObserver(entries=>{
+   if(job!==cardJob)return;
+   for(const entry of entries){
+     if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target)
+   }
+   schedule()
+ });
+ for(const node of todo)cardObserver.observe(node)
 }
 function sampleTexture(s,personal,tex,tc,printing=false){
  const own=s.picture===7&&personal,src=own?personal:sheet;if(!src.naturalWidth)return;
@@ -146,6 +173,7 @@ function splitView(fast){
 }
 function draw(fast=false){
  if(document.documentElement.classList.contains("simple"))return;
+ previewFittings();
  if(section){drawInside();return}
  if(!live||!image)return;
  cancelAnimationFrame(raf);clearTimeout(timer);
@@ -162,6 +190,7 @@ function fit(){
 }
 new ResizeObserver(fit).observe($('stage'));
 function reset(){
+ cam.inspection=null;
  cam.yaw=[.14,-.12,.08,-.52,.08,-.22,.04,.05][s.i]??-.21;cam.tilt=[-.1,-.04,0,.114,.19,.075,.12,-.12][s.i]??.105;cam.zoom=1;draw()
 }
 function dimensionsUI(){
@@ -197,7 +226,7 @@ function view(mode,fast=false){
  if(section){$('model').hidden=$('glow').hidden=$('resetCam').hidden=true}
  press($('sectionBtn'),section);
  $('glow').classList.toggle('off',!lit);
- press($('live'),!section);press($('bulb'),lit);
+ press($('live'),!section&&!cam.inspection);press($('bulb'),lit);
  $('bulb').innerHTML=icon('sun')+(isArt(s)?'Daylight ':'Light ')+(lit?'on':'off');
  $('hint').textContent=section?(s.power===4?'Top view · LED only':panel(s)?'Light layout':'Centre section · nominal wall'):'Drag to rotate · Pinch to zoom';
  dimensionsUI();draw(fast)
@@ -241,7 +270,7 @@ const settingsNotice='Some of your settings do not fit this shape. Its own setti
 // Returns true when the earlier choices had to be dropped because the new shape cannot use them.
 function carrySettings(from,to){
  if(from===to||from.i===6||to.i===6)return false;
- const same=isArt(from)===isArt(to),keys=(same?isArt(to)?carriedArt:carriedLamp:['colour']).filter(k=>JSON.stringify(from[k])!==JSON.stringify(start(from.i)[k])&&JSON.stringify(from[k])!==JSON.stringify(to[k]));
+ const preset=studioPreset(from.i),same=isArt(from)===isArt(to),keys=(same?isArt(to)?carriedArt:carriedLamp:['colour']).filter(k=>JSON.stringify(from[k])!==JSON.stringify(preset[k])&&JSON.stringify(from[k])!==JSON.stringify(to[k]));
  if(!keys.length)return false;
  const before={};for(const k of keys){before[k]=structuredClone(to[k]);to[k]=structuredClone(from[k])}
  if(isArt(to)&&to.power<2&&to.frame===1)to.depth=Math.max(to.depth,Math.ceil(minTray(to,to.power)));
@@ -509,7 +538,9 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
  if(d.joint){inspectJoints(d.joint);return}
- if(b.id==='resetCam'||b.id==='live'||b.id==='sectionBtn')delete cam.joint;
+ if(b.id==='jointView'){inspectJoints(cam.inspection==='rear'?'close':'rear');return}
+ if(b.id==='jointOpen'){inspectJoints(cam.inspection==='open'?'close':'open');return}
+ if(b.id==='live'||b.id==='sectionBtn'){if(cam.inspection)reset();cam.inspection=null}
  if(d.photoLayout!==undefined){s.photoLayout=+d.photoLayout;photoSession.layout=s.photoLayout;photoSession.layoutAuto=false;controls(false);texture();view(true);return}
  if(d.photoAction){photoAction(d.photoAction);return}
  if(d.photoIndex!==undefined){keepCrop();activePhoto=+d.photoIndex;photoSession.active=activePhoto;personal=galleryPhotos()[activePhoto].img;selectedPictures.set(s.i,personal);restoreCrop();controls(false);texture();view(true);return}
@@ -574,7 +605,7 @@ document.addEventListener('click',e=>{
   case 'undo':{
    // Picture tab: put only the selected photo back to its automatic fit and plain tones. The other photos keep their edits.
    if(tab===1){Object.assign(s,cropStart);if(s.photos?.[activePhoto])s.photos[activePhoto].auto=true;keepCrop();if(photoSession.edits[activePhoto])photoSession.edits[activePhoto].auto=true;texture();controls(false);texture();view(true);notify(galleryPhotos().length>1?'Photo '+(activePhoto+1)+' reset. Your other photos are unchanged.':'Photo edits reset.')}
-   else {let n=s.i,init=start(n);
+   else {let n=s.i,init=studioPreset(n);
     for(const k of ['w','h','twist','sides','ribs','r','low','high','arc'])s[k]=init[k];controls();reset();view(live)}
    break
   }
@@ -656,7 +687,12 @@ $('project').onchange=async e=>{
  const f=designs[0],photos=files.filter(v=>v!==f),photo=photos[0];
  try{
   const file=JSON.parse(await f.text()),a=file.shape;
-  if(file.luma===1&&file.settings){openDIY(f,photo);return}
+  if(photos.length&&file.originalSlots){
+    const slots=file.originalSlots;
+    if(!Array.isArray(slots)||slots.length!==photos.length||!slots.every(n=>photos.some(q=>q.name===n)))throw Error('Choose all original photos with the design JSON.');
+    photos.sort((a,b)=>slots.indexOf(a.name)-slots.indexOf(b.name))
+  }
+  if(file.luma===1&&file.settings){openDIY(f,photo?photos:undefined);return}
   if(f.size>100000)throw Error();
   if(![1,2,3,4,5,6,7,8].includes(file.lumaGallery)||!Number.isInteger(a.i)||a.i<0||a.i>=(file.lumaGallery===1?7:gallery.length))throw Error();
   if(a.i===26){select(26);return}
@@ -723,7 +759,7 @@ el.onpointermove=e=>{
  const old=pointers.get(e.pointerId);if(!old)return;
  const d=pointers.size===2?distance():0;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pointers.size===1){cam.yaw+=(e.clientX-old.x)*.011;cam.tilt=clamp(cam.tilt+(e.clientY-old.y)*.009,-1.25,1.25)}
+ if(pointers.size===1){cam.yaw+=(e.clientX-old.x)*.011;cam.tilt=clamp(cam.tilt+(e.clientY-old.y)*.009,-Math.PI/2,Math.PI/2)}
  else if(d>0)cam.zoom=clamp(cam.zoom*distance()/d,.5,2.4);
  draw(true)
 };
@@ -731,8 +767,8 @@ el.onpointerup=el.onlostpointercapture=el.onpointercancel=e=>{pointers.delete(e.
 el.onwheel=e=>{e.preventDefault();cam.zoom=clamp(cam.zoom*Math.exp(-e.deltaY*.0012),.5,2.4);draw(true)};
 el.onkeydown=e=>{
  if(e.key==='ArrowLeft')cam.yaw-=.15;else if(e.key==='ArrowRight')cam.yaw+=.15;
- else if(e.key==='ArrowUp')cam.tilt=clamp(cam.tilt+.12,-1.25,1.25);
- else if(e.key==='ArrowDown')cam.tilt=clamp(cam.tilt-.12,-1.25,1.25);
+ else if(e.key==='ArrowUp')cam.tilt=clamp(cam.tilt+.12,-Math.PI/2,Math.PI/2);
+ else if(e.key==='ArrowDown')cam.tilt=clamp(cam.tilt-.12,-Math.PI/2,Math.PI/2);
  else if(['+','=','-'].includes(e.key))cam.zoom=clamp(cam.zoom+(e.key==='-'?-.1:.1),.5,2.4);
  else return;e.preventDefault();draw()
 };
@@ -821,10 +857,12 @@ function printPhoto(){
  pic.edited=true;
  return pic
 }
-function getFittings(args){
+function getFittings(args,signal){
  return new Promise((resolve,reject)=>{
   const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),w=new Worker(url);
-  const close=()=>{w.terminate();URL.revokeObjectURL(url)};
+  const abort=()=>{close();reject(Error('Cancelled'))};
+  const close=()=>{signal?.removeEventListener('abort',abort);w.terminate();URL.revokeObjectURL(url)};
+  signal?.addEventListener('abort',abort,{once:true});
   w.onerror=()=>{close();reject(Error('Could not build mounting parts.'))};
   w.onmessage=({data})=>{
    if(data.status)return;
@@ -854,40 +892,98 @@ async function projectParts(picture){
 async function saveStand(file){
  try{
   let data=framePartSTL(s,'stand');
-  if(fixingType(s)!=='panel')data=(await getFittings({stand:data}))[0].data;
+  if(fixingType(s)!=='panel')data=(await getFittings(mountInput(s))).find(q=>q.name==='Stand').data;
   saveFile(file,data,'model/stl')
  }catch(e){notify(e.message)}
 }
 function joinNotes(){
  const type=fixingType(s);
  if(!type)return s.power===2?'Metal socket rings clamp the Ø42 mm shade opening. Use a matching reducer for E14. Support the fixture independently.':'';
- return type==='panel'?'Press four M3 inserts into the housing from behind. Fit the LED, route its wire down and seat the REVO back inside the stepped rim. Fit four M3 × 7 mm screws from behind. Place the picture relief outwards, then press the bezel until all four hooks engage the side windows.':'Fit the LED to the seat and route the wire out below. Seat the shade flange, then slide the two collar halves around the neck. Install four M3 inserts in the collar and four M3 × 8 mm screws from below. The stand supports the assembly by gravity.'
+ return type==='panel'?'Press four M3 inserts into the housing from behind. Fit the LED, route its wire down and seat the REVO back inside the stepped rim. Fit four M3 × 7 mm screws from behind. Place the picture relief outwards, then press the bezel until all four hooks engage the side windows.':'Fit the light, align the rear cable channel and slide the split collar around the shade flange. Fit four M3 inserts in the collar. '+(deskStand(s)?'Nest the seat inside the stand lip. Fit four M3 × 12 mm screws through the stand and LED seat from below.':'Without a stand, fit four M3 × 8 mm screws from below.')
 }
 function jointControls(){
- return fixingType(s)?'<h3 class="spaced">How it fits</h3><div class="segments"><button data-joint="rear">Rear joints</button><button data-joint="open">Exploded</button><button data-joint="close">Assembled</button></div><p class="sub">'+joinNotes()+'</p>':''
+ return fixingType(s)?'<h3 class="spaced">How it fits</h3><div class="segments"><button data-joint="rear">'+(fixingType(s)==='panel'?'Rear joints':'Bottom')+'</button><button data-joint="open">Exploded</button><button data-joint="close">Assembled</button></div><p class="sub">'+joinNotes()+'</p>':''
 }
-async function inspectJoints(mode){
- if(mode==='close'){delete cam.joint;cam.yaw=-.25;cam.tilt=.1;cam.zoom=1;section=false;view(true);return}
- const state=JSON.stringify(s);
- try{
-  LumaBusy.show('Checking frame and rear plate…');
-  const args=mountInput(s,true),meshes=await getFittings(args);
-  if(JSON.stringify(s)!==state)return;
-  const flat=!!args.panel;
-  const parts=meshes.map(({name,mono:{v,t}})=>{
-   const points=[],tris=[];
-   for(let i=0;i<v.length;i+=3)points.push(flat?[v[i],v[i+1],v[i+2]-args.panel.s.depth]:[v[i],v[i+2]-s.h/2,-v[i+1]]);
-   for(let i=0;i<t.length;i+=3){
-    const outside=name==='LED seat'?-5:0;
-    const floor=name==='LED seat'||name==='Rear plate';
-    const recess=floor&&[0,1,2].every(j=>Math.abs(v[t[i+j]*3+2]-outside-.46)<.001);
-    tris.push([points[t[i]],points[t[i+1]],points[t[i+2]],recess?2:0])
+// The same worker and mating geometry serve the assembled view and the downloads.
+// Do not rebuild a lamp because a photo, brightness or finish has changed.
+function fittingKey(s){
+ const {photos,photoLayout,zoom,picture,repeats,offset,vertical,contrast,tone,gamma,invert,rotation,mirror,glow,colour,brightness,look,ink,cyan,magenta,yellow,blend,strongDots,cluster,pitch,nozzle,finish,baseFinish,matchBase,...shape}=s;
+ return JSON.stringify(shape)
+}
+function previewParts(args,meshes){
+ const flat=!!args.panel;
+ const parts=meshes.map(({name,mono:{v,t},screws=[],top})=>{
+   const foot=name==='Stand',points=[],tris=[];
+   const box=foot&&isArt(s)?artSize(s):null;
+   const shift=foot?box? -box.H/2-box.foot:-s.h/2-5-top:-s.h/2;
+   const place=(x,y,z)=>flat?[x,y,z-args.panel.s.depth]:[x,z+shift,(box?.mid||0)-y];
+   let floor=Infinity;
+   for(let i=0;i<v.length;i+=3){
+     points.push(place(v[i],v[i+1],v[i+2]));
+     floor=Math.min(floor,v[i+2])
    }
-   return {name,tris}
-  });
-  cam.joint={state,parts,open:mode==='open',flat};
-  section=false;compare=false;cam.zoom=cam.joint.open?.72:.91;
-  cam.yaw=mode==='rear'?Math.PI-.4:flat?-1.05:-.66;
-  cam.tilt=mode==='rear'?(flat?.23:-1.15):.19;view(true)
- }catch(e){notify(e.message)}finally{LumaBusy.hide()}
+   const marked=foot||name==='LED seat'||name==='Rear plate';
+   const level=floor+(foot?.38:.46);
+   for(let i=0;i<t.length;i+=3){
+     const recess=marked&&[0,1,2].every(j=>Math.abs(v[t[i+j]*3+2]-level)<.002);
+     tris.push([points[t[i]],points[t[i+1]],points[t[i+2]],recess?2:0])
+   }
+   // Display purchased Phillips heads at the actual drilled centres. These
+   // visual references are never part of the printable mesh.
+   for(const [x,y,z] of screws){
+    const point=(r,a,h)=>place(x+r*Math.cos(a),y+r*Math.sin(a),z-h);
+    const center=point(0,0,1.94);
+    for(let i=0;i<32;i++){
+     const a=i*Math.PI/16,b=(i+1)*Math.PI/16;
+     const A=point(2.85,a,.08),B=point(2.85,b,.08),C=point(2.5,a,1.94),D=point(2.5,b,1.94);
+     tris.push([A,C,B,3],[B,C,D,3],[C,center,D,3])
+    }
+    for(const [u,w] of [[1.82,.38],[.38,1.82]]){
+     const [a,b,c,d]=[[-u,-w],[u,-w],[u,w],[-u,w]].map(([i,j])=>place(x+i,y+j,z-1.98));
+     tris.push([a,b,c,4],[a,c,d,4])
+    }
+   }
+   return {name,tris,screwCount:screws.length}
+ });
+ return {parts,flat}
+}
+function previewFittings(){
+ const kind=fixingType(s),standOnly=!kind&&isArt(s)&&!!s.stand;
+ const needed=(kind||standOnly)&&!fitIssue(s);
+ const key=needed?fittingKey(s):'';
+ if(cam.inspection&&(!needed||cam.kind!==kind))cam.inspection=null;
+ cam.kind=kind;
+ press($('live'),!section&&!cam.inspection);
+ if(!section)$('hint').textContent=cam.inspection==='open'?(kind==='panel'?'Snap bezel · housing · stepped LED back':'Split collar · LED seat · base'):cam.inspection==='rear'&&kind?(kind==='panel'?'REVO · 4 × M3 × 7 mm':deskStand(s)?'REVO · 4 × M3 × 12 mm':'REVO · 4 × M3 × 8 mm'):'Drag to rotate · Pinch to zoom';
+ $('jointView').hidden=section||!needed;
+ $('jointView').textContent=kind==='panel'?'Rear':'Bottom';
+ $('jointOpen').hidden=section||!kind||!needed;
+ press($('jointOpen'),cam.inspection==='open');
+ press($('jointView'),cam.inspection==='rear');
+ if(cam.fitKey===key)return;
+ cam.fitKey=key;delete cam.joint;
+ clearTimeout(cam.fitTimer);cam.fitController?.abort();
+ if(!needed)return;
+ const controller=cam.fitController=new AbortController();
+ cam.fitTimer=setTimeout(async()=>{
+   try{
+    const args=mountInput(s,true),meshes=await getFittings(args,controller.signal);
+    if(cam.fitKey!==key||controller.signal.aborted)return;
+    cam.joint=previewParts(args,meshes);
+    draw()
+   }catch(error){
+    if(controller.signal.aborted)return;
+    notify(error.message);$('hint').textContent=error.message
+   }
+ },120)
+}
+function inspectJoints(mode){
+ section=false;compare=false;
+ cam.inspection=mode;
+ if(mode==='close'){reset();view(true);return}
+ const flat=fixingType(s)==='panel',rear=mode==='rear';
+ cam.zoom=rear?(flat?1.12:1.04):flat?.80:.78;
+ cam.yaw=rear?Math.PI:flat?-1.06:-.66;
+ cam.tilt=rear?(flat?.08:-Math.PI/2):flat?.16:-.26;
+ view(true)
 }

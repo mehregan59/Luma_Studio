@@ -35,7 +35,7 @@ async def main():
   await form.get_by_label('Your name',exact=True).fill('Automated check');await form.get_by_label('Email address',exact=True).fill('nobody');await send.click()
   await expect(form.locator('#orderStatus')).to_have_text('Please enter a valid email address.')
   await form.get_by_label('Email address',exact=True).fill('check@example.org');await form.get_by_label('Message (optional)',exact=True).fill('Browser check')
-  box=form.locator('#orderPhoto');await expect(box).to_be_visible();await expect(box).to_be_checked()
+  box=form.locator('#orderPhoto');await expect(box).to_be_visible();await expect(box).not_to_be_checked();await box.check()
   await page.evaluate("document.querySelector('#orderTrap').value='browser-check'")
   await send.click();done=dialog.locator('#orderDone');await expect(done).to_be_visible(timeout=60000);await expect(form).to_be_hidden()
   ref=await dialog.locator('#orderRef').inner_text();assert ref.startswith('LUMA-') and len(ref)==13,ref;refs.append(ref)

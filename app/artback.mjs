@@ -102,6 +102,10 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,route}){
   return {name,orient:'z',mono:{v:mesh.vertProperties,t:mesh.triVerts}}
  }
  const result=[solid(front,'Frame'),solid(back,'Rear plate')];
+ if(bezel){
+  result[1].screws=[];
+  for(const {x,y} of stations(inner,outer))for(const side of [-1,1])result[1].screws.push([side*(x+4),y,0])
+ }
  if(bezel)result.push({...solid(bezel,'Snap bezel'),orient:'flip'});
  if(mounts){
   for(const a of [...mounts.shown,...mounts.hardware]){

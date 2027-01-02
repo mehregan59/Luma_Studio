@@ -784,7 +784,7 @@ async function load(file,photo,original){
  try{
   if(photo){
    const files=Array.isArray(file)?file:[file],existing=waitingForPhoto?[]:photos,existingCount=existing.length;LumaPhoto.checkCount(existingCount+files.length);keepPhotoEdit();
-   const set=[];for(const f of files){const src=await read(f),img=await image(src);set.push({src,img})}
+   const set=[];for(const f of files){const src=await read(f),img=await image(src);set.push({src,img,file:f})}
    const restore=waitingForPhoto,saved=restore&&p.photoEdits?.length?p.photoEdits.map(LumaPhoto.fromDIY):photoSession.edits.slice(0,existing.length);
    photos.splice(0,photos.length,...existing,...set);photoSession.photos=photos;activePhoto=existingCount;photoSession.active=activePhoto;source=photos[activePhoto].img;custom=photos[activePhoto].src;
    const fresh=()=>LumaPhoto.fromDIY({auto:true});
@@ -810,8 +810,11 @@ async function load(file,photo,original){
    const quote=a.purpose==='quote';
    if(original&&!quote)throw Error('Choose a Luma settings JSON and the original photo, or open a saved project on its own.');
    v.photoEdits=LumaPhoto.readEdits(a.settings.photoEdits);
-   const picture=quote?(original?await read(original):''):(a.photo||'');
-   LumaPhoto.clearSession();photos=photoSession.photos;activePhoto=0;if(!quote&&Array.isArray(a.photos)&&a.photos.length){LumaPhoto.checkCount(a.photos.length);for(const src of a.photos)photos.push({src,img:await image(src)});source=photos[0].img}else if(picture){source=await image(picture);photos.push({src:picture,img:source})}
+   const originals=original?[original].flat():[];
+   if(originals.length&&v.photoEdits.length>1&&originals.length!==v.photoEdits.length)throw Error('Choose all original photos with the design JSON.');
+   const files=quote?await Promise.all(originals.map(read)):a.photos?.length?a.photos:a.photo?[a.photo]:[];
+   const picture=files[0]||'';
+   LumaPhoto.clearSession();photos=photoSession.photos;activePhoto=0;if(files.length){LumaPhoto.checkCount(files.length);for(const src of files)photos.push({src,img:await image(src),file:originals[photos.length]});source=photos[0].img}
    photoSession.photos=photos;photoSession.layout=v.photoLayout??0;photoSession.layoutAuto=false;photoSession.edits=photos.length?(v.photoEdits.length===photos.length?v.photoEdits.map(LumaPhoto.fromDIY):photos.map(()=>LumaPhoto.fromDIY({auto:true}))):[];
    if(photos.length&&v.photoEdits.length!==photos.length)v.photoEdits=photos.map(()=>Object.fromEntries(photoKeys.map(k=>[k,v[k]])));
    waitingForPhoto=quote&&!picture;
@@ -927,7 +930,8 @@ for(let b of root.querySelectorAll('header .action'))b.insertAdjacentHTML('after
 update();screen();build();
 
 
- return {load,syncPhotos:()=>{syncSharedPhotos();update();screen(true);draw(true)},photos:()=>photos.map(q=>q.src),saved:()=>JSON.stringify({luma:1,version:14,settings:p,photos:photos.map(q=>q.src),photo:custom,checks}),action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>{if(!custom)return '';if(photos.length<2)return custom;const c=document.createElement('canvas');c.width=1200;c.height=Math.round(1200*d.lightHeight/d.lightWidth);const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);LumaPhoto.compose(g,photos.map(q=>q.img),p.photoEdits,c.width,c.height,p.photoLayout);return c.toDataURL('image/png')}};
+ return {load,syncPhotos:()=>{syncSharedPhotos();update();screen(true);draw(true)},photos:()=>photos.map(q=>q.src),saved:()=>JSON.stringify({luma:1,version:14,settings:p,photos:photos.map(q=>q.src),photo:custom,checks}),action:id=>$(id).click(),family:i=>change('shape',i),state,photo:()=>custom||'',originals:()=>photos.map(({src,file},i)=>({src,file,role:!hasTop()?'Picture':photos.length===1?'Side + top':i===p.lunaPhoto?'Top':'Side'}))};
+
 
 }
 if(document.getElementById('diy-source'))globalThis.lumaTools={mount,orderUI,designFile,colourSample:galleryColourSample};

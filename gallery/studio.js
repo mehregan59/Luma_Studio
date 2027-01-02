@@ -52,7 +52,7 @@ function frameControls(){
  '<h3>Outside measurements</h3><div class="numgrid">'+numberField('stockW','Outer width')+numberField('stockH','Outer height')+numberField('stockT','Thickness')+'</div>'+
  '<p class="sub">The insert is centred with a gap on each side. The existing frame is a visual reference. The stand uses the outside measurements.</p>'+
  '<button class="custom wide spaced" data-switch="1">Position picture</button><button class="primary wide spaced" id="export">Export insert STL</button>';
- return head+'<div class="row slim"><h3>Draw the rim</h3><button data-curve="mould" data-val="0" class="link">Reset</button></div>'+
+ return head+(s.power===3?'<p class="note">Daylight keeps the back open. Choose a USB puck or strip for a screw-mounted REVO back.</p><button class="custom wide" data-switch="2">Choose light ↗</button>':'')+'<div class="row slim"><h3>Draw the rim</h3><button data-curve="mould" data-val="0" class="link">Reset</button></div>'+
  '<p class="sub">Shape the raised edge from the picture out to the frame.</p>'+profilePanel('mould',['Crown','Slope','Ripple'])+
  '<div class="row spaced"><h3>Frame finish</h3><small>'+materials[s.finish][0]+'</small></div>'+palette('finish')+
  '<div id="frameReadout" class="note"></div>'+artIssue+
