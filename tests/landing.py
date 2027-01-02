@@ -11,14 +11,14 @@ async def main():
    page.on('pageerror',lambda e:errors.append(str(e)));return ctx,page,errors
   # 1 Languages and phone width
   for locale,title,cta in [('en-GB','Your photo, glowing in a lamp you designed.','Start designing'),('fr-FR','Votre photo, illuminée dans une lampe que vous avez conçue.','Commencer à créer'),('de-DE','Ihr Foto, leuchtend in einer Lampe, die Sie selbst gestaltet haben.','Jetzt gestalten')]:
-   for w in (1280,390,360):
+   for w in (1280,390,360,320):
     ctx,page,errors=await fresh(w,844,locale);await page.goto(URL)
     await expect(page.get_by_role('heading',level=1)).to_have_text(title);await expect(page.get_by_role('link',name=cta,exact=True)).to_be_visible()
     assert await page.evaluate("document.documentElement.lang")==locale[:2]
     sw=await page.evaluate("document.documentElement.scrollWidth");assert sw<=w,(locale,w,sw)
     missing=await page.evaluate("[...document.querySelectorAll('[data-t]')].filter(e=>!e.textContent.trim()).length");assert missing==0
     assert not errors,errors;await ctx.close()
-  print('PASS landing page in English, French and German fits 1280, 390 and 360 px without sideways scrolling')
+  print('PASS landing page in English, French and German fits 1280, 390, 360 and 320 px without sideways scrolling')
   # 2 Order facts come from the public settings; language switch is remembered
   ctx,page,errors=await fresh();await page.goto(URL)
   await expect(page.locator('#orderFacts')).to_contain_text('230 mm')

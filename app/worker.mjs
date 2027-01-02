@@ -1,6 +1,7 @@
 import {galleryColourArchive} from './gallery-colour.mjs';
 import '../gallery/lang.js';
 import '../gallery/i18n.js';
+import {fittings} from './gallery-kit.mjs';
 import {artArchive,sampleArchive} from './artback.mjs';
 import {proof} from './proof.mjs';
 import {fullPreview} from './inspect.mjs';
@@ -12,6 +13,7 @@ import {stl,kit,project,projects,colourSet,partsProject} from './print.mjs';
 import {unzipSync,zipSync,strToU8} from 'fflate';
 import {fanPlates,fanNotes} from './fan.mjs';
 import {families,bedInfo,layout,feet,plinths} from './spec.mjs';
+const wasm=()=> 'WASMSTRING';
 onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slicer}})=>{
  globalThis.I18n.lang=lang||'en';globalThis.LumaTarget=slicer;
  // Name the program a project was written for, so that files for two slicers are not confused.
@@ -46,6 +48,11 @@ onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slice
    const test=kind==='fantest';
    stage('Building fan blades',14);
    const plates=fanPlates(p,img,{test,tell:(status,k)=>stage(status,14+30*k)});
+   const base=plates.find(q=>q.name==='Fan stand');
+   if(base){
+    const engine=await M({locateFile:()=> 'inline.wasm',wasmBinary:Uint8Array.from(atob(wasm()),c=>c.charCodeAt(0))});engine.setup();
+    base.data=new Uint8Array(fittings(engine,{stand:base.data,fan:true})[0].data)
+   }
    if(asProject){postMessage({file:partsProject(plates,test?'fan fit test':'fan',(status,k)=>stage(status,k==null?last:48+49*k)),name:named(test?'Fan_Fit_Test.3mf':'Fan_Kit.3mf')});return}
    stage('Preparing print files',70);
    const out={};for(const q of plates)out[q.name.replaceAll(',','').replaceAll(' ','_')+'.stl']=[q.data,{level:1}];
@@ -72,7 +79,8 @@ onmessage=async({data:{p,img,kind,photo,photos,checks,waitingForPhoto,lang,slice
    postMessage({file,name:named('Luma_Colour_Proof.3mf')});return
   }
   if(kind!=='show')stage('Starting geometry engine',13);
-  const mod=await M({locateFile:()=> 'inline.wasm',wasmBinary:Uint8Array.from(atob('WASMSTRING'),c=>c.charCodeAt(0))});mod.setup();
+  const mod=await M({locateFile:()=> 'inline.wasm',wasmBinary:Uint8Array.from(atob(wasm()),c=>c.charCodeAt(0))});mod.setup();
+  if(kind==='fittings'){postMessage({items:fittings(mod,p)});return}
   if(kind==='galleryColour'){
    stage('Separating gallery colour layers',31);
    const file=await galleryColourArchive(mod,p.s,p.outline,img,tell,p.parts);

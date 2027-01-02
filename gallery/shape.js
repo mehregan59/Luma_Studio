@@ -372,9 +372,14 @@ function photoWindow(s){
 }
 function tilePoint(s,u,t){
  const a=2*u-1,v=Math.abs(a),q=Math.min(.99999,v);
+ let lo=0,hi=1,z=0;
+ if(s.i===5)hi=1-Math.min(.59,s.w/(2*s.h))*(1-Math.sqrt(Math.max(0,1-a*a)));
+ if(s.i===2){
+  const R=s.w/(2*Math.sin(.725));
+  return [(u-.5)*s.w,t+.061*Math.sin(TAU*u),Math.sqrt(R*R-(a*s.w*.5)**2)-R*Math.cos(.725)]
+ }
  if(s.i===14)return [(u-.5)*s.w*profile(s,t),t,0];
  if(s.i===STAR)return starPoint(s,u,t);
- let lo=0,hi=1,z=0;
  if(s.i===9){
   const half=s.arc*Math.PI/360,R=s.w/(2*Math.sin(half));
   z=Math.sqrt(R*R-(a*s.w*.5)**2)-R*Math.cos(half)
@@ -427,7 +432,10 @@ function radius(s,theta,t){
   const turn=s.ribs*(angle+(s.i===19?.3*Math.sin(TAU*t):0));
   a*=s.i===18?1-.2*Math.abs(frac(turn/TAU)-.5):1-(s.i===19?.07:.045)*(1-Math.cos(turn))
  }
- if(s.i!==3&&(s.power===0||s.power===1||s.power===2))a=mix(shadeOpening(s)/2+4,a,border(s,t));
+ if(s.power<2||s.power===2){
+  a=mix(shadeOpening(s)/2+4,a,border(s,t));
+  if(s.power<2)a+=2*clamp((2.3-t*s.h)/.6,0,1)
+ }
  return a
 }
 function analyse(s){
@@ -443,25 +451,37 @@ function analyse(s){
 // Sample a picture using angular position. Fade to a consistent thickness at joins and rims.
 function tone(s,pic,u,t){
  const multi=s.picture===7&&s.photos?.length>1;const f=panel(s)?u:frac(.5+(photoU(s,u,t)-.5)*(multi?1:s.repeats));
- const ix=Math.floor(f*(pic.w-1)),iy=Math.floor((1-t)*(pic.h-1)),p=(ix+iy*pic.w)*4;
- const contrast=multi?1:s.contrast;const z=pic.rgba,lum=clamp(((z[p]*.2126+z[p+1]*.7152+z[p+2]*.0722)/255-.5)*contrast+.5,0,1);
+ const u0=clamp(f,0,1)*(pic.w-1),v0=(1-clamp(t,0,1))*(pic.h-1);
+ const ix=Math.floor(u0),iy=Math.floor(v0),p=(ix+iy*pic.w)*4;
+ const contrast=multi||pic.edited?1:s.contrast,z=pic.rgba;
+ const light=i=>z[i]*.2126+z[i+1]*.7152+z[i+2]*.0722;
+ const dx=ix===pic.w-1?0:4,dy=iy===pic.h-1?0:4*pic.w;
+ const l=mix(mix(light(p),light(p+dx),u0-ix),mix(light(p+dy),light(p+dy+dx),u0-ix),v0-iy);
+ const lum=clamp((l/255-.5)*contrast+.5,0,1);
  return mix(.52,lum,Math.min(1,Math.min(f,1-f)*60,Math.min(t,1-t)*s.h/2.5))
 }
 function dimensions(s){
- if(isArt(s)){
-   const cols=4*Math.ceil(s.w/.5/4),rows=Math.ceil(s.h/.5);
+ const width=panel(s)?s.w:wrapWidth(s),target=Math.max(.06,s.pitch??.2);
+ // Bound the size of one binary STL before allocating it, especially on phones.
+ const pitch=target;
+ if(panel(s)){
+   const cols=4*Math.ceil(s.w/pitch/4),rows=Math.ceil(s.h/pitch);
    return {cols,rows,triangles:4*(cols*rows+cols+rows)}
  }
  let m=s.sides||6;
- const cols=Math.ceil(clamp(Math.PI*s.w/.95,260,650)/m)*m,rows=Math.ceil(clamp(s.h/.72,130,340));
+ const cols=Math.ceil(Math.max(64,width/pitch)/m)*m,rows=Math.ceil(s.h/pitch);
  return {cols,rows,triangles:4*cols*(rows+1)}
 }
 // Closed annular wall, open at both ends. Coordinates are in millimetres, Z up.
-function testSTL(s,pic){
- if(!isArt(s)&&s.i!==6&&!bedside(s.i))throw Error('Use Create shape to make a test shell.');
+function testSTL(s,pic,indexed=false){
+
  if(!allowed(s.i).includes(s.power)||![14,27].includes(s.holder)||fitIssue(s))throw Error('Review the lighting fit.');
  const {cols,rows,triangles}=dimensions(s);
- const b=new ArrayBuffer(84+50*triangles),dv=new DataView(b);
+ if(triangles>24000000)throw Error('Large print. Increase image spacing or reduce the size. No detail was silently removed.');
+ const xyz=indexed?new Float32Array(6*(cols+1)*(rows+1)):null,ids=indexed?new Uint32Array(3*triangles):null;
+ let next=0,offset=0;
+ const finish=()=>indexed?{v:xyz.subarray(0,next*3),t:ids}:b;
+ const b=new ArrayBuffer(indexed?84:84+50*triangles),dv=new DataView(b);
  dv.setUint32(80,triangles,true);
  let pos=84;
  function f(x){dv.setFloat32(pos,x,true);pos+=4}
@@ -469,9 +489,16 @@ function testSTL(s,pic){
   const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],i=c[0]-a[0],j=c[1]-a[1],k=c[2]-a[2];
   const x=v*k-w*j,y=w*i-u*k,z=u*j-v*i,len=Math.hypot(x,y,z);
   if(!(len>1e-10))throw Error('Degenerate face. Change the outline.');
+  if(indexed){
+   for(const p of [a,b,c]){
+    if(p.id===undefined){p.id=next++;xyz.set(p,3*p.id)}
+    ids[offset++]=p.id
+   }
+   return
+  }
   f(x/len);f(y/len);f(z/len);for(const q of [a,b,c]){f(q[0]);f(q[1]);f(q[2])}pos+=2
  }
- if(isArt(s)){
+ if(panel(s)){
   const quad=(a,b,c,d)=>{face(a,b,c);face(a,c,d)};
   let prev;
   for(let j=0;j<=rows;j++){
@@ -496,14 +523,14 @@ function testSTL(s,pic){
    }
    prev=row
   }
-  if(pos!==b.byteLength)throw Error('Incomplete file.');
-  return b
+  if(indexed?offset!==ids.length:pos!==b.byteLength)throw Error('Incomplete file.');
+  return finish()
  }
  function ring(k){
   let a=[],b=[],t=k/rows,z=t*s.h;
   for(let i=0;i<cols;i++){
    const u=i/cols,theta=TAU*(u-.5),r=radius(s,theta,t),x=Math.sin(theta),y=-Math.cos(theta);
-   const inner=r-wall(s,t,tone(s,pic,u,t));
+   const inner=r-wall(s,t,tone(s,pic,u,t))-(s.power<2?2*clamp((2.3-z)/.6,0,1):0);
    if(!(inner>1))throw Error('Increase the neck diameter.');
    a.push([x*r,y*r,z]);b.push([x*inner,y*inner,z])
   }
@@ -519,8 +546,8 @@ function testSTL(s,pic){
   const [c,d]=ring(i);join(a,c);join(d,b0);a=c;b0=d
  }
  join(a,b0);
- if(pos!==b.byteLength)throw Error('Incomplete file.');
- return b
+ if(indexed?offset!==ids.length:pos!==b.byteLength)throw Error('Incomplete file.');
+ return finish()
 }
 if(typeof module!=='undefined')module.exports={photoWindow,bedside,isArt,gallery,lightCircle,teaSizing,artSize,frameIssue,withLight,choiceIssue,minTray,syncInsert,throat,start,analyse,testSTL,dimensions,hardware,fitIssue,allowed,tilePoint,radius,wall};
 

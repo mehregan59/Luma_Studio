@@ -37,7 +37,7 @@ function routeControls(){
  const size=(k,title)=>range(k,title,...Wind.limits[k].slice(0,2),' mm',Wind.limits[k][2]);
  return '<h3 class="spaced">LED layout</h3><div class="routeChoices">'+segments('routing',modes)+'</div>'+
  '<p class="sub">Auto tries continuous routes first. Cut &amp; Join is optional and requires a reconnectable strip.</p>'+
- (s.routing!==1&&s.routing!==2?segments('axis',[['Auto direction',0],['Vertical',1],['Horizontal',2]])+size('spacing','Target row spacing'):'')+size('margin','Edge clearance')+
+ (s.routing!==1&&s.routing!==2?segments('axis',[['Auto direction',0],['Vertical',1],['Horizontal',2]])+size('spacing','Target row spacing'):'')+size('margin','Top / bottom clearance')+size('sideMargin','Left / right clearance')+
  (s.routing===4?'<h3 class="spaced">Electrical connection</h3>'+segments('join',[['Solder wires',0],['Solderless',1]])+
  '<p class="note warn">Unplug first. Use only a strip approved for reconnection. Cut on marks and match polarity. '+Wind.alt+'</p>'+
  (s.join?size('plugW','Connector width')+size('plugL','Connector length')+size('plugH','Connector height'):'')+

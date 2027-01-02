@@ -1,3 +1,4 @@
+import {mark,underside} from './revo.mjs';
 import {retainers,coupon} from './retainers.mjs';
 import {finish} from './texture.mjs';
 import {layout,rad,polar,pi,rnd,styles,feet,plinths} from './spec.mjs';
@@ -527,6 +528,10 @@ export function construct(mod,p){
  const issues=[];
  for(let q of terms){
   let solid=q.m.simplify(.00018);
+  if(!p.calibration&&q.zone==='rear')solid=mark(mod,solid,0,0,0,Math.min(38,A*.99));
+  if(!p.calibration&&p.kit===2&&q.zone==='foot'){
+   solid=tube?underside(mod,solid):underside(mod,solid.rotate([90,0,0])).rotate([-90,0,0])
+  }
   if(q.zone!=='locks'&&solid.decompose().length!==1)issues.push(q.name+' has disconnected sections');
   if(q.zone==='foot'&&!p.matchBase){
    q.idx=p.standInk;

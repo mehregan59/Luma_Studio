@@ -21,6 +21,13 @@ async def main():
   await page.goto(URL+'studio/?design=Heart',wait_until='domcontentloaded');await page.get_by_role('button',name='Skip tour',exact=True).click()
   await expect(page.locator('#name')).to_have_text('Heart');await expect(page.locator('#boot')).to_be_hidden()
   await page.goto(URL);await expect(page.get_by_role('heading',level=1)).to_have_text('Your photo, glowing in a lamp you designed.')
+  images=await page.evaluate('''async () => Promise.all(Array.from(document.images,async img=>{
+    img.loading='eager'
+    await img.decode()
+    return [new URL(img.src).searchParams.has('v'),img.naturalWidth,img.naturalHeight]
+  }))''')
+  assert len(images)>=9 and images[0]==[True,1600,1000] and all(i==[True,640,640] for i in images[1:]),images
+  print('PASS versioned Studio image and all design cards load offline')
   await ctx.set_offline(False);assert not errors,errors
   print('PASS after one visit the landing page and the studio open without a connection')
   await browser.close()

@@ -89,6 +89,8 @@ npm test --prefix app
 npm run test:all --prefix app
 ```
 
+To refresh the home page images after changing previews, build Studio first. Run `python3 scripts/landing-images.py`, then `python3 scripts/combine.py`. The capture script uses Playwright Chromium and ImageMagick with a clean local browser profile. Supply one or more names such as `Dune Luna` for a partial refresh. Dune also updates the main screenshot and social image. Commit the new images, generated home page and service worker together.
+
 Edit the Simple DIY source in `app/` and the gallery source in `gallery/`. The build regenerates the embedded designer, both complete HTML copies, the sample guide and the cable test. See [checks](docs/VALIDATION.md), [hosting](PUBLISHING.md) and [third-party notices](THIRD_PARTY_NOTICES.txt).
 
 ## Unified settings and colour pictures

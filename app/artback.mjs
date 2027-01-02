@@ -2,6 +2,7 @@
 // millimetres, measuring Z from the outside of its removable back.
 import {zipSync,strToU8} from 'fflate';
 import {retainers,coupon} from './retainers.mjs';
+import {mark} from './revo.mjs';
 import {stl} from './print.mjs';
 
 function stations(inner,outer){
@@ -78,7 +79,22 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,route}){
   parts.push(...mounts.feet)
  }
  front=M.difference([front,...tools]);
- const back=M.difference([M.union(parts),...drills]);
+ const back=mark(mod,M.difference([M.union(parts),...drills]),0,cy,0,Math.min(38,s.w*.39,s.h*.33));
+ // The slide-in bezel traps the insert against the carrier. Four hooks
+ // deflect inward into pockets and release through the outer side wall.
+ let bezel;
+ if(s.fastener){
+  const z=s.depth+.12,slab=cube(860,860,z+1,-430,-430,-1);
+  const tabs=[],sockets=[];
+  for(const {x,y} of stations(inner,outer))for(const side of [-1,1]){
+   const at=m=>m.rotate([0,0,side===1?0:180]).translate([side*(x+3.3),y,z]);
+   tabs.push(at(xz([[0,.55],[0,-9.3],[1.16,-9.3],[2.18,-7.75],[2.18,-6.64],[1.35,-6.12],[1.35,.55]],7.6)));
+   sockets.push(at(slot(-1.3,1.66,8.2,-9.67,1)),at(slot(-.45,100,8.5,-9.56,-5.94)))
+  }
+  bezel=M.union([front.subtract(slab),...tabs]);
+  front=M.difference([front.intersect(cube(860,860,z+.85,-430,-430,-1)),...sockets]);
+  if(bezel.intersect(back).volume()>.0001||bezel.intersect(front).volume()>.0001)throw Error('Increase the depth to clear the front hooks.');
+ }
  if(front.intersect(back).volume()>.0001)throw Error('Rear plate interference. Increase the border or adjust the profile.');
  function solid(m,name){
   if(m.status()!=='NoError'||m.volume()<1||m.decompose().length!==1)throw Error('Check the '+name+' fit. Try a wider border.');
@@ -86,6 +102,7 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,route}){
   return {name,orient:'z',mono:{v:mesh.vertProperties,t:mesh.triVerts}}
  }
  const result=[solid(front,'Frame'),solid(back,'Rear plate')];
+ if(bezel)result.push({...solid(bezel,'Snap bezel'),orient:'flip'});
  if(mounts){
   for(const a of [...mounts.shown,...mounts.hardware]){
    if(a.intersect(back).volume()>.001||a.intersect(front).volume()>.001)throw Error('Connector or locking cap interference. Increase spacing or edge clearance.')
@@ -95,7 +112,7 @@ export function pairedArt(mod,{s,tris,inner,outer,cy,route}){
  return result
 }
 export function artArchive(mod,p){
- const [frame,back,caps]=pairedArt(mod,p),s=p.s;
+ const [frame,back,...rest]=pairedArt(mod,p),s=p.s,bezel=s.fastener?rest.shift():null,caps=rest[0];
  const guide=[
  'Luma Studio · Photo art · test fit in millimetres',
  'Use these two parts together. The separate open frame has no fastener sockets.',
@@ -105,9 +122,9 @@ export function artArchive(mod,p){
  'Try the fit unpowered. Check insert clearance, tab flexibility and cable space before installation.',
  s.fastener?'Use four M3 heat-set inserts for 4 mm bores (5.6 mm deep). Confirm the insert maker’s dimensions first. Fit M3 × 7 mm pan heads from behind. Check the screw length before tightening.':'Press the four tabs into their windows. To open, gently depress the tabs through the side windows, one side at a time.',
  s.power?'Seat the USB puck on its adhesive in the locating ring with the wire facing down.':globalThis.Wind.label(p.route)+' · '+globalThis.Wind.note+' '+globalThis.Wind.fitting(s,p.route),
- 'Place the picture against the front ledge. Run the wire out through the bottom notch and the stand groove. Keep the dimmer outside. Never pinch the cable.'
+ 'Set the picture relief facing out against the inner ledge. Align the front bezel and press all four hooks into their side windows. Run the wire out through the bottom notch and the stand groove. Keep the dimmer outside. Never pinch the cable.'
  ].join('\n');
- const files={...extras(caps,p),'Frame.stl':stl(frame),'Rear_plate.stl':stl(back),'Assembly.txt':strToU8(guide)},i18n=globalThis.I18n;
+ const files={...extras(caps,p),...(bezel?{'Snap_bezel.stl':stl(bezel)}:{}),'Frame.stl':stl(frame),'Rear_plate.stl':stl(back),'Assembly.txt':strToU8(guide)},i18n=globalThis.I18n;
  if(i18n&&i18n.lang!=='en')files['Assembly_'+i18n.lang+'.txt']=strToU8(i18n.doc(guide));
  return zipSync(files)
 }

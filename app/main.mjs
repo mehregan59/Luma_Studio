@@ -160,13 +160,12 @@ function sampleTop(preview){
  c.width=c.height=w;
  const g=c.getContext('2d'),i=Math.min(p.lunaPhoto,photos.length-1);
  const e=photos.length>1?p.photoEdits[i]:p;
- g.fillStyle='white';g.fillRect(0,0,w,w);
+ g.imageSmoothingQuality='high';g.fillStyle='white';g.fillRect(0,0,w,w);
  LumaPhoto.draw(g,photos[i]?.img||source,w,w,{zoom:e.zoom,x:e.dx,y:e.dy,rotation:e.rotation,mirror:e.mirror});
  const a=g.getImageData(0,0,w,w).data,v=new Uint8Array(w*w);
  for(let j=0,k=0;j<a.length;j+=4,k++){
   const l=(.2126*a[j]+.7152*a[j+1]+.0722*a[j+2])/255;
-  const b=clamp(.5+(l-.5)*e.contrast+e.brightness,0,1)**(1/e.gamma);
-  v[k]=Math.round(255*(e.invert?1-b:b))
+  v[k]=Math.round(255*LumaPhoto.exposure(l,e))
  }
  return {w,h:w,p:v}
 }
@@ -185,7 +184,7 @@ function* sampleTiles(preview){
  const tw=preview?w:Math.min(w,4096),th=preview?h:Math.min(h,1024);
  for(let y0=0;y0<h;y0+=th)for(let x0=0;x0<w;x0+=tw){
  const cw=tmp.width=Math.min(w-x0,tw),ch=tmp.height=Math.min(h-y0,th);
- let g=tmp.getContext('2d',{willReadFrequently:true});g.fillStyle='white';g.fillRect(0,0,w,h);
+ let g=tmp.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality=preview?'medium':'high';g.fillStyle='white';g.fillRect(0,0,w,h);
  const multi=side.length>1;
  if(multi)LumaPhoto.compose(g,side.map(i=>photos[i].img),edits,w,h,p.photoLayout,false,x0,y0);
  else{const e=photos.length>1?edits[0]:p;g.save();g.translate(-x0,-y0);LumaPhoto.draw(g,photos[side[0]]?.img||source,w,h,{zoom:e.zoom,x:e.dx,y:e.dy,rotation:e.rotation,mirror:e.mirror});g.restore()}
@@ -193,7 +192,7 @@ function* sampleTiles(preview){
  buf=g.getImageData(0,0,cw,ch);let a=buf.data;
  for(let i=0,row=0;row<ch;row++)for(let col=0,k=(y0+row)*w+x0;col<cw;col++,i+=4,k++){
   const edit=multi?edits[LumaPhoto.slotAt(side.length,p.photoLayout,(x0+col)/w,(y0+row)/h)]:photos.length>1?edits[0]:p;let b=(.2126*a[i]+.7152*a[i+1]+.0722*a[i+2])/255;
-  b=clamp(.5+(b-.5)*edit.contrast+edit.brightness,0,1)**(1/edit.gamma);if(edit.invert)b=1-b;
+  b=LumaPhoto.exposure(b,edit);
   v[k]=Math.round(255*b);
   if(rgb){
    const sky=k/(w*h)<.47,clr=sky?[.53,.81,1]:[.24,.7,.69],mix=clamp(1.7*b-.45,0,1);
@@ -202,7 +201,7 @@ function* sampleTiles(preview){
     if(!custom&&b>.69){
      const mix=clamp((b-.69)/.12,0,1);u=u*(1-mix)+mix*(b*[1,.88,.67][j]+(b-.69)*[0,.25,.49][j])
     }
-    if(custom){u=clamp(.5+(u-.5)*edit.contrast+edit.brightness,0,1)**(1/edit.gamma);if(edit.invert)u=1-u}
+    if(custom)u=LumaPhoto.exposure(u,edit);
     rgb[3*k+j]=Math.round(clamp(u,0,1)*255);a[i+j]=rgb[3*k+j]
    }
   }else if(show)a[i]=a[i+1]=a[i+2]=v[k]
@@ -530,7 +529,7 @@ function screen(reset=false){
  '<div class="box">'+row('Distinct filaments',new Set(c).size+' of 4')+row('Frame finish',styles[p.style])+'</div>'
  }else if(tab===4){text=lightPreview()+ledControls()}else if(tab===3&&printAssembly){text=printSections()+buildPanel()}else{
  text=printSections()+globalThis.LumaSettings.exportCentre('project')+'<button id="printChoice" data-estimate hidden><small>Prefer a finished lamp?</small>Made to order · <span data-action-text>View estimate</span><span data-price></span> →</button>'+heading('Free DIY print files','Assembly ↗','showGuide')+'<div id="checks" class="box"></div>'+
- qualityPanel()+((d.tube||p.vertical)&&p.colour?'<div class="box warn">'+LumaPhoto.warning+'</div>':'')+heading(p.colour?(d.tube||p.vertical?'Full colour · vertical':'Full colour · flat'):'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+diyFiles()+(globalThis.LumaSettings.slicer==='stl'?down('stl','Complete STL kit + guide',true):down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF',true))+everythingButton()+
+ lowResText()+qualityPanel()+((d.tube||p.vertical)&&p.colour?'<div class="box warn">'+LumaPhoto.warning+'</div>':'')+heading(p.colour?(d.tube||p.vertical?'Full colour · vertical':'Full colour · flat'):'Monochrome','Edit photo ↗','edit')+prep()+meshControls()+bedWarning()+diyFiles()+(globalThis.LumaSettings.slicer==='stl'?down('stl','Complete STL kit + guide',true):down('3mf',bedInfo(p).large?'Individual 3MFs · ZIP':d.tea?(p.frame?'Frame + stand'+(p.colour?'':' + picture')+' 3MF':p.colour?'Stand 3MF':'Stand + picture 3MF'):p.colour?'Frame, stand and diffuser 3MF':'Lamp + picture 3MF',true))+everythingButton()+
  heading('Single parts and tests')+picButton()+(globalThis.LumaSettings.slicer==='stl'?'<button class="secondary full" data-dl="picture">Picture STL ↓</button>':p.colour||d.tea?'':down('frame',bedInfo(p).large?'Frame only · 3MFs in ZIP':'Frame only · 3MF'))+(d.tea?'':down('test',globalThis.LumaSettings.slicer==='stl'?'Fit test STLs (ZIP)':'Fit test 3MF'))+
  (!d.tea&&p.style>=3?note(p.shape===2?'If slicing is slow, use Finish to smooth the cap or rear face.':p.smoothBack?'Smooth rear face enabled.':'Textured cover and rim or cap · 45° bridge angle in 3MF. For faster slicing, choose Finish → Smooth rear face.'):'')+
  (towerSupports(p)?note('The Luna strip tower requests normal supports under the clips in 3MF. Remove them carefully before fitting the strip.'):'')+
@@ -615,7 +614,7 @@ function layoutControls(){
  return heading('LED layout')+select('routing',choices.routing,'Route',i=>W.layouts[i])+
  note('Auto tries continuous layouts first. Select Cut & Join only if your strip permits reconnection.')+
  (p.routing===0||p.routing>=3?select('axis',choices.axis,'Direction',i=>['Auto','Vertical','Horizontal'][i])+num('spacing','Target row spacing'):'')+
- num('margin','Edge clearance')+
+ num('margin','Top / bottom clearance')+num('sideMargin','Left / right clearance')+
  (p.routing===4?heading('Electrical connection')+seg('join',[0,1],i=>i?'Solderless':'Solder wires')+
  note('Unplug and check polarity. '+W.alt)+
  (p.join?pair(num('plugW','Connector width'),num('plugL','Connector length'))+num('plugH','Connector height'):'')+
@@ -796,6 +795,7 @@ async function load(file,photo,original){
    let v=settings();
    
    for(let [k,u] of Object.entries(a.settings)){
+    if(k==="margin"&&!Object.hasOwn(a.settings,"sideMargin")&&Number.isFinite(u)&&u>=2&&u<=30)v.sideMargin=u;
     if(Object.hasOwn(bounds,k)&&Number.isFinite(u))v[k]=clamp(k==='dimmer'||k==='turnCount'?Math.round(u):u,bounds[k][0],bounds[k][1]);
     if(Object.hasOwn(choices,k)&&choices[k].includes(u))v[k]=u;
     if(k==='pitch'&&typeof u==='number'&&u<.06)v[k]=.06;

@@ -12,6 +12,7 @@ function makeRenderer(canvas,viewport){
    canvas.width=w;canvas.height=h;target=ctx.createImageData(w,h);screen=target.data;depth=new Float32Array(w*h)
   }
   depth.fill(-Infinity);screen.fill(0);
+  const joint=cam.joint?.state===JSON.stringify(s)?cam.joint:null;
   const W=s.w,H=s.h,tilt=cam.tilt,rot=cam.yaw,c=Math.cos(rot),q=Math.sin(rot),b=Math.cos(tilt),r=Math.sin(tilt);
   const lamp=hardware(s),base=s.power===0?Math.max(31,W*.37):Math.max(39,W*.33);
   const framed=isArt(s)&&(s.frame||s.stand)&&!frameIssue(s),box=framed?artSize(s):null;
@@ -85,12 +86,12 @@ function makeRenderer(canvas,viewport){
     if(s.i===32){nx=-Math.sign(2*u-1)*Math.sin(s.arc*Math.PI/360);nz=Math.sqrt(1-nx*nx)}
    }else if(s.i===2){
     a=(u-.5)*1.45;const R=W/(2*Math.sin(.725));
-    x=Math.sin(a)*R;z=R*(Math.cos(a)-.86);y+=.061*H*Math.sin(TAU*u);
+    x=Math.sin(a)*R;z=R*(Math.cos(a)-Math.cos(.725));y+=.061*H*Math.sin(TAU*u);
     nx=Math.sin(a);nz=Math.cos(a);trim=Math.min(t,1-t)*H<3
    }else if(s.i===5){
     x=(u-.5)*W;
     const k=Math.min(W*.5,H*.59);const v=Math.sqrt(Math.max(0,1-(2*u-1)**2));
-    y=t*(H-k+k*v)-H/2;z=7;
+    y=t*(H-k+k*v)-H/2;z=0;
     trim=Math.min(u,1-u)*W<5||t<.015||t>.97;
    }else{
     a=(u-.5)*TAU;
@@ -155,11 +156,20 @@ function makeRenderer(canvas,viewport){
       const len=Math.hypot(X,Y,Z)||1;
       const shine=(.49*(Z*c-X*q)+.67*Y-.52*(X*c+Z*q))/len;
       const br=.62+.57*Math.max(0,shine)+.23*Math.max(0,shine)**10;
-      const [,red,green,blue]=materials[accent&&material<6?1:material];
+      const [,red,green,blue]=materials[accent===2?5:accent&&material<6?1:material];
       const p=V=>projection(V[0]+dx,V[1]+dy,V[2]+dz,red*br,green*br,blue*br);
       triangle(p(A),p(B),p(C))
      }
     };
+  if(joint){
+   for(const {name,tris} of joint.parts){
+    const shift=joint.open?Math.min(70,W*.35):0;
+    const dx=name==='Left M3 collar'?-shift:name==='Right M3 collar'?shift:0;
+    const dz=name==='Rear plate'?-shift:name==='Snap bezel'?shift:0;
+    const dy=name==='LED seat'?-shift:0;
+    showPart(tris,name==='Frame'?s.finish:joint.open?5:s.finish,dx,dy,dz)
+   }
+  }
   grid(n,m,surface);
   if(isArt(s)){
    const back=(u,v)=>{const [x,t,z]=tilePoint(s,u,v);return projection(x,(t-.5)*H,z,194,184,158)};
@@ -169,8 +179,8 @@ function makeRenderer(canvas,viewport){
     grid(1,m,(k,t)=>k?surface(end,t):back(end,t))
    }
    if(box){
-    if(s.frame)showPart(frameMesh(s,fast?.18:.75),s.finish);
-    if(box.stand){
+    if(s.frame&&!joint)showPart(frameMesh(s,fast?.18:.75),s.finish);
+    if(box.stand&&!joint){
      const foot=standMesh(s);
      showPart(foot,s.baseFinish,0,-box.H/2,box.mid)
     }
@@ -188,7 +198,7 @@ function makeRenderer(canvas,viewport){
      grid(32,16,(u,t)=>puck(u,t,height+(s.teaH-height)*t,Math.sin(Math.PI*(.18+t*.82))*4.7,true))
      }
     }
-    if(!issue&&s.power<2){
+    if(!joint&&!issue&&s.power<2){
      const depth=box.depth,backZ=bendBack(s);
      grid(120,72,(u,t)=>{const [x,v]=tilePoint(s,u,t);return projection(x,(v-.5)*H,backZ(x)-depth+.05,...materials[s.finish].slice(1).map(v=>v*.8))});
      cord(0,-box.H/2-3.2,backZ(0)-depth+5.3,backZ(0)+(box.stand?box.slot/2+12:16));
@@ -204,11 +214,11 @@ function makeRenderer(canvas,viewport){
    cylinder(white?19:24,H*.5+1,3,true);cylinder(1.7,H*.5+12,2500,false,false,white)
   }else if(s.i===3||s.i===4||s.i===6||bedside(s.i)){
    const v=s.i===3,rad=v?Math.max(base,W*.51):base,height=13;
-   if(deskStand(s))showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
+   if(deskStand(s)&&!joint)showPart(standMesh(s),s.baseFinish,0,-H*.5-5,0);
    if(s.power===1)cylinder(30,-H*.5,8,false,false,true);
    cord(0,-H*.5-3.3,0,lampBase(s).reach/2+8);
    if(v){cylinder(rad,H*.5-1,5,false,true);cylinder(rad+.2,H*.5+1,1,true,true)}
-  }else if(s.i===5||s.i===2){
+  }else if(!joint&&(s.i===5||s.i===2)){
    cord(0,-H*.5-3.3,-7,s.i===5?lampBase(s).reach/2+8:12);
    for(const at of [0,1]){
     grid(120,1,(u,t)=>{
@@ -219,7 +229,10 @@ function makeRenderer(canvas,viewport){
    for(const at of [0,1])grid(1,75,(u,t)=>{
     let p=surface(at,t);kdepth(p,minTray(s)*u,rot);return p
    });
-   if(s.i===5&&deskStand(s))showPart(standMesh(s),s.baseFinish,0,-H*.5,0);
+   if(s.i===5&&deskStand(s)){
+    const ps=portalStand(s),g=artSize(ps);
+    showPart(standMesh(ps),s.baseFinish,0,-g.H/2,g.mid)
+   }
   }
   // External lead and inline dimmer, illustrative only.
   function cord(x,y,z,run){

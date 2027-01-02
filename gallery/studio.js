@@ -57,7 +57,7 @@ function frameControls(){
  '<div class="row spaced"><h3>Frame finish</h3><small>'+materials[s.finish][0]+'</small></div>'+palette('finish')+
  '<div id="frameReadout" class="note"></div>'+artIssue+
  range('bezel','Border width',6,32,' mm',.5)+range('depth','Depth behind insert',5,65,' mm',.5)+range('lip','Picture overlap',1,4,' mm',.1)+range('gap','Gap per edge',.1,1,' mm',.05)+
- (s.power<2?'<h3 class="spaced">Back attachment</h3>'+'<p class="note">M3 screw connection · frame and LED back plate</p>'+
+ (s.power<2?jointControls()+'<h3 class="spaced">Back attachment</h3>'+'<p class="note">M3 screw connection · frame and LED back plate</p>'+
  '<p class="sub">'+'Four insert seats · M3 × 7 mm screws'+'. Use a wider border on sloped sides. Try 22 mm on Heart.</p>'+
  '<button class="primary wide spaced" id="rearKit">Download screw frame + LED back ZIP</button><p class="sub">Matching test parts for the selected light. Print the picture and stand separately. Check clearances before installation.</p>':'')+
  '<button class="custom wide" data-switch="4">Design stand ↗</button>'+
@@ -207,7 +207,8 @@ function furnitureAction(b){
  }
  if(b.id==='build'&&d.part){
   try{
-   saveFile('Luma_'+gallery[s.i][0]+'_'+(d.part==='stand'&&s.stand===3?'LED_ONLY_'+teaSizing(s).count+'x_'+teaDesigns[s.teaStyle][0]:d.part==='stand'&&s.stand===2?'arch_stand':d.part)+'_Test.stl',framePartSTL(s,d.part),'model/stl');
+   if(d.part==='stand')saveStand('Luma_'+gallery[s.i][0]+'_Stand_Test.stl');
+   else saveFile('Luma_'+gallery[s.i][0]+'_'+(d.part==='stand'&&s.stand===3?'LED_ONLY_'+teaSizing(s).count+'x_'+teaDesigns[s.teaStyle][0]:d.part==='stand'&&s.stand===2?'arch_stand':d.part)+'_Test.stl',framePartSTL(s,d.part),'model/stl');
    $('exportDialog').close();if(!wantsProject())notify('Check the test STL in your slicer.')
   }catch(err){$('report').textContent=err.message}
   return true

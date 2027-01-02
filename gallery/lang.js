@@ -473,6 +473,16 @@ Cut & Join|Couper et raccorder|Schneiden und verbinden
 Auto tries continuous layouts first. Select Cut & Join only if your strip permits reconnection.|Auto essaie d’abord des parcours continus. Ne choisissez Couper et raccorder que si votre ruban permet d’être reconnecté.|„Auto“ versucht zuerst durchgehende Wege. Wählen Sie „Schneiden und verbinden“ nur, wenn Ihr Streifen neu verbunden werden darf.
 Direction|Sens|Richtung
 Target row spacing|Espacement visé des rangées|Gewünschter Reihenabstand
+How it fits|Assemblage|Montage
+Rear joints|Fixations arrière|Befestigungen hinten
+Exploded|Vue éclatée|Explosionsansicht
+Assembled|Monté|Montiert
+Lamp connection|Fixation de la lampe|Lampenbefestigung
+Includes the matching mounting parts on separate plates.|Les pièces de fixation sont sur des plateaux séparés.|Passende Befestigungsteile liegen auf separaten Druckplatten.
+Press four M3 inserts into the housing from behind. Fit the LED, route its wire down and seat the REVO back inside the stepped rim. Fit four M3 × 7 mm screws from behind. Place the picture relief outwards, then press the bezel until all four hooks engage the side windows.|Posez quatre inserts M3 au dos du boîtier. Installez la LED avec le câble vers le bas. Emboîtez le dos REVO dans le rebord et fixez-le avec quatre vis M3 × 7 mm. Posez la photo en relief vers vous et enclenchez les quatre crochets du cadre.|Vier M3-Einsätze hinten ins Gehäuse einsetzen. LED montieren, Kabel nach unten führen und die REVO-Rückwand in den Absatz setzen. Vier M3 × 7 mm von hinten einschrauben. Bild mit Relief nach außen einlegen und die vier Haken der Blende einrasten lassen.
+Fit the LED to the seat and route the wire out below. Seat the shade flange, then slide the two collar halves around the neck. Install four M3 inserts in the collar and four M3 × 8 mm screws from below. The stand supports the assembly by gravity.|Installez la LED et faites sortir le câble par le bas. Posez la collerette, puis faites glisser les deux demi-bagues autour du col. Utilisez quatre inserts M3 et quatre vis M3 × 8 mm par le bas. La lampe repose sur son socle.|LED montieren und das Kabel unten herausführen. Den Schirm aufsetzen und die beiden Halbringe um den Hals schieben. Vier M3-Einsätze in die Halbringe einsetzen und vier M3 × 8 mm von unten einschrauben. Die Lampe ruht auf dem Ständer.
+Top / bottom clearance|Marge en haut et en bas|Abstand oben und unten
+Left / right clearance|Marge à gauche et à droite|Abstand links und rechts
 Edge clearance|Marge au bord|Randabstand
 Print clearance|Jeu d’impression|Druckspiel
 LED layout from inside|Disposition des LED vue de l’intérieur|LED-Anordnung von innen

@@ -1,7 +1,7 @@
 // Keeps the website usable without a connection after the first visit. Pages are fetched fresh when online,
 // so an update always arrives; the kept copy is only used when the network fails.
 const VERSION='/*VERSION*/',CACHE='luma-'+VERSION;
-const SHELL=['./','./studio/','./settings.json','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/studio.webp'];
+const SHELL=['./','./studio/','./settings.json','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png',/*LANDING_IMAGES*/];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('luma-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

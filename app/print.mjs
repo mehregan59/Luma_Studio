@@ -278,7 +278,8 @@ export function project(parts,p,tell){
    options+=md('enable_support','1')+md('support_type','normal(auto)');
   if(q.zone==='picture'){
    const tall=p.shape>=2||q.orient==='up';
-   options=md('layer_height',tall?'0.12':'0.1')+md('sparse_infill_density','100%')+md('sparse_infill_pattern','zig-zag')+md('seam_position',p.separations&&p.shape<2?'aligned':'back')+(p.shape===3?md('enable_support','1')+md('support_type','tree(auto)'):md('enable_support','0'));
+   options=md('layer_height',!p.separations&&p.nozzle===.2?'0.06':tall?'0.12':'0.1')+md('sparse_infill_density','100%')+md('sparse_infill_pattern','zig-zag')+md('seam_position',p.separations&&p.shape<2?'aligned':'back')+(p.shape===3?md('enable_support','1')+md('support_type','tree(auto)'):md('enable_support','0'));
+   if(q.orient==='up'&&!p.brace)options+=md('brim_type','outer_only')+md('brim_width','6');
    if(q.orient==='up'&&p.brace)options+=md('brim_type','no_brim');
    if(p.separations&&p.shape<2&&q.orient!=='up'&&p.nozzle===.2){
     ranges+='<object id="'+(i+1)+'"><range min_z="1" max_z="'+Math.max(p.hi,p.edge)+'"><option opt_key="extruder">1</option><option opt_key="layer_height">0.04</option></range></object>'
@@ -311,11 +312,11 @@ export function meshFromSTL(data){
 // One ready project for Bambu Studio or OrcaSlicer from finished parts: [{name, zone, data}], one plate each.
 // Parts keep the orientation of their STL. Only the picture carries print settings (fine layers, solid).
 export function partsProject(items,title,tell){
- const parts=items.map(({name,zone,data})=>{
-  const m=meshFromSTL(data);
-  return {name,zone:zone==='picture'?'picture':'part',idx:0,orient:'z',mono:m,pieces:[{...m,idx:0}]}
+ const parts=items.map(({name,zone,data,upright,indexed})=>{
+  const m=indexed?data:meshFromSTL(data);
+  return {name,zone:zone==='picture'?'picture':'part',idx:0,orient:upright?'up':'z',mono:m,pieces:[{...m,idx:0}]}
  });
- return project(parts,{...defaults,kit:0,style:0,matchBase:true,brace:false,title:'Luma '+title},tell)
+ return project(parts,{...defaults,nozzle:items.find(i=>i.zone==='picture')?.nozzle??defaults.nozzle,kit:0,style:0,matchBase:true,brace:false,title:'Luma '+title},tell)
 }
 // STL holds no colour. For slicers other than Bambu Studio and OrcaSlicer, a colour picture is a ZIP with
 // a standard 3MF (named colours) and one STL per colour part, all in the same position.

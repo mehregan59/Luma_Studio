@@ -1,6 +1,8 @@
 """Assemble the offline app and GitHub Pages from the same sources."""
 from pathlib import Path
 import base64
+import hashlib
+import json
 import re
 root=Path(__file__).resolve().parents[1]
 src=root/'gallery'
@@ -35,13 +37,20 @@ print('Studio built,',len(html.encode('utf-8')),'bytes')
 # The landing page is the front page of the website; the studio lives in docs/studio.
 site=root/'site'
 page=(site/'index.html').read_text().replace('<!--STYLE-->','<style>'+(site/'site.css').read_text()+'</style>').replace('<!--SCRIPT-->','<script>\n'+(site/'site.js').read_text()+'</script>')
+# Give each rendered image a content-specific URL so an earlier service
+# worker or a social preview cache cannot serve the prior lighting preset.
+def asset_version(match):
+    path = match[0]
+    digest = hashlib.sha256((root/'docs'/path).read_bytes()).hexdigest()[:12]
+    return f'{path}?v={digest}'
+page = re.sub(r'assets/[a-z0-9-]+[.](?:webp|jpg)\b', asset_version, page)
+previews = ['./'+src for src in re.findall(r'<img src="(assets/[^"]+)"',page)]
 (root/'docs/index.html').write_text(page,encoding='utf-8')
-import hashlib
 version=hashlib.sha256(html.encode('utf-8')+page.encode('utf-8')).hexdigest()[:12]
-(root/'docs/sw.js').write_text((site/'sw.js').read_text().replace('/*VERSION*/',version),encoding='utf-8')
+(root/'docs/sw.js').write_text((site/'sw.js').read_text().replace('/*VERSION*/',version).replace('/*LANDING_IMAGES*/',','.join(map(json.dumps,previews))),encoding='utf-8')
 print('Landing page built,',len(page.encode('utf-8')),'bytes')
 # Privacy policy, order terms and imprint share one shell; seller details come from docs/settings.json.
-import json,html as _html
+import html as _html
 _settings=json.loads((root/'docs/settings.json').read_text())
 _mail=_html.escape(_settings.get('contactEmail',''))
 _name=_html.escape(_settings.get('legalName','').strip())

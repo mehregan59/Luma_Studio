@@ -106,7 +106,7 @@ function pinSection(radius,side=0,N=40){
 // Thickness of one blade over its own outline. `img` is the sampled photo over the open fan, or null for a plain blade.
 export function fanBlade(p,f,k,img,quality=.5){
  const {R,alpha,r0,lo,hi,tStick,hw,W,H,yb}=f,ys=3.4,Wt=R*Math.sin(alpha),ta=Math.tan(alpha),th=f.angle[k],sn=Math.sin(th),cs=Math.cos(th);
- const nu=Math.max(6,2*Math.round(Math.min(90,2*Wt/quality)/2)),nv=Math.max(24,Math.round(Math.min(700,(R-ys)/quality)));
+ const nu=Math.max(6,2*Math.round(Math.min(360,2*Wt/quality)/2)),nv=Math.max(24,Math.round(Math.min(1800,(R-ys)/quality)));
  const top=u=>(R-tipDrop(f.tip,u)*Wt)/Math.sqrt(1+u*u*ta*ta);
  const light=(x,y)=>{
   if(!img)return 1;
@@ -227,7 +227,7 @@ export function toSTL(mesh,name='part'){
 export function fanPlates(p,img,{test=false,quality,tell=()=>{}}={}){
  const f=fanSpec(p),issues=fanIssues(p);
  if(issues.length)throw Error(issues.join(' '));
- const q=quality??Math.max(p.pitch||.12,Math.sqrt(f.bladeW*f.bladeL/45000)),plates=[];
+ const q=quality??Math.max(p.pitch||.12,Math.sqrt(f.bladeW*f.bladeL/180000)),plates=[];
  const cw=f.bladeW+4,ch=f.bladeL+4,cols=Math.max(1,Math.floor(248/cw)),rows=Math.max(1,Math.floor(248/ch)),per=cols*rows;
  const list=test?f.order.slice(0,2):f.order;
  for(let start=0;start<list.length;start+=per){

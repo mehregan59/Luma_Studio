@@ -84,14 +84,17 @@ function paintCards(){
  const next=()=>{if(job!==cardJob)return;const node=todo.shift();if(!node)return;if(node.isConnected)paint(node);setTimeout(next,90)};
  setTimeout(next,90)
 }
-function sampleTexture(s,personal,tex,tc){
+function sampleTexture(s,personal,tex,tc,printing=false){
  const own=s.picture===7&&personal,src=own?personal:sheet;if(!src.naturalWidth)return;
  const k=s.picture===7?6:s.picture,pan=k===6;
  const sw=src.naturalWidth/(own||pan?1:3)-(own?0:8),sh=src.naturalHeight/(own?1:3)-(own?0:8);
  const aw=own?-4:k%3*src.naturalWidth/3,ah=own?-4:pan?0:(k<3?1:2)*src.naturalHeight/3;
  const sources=s.picture===7?galleryPhotos():[],multi=sources.length>1;
  const width=panel(s)?s.w:LumaPhoto.wrapWidth(s),count=multi?1:s.repeats;
- const ratio=width/s.h/(panel(s)?1:count);let partW=Math.max(32,Math.round(720*Math.min(1,ratio))),partH=Math.max(32,Math.round(720*Math.min(1,1/ratio)));
+ const ratio=width/s.h/(panel(s)?1:count);const long=Math.max(width/count,s.h),target=long/Math.max(.06,s.pitch||.2);
+ const pixels=printing?Math.max(720,Math.ceil(target)+1):720;
+ if(printing&&(pixels>16384||pixels*pixels*Math.min(ratio,1/ratio)>32000000))throw Error('Photo grid too large. Increase image spacing or reduce the design size.');
+ let partW=Math.max(32,Math.round(pixels*Math.min(1,ratio))),partH=Math.max(32,Math.round(pixels*Math.min(1,1/ratio)));
  tex.width=partW;tex.height=partH;tc.fillStyle='#fff';tc.fillRect(0,0,tex.width,tex.height);
  // An instant-photo tile keeps a white border: the photos fill its window only.
  const win=LumaGallerySurface.photoWindow(s),whole=tc,fullW=partW,fullH=partH;
@@ -102,13 +105,15 @@ function sampleTexture(s,personal,tex,tc){
   paintPhotos();whole.drawImage(part,Math.round(win.x*full[0]),Math.round(win.y*full[1]));tc=whole
  }else paintPhotos();
  function paintPhotos(){
+  tc.imageSmoothingQuality=printing?"high":"medium";
   if(multi){
    LumaPhoto.compose(tc,sources.map(q=>q.img),s.photos,partW,partH,s.photoLayout,true);
+   if(printing)return;
    const pixels=tc.getImageData(0,0,partW,partH),a=pixels.data;
    for(let y=0;y<partH;y++)for(let x=0;x<partW;x++){const i=4*(y*partW+x),edit=s.photos[LumaPhoto.slotAt(sources.length,s.photoLayout,x/partW,y/partH)];for(let k=0;k<3;k++)a[i+k]=clamp((a[i+k]-127.5)*edit.contrast+127.5,0,255)}
    tc.putImageData(pixels,0,0);
    LumaPhoto.tones(tc,partW,partH,(x,y)=>s.photos[LumaPhoto.slotAt(sources.length,s.photoLayout,x,y)]);
-  }else{LumaPhoto.draw(tc,src,partW,partH,{zoom:s.zoom,x:s.offset/100,y:s.vertical/100,rotation:s.rotation||0,mirror:s.mirror},own?null:{x:aw+4,y:ah+4,w:sw,h:sh});LumaPhoto.tones(tc,partW,partH,s)}
+  }else{LumaPhoto.draw(tc,src,partW,partH,{zoom:s.zoom,x:s.offset/100,y:s.vertical/100,rotation:s.rotation||0,mirror:s.mirror},own?null:{x:aw+4,y:ah+4,w:sw,h:sh});if(!printing)LumaPhoto.tones(tc,partW,partH,s)}
  }
 
  return {rgba:tc.getImageData(0,0,tex.width,tex.height).data,w:tex.width,h:tex.height}
@@ -307,26 +312,29 @@ function pictureType(){
   heading:t=>title(t)+'<button class="link" data-reset-colour>Reset</button>',segments,range:(k,t)=>{const [min,max,step]=LumaSettings.colourBounds[k];return range(k,t,min,max,'',step)},
   checkbox:(k,t)=>'<label class="match"><input type="checkbox" data-colour-check="'+k+'" '+(s[k]?'checked':'')+'> '+t+'</label>',
   note:t=>'<p class="note">'+t+'</p>',spacing:'<label class="field">Image spacing<select data-colour-select="pitch" aria-label="Image spacing">'+[.06,.08,.1,.12,.15,.2,.22,.3,.4,.42].map(v=>'<option value="'+v+'" '+(s.pitch===v?'selected':'')+'>'+v.toFixed(2)+' mm</option>').join('')+'</select></label>'
- })+'<h3>Relief thickness</h3>'+range('low','Highlights',1,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+'<button class="primary wide spaced" data-colour-export>'+(LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF')+'</button>':'');
+ })+'<h3>Relief thickness</h3>'+range('low','Highlights',1,1.5,' mm',.1)+range('high','Shadows',1.8,3.8,' mm',.1)+'<button class="primary wide spaced" data-colour-export>'+(LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF')+'</button>':range('pitch','Image spacing',.06,.42,' mm',.02)+'<p class="sub">Finer spacing makes larger files. The STL grid is limited to 6 million samples. Larger jobs require a spacing change before export.</p>');
 }
 // What the main download holds for this design, in the same words as in Simple DIY.
 function galleryFiles(){
  const kinds=projectKinds(),stl=LumaSettings.slicer==='stl';
  if(!kinds.length)return LumaSettings.fileList([['Picture','Preview only']],'This design has no printable file yet. The complete download keeps your settings and photos.');
  const detail={picture:s.colour?'Full colour':'Monochrome',frame:materials[s.finish][0],stand:isArt(s)?baseLabel(s):lampBases[s.pedestal][0]};
- return LumaSettings.fileList(kinds.map(k=>[{picture:'Picture',frame:'Frame',stand:'Stand'}[k],detail[k]]),stl?'One STL per part':'One ready 3MF project, one plate per part')
+ const list=kinds.map(k=>[{picture:'Picture',frame:'Frame',stand:'Stand'}[k],detail[k]]);
+ if(fixingType(s)==='panel')list.push(['Snap bezel','Four hooks'],['Housing','M3 inserts'],['LED back','REVO · four M3 screws']);
+ if(fixingType(s)==='collar')list.push(['LED seat','REVO'],['Split collar','Two halves · four M3 screws']);
+ return LumaSettings.fileList(list,stl?'One STL per part':'One ready 3MF project, one plate per part')
 }
 // Download everything: the print files for the chosen slicer, the design file with every setting and photo, and the photos.
 let capture=null;
-function downloadEverything(button){
+async function downloadEverything(button){
  if(projectBusy||colourBusy||capture)return;
  if(needsPhoto||!image){notify('First restore the original photo or select a sample.');return}
  if(fitIssue(s)){notify(fitIssue(s));return}
  const name=gallery[s.i][0],kinds=projectKinds();
  try{
-  if(s.colour&&LumaSettings.supportsColour(s)){capture=data=>data.file.arrayBuffer().then(buf=>packEverything([{name:'Print files/'+data.name,data:buf}],button));prepareColour(button,true);if(!colourBusy)capture=null;return}
+  if(s.colour&&LumaSettings.supportsColour(s)){capture=data=>data.file.arrayBuffer().then(buf=>packEverything([{name:'Print files/'+data.name,data:buf}],button));await prepareColour(button,true);if(!colourBusy)capture=null;return}
   if(!kinds.length){packEverything([],button);return}
-  const parts=kinds.map(k=>({name:{picture:'Picture',frame:'Frame',stand:'Stand'}[k],zone:k==='picture'?'picture':'part',data:k==='picture'?testSTL(s,image):framePartSTL(s,k)}));
+  const parts=await projectParts(true);
   if(LumaSettings.slicer==='stl'){packEverything(parts.map(q=>({name:'Print files/Luma_'+name+'_'+q.name+'.stl',data:q.data})),button);return}
   capture=data=>data.file.arrayBuffer().then(buf=>packEverything([{name:'Print files/'+data.name,data:buf}],button));
   saveProject(name,parts,button);if(!projectBusy)capture=null
@@ -334,6 +342,7 @@ function downloadEverything(button){
 }
 function packEverything(files,button){
  const name=gallery[s.i][0],photos=galleryPhotos().map(q=>q.src),design=new TextEncoder().encode(galleryJSON(true)).buffer;
+ if(joinNotes())files.push({name:'Assembly.txt',data:new TextEncoder().encode(joinNotes()).buffer});
  files.push({name:'Design/Luma_'+name+'_Design.json',data:design});
  const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),worker=new Worker(url);
  projectBusy=true;LumaBusy.show('Packing everything…');
@@ -350,16 +359,19 @@ function packEverything(files,button){
 let printAssembly=false;
 function printControls(){
  const sections='<div class="printSections" role="group" aria-label="Print sections"><button data-print-section="files" aria-pressed="'+!printAssembly+'">Print files</button><button data-print-section="assembly" aria-pressed="'+printAssembly+'">Assembly</button></div>';
- if(printAssembly)return sections+title('Assembly notes')+'<p>Print the picture, frame and stand separately. Test fit and stability before installing the light.</p><p class="note">For LED-lit Photo art, use the matching M3 screw frame and LED back plate. Keep the rear open for daylight and LED tea lights.</p><button class="custom wide spaced" data-switch="3">Frame settings</button><button class="custom wide spaced" data-switch="4">Stand settings</button><button class="custom wide spaced" data-switch="2">Lighting settings</button>';
- const printable=isArt(s)||s.i===6||bedside(s.i);
+ if(printAssembly)return sections+title('Assembly notes')+(jointControls()||'<p>'+joinNotes()+'</p>')+'<p>Print the picture, frame and stand separately. Test fit and stability before installing the light.</p><p class="note">For LED-lit Photo art, use the matching M3 screw frame and LED back plate. Keep the rear open for daylight and LED tea lights.</p><button class="custom wide spaced" data-switch="3">Frame settings</button><button class="custom wide spaced" data-switch="4">Stand settings</button><button class="custom wide spaced" data-switch="2">Lighting settings</button>';
  const sample=s.picture!==7,warning=fitIssue(s);
  const ready=LumaSettings.checklist([[!sample&&!needsPhoto,sample?'A sample picture is in use. Add your own photo under Picture.':needsPhoto?'Reopen your original photo under Picture.':'Your photo is in place.'],[!warning,warning?'A fit warning is open. Review it before printing.':'No fit warnings.'],[true,'Size '+s.w+' × '+s.h+' mm']]);
  const included=LumaSettings.slicer==='stl'?[]:projectKinds();
- return sections+(s.colour&&!LumaSettings.flatColour(s)?'<p class="note warn">'+LumaPhoto.warning+'</p>':'')+LumaSettings.exportCentre('parts')+title('Print files')+ready+galleryFiles()+(included.length?'<button class="primary wide spaced" data-project-export>'+icon('download')+(LumaSettings.slicer==='orca'?'Complete 3MF project for OrcaSlicer':'Complete 3MF project for Bambu Studio')+'</button><p class="sub" id="projectParts">'+projectNotes[included.join('+')]+'</p><p class="sub">The picture is set to fine layers and 100% infill.</p>'+(isArt(s)&&s.frame&&s.power<2?'<p class="sub">The LED screw frame and back plate download as their own 3MF project under Frame.</p>':'')+'':'')+LumaSettings.everything()+(s.colour&&LumaSettings.supportsColour(s)?'<button class="primary wide spaced" data-colour-export>'+(LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF')+'</button><p class="note">Print flat. White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.</p>':'')+
- (printable?'<button class="'+(s.colour||included.length?'custom':'primary')+' wide spaced" id="export">'+icon('cube')+'Picture test STL</button>':s.i===5?'<p class="note">Portal offers a flat colour picture 3MF. Its decorative frame is a preview concept, not a printable assembly.</p>':'<p class="note">Use Edit as a custom shade for a monochrome shell test STL.</p><button class="custom wide spaced" id="remix">Edit as a custom shade</button>')+
+ return sections+(s.colour&&!LumaSettings.flatColour(s)?'<p class="note warn">'+LumaPhoto.warning+'</p>':'')+LumaSettings.exportCentre('parts')+title('Print files')+ready+lowResNote()+printQuality()+galleryFiles()+(included.length?'<button class="primary wide spaced" data-project-export>'+icon('download')+(LumaSettings.slicer==='orca'?'Complete 3MF project for OrcaSlicer':'Complete 3MF project for Bambu Studio')+'</button><p class="sub" id="projectParts">'+(fixingType(s)?'Includes the matching mounting parts on separate plates.':projectNotes[included.join('+')])+'</p><p class="sub">The picture is set to fine layers and 100% infill.</p>'+''+'':'')+LumaSettings.everything()+(s.colour&&LumaSettings.supportsColour(s)?'<button class="primary wide spaced" data-colour-export>'+(LumaSettings.slicer==='stl'?'Colour picture set (ZIP)':'CMY + white picture 3MF')+'</button><p class="note">'+(LumaSettings.flatColour(s)?'Print flat. ':'Print the curved surface in its supplied orientation. ')+'White, cyan, magenta and yellow use four filament slots. Open the 3MF as a project and keep all parts together. Check sliced layers and purge tower space at 100% scale. STL retains only the monochrome relief.</p>':'')+
+ '<button class="'+(s.colour||included.length?'custom':'primary')+' wide spaced" id="export">'+icon('cube')+'Picture test STL</button>'+
  '<button class="custom wide spaced" data-switch="3">Frame files and settings</button><button class="custom wide spaced" data-switch="4">Stand files and settings</button><button class="custom wide spaced" data-switch="2">Lighting fit tests</button><p class="sub">Test with the actual filament and light. Physical fit, electrical and thermal safety require hands-on checks.</p>';
 }
-function modelFrameControls(){return isArt(s)?frameControls():title('Frame')+'<p class="note">This lamp has no separate printable frame. Its silhouette is edited under Shape.</p><button class="custom wide spaced" data-switch="0">Shape settings</button>'}
+function modelFrameControls(){
+ if(isArt(s))return frameControls();
+ return title('Lamp connection')+(jointControls()||'<p class="note">'+joinNotes()+'</p>')+
+ '<button class="custom wide spaced" data-switch="5">Print files</button>'
+}
 function modelStandControls(){return isArt(s)?standControls():deskLamp(s)?title('Stand')+'<div class="baseList">'+segments('pedestal',[8,7,0,1,2,3,4,5,6].map(i=>[lampBases[i][0],i]))+'</div>'+(deskStand(s)?'<h3 class="spaced">Trim colour</h3>'+palette('finish')+colourLink()+treeControls(true)+'<p class="sub">A 7.2 mm channel carries the lead from the bottom to the rear. Check balance and light attachment separately.</p><button id="lampBase" class="primary wide spaced">Stand fit test · STL ↓</button>':'<p class="note">No stand: the shade rests on its own rim. Give the light and its lead their own safe support, and check that the shade stands firmly.</p>'):title('Stand')+'<p class="note">A separate stand is not available for this hanging or wall-mounted design.</p>'}
 
 function controls(resetScroll=true){
@@ -431,22 +443,22 @@ function saveProject(file,parts,button){
   if(capture){const take=capture;capture=null;take(data);return}
   saveFile(data.name,data.file,'model/3mf');notify('3MF project saved. Open it in '+slicerName()+' with File → Open Project.')
  };
- worker.postMessage({kind:'galleryProject',p:{name:title,file,parts},lang:globalThis.I18n?.lang,slicer:LumaSettings.slicer},parts.map(q=>q.data));
+ worker.postMessage({kind:'galleryProject',p:{name:title,file,parts},lang:globalThis.I18n?.lang,slicer:LumaSettings.slicer},parts.flatMap(q=>q.indexed?[q.data.v.buffer,q.data.t.buffer]:[q.data]));
 }
 // Every printable part of the current design, for one complete project.
 function projectKinds(){
  const kinds=[];
- if(isArt(s)||s.i===6||bedside(s.i))kinds.push('picture');
+ kinds.push('picture');
  if(isArt(s)&&s.frame&&s.power>=2&&!measured(s))kinds.push('frame');
  if((isArt(s)&&s.stand)||deskStand(s))kinds.push('stand');
  return kinds
 }
-function completeProject(button){
+async function completeProject(button){
  if(needsPhoto||!image){notify('First restore the original photo or select a sample.');return}
  if(fitIssue(s)){notify(fitIssue(s));return}
  if(s.colour){prepareColour(button,true);return}
  try{
-  const parts=projectKinds().map(k=>({name:{picture:'Picture',frame:'Frame',stand:'Stand'}[k],zone:k==='picture'?'picture':'part',data:k==='picture'?testSTL(s,image):framePartSTL(s,k)}));
+  const parts=await projectParts(true);
   saveProject(gallery[s.i][0],parts,button)
  }catch(error){notify(error.message)}
 }
@@ -496,6 +508,8 @@ $('controls').addEventListener('focusout',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(d.joint){inspectJoints(d.joint);return}
+ if(b.id==='resetCam'||b.id==='live'||b.id==='sectionBtn')delete cam.joint;
  if(d.photoLayout!==undefined){s.photoLayout=+d.photoLayout;photoSession.layout=s.photoLayout;photoSession.layoutAuto=false;controls(false);texture();view(true);return}
  if(d.photoAction){photoAction(d.photoAction);return}
  if(d.photoIndex!==undefined){keepCrop();activePhoto=+d.photoIndex;photoSession.active=activePhoto;personal=galleryPhotos()[activePhoto].img;selectedPictures.set(s.i,personal);restoreCrop();controls(false);texture();view(true);return}
@@ -514,7 +528,7 @@ document.addEventListener('click',e=>{
  if(isArt(s)&&furnitureAction(b))return;
  if(b.id==='lampBase'&&deskStand(s)){
   if(fitIssue(s)){notify('Check the light fit first.');return}
-  saveFile('Luma_'+gallery[s.i][0]+'_'+lampBase(s).name+'_Stand_Test.stl',framePartSTL(s,'stand'),'model/stl');if(!wantsProject())notify('Stand only. Check fit and mounting before use.');return
+  saveStand('Luma_'+gallery[s.i][0]+'_'+lampBase(s).name+'_Stand_Test.stl');if(!wantsProject())notify('Stand only. Check fit and mounting before use.');return
  }
  if(b.id==='plateTest'||b.id==='coupon'){downloadRear(b,'mountSample');return}
  if(d.parts!==undefined){$('partLinks').innerHTML=[0,1,2,3,4].map(buy).join('')+'<h3>Size reference</h3>'+ringSource;$('partsDialog').showModal();return}
@@ -577,7 +591,7 @@ document.addEventListener('click',e=>{
   case 'open':$('project').click();break;
   case 'export':{
    delete $('build').dataset.part;
-   const art=isArt(s),a=art?{span:s.i===14?Math.round(s.w*Math.max(...s.r)*10)/10:s.w}:analyse(s),{triangles,cols,rows}=dimensions(s),issue=fitIssue(s);
+   const art=panel(s),a=art?{span:s.i===14?Math.round(s.w*Math.max(...s.r)*10)/10:s.w}:analyse(s),{triangles,cols,rows}=dimensions(s),issue=fitIssue(s);
    $('fileTitle').textContent=art?gallery[s.i][0]+' · test print':'Custom shade test';
    $('fileInfo').textContent=a.span+' mm across × '+s.h+' mm high · '+s.low+'–'+s.high+' mm relief · '+cols+' × '+rows+' samples · '+(triangles*.00005).toFixed(1)+' MB';
    $('fileNotes').textContent=art?'Monochrome relief only. Check the orientation, bed size and supports in the slicer.':'Open shell only · Ø'+hardware(s).opening+' mm '+(s.power===2?'top':'base')+' opening · 4 mm rim. No holder or hardware. '+(s.power===2?safetyNote:'For unpowered fit checks only.');
@@ -588,10 +602,10 @@ document.addEventListener('click',e=>{
   }
   case 'cancel':$('exportDialog').close();break;
   case 'build':{
-   if(working||(!isArt(s)&&s.i!==6&&!bedside(s.i))||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent=fileWord('Preparing STL…');LumaBusy.button(b,true);LumaBusy.show(fileWord('Preparing STL…'));
+   if(working||needsPhoto||fitIssue(s))break;working=true;b.disabled=true;b.textContent=fileWord('Preparing STL…');LumaBusy.button(b,true);LumaBusy.show(fileWord('Preparing STL…'));
    setTimeout(()=>{
     try{
-     saveFile('Luma_'+gallery[s.i][0]+'_'+(isArt(s)?'Insert':s.power===2?'Pendant_42mm':s.power===1?'USB':'USB_Strip')+'_Test.stl',testSTL(s,image),'model/stl','picture');$('exportDialog').close();if(!wantsProject())notify('Check the test STL in your slicer.')
+     saveFile('Luma_'+gallery[s.i][0]+'_'+(isArt(s)?'Insert':s.power===2?'Pendant_42mm':s.power===1?'USB':'USB_Strip')+'_Test.stl',testSTL(s,printPhoto()),'model/stl','picture');$('exportDialog').close();if(!wantsProject())notify('Check the test STL in your slicer.')
     }catch(error){$('report').textContent=error.message}
     finally{working=false;b.disabled=false;LumaBusy.button(b,false);LumaBusy.hide();b.innerHTML=icon('download')+fileWord('Download test STL')}
    },45);break
@@ -669,6 +683,7 @@ $('project').onchange=async e=>{
    if(![0,1].includes(a.matchBase))throw Error();
    v.matchBase=a.matchBase;
    for(const [k,[lo,hi,step]] of Object.entries(Wind.limits)){
+    if(k==='sideMargin'&&!Object.hasOwn(a,k)){v[k]=v.margin;continue}
     if(k==='turnCount'&&!Object.hasOwn(a,k)){v[k]=0;continue}
     if(k==='turnCount'&&!Number.isInteger(a[k]))throw Error();
     if(!Number.isFinite(a[k])||a[k]<lo||a[k]>hi||(!step&&!Number.isInteger(a[k])))throw Error();
@@ -758,13 +773,16 @@ function colourOutline(state){
  for(let edge=0;edge<4;edge++)for(let j=0;j<N;j++){const t=j/N;points.push(at(edge===0?t:edge===1?1:edge===2?1-t:0,edge===0?0:edge===1?t:edge===2?1:1-t))}
  return points.filter((q,i)=>!i||Math.hypot(q[0]-points[i-1][0],q[1]-points[i-1][1])>1e-6);
 }
-function prepareColour(button,complete=false){
+async function prepareColour(button,complete=false){
  if(colourBusy)return;
  if(needsPhoto||!image){notify('First restore the original photo or select a sample.');return}
  if(fitIssue(s)){notify(fitIssue(s));return}
  if(!s.colour||!LumaSettings.supportsColour(s)){notify('Colour needs a flat print. Choose a flat Photo art shape or Portal.');return}
- colourBusy=true;const state=structuredClone(s),pic={w:image.w,h:image.h,rgba:image.rgba.slice()},outline=colourOutline(state);
- for(let i=0;i<pic.rgba.length;i+=4){pic.rgba.set(LumaSettings.adjustedRgb(Array.from(pic.rgba.subarray(i,i+3)),state.photos?.length>1?1:state.contrast),i)}
+ let parts,pic;
+ try{parts=complete?await projectParts(false):[];pic=printPhoto()}
+ catch(e){capture=null;notify(e.message);return}
+ colourBusy=true;const state=structuredClone(s),outline=colourOutline(state);
+
  const original=button.textContent,url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),worker=new Worker(url);
  button.disabled=true;const busy=LumaSettings.slicer==='stl'?'Preparing colour set…':'Preparing colour 3MF…';button.textContent=busy;LumaBusy.button(button,true);LumaBusy.show(busy);
  const finish=()=>{colourBusy=false;worker.terminate();URL.revokeObjectURL(url);button.disabled=false;button.textContent=original;LumaBusy.button(button,false);LumaBusy.hide()};
@@ -777,6 +795,99 @@ function prepareColour(button,complete=false){
   const set=data.name.endsWith('.zip');$('colourHow').textContent=set?'A standard 3MF with four named colours and one STL per colour part, with a read-me. Import the parts together as one object and assign white, cyan, magenta and yellow.':'Open as a project. White, cyan, magenta and yellow use four slots. Keep all parts together and check sliced layers and the purge tower before printing.';ready.textContent=set?'Download colour set':'Download colour 3MF';
   ready.onclick=()=>{saveFile(data.name,data.file,set?'application/zip':'model/3mf');dialog.close()};dialog.showModal();
  };
- const parts=complete?projectKinds().filter(k=>k!=='picture').map(k=>({name:k==='frame'?'Frame':'Stand',zone:'part',data:framePartSTL(s,k)})):[];
  worker.postMessage({kind:'galleryColour',p:{s:state,outline,parts,name:gallery[state.i][0]},img:pic,lang:globalThis.I18n?.lang,slicer:LumaSettings.slicer},[pic.rgba.buffer]);
+}
+
+// Keep the fast preview separate from the source pixels used for manufacturing.
+function printQuality(){
+ const {cols,rows,triangles}=dimensions(s),wide=panel(s)?s.w:LumaPhoto.wrapWidth(s);
+ const large=triangles>4000000;
+ const size=s.colour?Math.ceil(wide/s.pitch)+' × '+Math.ceil(s.h/s.pitch):cols+' × '+rows;
+ return '<p class="note'+(large?' warn':'')+'">'+size+' · '+s.pitch+' mm'+(large?' · Large mesh. Saving and slicing can be slow.':'')+'</p>'
+}
+function printPhoto(){
+ const c=document.createElement('canvas');
+ const ctx=c.getContext('2d',{willReadFrequently:true});
+ const pic=sampleTexture(s,personal,c,ctx,true);
+ if(!pic)throw Error('Wait for your photo to load.');
+ const multi=s.picture===7&&galleryPhotos().length>1,a=pic.rgba,win=photoArea();
+ for(let y=0;y<pic.h;y++)for(let x=0;x<pic.w;x++){
+  const i=(x+y*pic.w)*4,u=(x/pic.w-win.x)/win.w,v=(y/pic.h-win.y)/win.h;
+  if(u<0||u>1||v<0||v>1)continue;
+  const e=multi?s.photos[LumaPhoto.slotAt(s.photos.length,s.photoLayout,u,v)]:s;
+  if(s.colour)for(let k=0;k<3;k++)a[i+k]=Math.round(255*LumaPhoto.exposure(a[i+k]/255,e));
+  else a[i]=a[i+1]=a[i+2]=Math.round(255*LumaPhoto.exposure((.2126*a[i]+.7152*a[i+1]+.0722*a[i+2])/255,e))
+ }
+ pic.edited=true;
+ return pic
+}
+function getFittings(args){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})),w=new Worker(url);
+  const close=()=>{w.terminate();URL.revokeObjectURL(url)};
+  w.onerror=()=>{close();reject(Error('Could not build mounting parts.'))};
+  w.onmessage=({data})=>{
+   if(data.status)return;
+   close();if(data.error)reject(Error(data.error));else resolve(data.items)
+  };
+  w.postMessage({kind:'fittings',p:args})
+ })
+}
+async function projectParts(picture){
+ const state=JSON.stringify(s),args=mountInput(s);
+ const parts=[];
+ if(args.panel||args.lamp||args.stand){
+  if(projectBusy)throw Error('Please wait for the other export.');
+  projectBusy=true;LumaBusy.show('Checking frame and rear plate…');
+  try{parts.push(...await getFittings(args))}finally{projectBusy=false;LumaBusy.hide()}
+  if(JSON.stringify(s)!==state)throw Error('Design changed. Please start the download again.')
+ }
+ for(const k of projectKinds()){
+  if(k==='picture'&&picture){
+   const indexed=wantsProject(),data=testSTL(s,printPhoto(),indexed);
+   parts.unshift({name:'Picture',zone:'picture',data,indexed,upright:panel(s)&&s.i!==32,nozzle:s.nozzle})
+  }
+  if(k==='frame'||(k==='stand'&&!args.stand))parts.push({name:k==='frame'?'Frame':'Stand',zone:'part',data:framePartSTL(s,k)})
+ }
+ return parts
+}
+async function saveStand(file){
+ try{
+  let data=framePartSTL(s,'stand');
+  if(fixingType(s)!=='panel')data=(await getFittings({stand:data}))[0].data;
+  saveFile(file,data,'model/stl')
+ }catch(e){notify(e.message)}
+}
+function joinNotes(){
+ const type=fixingType(s);
+ if(!type)return s.power===2?'Metal socket rings clamp the Ø42 mm shade opening. Use a matching reducer for E14. Support the fixture independently.':'';
+ return type==='panel'?'Press four M3 inserts into the housing from behind. Fit the LED, route its wire down and seat the REVO back inside the stepped rim. Fit four M3 × 7 mm screws from behind. Place the picture relief outwards, then press the bezel until all four hooks engage the side windows.':'Fit the LED to the seat and route the wire out below. Seat the shade flange, then slide the two collar halves around the neck. Install four M3 inserts in the collar and four M3 × 8 mm screws from below. The stand supports the assembly by gravity.'
+}
+function jointControls(){
+ return fixingType(s)?'<h3 class="spaced">How it fits</h3><div class="segments"><button data-joint="rear">Rear joints</button><button data-joint="open">Exploded</button><button data-joint="close">Assembled</button></div><p class="sub">'+joinNotes()+'</p>':''
+}
+async function inspectJoints(mode){
+ if(mode==='close'){delete cam.joint;cam.yaw=-.25;cam.tilt=.1;cam.zoom=1;section=false;view(true);return}
+ const state=JSON.stringify(s);
+ try{
+  LumaBusy.show('Checking frame and rear plate…');
+  const args=mountInput(s,true),meshes=await getFittings(args);
+  if(JSON.stringify(s)!==state)return;
+  const flat=!!args.panel;
+  const parts=meshes.map(({name,mono:{v,t}})=>{
+   const points=[],tris=[];
+   for(let i=0;i<v.length;i+=3)points.push(flat?[v[i],v[i+1],v[i+2]-args.panel.s.depth]:[v[i],v[i+2]-s.h/2,-v[i+1]]);
+   for(let i=0;i<t.length;i+=3){
+    const outside=name==='LED seat'?-5:0;
+    const floor=name==='LED seat'||name==='Rear plate';
+    const recess=floor&&[0,1,2].every(j=>Math.abs(v[t[i+j]*3+2]-outside-.46)<.001);
+    tris.push([points[t[i]],points[t[i+1]],points[t[i+2]],recess?2:0])
+   }
+   return {name,tris}
+  });
+  cam.joint={state,parts,open:mode==='open',flat};
+  section=false;compare=false;cam.zoom=cam.joint.open?.72:.91;
+  cam.yaw=mode==='rear'?Math.PI-.4:flat?-1.05:-.66;
+  cam.tilt=mode==='rear'?(flat?.23:-1.15):.19;view(true)
+ }catch(e){notify(e.message)}finally{LumaBusy.hide()}
 }

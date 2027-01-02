@@ -110,5 +110,10 @@
   const low=softPhotos(images,edits,w,h,layout);if(!low.length)return '';
   return '<p class="'+cls+'" data-low-resolution>'+(images.length>1?'Photo '+low.join(', ')+' has too few pixels for this size and may print soft.':'This photo has too few pixels for this size and may print soft.')+' Use a larger original, zoom out or make the design smaller.</p>';
  }
- globalThis.LumaPhoto={tones,density,softPhotos,softNote,sharpEnough,placement,draw,fit,bind,warning,readEdits,checkCount,readLayout,slots,slotAt,compose,layoutControls,outlineSelection,session,fromGallery,fromDIY,toGallery,toDIY,clearSession,adapt,autoLayout,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
+ // Shared exposure curve for prepared print pixels, in all three editors.
+ function exposure(level,e){
+  let value=clamp(.5+(level-.5)*(e.contrast??1)+(e.tone??e.brightness??0),0,1)**(1/(e.gamma??1));
+  return e.invert?1-value:value
+ }
+ globalThis.LumaPhoto={exposure,tones,density,softPhotos,softNote,sharpEnough,placement,draw,fit,bind,warning,readEdits,checkCount,readLayout,slots,slotAt,compose,layoutControls,outlineSelection,session,fromGallery,fromDIY,toGallery,toDIY,clearSession,adapt,autoLayout,wrapWidth:s=>globalThis.LumaGallerySurface.wrapWidth(s),outline:s=>globalThis.LumaGallerySurface.outline(s)};
 })();

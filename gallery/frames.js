@@ -95,7 +95,7 @@ function frameMesh(s,quality=1){
   const inner=stock?[X*s.sightW/2,Y*s.sightH/2]:contour(s,u,t,-s.lip);
   const mid=stock?[X*s.recessW/2,Y*s.recessH/2]:contour(s,u,t,s.gap);
   const outer=stock?[X*g.W/2,Y*g.H/2]:contour(s,u,t,s.gap+s.bezel);
-  const z=x=>s.i===9?tilePoint(s,clamp(x/s.w+.5,0,1),t)[2]:0;
+  const z=x=>s.i===9||s.i===2?tilePoint(s,clamp(x/s.w+.5,0,1),t)[2]:0;
   const cut=lit&&edge===0&&Math.abs(mid[0])<3.601?7.5:0;
   const line=[[...inner,z(inner[0])+rear]];
   if(stock)line.push([...inner,g.front],[...outer,g.front]);
@@ -307,6 +307,7 @@ function framePartSTL(s,kind){
  if(!(isArt(s)&&(s.frame||kind==='stand'&&s.stand)||kind==='stand'&&deskStand(s))||fitIssue(s))throw Error('Check the frame and light first.');
  if(kind==='frame'&&measured(s))throw Error('The measured frame is for reference only.');
  if(kind==='stand'&&!s.stand&&!deskStand(s))throw Error('Choose a stand.');
+ if(kind==='stand'&&s.i===5)return framePartSTL(portalStand(s),kind);
  const foot=kind==='stand',f=foot?standMesh(s):frameMesh(s),g=deskLamp(s)?lampBase(s):artSize(s);
  return binaryPart(f,([x,y,z])=>foot?[x,-z,y+g.foot]:[x,y,z+g.depth])
 }
@@ -387,4 +388,23 @@ function teaMesh(s){
 function pairedInput(s){
  if(s.frame!==1||s.power>1||fitIssue(s))throw Error(fitIssue(s)||'Choose a USB light and a designed frame first.');
  return {s,tris:frameMesh(s),inner:boundaryOf(s,s.gap,192),outer:boundaryOf(s,s.gap+s.bezel,192),cy:lightCircle(s)[1],route:s.power===0?routeFor(s):null}
+}
+
+// The seat of a Portal stand follows the full framed depth.
+function portalStand(s){
+ return {...s,i:10,depth:Math.ceil(minTray(s)),bezel:16,stand:[1,1,1,2,1,5,6,7,0][s.pedestal],lift:lampBases[s.pedestal][1]||12,foot:lampBases[s.pedestal][2]}
+}
+function fixingType(s){
+ if(s.power>=2||measured(s))return '';
+ return panel(s)?s.frame===1?'panel':'':'collar'
+}
+function mountInput(s,preview=false){
+ const kind=fixingType(s),args={preview};
+ if(kind==='panel'){
+  const p={...s,fastener:1};
+  if(!isArt(s))Object.assign(p,{depth:Math.ceil(minTray(s)),bezel:16});
+  args.panel=pairedInput(p);
+ }else if(kind==='collar')args.lamp={s,opening:shadeOpening(s),q:s.power===0?routeFor(s):null};
+ if(kind!=="panel"&&!preview&&(isArt(s)&&s.stand||deskStand(s)))args.stand=framePartSTL(s,'stand');
+ return args
 }

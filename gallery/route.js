@@ -103,9 +103,9 @@ globalThis.Wind=(()=>{
   return [...points.map(p=>side(p,high)),...points.slice().reverse().map(p=>side(p,low))]
  }
  // All flat carriers use these dimensions and this same path in preview and export.
- const options={turnCount:0,routing:0,axis:0,spacing:42,margin:4,join:0,wireHold:1,wireD:1.6,
+ const options={turnCount:0,routing:0,axis:0,spacing:42,margin:4,sideMargin:4,join:0,wireHold:1,wireD:1.6,
    plugW:10,plugL:12,plugH:12,slack:.32};
- const limits={turnCount:[0,30,1],routing:[0,4],axis:[0,2],spacing:[15,90,1],margin:[2,30,1],join:[0,1],wireHold:[0,2],
+ const limits={turnCount:[0,30,1],routing:[0,4],axis:[0,2],spacing:[15,90,1],margin:[2,30,1],sideMargin:[2,30,1],join:[0,1],wireHold:[0,2],
    wireD:[1,3,.1],plugW:[6,20,.5],plugL:[5,28,.5],plugH:[3,16,.5],slack:[.2,.6,.01]};
  // Measured strip cross-sections. Width is along the carrier; mounted height is its thickness above it.
  const stripLimits={tape:[4,20,.1],tapeH:[.5,16,.1],flatW:[4,20,.1],flatH:[.5,16,.1],ledH:[.5,16,.1]};
@@ -162,9 +162,10 @@ globalThis.Wind=(()=>{
    const turn=horizontal?([x,y])=>[-y,x]:a=>a;
    const poly=p.outline?.map(turn);
    const W=(horizontal?h:w)/2,H=(horizontal?w:h)/2;
-   const pad=margin+Math.max(tape/2+(p.mounts===2?4:p.mounts?2.45:.5),cutMode&&join?plugW/2+2:0);
+   const keep=Math.max(tape/2+(p.mounts===2?4:p.mounts?2.45:.5),cutMode&&join?plugW/2+2:0);
+   const pad=keep+(horizontal?margin:p.sideMargin),endPad=keep+(horizontal?p.sideMargin:margin);
    const service=cutMode?(join?plugL:0)+Math.max(8,p.wireD+5+(p.wireHold===2?1.5:0)):0;
-   const room=2*(W-pad-1),dist=Math.max(spacing,cutMode?Math.max(16,2*(pad-margin)+3):2*bend);
+   const room=2*(W-pad-1),dist=Math.max(spacing,cutMode?Math.max(16,2*keep+3):2*bend);
    if(room<dist)return;
    const spans=new Map();
    function station(x){
@@ -179,7 +180,7 @@ globalThis.Wind=(()=>{
      cuts.sort((a,b)=>a-b);lo=hi=0;
      for(let j=1;j<cuts.length;j+=2)if(cuts[j]-cuts[j-1]>hi-lo){lo=cuts[j-1];hi=cuts[j]}
     }
-    const result=[lo+pad+service+(!horizontal?5:0),hi-pad-service];
+    const result=[lo+endPad+service+(!horizontal?5:0),hi-endPad-service];
     spans.set(x,result);return result
    }
    function space(a,b){
@@ -283,10 +284,11 @@ globalThis.Wind=(()=>{
    }
  }
  function flat(input){
-  const p={...options,...input},b=p.bend,cy=p.cy||0;
+  const p={...options,sideMargin:input.margin??4,...input},b=p.bend,cy=p.cy||0;
   if(!Number.isInteger(p.turnCount)||p.turnCount<0||p.turnCount>30)return {points:[],runs:[],joins:[],clips:[],total:0,capacity:0,outer:0,error:'Choose a whole turn count from 0 (Auto) to 30.'};
   if(p.core!=null)return plan(p);
-  const penalty=p.margin-4+(p.mounts===2?2:0);
+  const penalty=Math.min(p.sideMargin,p.margin)-4+(p.mounts===2?2:0);
+  const insetX=p.sideMargin+1+p.tape/2+(p.mounts===2?2:0),insetY=insetX+p.margin-p.sideMargin;
   const limit=p.radius-penalty;
   function spiral(oval){
    const k=oval?Math.max(1.05,Math.max(p.w,p.h)/Math.min(p.w,p.h)):1;
@@ -294,12 +296,14 @@ globalThis.Wind=(()=>{
    const sx=p.w>=p.h?stretch:1,sy=p.h>p.w?stretch:1;
    if(oval&&stretch<1.03)return;
    const bend=oval?(b+1)*stretch:b;
-   let radius=oval?Math.min(limit,(p.w/2-p.tape/2-5-penalty)/sx,(p.h/2-p.tape/2-5-penalty)/sy):limit;
-   if(oval&&p.outline){
+   let radius=Math.min(limit,(p.w/2-insetX)/sx,(p.h/2-insetY-Math.abs(cy))/sy);
+   if(p.outline&&(oval||p.sideMargin!==p.margin)){
     // Find the inscribed circle in scaled space, so stretching the path
     // cannot push the ends into the arch, heart or freeform rim.
-    const inset=5+penalty+p.tape/2;
-    for(const [x,y] of p.outline)radius=Math.min(radius,Math.hypot(x/sx,(y-cy)/sy)-inset)
+    for(const [x,y] of p.outline){
+     const a=x/sx,b=(y-cy)/sy,L=Math.hypot(a,b);
+     radius=Math.min(radius,L-Math.hypot(insetX*a,insetY*b)/Math.max(.001,L))
+    }
    }
    const q=plan({...p,bend,radius,clear:p.mounts===2?9:5.25,...(p.turnCount?{sx,sy}:{})});
    if(q.error)return;
