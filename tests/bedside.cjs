@@ -57,6 +57,9 @@ assert.equal(outlines.size,3,'Three distinct bedside silhouettes');
   if(s.sides)assert.ok(note.includes(String(s.sides)));
   const row=lang.split('\n').find(l=>l.startsWith(note+'|'));
   assert.ok(row&&row.split('|').length===3&&row.split('|').every(Boolean),m.gallery[i][0]+' card note needs French and German');
+  if(s.power===0)for(const text of row.split('|')){
+   assert.ok(text.endsWith(hw.total+' mm'),m.gallery[i][0]+' strip length must match the route in every language: '+text);
+  }
  }
  console.log('PASS 10 lamp card explanations match preset size, relief wall and light');
 }

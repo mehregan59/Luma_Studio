@@ -71,10 +71,10 @@ const cardNotes={
  0:'218×140 mm 6-face diamond, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
  1:'124×224 mm 4 sides, 62° twist, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
  7:'244×132 mm 16 flutes, top taper, relief wall 1–2.8 mm, hanging lamp cord E14/E27 Ø42 mm',
- 2:'240×125 mm bowed panel, wavy top/base, relief wall 1–2.8 mm, USB LED strip 500 mm',
+ 2:'240×125 mm bowed panel, wavy top/base, relief wall 1–2.8 mm, USB LED strip 700 mm',
  3:'144×164 mm 4 flat sides, relief wall 1–2.8 mm, USB LED strip 1550 mm',
  4:'194×126 mm flared 8-petal scalloped rim, relief wall 1–2.8 mm, USB puck opening Ø60.6 mm',
- 5:'142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 425 mm'
+ 5:'142×186 mm flat panel, arched top, relief wall 1–2.8 mm, USB LED strip 450 mm'
 };
 // Printable shade presets: the three bedside lamps and the shapes added after them.
 const bedside=i=>i>=15&&i<=25;
